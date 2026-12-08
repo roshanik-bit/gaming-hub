@@ -75,6 +75,11 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .stepnum{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--gold);color:#451a03;font-size:11px;font-weight:900;margin-right:4px;vertical-align:-3px}
 .btn.download{background:linear-gradient(90deg,#92400e,var(--gold) 55%,var(--purple2));color:#2a1503;box-shadow:0 10px 24px #fbbf2455;margin-top:8px}
 .dlwrap{margin-top:2px}.dlwrap:empty{display:none}
+.lbrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #26264d}.lbrow:last-of-type{border-bottom:0}
+.lbmedal{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#26264d;border:1px solid #33335f;font-weight:900}
+.lbmedal.gold{background:linear-gradient(135deg,#92400e,var(--gold));color:#451a03;border-color:var(--gold);animation:pulseGlow 1.8s infinite}
+.lbname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.lbme{margin-top:8px;padding:7px 9px;border-radius:10px;background:#3b076455;border:1px dashed var(--purple2);font-size:12px}
 .langcorner{flex:none;display:flex;gap:2px;background:#0b0b1eb3;border:1px solid #33335f;border-radius:999px;padding:2px}.langcorner button{border:0;background:none;color:var(--muted);border-radius:999px;padding:4px 7px;font-size:10.5px;font-weight:800;cursor:pointer;line-height:1}.langcorner button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff}
 </style></head><body>
 <div class="wrap">
@@ -102,6 +107,13 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
   <div class="card stat"><div class="muted">Total Earned</div><b id="totalEarned">0 FC</b></div>
  </div>
 
+
+ <div class="card mystery">
+  <div class="row between"><h3 style="margin:0">🏆 Top Players</h3><span class="glowbadge">LEADERBOARD</span></div>
+  <div class="muted small" style="margin:3px 0 4px">Sabse zyada coins kamane wale players</div>
+  <div id="lbList"><p class="muted small">Leaderboard load ho raha hai…</p></div>
+  <div class="lbme" id="lbMe" style="display:none"></div>
+ </div>
 
  <div class="card mystery"><div class="row">
   <div class="chestbox" id="chestBox">🎁<b>?</b></div>
@@ -443,6 +455,44 @@ async function loadDownloads(){
     renderDownloads(); renderGames();
   }catch(e){ /* fetch fail: existing pending copy rehti hai, koi toast nahi */ }
 }
+async function loadLeaderboard(){
+  const box = document.getElementById('lbList'), meBox = document.getElementById('lbMe');
+  if (!box) return;
+  if (DEMO){
+    box.innerHTML = '<p class="muted small">DEMO preview: asli leaderboard backend live hone ke baad dikhega.</p>';
+    return;
+  }
+  try{
+    const r = await api('/api/leaderboard');
+    const leaders = (r.leaders || []).slice(0, 5);
+    box.innerHTML = '';
+    if (!leaders.length){
+      box.innerHTML = '<p class="muted small">Abhi koi player nahi hai — pehle tum bano!</p>';
+    }
+    const medals = ['🥇','🥈','🥉'];
+    leaders.forEach(p=>{
+      const row = document.createElement('div'); row.className = 'lbrow';
+      const medal = document.createElement('div');
+      medal.className = 'lbmedal' + (p.rank === 1 ? ' gold' : '');
+      medal.textContent = medals[p.rank - 1] || ('#' + p.rank);
+      const name = document.createElement('div'); name.className = 'lbname';
+      name.setAttribute('data-no-i18n','');
+      name.textContent = p.first_name || 'Player';
+      const lvl = document.createElement('span'); lvl.className = 'badge grey';
+      lvl.textContent = 'LV ' + (p.level ?? 1);
+      const fc = document.createElement('span'); fc.className = 'reward';
+      fc.textContent = (p.total_earned ?? 0) + ' FC';
+      row.append(medal, name, lvl, fc);
+      box.appendChild(row);
+    });
+    if (r.me && meBox){
+      meBox.style.display = '';
+      meBox.textContent = 'Tumhari rank: #' + r.me.rank + ' • ' + r.me.total_earned + ' FC';
+    }
+  }catch(e){
+    box.innerHTML = '<p class="muted small">Leaderboard abhi load nahi ho paya.</p>';
+  }
+}
 function renderGames(){
   const dl = state.downloads || {};
   const games=[['🔥','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
@@ -556,6 +606,7 @@ function shareApp(){ invite(); }
   }
   if (DEMO) state.uid = localStorage.getItem('ff_uid_demo') || '';
   render(); renderTasks(); renderGames();
+  loadLeaderboard();
   if (!DEMO){
     loadDownloads();
     api('/api/profile').then(r=>{
@@ -595,6 +646,13 @@ const I18N = [
 ["Daily Streak:","रोज़ की स्ट्रीक:","Daily Streak:"],
 ["Available Coins","उपलब्ध कॉइन","Available Coins"],
 ["Total Earned","कुल कमाई","Total Earned"],
+["🏆 Top Players","🏆 शीर्ष खिलाड़ी","🏆 Top Players"],
+["LEADERBOARD","लीडरबोर्ड","LEADERBOARD"],
+["Sabse zyada coins kamane wale players","सबसे ज़्यादा कॉइन कमाने वाले खिलाड़ी","Players who earned the most coins"],
+["Leaderboard load ho raha hai…","लीडरबोर्ड लोड हो रहा है…","Loading leaderboard…"],
+["DEMO preview: asli leaderboard backend live hone ke baad dikhega.","DEMO प्रीव्यू: असली लीडरबोर्ड बैकएंड लाइव होने के बाद दिखेगा।","DEMO preview: the real leaderboard will show once the backend is live."],
+["Abhi koi player nahi hai — pehle tum bano!","अभी कोई खिलाड़ी नहीं है — पहले तुम बनो!","No players yet — be the first!"],
+["Leaderboard abhi load nahi ho paya.","लीडरबोर्ड अभी लोड नहीं हो पाया।","The leaderboard could not load right now."],
 ["DAILY MYSTERY","रोज़ का रहस्य","DAILY MYSTERY"],
 ["Aaj ka Mystery Chest","आज का मिस्ट्री चेस्ट","Today's Mystery Chest"],
 ["Band chest ke andar kya hai? Khol kar dekho — andar ka reward sirf khulne par dikhega.","बंद चेस्ट के अंदर क्या है? खोलकर देखो — अंदर का इनाम सिर्फ़ खुलने पर दिखेगा।","What's inside the locked chest? Open it and see — the reward inside shows only when it opens."],
@@ -804,7 +862,10 @@ const I18N_PATTERNS = [
  [/^✅ Sahi jawab, \+(\d+) FC$/,"✅ Sahi jawab, +$1 FC","✅ सही जवाब, +$1 FC","✅ Correct answer, +$1 FC"],
  [/^🎉 \+(\d+) FC Mystery Chest se mile!$/,"🎉 +$1 FC Mystery Chest se mile!","🎉 +$1 FC मिस्ट्री चेस्ट से मिले!","🎉 +$1 FC from the Mystery Chest!"],
  [/^(Verify fail|Spin fail|Chest fail|UID save fail|Quiz load fail|Fail): (.+)$/,"$1: $2","विफल: $2","$1: $2"],
- [/^Telegram ID: (.+)$/,"Telegram ID: $1","Telegram ID: $1","Telegram ID: $1"]
+ [/^Telegram ID: (.+)$/,"Telegram ID: $1","Telegram ID: $1","Telegram ID: $1"],
+ [/^Tumhari rank: #(\d+) • (\d+) FC$/,"Tumhari rank: #$1 • $2 FC","तुम्हारी रैंक: #$1 • $2 FC","Your rank: #$1 • $2 FC"],
+ [/^तुम्हारी रैंक: #(\d+) • (\d+) FC$/,"Tumhari rank: #$1 • $2 FC","तुम्हारी रैंक: #$1 • $2 FC","Your rank: #$1 • $2 FC"],
+ [/^Your rank: #(\d+) • (\d+) FC$/,"Tumhari rank: #$1 • $2 FC","तुम्हारी रैंक: #$1 • $2 FC","Your rank: #$1 • $2 FC"]
 ];
 const I18N_MAP = {}, I18N_REV = {};
 I18N.forEach(([h,hi,en])=>{ I18N_MAP[h]={hinglish:h,hi:hi,en:en};
