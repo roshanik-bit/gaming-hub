@@ -719,7 +719,7 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
  <button class="btn" onclick="show('referral')">👥 Refer &amp; Earn</button>
  <button class="btn secondary" style="margin-top:10px" onclick="shareApp()">Share App</button></section>
 
-<section id="view-notifications" class="view"><h2>🔔 Notifications</h2><p class="muted">Sabke recent claims — tumhare bhi, dusre players ke bhi</p>
+<section id="view-notifications" class="view"><h2>🔔 Notifications</h2><p class="muted">Tumhare apne claims — sirf tumhari activity</p>
  <div class="card" id="notifCard"><div id="notifList"><p class="muted small">Notifications load ho rahe hain…</p></div></div>
  <button class="btn secondary" style="margin-top:10px" onclick="show('home')">‹ Wapas</button></section>
 </div>
@@ -1366,11 +1366,14 @@ function pumpActivityQueue(){
   if (!showActivityPop(ev)) pumpActivityQueue();
 }
 // ===== NOTIFICATION CENTER (bell) =====
-// Sirf asal claims: apne + dusre players ke, backend /api/activity se.
-// Koi fake entry nahi. Unread = last-seen id se naye claims.
+// Sirf user ke APNE claims/actions (backend /api/activity ka my_activity).
+// Dusre players ke claims yahan nahi dikhte — woh sirf activity popup /
+// leaderboard mein rehte hain. Koi fake entry nahi.
+// Unread badge = last-seen id se naye APNE claims.
 let notifEvents = [], notifLoaded = false, notifOpen = false;
-function notifLastSeen(){ try{ return Number(localStorage.getItem('gh_notif_seen'))||0; }catch(e){ return 0; } }
-function notifSetSeen(id){ try{ localStorage.setItem('gh_notif_seen', String(id)); }catch(e){} }
+function notifLastSeen(){ try{ return Number(localStorage.getItem('gh_notif_seen_me'))||0; }catch(e){ return 0; } }
+function notifSetSeen(id){ try{ localStorage.setItem('gh_notif_seen_me', String(id)); }catch(e){} }
+function notifSeenStored(){ try{ return localStorage.getItem('gh_notif_seen_me') !== null; }catch(e){ return true; } }
 function notifKey(ev){ return ev.id != null ? 'id:' + ev.id
   : [ev.first_name, ev.type, ev.amount, ev.created_at].join('|'); }
 function timeAgo(created){
@@ -1406,7 +1409,7 @@ function renderNotifications(){
   }
   if (!notifEvents.length){
     const p = document.createElement('p'); p.className='muted small';
-    p.textContent = 'Abhi koi claim nahi hua hai. Pehla claim tum karo!';
+    p.textContent = 'Abhi tumne koi claim nahi kiya hai. Pehla claim karo!';
     box.appendChild(p); return;
   }
   const seen = notifLastSeen();
@@ -1416,16 +1419,9 @@ function renderNotifications(){
     row.className = 'notifrow' + (Number(ev.id||0) > seen ? ' unread' : '');
     const ic = document.createElement('div'); ic.className='nic'; ic.textContent = meta[0];
     const main = document.createElement('div'); main.className='nmain';
-    if (ev.is_me){
-      const act = document.createElement('span');
-      act.textContent = ACTIVITY_TEXT_ME[ev.type] || 'Tumne claim kiya';
-      main.appendChild(act);
-    } else {
-      const name = document.createElement('b'); name.setAttribute('data-no-i18n','');
-      name.textContent = ev.first_name || 'Player';
-      const act = document.createElement('span'); act.textContent = ' ' + meta[1];
-      main.append(name, act);
-    }
+    const act = document.createElement('span');
+    act.textContent = ACTIVITY_TEXT_ME[ev.type] || 'Tumne claim kiya';
+    main.appendChild(act);
     const time = document.createElement('div'); time.className='ntime';
     time.textContent = timeAgo(ev.created_at);
     main.appendChild(time);
@@ -1462,15 +1458,21 @@ async function loadActivity(){
       if (box.dataset.raw !== txt){ box.dataset.raw = txt; box.textContent = txt; }
       box.style.display = '';
     }
-    // Notification list: sabke claims + apne claims (dedupe by id), naye pehle.
-    const all = [...(r.recent_activity||[]), ...(r.my_activity||[])]
+    // Notification list: SIRF apne claims (my_activity), naye pehle.
+    // Dusre players ke claims notification mein nahi aate.
+    const mine = (r.my_activity||[])
       .filter(ev=>ev && ACTIVITY_TEXT[ev.type]);
     const byKey = new Map();
-    all.forEach(ev=>{ if(!byKey.has(notifKey(ev))) byKey.set(notifKey(ev), ev); });
-    const merged = [...byKey.values()]
+    mine.forEach(ev=>{ if(!byKey.has(notifKey(ev))) byKey.set(notifKey(ev), ev); });
+    notifEvents = [...byKey.values()]
       .sort((a,b)=>(Number(b.id||0)-Number(a.id||0))).slice(0,40);
-    notifEvents = merged;
     notifLoaded = true;
+    // Pehli baar purane apne claims par badge na lage: baseline set karo,
+    // uske baad ke naye apne claims hi unread gine jayenge.
+    if (!notifSeenStored()){
+      const baseId = notifEvents.reduce((m,ev)=>Math.max(m, Number(ev.id||0)), 0);
+      notifSetSeen(baseId);
+    }
     // App khula ho aur naya claim aaye: panel update + badge; dusre ka
     // claim popup mein, apna claim toast mein (claim ke turant baad refresh).
     if (notifOpen){
@@ -2120,9 +2122,10 @@ const I18N = [
 ["Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.","कॉइन नॉन-कैश प्रचार पॉइंट हैं। कैश, डिपॉज़िट, सट्टा या निकासी नहीं है।","Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal."],
 ["🔥 Daily Streak","🔥 रोज़ की स्ट्रीक","🔥 Daily Streak"],
 ["🔔 Notifications","🔔 सूचनाएँ","🔔 Notifications"],
-["Sabke recent claims — tumhare bhi, dusre players ke bhi","सभी के हाल के क्लेम — तुम्हारे भी, दूसरे खिलाड़ियों के भी","Recent claims by everyone — yours and other players'"],
+["Tumhare apne claims — sirf tumhari activity","तुम्हारे अपने क्लेम — सिर्फ़ तुम्हारी गतिविधि","Your own claims — only your activity"],
 ["Notifications load ho rahe hain…","सूचनाएँ लोड हो रही हैं…","Loading notifications…"],
-["Abhi koi claim nahi hua hai. Pehla claim tum karo!","अभी कोई क्लेम नहीं हुआ है। पहला क्लेम तुम करो!","No claims yet. Be the first to claim!"],
+["Abhi tumne koi claim nahi kiya hai. Pehla claim karo!","अभी तुमने कोई क्लेम नहीं किया है। पहला क्लेम करो!","You haven't claimed anything yet. Make your first claim!"],
+["Tumne claim kiya","तुमने क्लेम किया","You made a claim"],
 ["DEMO preview: asli notifications backend live hone ke baad dikhengi.","DEMO प्रीव्यू: असली सूचनाएँ बैकएंड लाइव होने के बाद दिखेंगी।","DEMO preview: real notifications will show once the backend is live."],
 ["ne Promo Code redeem kiya","ने प्रोमो कोड रिडीम किया","redeemed a Promo Code"],
 ["ne Ludo match jeeta","ने लूडो मैच जीता","won a Ludo match"],
