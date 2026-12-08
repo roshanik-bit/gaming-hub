@@ -803,6 +803,7 @@ html[data-theme="light"] .avwrap .avbadge{background:#fff;border-color:#0002}
 const API_BASE = "https://gaming-hub-api.roshanik-gaminghub.workers.dev";
 const BOT_USERNAME = "GamingHubOfficialBot";
 const CHANNEL_LINK = "https://t.me/GamingHubOfficialChannel";
+const PROMO_CHANNEL_LINK = "https://t.me/FreeFCCodes";
 
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
@@ -1015,7 +1016,7 @@ async function api(path, opts = {}) {
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block';
   setTimeout(()=>t.style.display='none',3200); }
 
-function openPromoChannel(){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(CHANNEL_LINK); else if(tg&&tg.openLink) tg.openLink(CHANNEL_LINK); else window.open(CHANNEL_LINK,'_blank'); }
+function openPromoChannel(){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(PROMO_CHANNEL_LINK); else if(tg&&tg.openLink) tg.openLink(PROMO_CHANNEL_LINK); else window.open(PROMO_CHANNEL_LINK,'_blank'); }
 function openPromo(){ show('tasks'); setTimeout(()=>{ const i=document.getElementById('promoCode'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); i.focus(); } },80); }
 
 let promoTimerInt = null;
