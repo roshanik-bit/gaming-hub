@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaming Hub — Admin Portal</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0a0a1f;color:#fff;display:flex;min-height:100vh}
+aside{width:220px;background:#0d0d24;border-right:1px solid #26264d;padding:18px 12px;flex:none}
+aside h2{margin:0 8px 2px;font-size:18px}aside .sub{color:#a5a3c7;font-size:12px;margin:0 8px 18px}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;color:#c7c5e8;padding:11px 12px;border-radius:12px;cursor:pointer;font-size:14px}
+aside button.active{background:linear-gradient(90deg,#7c3aed,#a855f7);color:#fff;font-weight:700}
+main{flex:1;padding:20px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;color:#a5a3c7;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0}
+.card{background:#141432;border:1px solid #26264d;border-radius:18px;padding:16px}.card b{font-size:26px}
+.muted{color:#a5a3c7;font-size:13px}.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;color:#fff;background:linear-gradient(90deg,#7c3aed,#ec4899);cursor:pointer}
+.btn.secondary{background:#26264d}input,select{padding:10px;border-radius:10px;border:1px solid #33335f;background:#0b0b1e;color:#fff;margin:4px 4px 4px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;border-bottom:1px solid #26264d;text-align:left}
+.view{display:none}.view.active{display:block}.demo{background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:12px;padding:10px;margin:12px 0;font-size:13px}
+@media(max-width:760px){aside{width:64px}aside button{font-size:0}aside button::first-letter{font-size:18px}aside h2,aside .sub{display:none}}
+</style></head><body>
+<aside><h2>🎮 Gaming Hub</h2><p class="sub">Admin Portal</p>
+<button data-v="dashboard" class="active" onclick="show('dashboard')">📊 Dashboard</button>
+<button data-v="users" onclick="show('users')">👥 Users</button>
+<button data-v="coins" onclick="show('coins')">🪙 Coins</button>
+<button data-v="tasks" onclick="show('tasks')">✅ Tasks</button>
+<button data-v="games" onclick="show('games')">🎮 Games</button>
+<button data-v="referrals" onclick="show('referrals')">👥 Referrals</button>
+<button data-v="settings" onclick="show('settings')">⚙️ Settings</button>
+<p class="sub" style="margin-top:24px">👑 Owner only<br>Backend verified</p></aside>
+
+<main>
+<div class="topbar"><span>Gaming Hub Admin Portal — apna game zone manage karo</span><span>● System Online</span></div>
+<div id="demoBanner" class="demo" style="display:none">⚠️ <b>DEMO MODE</b> — Backend connected nahi hai. Neeche ke numbers demo hain, asli data nahi. Asli Admin sirf owner ke Telegram numeric ID se, Worker backend verification ke baad khulega.</div>
+
+<section id="view-dashboard" class="view active"><h1>Welcome Back! 👋</h1>
+<p class="muted">Aaj Gaming Hub mein kya ho raha hai, ye raha.</p>
+<div class="grid" id="statsGrid"></div>
+<div class="grid"><div class="card"><h3>👥 User Management</h3><p class="muted">Users dekho, credits manage karo, player statistics dekho.</p>
+<button class="btn" onclick="show('users')">Users dekho</button> <button class="btn secondary" onclick="show('coins')">Manage Credits</button></div>
+<div class="card"><h3>🎮 Game Operations</h3><p class="muted">Game library aur links manage karo. Unverified links disabled rahenge.</p>
+<button class="btn" onclick="show('games')">View Games</button></div></div>
+<div class="card"><h3>Recent Activity</h3><p class="muted" id="activity">System initialized successfully — activity yahan dikhegi jab system use hoga.</p></div></section>
+
+<section id="view-users" class="view"><h1>Users</h1>
+<input id="userSearch" placeholder="Telegram ID ya username search karo"><button class="btn" onclick="loadUsers()">Search</button>
+<div class="card"><table><thead><tr><th>Telegram ID</th><th>Username</th><th>Free Fire UID</th><th>Coins</th><th>Joined</th></tr></thead>
+<tbody id="usersBody"><tr><td colspan="5" class="muted">Demo: koi asli user data nahi</td></tr></tbody></table></div></section>
+
+<section id="view-coins" class="view"><h1>Coins Management</h1>
+<div class="card"><h3>User ko coins add / deduct karo</h3>
+<input id="coinTgId" placeholder="User Telegram ID" inputmode="numeric">
+<input id="coinAmount" placeholder="Amount (+50 ya -20)" inputmode="numeric">
+<input id="coinReason" placeholder="Reason (zaroori, audit log mein jayega)" style="width:min(420px,100%)">
+<button class="btn" onclick="adjustCoins()">Apply</button>
+<p class="muted">Har manual adjustment reason ke saath admin audit log mein save hoga. Coins non-cash points hain.</p></div></section>
+
+<section id="view-tasks" class="view"><h1>Tasks Management</h1>
+<div class="card"><h3>Task banao / edit karo</h3>
+<input id="taskSlug" placeholder="slug (e.g. daily_checkin)"><input id="taskName" placeholder="Task name">
+<input id="taskDesc" placeholder="Description"><input id="taskReward" placeholder="Reward FC" inputmode="numeric">
+<input id="taskLimit" placeholder="Daily limit" value="1" inputmode="numeric">
+<select id="taskActive"><option value="1">Active</option><option value="0">Inactive</option></select>
+<button class="btn" onclick="saveTask()">Save Task</button></div></section>
+
+<section id="view-games" class="view"><h1>Games Management</h1>
+<div class="card"><h3>Game link add karo</h3>
+<select id="linkGame"><option value="teen_patti">Teen Patti</option><option value="yono">Yono Game</option><option value="free_fire">Free Fire</option></select>
+<input id="linkTitle" placeholder="Link title"><input id="linkUrl" placeholder="https://..." style="width:min(420px,100%)">
+<button class="btn" onclick="addLink()">Add Link</button>
+<p class="muted">Naya link hamesha <b>pending + disabled</b> rahega. Approve + enable karne ke baad hi users ko dikhega. Deposit/betting/withdrawal links kabhi approve mat karo.</p></div></section>
+
+<section id="view-referrals" class="view"><h1>Referrals</h1>
+<div class="card"><table><thead><tr><th>Referrer</th><th>Referred</th><th>Status</th><th>Reward</th><th>Date</th></tr></thead>
+<tbody id="refBody"><tr><td colspan="5" class="muted">Demo: koi asli referral data nahi</td></tr></tbody></table></div></section>
+
+<section id="view-settings" class="view"><h1>Settings</h1>
+<div class="card">
+<label class="muted">App name</label><br><input id="setAppName" value="Gaming Hub"><br>
+<label class="muted">Welcome message</label><br><input id="setWelcome" value="Welcome to Gaming Hub" style="width:min(420px,100%)"><br>
+<label class="muted">Telegram channel username (bina @)</label><br><input id="setChannel" placeholder="PENDING — Muse login ke baad khud nikaalega"><br>
+<label class="muted">Support link</label><br><input id="setSupport" placeholder="https://t.me/..."><br>
+<label class="muted">Referral reward (FC)</label><br><input id="setRefReward" value="20" inputmode="numeric"><br>
+<label><input type="checkbox" id="setMaintenance"> Maintenance mode</label><br><br>
+<button class="btn" onclick="saveSettings()">Save Settings</button></div></section>
+</main>
+
+<script>
+// Backend deploy hone ke baad Worker URL yahan daalo. Khali = DEMO mode.
+const API_BASE = "";
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const initData = tg ? tg.initData : "";
+const DEMO = !API_BASE;
+if (DEMO) document.getElementById('demoBanner').style.display='block';
+async function api(path, opts={}){
+  const r = await fetch(API_BASE+path,{...opts,headers:{'content-type':'application/json','x-telegram-init-data':initData}});
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error||'api_error');
+  return d;
+}
+function show(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('active',b.dataset.v===name));
+}
+function renderStats(s){
+  const items=[['Total Users',s.total_users],['Active Users (aaj)',s.active_users],
+   ['Coins Distributed',s.coins_distributed],['Total Tasks',s.total_tasks],
+   ['Completed Tasks',s.completed_tasks],['Total Referrals',s.total_referrals],
+   ['Pending Verifications',s.pending_verifications]];
+  document.getElementById('statsGrid').innerHTML=items.map(i=>
+   `<div class="card"><div class="muted">${i[0]}</div><b>${i[1]}</b></div>`).join('');
+}
+renderStats({total_users:0,active_users:0,coins_distributed:0,total_tasks:5,completed_tasks:0,total_referrals:0,pending_verifications:0});
+async function loadUsers(){
+  if(DEMO){ alert('DEMO: asli users backend connect hone par dikhenge'); return; }
+  try{ const q=document.getElementById('userSearch').value;
+    const r=await api('/api/admin/users?q='+encodeURIComponent(q));
+    document.getElementById('usersBody').innerHTML=r.users.map(u=>
+     `<tr><td>${u.telegram_id}</td><td>@${u.username||'-'}</td><td>${u.free_fire_uid||'-'}</td><td>${u.available_balance??0}</td><td>${(u.created_at||'').slice(0,10)}</td></tr>`).join('')
+     || '<tr><td colspan="5" class="muted">Koi user nahi mila</td></tr>';
+  }catch(e){ alert('Fail: '+e.message); }
+}
+async function adjustCoins(){
+  if(DEMO){ alert('DEMO: coins backend se adjust honge'); return; }
+  try{ await api('/api/admin/coins',{method:'POST',body:JSON.stringify({
+    telegram_id:document.getElementById('coinTgId').value,
+    amount:Number(document.getElementById('coinAmount').value),
+    reason:document.getElementById('coinReason').value})});
+    alert('✅ Coins adjust ho gaye, audit log mein save hai');
+  }catch(e){ alert('Fail: '+e.message); }
+}
+async function saveTask(){
+  if(DEMO){ alert('DEMO: task backend mein save hoga'); return; }
+  try{ await api('/api/admin/tasks',{method:'POST',body:JSON.stringify({
+    slug:document.getElementById('taskSlug').value,name:document.getElementById('taskName').value,
+    description:document.getElementById('taskDesc').value,reward:Number(document.getElementById('taskReward').value),
+    daily_limit:Number(document.getElementById('taskLimit').value),
+    is_active:document.getElementById('taskActive').value==='1'})});
+    alert('✅ Task save ho gaya');
+  }catch(e){ alert('Fail: '+e.message); }
+}
+async function addLink(){
+  if(DEMO){ alert('DEMO: link pending + disabled bankar backend mein jayega'); return; }
+  try{ await api('/api/admin/games/links',{method:'POST',body:JSON.stringify({
+    game_slug:document.getElementById('linkGame').value,
+    title:document.getElementById('linkTitle').value,url:document.getElementById('linkUrl').value})});
+    alert('✅ Link add ho gaya (pending + disabled)');
+  }catch(e){ alert('Fail: '+e.message); }
+}
+async function saveSettings(){
+  if(DEMO){ alert('DEMO: settings backend mein save hongi'); return; }
+  try{ await api('/api/admin/settings',{method:'POST',body:JSON.stringify({settings:{
+    app_name:document.getElementById('setAppName').value,
+    welcome_message:document.getElementById('setWelcome').value,
+    channel_username:document.getElementById('setChannel').value,
+    support_link:document.getElementById('setSupport').value,
+    referral_reward:document.getElementById('setRefReward').value,
+    maintenance_mode:document.getElementById('setMaintenance').checked?'1':'0'}})});
+    alert('✅ Settings save ho gayi');
+  }catch(e){ alert('Fail: '+e.message); }
+}
+if(!DEMO){
+  api('/api/admin/stats').then(r=>renderStats(r.stats)).catch(e=>{
+    document.getElementById('activity').textContent =
+      e.message==='admin_only' ? '⛔ Ye panel sirf owner ke liye hai (backend ne mana kar diya).'
+                               : 'Backend se connect nahi ho paya: '+e.message;
+  });
+  api('/api/admin/referrals').then(r=>{
+    document.getElementById('refBody').innerHTML=r.referrals.map(x=>
+     `<tr><td>${x.referrer_id}</td><td>${x.referred_id}</td><td>${x.status}</td><td>${x.reward}</td><td>${(x.created_at||'').slice(0,10)}</td></tr>`).join('')
+     || '<tr><td colspan="5" class="muted">Abhi koi referral nahi</td></tr>';
+  }).catch(()=>{});
+}
+</script></body></html>

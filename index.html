@@ -1,127 +1,345 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b16">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaming Hub</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#0b0b16;--panel:#151528;--panel2:#1d1d35;--line:#2b2b48;--text:#f6f3ff;--muted:#aaa6c4;--purple:#9b72ff;--pink:#e879f9;--green:#4ade80;--gold:#fbbf24}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#30205a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding-bottom:90px}
-button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:18px 16px 24px}
-.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#a78bfa,#6d28d9);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 28px #8b5cf655}.brand h1{font-size:18px;margin:0;letter-spacing:.7px}.brand small{color:var(--muted)}.avatar{border:1px solid var(--line);background:var(--panel);color:white;border-radius:50%;width:42px;height:42px}
-.eyebrow{color:#c4b5fd;font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.wallet{padding:20px;border:1px solid #55418a;border-radius:23px;background:linear-gradient(125deg,#302052,#1b1834 65%,#211b40);box-shadow:0 14px 40px #0005;position:relative;overflow:hidden}.wallet:after{content:"✦";position:absolute;right:22px;top:14px;font-size:76px;color:#ffffff0c}.balance{font-size:36px;font-weight:850;margin:5px 0 1px}.sub{font-size:12px;color:var(--muted)}.walletrow{display:flex;justify-content:space-between;align-items:end;gap:10px}.pill{background:#ffffff12;border:1px solid #ffffff1a;border-radius:99px;padding:7px 11px;font-size:11px;color:#e9ddff}
-.section{margin-top:25px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sectionhead h2{font-size:17px;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game{min-height:148px;border:1px solid var(--line);border-radius:19px;padding:15px;background:linear-gradient(145deg,#1b1b33,#121222);text-align:left;color:var(--text);position:relative;overflow:hidden;transition:.18s}.game:active{transform:scale(.98)}.game .emoji{font-size:31px;display:block;margin-bottom:12px}.game strong{display:block;font-size:15px}.game small{color:var(--muted);font-size:11px}.game .arrow{position:absolute;right:14px;bottom:14px;color:#c4b5fd}.game.diamond{background:linear-gradient(145deg,#25214a,#15152b);border-color:#5a4a91}.soon{display:inline-block;margin-top:8px;color:#fcd34d;background:#fbbf2418;border:1px solid #fbbf2433;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:700}
-.tasklist{display:grid;gap:9px}.task{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}.taskicon{width:39px;height:39px;border-radius:12px;background:#8b5cf51c;display:grid;place-items:center;font-size:19px}.taskinfo{flex:1;min-width:0}.taskinfo b{display:block;font-size:13px}.taskinfo small{color:var(--muted);font-size:11px}.reward{color:#c4b5fd;font-weight:800;font-size:12px}
-.primary,.secondary{border:0;border-radius:12px;padding:11px 14px;font-weight:750}.primary{background:linear-gradient(100deg,#9b72ff,#c084fc);color:#160d2a}.secondary{background:#282442;color:#e9ddff;border:1px solid #49406b}
-.panel{border:1px solid var(--line);border-radius:19px;background:var(--panel);padding:16px}.page{display:none}.page.active{display:block}.back{border:0;background:transparent;color:#c4b5fd;padding:7px 0;margin-bottom:12px}.heroicon{font-size:42px}.detailtitle{font-size:23px;margin:5px 0}.detaildesc{color:var(--muted);font-size:13px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:12px;color:#d6d0eb}.field input{width:100%;background:#0d0d1b;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;outline:none}.field input:focus{border-color:var(--purple)}.notice{padding:12px;border-radius:13px;background:#fbbf2412;border:1px solid #fbbf2430;color:#f8d98a;font-size:12px;margin-top:12px}
-.linkcard{padding:13px;border:1px solid var(--line);background:#101020;border-radius:13px;margin-top:10px}.linkcard b{display:block}.linkcard small{color:var(--muted)}.locked{opacity:.7}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#10101eeF;border-top:1px solid var(--line);backdrop-filter:blur(18px);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}.navinner{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav button{background:transparent;border:0;color:var(--muted);padding:7px 2px;font-size:10px}.nav button span{display:block;font-size:19px;margin-bottom:2px}.nav button.active{color:#c4b5fd}
-.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#292342;border:1px solid #5a4a91;border-radius:12px;padding:10px 15px;font-size:12px;display:none;z-index:9;max-width:90%;text-align:center}
-.empty{color:var(--muted);font-size:12px;text-align:center;padding:16px}
-@media(min-width:600px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}.game{min-height:165px}}
-</style>
-</head>
-<body>
-<div class="app">
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#070714;--bg2:#12122b;--card:#171733;--card2:#1e1e42;--purple:#7c3aed;--purple2:#a855f7;--pink:#ec4899;--blue:#38bdf8;--gold:#fbbf24;--text:#fff;--muted:#a5a3c7;--green:#22c55e;--radius:22px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#4c1d95 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);min-height:100vh}
+a{color:inherit}.wrap{max-width:480px;margin:0 auto;padding:16px 16px 110px}
+.top{display:flex;align-items:center;gap:12px}.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:800;border:2px solid var(--purple2);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}.grow{flex:1}.muted{color:var(--muted);font-size:13px}.small{font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#0b0b1e;border:1px solid #33335f;border-radius:999px;padding:7px 12px;font-weight:800}
+.coin{color:var(--gold)}.iconbtn{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid #33335f;display:grid;place-items:center}
+.hero{margin-top:18px;border-radius:28px;padding:22px;background:linear-gradient(135deg,#2e1065,#7c3aed 55%,#db2777);box-shadow:0 18px 40px #7c3aed55;position:relative;overflow:hidden}
+.hero h1{margin:6px 0;font-size:28px;line-height:1.1}.progress{height:14px;background:#ffffff2b;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:999px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #33335f;border-radius:var(--radius);padding:16px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat b{font-size:24px;color:var(--blue)}.stat.gold b{color:var(--gold)}
+.gamecard{cursor:pointer;text-align:left;color:#fff;width:100%}.gamecard .thumb{height:86px;border-radius:16px;display:grid;place-items:center;font-size:42px;margin-bottom:10px}
+.ff{background:linear-gradient(135deg,#f97316,#dc2626)}.tp{background:linear-gradient(135deg,#065f46,#16a34a)}.yono{background:linear-gradient(135deg,#1d4ed8,#7c3aed)}.dia{background:linear-gradient(135deg,#0ea5e9,#6366f1)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:14px 16px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,var(--purple),var(--purple2),var(--pink));cursor:pointer;box-shadow:0 10px 24px #7c3aed66}
+.btn.secondary{background:#26264d;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.smallbtn{width:auto;padding:9px 14px;font-size:13px}
+.row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}
+.task{display:flex;gap:12px;align-items:center}.task .ic{width:46px;height:46px;border-radius:14px;background:#26264d;display:grid;place-items:center;font-size:22px;flex:none}
+.reward{color:var(--gold);font-weight:900;white-space:nowrap}.badge{font-size:11px;padding:3px 8px;border-radius:999px;background:#3b0764;color:#e9d5ff}.badge.green{background:#052e16;color:#86efac}.badge.grey{background:#26264d;color:var(--muted)}
+input{width:100%;padding:13px;border-radius:14px;border:1px solid #33335f;background:#0b0b1e;color:#fff;font-size:15px}
+.view{display:none}.view.active{display:block;animation:fade .2s}@keyframes fade{from{opacity:.4;transform:translateY(4px)}}
+h2{margin:20px 0 4px}h3{margin:0 0 8px}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);background:#0d0d24f2;backdrop-filter:blur(12px);border-top:1px solid #33335f;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.bottomnav button{background:none;border:0;color:var(--muted);font-size:11px;padding:6px 0;cursor:pointer}.bottomnav button span{display:block;font-size:21px}.bottomnav button.active{color:#fff}
+.bottomnav .center span{width:52px;height:52px;margin:-24px auto 2px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:24px;box-shadow:0 10px 24px #7c3aed88;color:#fff}
+.streak{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.streak div{background:#3b0764;border-radius:14px;padding:10px;text-align:center}
+.wheelwrap{text-align:center}.wheel{width:250px;height:250px;margin:14px auto;border-radius:50%;position:relative;transition:transform 4s cubic-bezier(.12,.8,.16,1);background:conic-gradient(#7c3aed 0 45deg,#4c1d95 45deg 90deg,#a855f7 90deg 135deg,#5b21b6 135deg 180deg,#7c3aed 180deg 225deg,#4c1d95 225deg 270deg,#a855f7 270deg 315deg,#5b21b6 315deg 360deg);border:8px solid #2e1065;box-shadow:0 0 40px #7c3aed77}
+.wheel:after{content:"🪙";position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+.wheel span{position:absolute;left:50%;top:50%;font-weight:900;transform-origin:0 0}
+.pointer{font-size:28px;color:var(--gold);margin-bottom:-8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#1e1e42;border:1px solid var(--purple2);padding:12px 16px;border-radius:14px;display:none;z-index:20;max-width:90%}
+.demo{background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:14px;padding:10px 12px;font-size:13px;margin-top:12px}
+.tx{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #26264d}.plus{color:var(--green);font-weight:800}.minus{color:#f87171;font-weight:800}
+.profilepic{width:96px;height:96px;border-radius:50%;margin:8px auto;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:40px;border:4px solid var(--purple2);overflow:hidden}.profilepic img{width:100%;height:100%;object-fit:cover}
+.center{text-align:center}.linkrow{display:flex;gap:8px}.linkrow input{flex:1}
+</style></head><body>
+<div class="wrap">
 <header class="top">
- <div class="brand"><div class="logo">🎮</div><div><h1>GAMING HUB</h1><small>Play • Complete • Earn</small></div></div>
- <button class="avatar" aria-label="Profile" onclick="showPage('profile')">👤</button>
+ <div class="avatar" id="avatar">🎮</div>
+ <div class="grow"><div class="muted">Welcome to Gaming Hub</div><b id="tgName">Guest Player</b></div>
+ <div class="pill"><span class="coin">🪙</span><span id="coinPill">0</span></div>
+ <div class="iconbtn" onclick="toast('Notifications: abhi koi naya notification nahi')">🔔</div>
 </header>
+<div id="demoBanner" class="demo" style="display:none">⚠️ <b>DEMO MODE</b> — Backend abhi connected nahi hai. Dikh raha balance/tasks sirf design preview hai, asli coins ya transaction nahi.</div>
 
-<main id="home" class="page active">
- <section class="wallet">
-  <div class="eyebrow">Your points wallet</div>
-  <div class="walletrow"><div><div class="balance" id="balance">0 <small style="font-size:15px">FC</small></div><div class="sub">Available points</div></div><span class="pill">✦ Gaming Hub</span></div>
- </section>
- <section class="section">
-  <div class="sectionhead"><h2>Choose your game</h2><span>3 GAME ZONES</span></div>
-  <div class="games">
-   <button class="game" onclick="showPage('freefire')"><span class="emoji">🔥</span><strong>Free Fire</strong><small>Game details & UID</small><span class="arrow">↗</span></button>
-   <button class="game" onclick="showPage('teenpatti')"><span class="emoji">🃏</span><strong>Teen Patti</strong><small>Free practice only</small><span class="arrow">↗</span></button>
-   <button class="game" onclick="showPage('yono')"><span class="emoji">🎯</span><strong>Yono Games</strong><small>Free games directory</small><span class="arrow">↗</span></button>
-   <button class="game diamond" onclick="showPage('redeem')"><span class="emoji">💎</span><strong>Diamond Redeem</strong><small>Use your points</small><span class="soon">COMING SOON</span></button>
-  </div>
- </section>
- <section class="section">
-  <div class="sectionhead"><h2>Earn free points</h2><span>COMPLETE TASKS</span></div>
-  <div class="tasklist">
-   <div class="task"><div class="taskicon">📅</div><div class="taskinfo"><b>Daily check-in</b><small>Come back every day</small></div><span class="reward">+ Points</span></div>
-   <div class="task"><div class="taskicon">✈️</div><div class="taskinfo"><b>Join Telegram channel</b><small>Membership verification required</small></div><span class="reward">+ Points</span></div>
-   <div class="task"><div class="taskicon">📲</div><div class="taskinfo"><b>Game download</b><small>Only approved free games</small></div><span class="reward">+ Points</span></div>
-   <div class="task"><div class="taskicon">🎮</div><div class="taskinfo"><b>Play a game</b><small>Reward after valid verification</small></div><span class="reward">+ Points</span></div>
-  </div>
-  <p class="sub" style="margin-top:10px">Task rewards will activate after secure backend setup.</p>
- </section>
-</main>
+<!-- HOME -->
+<section id="view-home" class="view active">
+ <div class="hero"><div class="small">🎮 GAMING HUB</div><h1>Play games.<br>Earn coins.</h1>
+ <p class="small">Coins non-cash promotional points hain. Cash, deposit, betting ya withdrawal nahi hai.</p>
+ <div class="row between small"><span>Daily Streak: <b id="streak">0 din</b></span><span id="levelText">Level 1</span></div>
+ <div class="progress" style="margin-top:8px"><i id="xpBar" style="width:28%"></i></div></div>
 
-<section id="freefire" class="page">
- <button class="back" onclick="showPage('home')">← Back to Home</button>
- <div class="panel"><div class="heroicon">🔥</div><div class="eyebrow">Game zone</div><h2 class="detailtitle">Free Fire</h2><p class="detaildesc">Save your Free Fire UID on this device. This is currently local-only; secure account sync will be added with the backend.</p>
-  <div class="field"><label for="ffuid">Free Fire Player UID</label><input id="ffuid" inputmode="numeric" maxlength="20" placeholder="Enter your numeric UID"></div>
-  <button class="primary" onclick="saveUid()">Save UID on this phone</button>
-  <div id="uidstatus" class="sub" style="margin-top:10px"></div>
-  <div class="notice">Never enter your game password, login code or OTP here.</div>
+ <div class="grid2">
+  <div class="card stat gold"><div class="muted">Available Coins</div><b id="availCoins">0 FC</b></div>
+  <div class="card stat"><div class="muted">Total Earned</div><b id="totalEarned">0 FC</b></div>
  </div>
-</section>
 
-<section id="teenpatti" class="page">
- <button class="back" onclick="showPage('home')">← Back to Home</button>
- <div class="panel"><div class="heroicon">🃏</div><div class="eyebrow">Game zone</div><h2 class="detailtitle">Teen Patti</h2><p class="detaildesc">Free practice only. No deposits, betting, cash games, cash withdrawals or redeemable points.</p>
-  <div class="linkcard"><b>Teen Patti Link 1</b><small>Submitted link — safety review required before activation</small></div>
-  <div class="linkcard"><b>Teen Patti Link 2</b><small>Submitted link — safety review required before activation</small></div>
-  <div class="notice">These submitted links are intentionally not clickable until verified as free-practice-only destinations.</div>
+ <h2>Games</h2><p class="muted">Apna game chuno</p>
+ <div class="grid4">
+  <button class="card gamecard" onclick="show('freefire')"><div class="thumb ff">🔥</div><b>Free Fire</b><div class="muted small">UID save karo, tasks karo</div></button>
+  <button class="card gamecard" onclick="show('teenpatti')"><div class="thumb tp">🃏</div><b>Teen Patti</b><div class="muted small">Free practice only</div></button>
+  <button class="card gamecard" onclick="show('yono')"><div class="thumb yono">🎲</div><b>Yono Game</b><div class="muted small">Game details</div></button>
+  <button class="card gamecard" onclick="show('diamond')"><div class="thumb dia">💎</div><b>Diamond Redeem</b><div><span class="badge">Coming Soon</span></div></button>
  </div>
+
+ <div class="card"><h3>📅 Daily Streak</h3><div class="streak" id="streakCards"></div>
+ <button class="btn" style="margin-top:12px" onclick="checkin()">Daily Check-in Claim (+10 FC)</button></div>
+
+ <div class="card wheelwrap"><h3>🎡 Spin it to win it</h3><div class="pointer">▼</div>
+ <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Result backend decide karega.</p>
+ <button class="btn" onclick="spin()">Spin now</button></div>
 </section>
 
-<section id="yono" class="page">
- <button class="back" onclick="showPage('home')">← Back to Home</button>
- <div class="panel"><div class="heroicon">🎯</div><div class="eyebrow">Game directory</div><h2 class="detailtitle">Yono Games</h2><p class="detaildesc">A directory designed to support more game entries later. Only verified free-to-play games can be activated.</p>
-  <div class="linkcard"><b>Yono Game Link 1</b><small>Submitted link — safety review required before activation</small></div>
-  <div class="notice">Your submitted Yono link is saved as a pending entry, not an active link. More approved entries can be added later from the admin panel.</div>
+<!-- FREE FIRE -->
+<section id="view-freefire" class="view"><h2>🔥 Free Fire</h2><p class="muted">Game information aur tumhara UID</p>
+ <div class="card"><div class="thumb ff" style="height:130px;border-radius:16px;display:grid;place-items:center;font-size:56px">🔥</div>
+ <p>Free Fire tasks complete karke FC coins kamao. Diamond Redeem abhi <b>Coming Soon</b> hai.</p></div>
+ <div class="card"><h3>Mera Free Fire UID</h3><p class="muted small">Saved UID: <b id="savedUid">set nahi hai</b></p>
+ <input id="uidInput" inputmode="numeric" placeholder="Free Fire UID daalo (sirf numbers)">
+ <button class="btn" style="margin-top:10px" onclick="saveUid()">UID Save / Update karo</button>
+ <p class="muted small">UID tumhare account ke saath backend database mein save hoga, sirf phone mein nahi.</p></div>
+ <button class="btn secondary" onclick="show('tasks')">Free Fire tasks dekho</button></section>
+
+<!-- TEEN PATTI -->
+<section id="view-teenpatti" class="view"><h2>🃏 Teen Patti</h2><p class="muted">Sirf free practice</p>
+ <div class="card"><p>Yahan sirf <b>free practice</b> games ke approved links aayenge.</p>
+ <p class="muted">Deposit, betting, cash withdrawal ya real-money gambling wale links yahan kabhi activate nahi honge.</p>
+ <button class="btn" disabled>Open Game — Link verification pending</button>
+ <p class="small muted">Abhi diya gaya link unverified hai, isliye disabled rakha hai.</p></div></section>
+
+<!-- YONO -->
+<section id="view-yono" class="view"><h2>🎲 Yono Game</h2><p class="muted">Game details aur approved links</p>
+ <div class="card"><p>Admin yahan multiple game links add/remove kar sakega, lekin har link pehle review aur approve hoga.</p>
+ <p class="muted">Deposit, betting, withdrawal ya commission-promotion links publish nahi honge.</p>
+ <button class="btn" disabled>Open Game — Link verification pending</button>
+ <p class="small muted">Abhi submitted link verification pending hai, isliye disabled hai.</p></div></section>
+
+<!-- DIAMOND -->
+<section id="view-diamond" class="view"><h2>💎 Diamond Redeem</h2><p class="muted">Coming Soon</p>
+ <div class="card center"><div style="font-size:64px">💎</div><h3>Coming Soon</h3>
+ <p class="muted">Abhi redeem band hai. Asli diamonds ka koi vaada nahi hai — jab legitimate process ready hoga, Admin ise enable karega.</p>
+ <div class="pill">🪙 <span class="coinBal">0</span> FC available</div></div>
+ <div class="card"><h3>Future redemption options</h3><p class="muted">Options launch ke time dikhenge.</p>
+ <button class="btn" disabled>Redeem — Coming Soon</button></div>
+ <div class="card"><h3>Redeem History</h3><p class="muted">Abhi koi redeem history nahi hai.</p></div></section>
+
+<!-- TASKS -->
+<section id="view-tasks" class="view"><h2>✅ Tasks to do 👋</h2><p class="muted">Tasks complete karo, FC coins kamao. Reward backend dega, duplicate nahi milega.</p>
+ <div id="taskList"></div>
+ <div class="card"><h3>❓ Daily Quiz</h3><p id="quizQ" class="muted">Quiz load karne ke liye button dabao.</p><div id="quizOpts"></div>
+ <button class="btn secondary" onclick="loadQuiz()">Quiz shuru karo (+10 FC)</button></div></section>
+
+<!-- WALLET -->
+<section id="view-wallet" class="view"><h2>👛 Wallet</h2><p class="muted">Coins non-cash promotional points hain — cash/deposit/withdrawal/transfer nahi.</p>
+ <div class="grid2">
+  <div class="card stat gold"><div class="muted">Available Balance</div><b class="coinBal">0 FC</b></div>
+  <div class="card stat"><div class="muted">Total Earned</div><b id="wEarned">0 FC</b></div>
+  <div class="card stat"><div class="muted">Total Redeemed</div><b id="wRedeemed">0 FC</b></div>
+  <div class="card stat"><div class="muted">Transactions</div><b id="wTxCount">0</b></div>
  </div>
-</section>
+ <div class="card"><h3>Points History</h3><div id="txList"><p class="muted">Abhi koi transaction nahi hai.</p></div></div></section>
 
-<section id="redeem" class="page">
- <button class="back" onclick="showPage('home')">← Back to Home</button>
- <div class="panel"><div class="heroicon">💎</div><div class="eyebrow">Rewards store</div><h2 class="detailtitle">Free Fire Diamond Redeem</h2><span class="soon">COMING SOON</span><p class="detaildesc" style="margin-top:12px">Future redemption will use eligible Gaming Hub points. Redemption is not available yet.</p><div class="notice">Do not send money or share your Free Fire password/OTP. No redemption requests are being accepted now.</div></div>
-</section>
+<!-- GAMES -->
+<section id="view-games" class="view"><h2>🎮 All Games</h2><p class="muted">Top games aur saare sections</p><div id="gamesList"></div></section>
 
-<section id="wallet" class="page">
- <button class="back" onclick="showPage('home')">← Back to Home</button>
- <div class="sectionhead"><h2>Points wallet</h2><span>HISTORY</span></div>
- <div class="panel"><div class="eyebrow">Available balance</div><div class="balance">0 <small style="font-size:15px">FC</small></div><p class="sub">Points and transaction history will load from Cloudflare D1 after backend setup.</p><div class="empty">No transactions yet</div></div>
-</section>
+<!-- REFERRAL (inside profile flow, also reachable) -->
+<section id="view-referral" class="view"><h2>👥 Refer &amp; Earn</h2><p class="muted">Dost ko invite karo, woh qualifying task kare to coins milenge.</p>
+ <div class="card"><h3>Invite Friends</h3><p class="muted small">Tumhara referral code: <b id="refCode">—</b></p>
+ <div class="linkrow"><input id="refLink" readonly value=""><button class="btn smallbtn" onclick="copyRef()">Copy</button></div>
+ <button class="btn" style="margin-top:10px" onclick="invite()">Invite Friend</button>
+ <div class="grid2" style="margin-top:12px"><div class="card stat"><div class="muted">Invited</div><b id="refInvited">0</b></div>
+ <div class="card stat"><div class="muted">Successful</div><b id="refSuccess">0</b></div></div></div>
+ <div class="card"><h3>Referral Missions</h3>
+  <div class="tx"><span>Invite 1 friend</span><span class="reward">+500 🪙</span></div>
+  <div class="tx"><span>Invite 20 friends</span><span class="reward">+2000 🪙</span></div>
+  <div class="tx"><span>Invite 50 friends</span><span class="reward">+5000 🪙</span></div>
+  <p class="muted small">Mission rewards FC mein hain aur Admin badal sakta hai. Self-referral aur duplicate rewards blocked hain.</p></div></section>
 
-<section id="profile" class="page">
- <button class="back" onclick="showPage('home')">← Back to Home</button>
- <div class="panel"><div class="heroicon">👤</div><h2 class="detailtitle">Your Profile</h2><p class="detaildesc">Telegram profile details will appear after Telegram Mini App authentication is connected.</p><div class="linkcard"><b>Free Fire UID</b><small id="profileuid">Not saved on this phone</small></div><div class="notice">Gaming Hub will never ask for your Telegram password or OTP.</div></div>
-</section>
+<!-- PROFILE -->
+<section id="view-profile" class="view"><h2 class="center">Profile</h2>
+ <div class="profilepic" id="profilePic">🎮</div><h3 class="center" id="profileName">Guest Player</h3>
+ <p class="center muted small" id="profileMeta">Telegram ID: —</p>
+ <div class="card"><div class="grid4 center">
+  <div><b class="coinBal">0</b><div class="muted small">Coins</div></div>
+  <div><b id="pRefs">0</b><div class="muted small">Referrals</div></div>
+  <div><b id="pRedeem">0</b><div class="muted small">Redeem</div></div>
+  <div><b id="pEarn">0</b><div class="muted small">Earn</div></div></div>
+  <button class="btn" style="margin-top:12px" onclick="show('tasks')">Earn More ›</button></div>
+ <div class="card"><h3>My Level</h3><p class="muted small" id="xpText">140/500 XP • LV-1 (demo)</p>
+ <div class="progress"><i style="width:28%"></i></div></div>
+ <div class="card">
+  <div class="tx"><span>Free Fire UID</span><b id="pUid">—</b></div>
+  <div class="tx"><span>Referral Code</span><b id="pRefCode">—</b></div>
+  <div class="tx"><span>Registration Date</span><b id="pReg">—</b></div>
+  <div class="tx"><span>Settings</span><span>›</span></div>
+  <div class="tx"><span>Support</span><span>›</span></div></div>
+ <button class="btn" onclick="show('referral')">👥 Refer &amp; Earn</button>
+ <button class="btn secondary" style="margin-top:10px" onclick="shareApp()">Share App</button></section>
 </div>
 
-<nav class="nav"><div class="navinner">
- <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
- <button data-page="wallet" onclick="showPage('wallet')"><span>◈</span>Wallet</button>
- <button data-page="home" onclick="showPage('home');document.querySelector('.section').scrollIntoView({behavior:'smooth'})"><span>✓</span>Tasks</button>
- <button data-page="profile" onclick="showPage('profile')"><span>♙</span>Profile</button>
-</div></nav>
-<div id="toast" class="toast"></div>
+<nav class="bottomnav">
+ <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span>Home</button>
+ <button data-nav="tasks" onclick="show('tasks')"><span>✅</span>Tasks</button>
+ <button data-nav="wallet" class="center" onclick="show('wallet')"><span>⭐</span>Wallet</button>
+ <button data-nav="games" onclick="show('games')"><span>🎮</span>Games</button>
+ <button data-nav="profile" onclick="show('profile')"><span>👤</span>Profile</button>
+</nav>
+<div class="toast" id="toast"></div>
+
 <script>
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const page=document.getElementById(id); if(page) page.classList.add('active');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- window.scrollTo({top:0,behavior:'smooth'});
+// ===== CONFIG =====
+// Backend deploy hone ke baad yahan Cloudflare Worker ka URL daalo, e.g. "https://gaming-hub-api.<account>.workers.dev"
+// Khali rakha to app DEMO mode mein chalegi (design preview, asli coins nahi).
+const API_BASE = "";
+const BOT_USERNAME = "GamingHubOfficialBot";
+const CHANNEL_LINK = ""; // PENDING: Muse login ke baad channel khud nikaalega
+
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const initData = tg ? tg.initData : "";
+const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+const DEMO = !API_BASE;
+if (DEMO) document.getElementById('demoBanner').style.display = 'block';
+
+// Demo state — clearly labelled, kabhi asli transaction nahi dikhayenge
+let state = { balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
+  streak: DEMO ? 2 : 0, uid: '', refCode: 'DEMO123', tx: DEMO ? [
+    {description:'Daily Check-in (DEMO)', amount:10}, {description:'Channel Join (DEMO)', amount:20},
+    {description:'Quiz Reward (DEMO)', amount:10}] : [] };
+
+async function api(path, opts = {}) {
+  const r = await fetch(API_BASE + path, { ...opts,
+    headers: { 'content-type':'application/json', 'x-telegram-init-data': initData, ...(opts.headers||{}) } });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || 'api_error');
+  return data;
 }
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
-function saveUid(){
- const input=document.getElementById('ffuid');const uid=input.value.trim();
- if(!/^[0-9]{5,20}$/.test(uid)){toast('Please enter a valid numeric UID (5–20 digits).');return}
- try{localStorage.setItem('gamingHubFreeFireUid',uid);document.getElementById('uidstatus').textContent='UID saved on this phone.';document.getElementById('profileuid').textContent=uid;toast('UID saved on this phone.')}
- catch(e){toast('Phone storage unavailable.')}
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block';
+  setTimeout(()=>t.style.display='none',3200); }
+function show(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===name));
+  window.scrollTo(0,0);
 }
-(function(){try{const uid=localStorage.getItem('gamingHubFreeFireUid');if(uid){document.getElementById('ffuid').value=uid;document.getElementById('uidstatus').textContent='UID saved on this phone.';document.getElementById('profileuid').textContent=uid}}catch(e){}})();
-</script>
-</body>
-</html> 
+function render(){
+  document.getElementById('coinPill').textContent = state.balance;
+  document.getElementById('availCoins').textContent = state.balance + ' FC';
+  document.getElementById('totalEarned').textContent = state.earned + ' FC';
+  document.querySelectorAll('.coinBal').forEach(e=>e.textContent = state.balance + ' FC');
+  document.getElementById('wEarned').textContent = state.earned + ' FC';
+  document.getElementById('wRedeemed').textContent = state.redeemed + ' FC';
+  document.getElementById('wTxCount').textContent = state.tx.length;
+  document.getElementById('pEarn').textContent = state.earned;
+  document.getElementById('pRedeem').textContent = state.redeemed;
+  document.getElementById('streak').textContent = state.streak + ' din';
+  document.getElementById('savedUid').textContent = state.uid || 'set nahi hai';
+  document.getElementById('pUid').textContent = state.uid || '—';
+  document.getElementById('refCode').textContent = state.refCode;
+  document.getElementById('pRefCode').textContent = state.refCode;
+  document.getElementById('refLink').value = 'https://t.me/' + BOT_USERNAME + '?start=' + state.refCode;
+  document.getElementById('txList').innerHTML = state.tx.length ? state.tx.map(t =>
+    `<div class="tx"><span>${t.description||t.type}</span><span class="${t.amount>=0?'plus':'minus'}">${t.amount>=0?'+':''}${t.amount} FC</span></div>`).join('')
+    : '<p class="muted">Abhi koi transaction nahi hai.</p>';
+  document.getElementById('streakCards').innerHTML = [1,2,3,4].map(d =>
+    `<div>Day ${d}<div style="font-size:20px">${d<=state.streak?'✅':'🪙'}</div><div class="small">${d*100}</div></div>`).join('');
+}
+const TASKS = [
+ {slug:'daily_checkin',icon:'📅',name:'Daily Check-in',desc:'Roz check-in karo',reward:10,action:'checkin()',btn:'Claim'},
+ {slug:'channel_join',icon:'📣',name:'Join Our Telegram Channel',desc:'Channel join karo aur Verify Join dabao',reward:20,action:'channelTask()',btn:'Verify Join'},
+ {slug:'daily_quiz',icon:'❓',name:'Daily Quiz',desc:'Aaj ka quiz sahi jawab do',reward:10,action:"show('tasks');loadQuiz()",btn:'Start'},
+ {slug:'game_activity',icon:'🎮',name:'Verified Game Activity',desc:'Verified activity complete karo',reward:15,action:"toast('Ye task backend verification se complete hoga')",btn:'Start'},
+ {slug:'referral',icon:'👥',name:'Referral Completed',desc:'Dost qualifying task kare',reward:20,action:"show('referral')",btn:'Invite'},
+];
+function renderTasks(doneSlugs=[]){
+  document.getElementById('taskList').innerHTML = TASKS.map(t => `
+   <div class="card task"><div class="ic">${t.icon}</div>
+    <div class="grow"><b>${t.name}</b><div class="muted small">${t.desc}</div>
+    ${doneSlugs.includes(t.slug)?'<span class="badge green">Completed ✓</span>':''}</div>
+    <div><div class="reward">+${t.reward} 🪙</div>
+    <button class="btn smallbtn" style="margin-top:6px" onclick="${t.action}">${t.btn}</button></div></div>`).join('');
+}
+function renderGames(){
+  const games=[['🔥','Free Fire','Play tasks and earn FC','freefire'],['🃏','Teen Patti','Free practice only','teenpatti'],
+   ['🎲','Yono Game','Links verification pending','yono'],['💎','Diamond Redeem','Coming Soon','diamond']];
+  document.getElementById('gamesList').innerHTML = games.map(g=>`
+   <div class="card task"><div class="ic" style="font-size:26px">${g[0]}</div>
+   <div class="grow"><b>${g[1]}</b><div class="muted small">${g[2]}</div></div>
+   <button class="btn smallbtn" onclick="show('${g[3]}')">Play</button></div>`).join('');
+}
+// Spin wheel labels
+(function(){ const w=document.getElementById('wheel'); [20,2,5,8,4,10,7,1].forEach((n,i)=>{
+  const s=document.createElement('span'); s.textContent=n;
+  const a=i*45+22; s.style.transform=`rotate(${a}deg) translate(88px,-8px)`; w.appendChild(s); }); })();
+let wheelDeg=0;
+async function spin(){
+  if (DEMO){ wheelDeg+=720+Math.floor(Math.random()*360);
+    document.getElementById('wheel').style.transform=`rotate(${wheelDeg}deg)`;
+    setTimeout(()=>toast('DEMO spin — asli coins backend se milenge'),4100); return; }
+  try{ const r=await api('/api/spin',{method:'POST',body:'{}'});
+    wheelDeg+=1440; document.getElementById('wheel').style.transform=`rotate(${wheelDeg}deg)`;
+    setTimeout(()=>{ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; render();
+      toast('🎉 Tumhe '+r.prize+' Coins mile!'); },4100);
+  }catch(e){ toast(e.message==='already_spun_today'?'Aaj ka spin ho chuka hai':'Spin fail: '+e.message); }
+}
+async function checkin(){
+  if (DEMO){ toast('DEMO: Daily Check-in +10 FC (asli backend se milega)'); return; }
+  try{ const r=await api('/api/tasks/checkin',{method:'POST',body:'{}'});
+    state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; state.streak=r.streak||state.streak; render(); toast('✅ Check-in ho gaya, +'+r.reward+' FC');
+  }catch(e){ toast(e.message==='already_completed'?'Aaj ka check-in ho chuka hai':'Fail: '+e.message); }
+}
+async function channelTask(){
+  if (CHANNEL_LINK) window.open(CHANNEL_LINK,'_blank');
+  if (DEMO){ toast('DEMO: Channel join backend se verify hoga'); return; }
+  try{ const r=await api('/api/tasks/channel-verify',{method:'POST',body:'{}'});
+    state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; render(); toast('✅ Channel verified, +'+r.reward+' FC');
+  }catch(e){ toast(e.message==='not_member'?'Pehle channel join karo, phir verify karo':'Verify fail: '+e.message); }
+}
+let quizId=null;
+async function loadQuiz(){
+  if (DEMO){ document.getElementById('quizQ').textContent='DEMO Quiz: Free Fire Battle Royale mein kitne players hote hain?';
+    document.getElementById('quizOpts').innerHTML=['20','50','100','200'].map((o,i)=>
+      `<button class="btn secondary" style="margin:6px 0" onclick="toast('DEMO jawab — asli quiz backend se chalega')">${o}</button>`).join(''); return; }
+  try{ const r=await api('/api/quiz'); quizId=r.question.id;
+    document.getElementById('quizQ').textContent=r.question.question;
+    document.getElementById('quizOpts').innerHTML=r.question.options.map((o,i)=>
+      `<button class="btn secondary" style="margin:6px 0" onclick="answerQuiz(${i})">${o}</button>`).join('');
+  }catch(e){ toast('Quiz load fail: '+e.message); }
+}
+async function answerQuiz(i){
+  try{ const r=await api('/api/quiz/answer',{method:'POST',body:JSON.stringify({question_id:quizId,answer_index:i})});
+    if(r.wallet){state.balance=r.wallet.available_balance;state.earned=r.wallet.total_earned;render();}
+    toast(r.correct?'✅ Sahi jawab, +'+r.reward+' FC':'❌ Galat jawab, kal phir try karo');
+  }catch(e){ toast(e.message==='already_attempted_today'?'Aaj ka quiz ho chuka hai':'Fail: '+e.message); }
+}
+async function saveUid(){
+  const uid=document.getElementById('uidInput').value.trim();
+  if(!/^\d{5,15}$/.test(uid)){ toast('UID sirf numbers mein daalo (5-15 digit)'); return; }
+  if (DEMO){ state.uid=uid; localStorage.setItem('ff_uid_demo',uid); render(); toast('DEMO: UID phone mein save hua, asli backend DB mein hoga'); return; }
+  try{ await api('/api/freefire-uid',{method:'POST',body:JSON.stringify({uid})}); state.uid=uid; render(); toast('✅ UID save ho gaya');
+  }catch(e){ toast('UID save fail: '+e.message); }
+}
+function copyRef(){ const v=document.getElementById('refLink').value;
+  if(navigator.clipboard) navigator.clipboard.writeText(v); toast('Referral link copy ho gaya'); }
+function invite(){ const link=document.getElementById('refLink').value;
+  const share='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Gaming Hub join karo aur coins kamao!');
+  if(tg&&tg.openTelegramLink) tg.openTelegramLink(share); else window.open(share,'_blank'); }
+function shareApp(){ invite(); }
+
+// Init from Telegram user + backend (if configured)
+(function init(){
+  if (tgUser){
+    const name=[tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ')||tgUser.username||'Player';
+    document.getElementById('tgName').textContent=name;
+    document.getElementById('profileName').textContent=name;
+    document.getElementById('profileMeta').textContent='Telegram ID: '+tgUser.id+(tgUser.username?' • @'+tgUser.username:'');
+    if(tgUser.photo_url){ document.getElementById('avatar').innerHTML=`<img src="${tgUser.photo_url}">`;
+      document.getElementById('profilePic').innerHTML=`<img src="${tgUser.photo_url}">`; }
+  }
+  if (DEMO) state.uid = localStorage.getItem('ff_uid_demo') || '';
+  render(); renderTasks(); renderGames();
+  if (!DEMO){
+    api('/api/profile').then(r=>{
+      state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned;
+      state.redeemed=r.wallet.total_redeemed; state.streak=r.user.streak_count;
+      state.uid=r.user.free_fire_uid||''; state.refCode=r.user.referral_code;
+      document.getElementById('pReg').textContent=(r.user.created_at||'').slice(0,10)||'—';
+      render();
+    }).catch(()=>toast('Backend se connect nahi ho paya'));
+    api('/api/wallet').then(r=>{ state.tx=r.transactions; render(); }).catch(()=>{});
+    api('/api/referral').then(r=>{
+      document.getElementById('refInvited').textContent=r.history.length;
+      document.getElementById('refSuccess').textContent=r.history.filter(x=>x.status==='rewarded').length;
+      document.getElementById('pRefs').textContent=r.history.length;
+    }).catch(()=>{});
+  }
+})();
+</script></body></html>
