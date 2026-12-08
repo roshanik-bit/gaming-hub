@@ -417,21 +417,50 @@ html[data-theme="light"] .switch{background:#c9c6e3}
 html[data-theme="light"] .seg{background:#eceaf7}
 @media(max-width:430px){.top{gap:4px}.top .grow .muted{display:none}}
 .activitypop .avwrap{margin-right:2px}
+
+/* ===== Header fix: two-row, full name, DP, settings strip ===== */
+.top{display:block;padding:2px 0}
+.toprow{display:flex;align-items:center;gap:9px}
+.toprow .grow{flex:1;min-width:0}
+#avatar{flex:none;display:grid;place-items:center}
+#avatar .avwrap{width:44px;height:44px;font-size:17px}
+.topwelcome{font-size:10.5px;color:var(--muted);line-height:1.2;white-space:nowrap}
+.namerow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+#tgName{display:inline;white-space:normal;overflow:visible;text-overflow:clip;word-break:break-word;font-size:15px;line-height:1.2}
+.lvlbadge{flex:none}
+.topactions{display:flex;align-items:center;gap:6px;flex:none}
+.setstrip{display:flex;align-items:center;gap:6px;margin-top:8px;padding:5px 6px;border:1px solid var(--border,#33335f);border-radius:999px;background:var(--surface,#0b0b1e)}
+.setstrip .setbtn{display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:var(--text);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.setstrip .setbtn:active{background:#7c3aed33}
+.setstrip .spacer{flex:1}
+.setstrip .langcorner,.setstrip .themecorner{flex:none}
+#profileName,#psName{white-space:normal;word-break:break-word}
+.profilepic .avwrap{width:84px;height:84px;font-size:32px}
+@media(max-width:430px){.top .grow .muted{display:block}.setstrip{gap:4px;padding:4px}.setstrip .setbtn{padding:5px 6px;font-size:11px}}
+@media(max-width:340px){#avatar .avwrap{width:40px;height:40px}.setstrip .setbtn .setlabel{display:none}}
 </style></head><body>
 <div class="wrap">
 <header class="top">
- <span id="avatar"></span>
- <div class="grow"><div class="muted">Welcome to Gaming Hub</div><div class="namerow"><b id="tgName">Guest Player</b><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
- <div class="pill" id="coinPillWrap"><span class="coin">🪙</span><span id="coinPill">0</span></div>
- <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
- <div class="iconbtn" role="button" aria-label="App Settings" onclick="openAppSettings()">⚙️</div>
- <div class="langcorner" data-no-i18n aria-label="Language">
-  <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
-  <button data-lang-btn="en" onclick="setLang('en')">EN</button>
+ <div class="toprow">
+  <span id="avatar" onclick="show('profilesettings')" role="button" aria-label="Profile Settings" style="cursor:pointer"></span>
+  <div class="grow"><div class="topwelcome">Welcome to Gaming Hub</div><div class="namerow"><b id="tgName" data-no-i18n>Guest Player</b><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
+  <div class="topactions">
+   <div class="pill" id="coinPillWrap"><span class="coin">🪙</span><span id="coinPill">0</span></div>
+   <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
+  </div>
  </div>
- <div class="themecorner" data-no-i18n aria-label="Theme">
-  <button data-theme-btn="dark" onclick="setTheme('dark')" aria-label="Dark theme">🌙</button>
-  <button data-theme-btn="light" onclick="setTheme('light')" aria-label="Light theme">☀️</button>
+ <div class="setstrip">
+  <button class="setbtn" onclick="openAppSettings()" aria-label="App Settings">⚙️<span class="setlabel">Settings</span></button>
+  <button class="setbtn" onclick="show('profilesettings')" aria-label="Profile Settings">👤<span class="setlabel">Profile</span></button>
+  <span class="spacer"></span>
+  <div class="langcorner" data-no-i18n aria-label="Language">
+   <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
+   <button data-lang-btn="en" onclick="setLang('en')">EN</button>
+  </div>
+  <div class="themecorner" data-no-i18n aria-label="Theme">
+   <button data-theme-btn="dark" onclick="setTheme('dark')" aria-label="Dark theme">🌙</button>
+   <button data-theme-btn="light" onclick="setTheme('light')" aria-label="Light theme">☀️</button>
+  </div>
  </div>
 </header>
 <div id="demoBanner" class="demo" style="display:none">⚠️ <b>DEMO MODE</b> — Backend abhi connected nahi hai. Dikh raha balance/tasks sirf design preview hai, asli coins ya transaction nahi.</div>
@@ -929,8 +958,8 @@ const FRAMES = [
   {id:'royal',   level:50,  icon:'👑', name:'Royal Frame'},
   {id:'legend',  level:100, icon:'🌈', name:'Legend Frame'},
 ];
-state.photo = (tgUser && tgUser.photo_url) ||
-  (tgUser && API_BASE ? API_BASE + '/api/avatar/tg-' + tgUser.id : '');
+state.photo = (tgUser && API_BASE ? API_BASE + '/api/avatar/tg-' + tgUser.id : '')
+  || (tgUser && tgUser.photo_url) || '';
 state.myName = tgUser ? ([tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || 'Player') : 'Guest Player';
 state.frame = null; state.refHistory = []; state.hasManualAvatar = false;
 try{ state.frame = localStorage.getItem('gh_frame') || null; }catch(e){}
@@ -943,10 +972,40 @@ function effectiveFrame(frame, level){
 function myFrame(){ return effectiveFrame(state.frame, state.level); }
 function escAttr(v){ return String(v??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function safePhotoUrl(u){
-  const v=String(u||'');
-  if (v.startsWith('/api/avatar/') && API_BASE) return API_BASE + v;
+  let v=String(u||'').trim();
+  if (v.startsWith('api/avatar/')) v = '/' + v;
+  if (v.startsWith('/api/avatar/') && API_BASE) v = API_BASE + v;
+  if (API_BASE && v.startsWith(API_BASE + '/api/avatar/')){
+    // Daily cache-bust: nayi DP agle din tak atki na rahe (manual DP
+    // backend se already ?v= versioned aati hai, use chhedo mat).
+    if (!/[?&]v=/.test(v)) v += (v.includes('?')?'&':'?') + 'v=' + claimDayKey().replace(/-/g,'');
+    return v;
+  }
   if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) return v; // manual DP preview
   try{ const x=new URL(v); return x.protocol==='https:' ? x.href : ''; }catch(e){ return ''; }
+}
+// DP load fail ho to turant initial mat dikhao: pehle cache-bust retry,
+// phir apni proxy DP try karo, aakhir mein hi initial-letter fallback.
+function avatarImgError(img){
+  try{
+    const tries = Number(img.dataset.tries||0);
+    const src = img.getAttribute('src')||'';
+    if (tries < 1){
+      img.dataset.tries = String(tries+1);
+      const sep = src.includes('?') ? '&' : '?';
+      setTimeout(()=>{ img.src = src + sep + 'r=' + Date.now(); }, 350);
+      return;
+    }
+    const mine = (typeof tgUser!=='undefined' && tgUser && API_BASE)
+      ? API_BASE + '/api/avatar/tg-' + tgUser.id + '?r=' + Date.now() : '';
+    if (tries < 2 && mine && !src.includes('/api/avatar/')){
+      img.dataset.tries = String(tries+1);
+      img.src = mine;
+      return;
+    }
+  }catch(e){}
+  const initial = img.dataset.initial || 'P';
+  img.outerHTML = '<span>' + initial + '</span>';
 }
 // Avatar with premium frame ring + badge. Photo na ho / load fail ho to
 // naam ka pehla akshar (initial-letter) fallback.
@@ -956,7 +1015,7 @@ function avatarHTML(name, photo, level, frame, size){
   const initial = escAttr(String(name||'P').trim().charAt(0).toUpperCase() || 'P');
   const url = safePhotoUrl(photo);
   const core = url
-    ? '<img src="'+escAttr(url)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span>'+initial+'</span>\'">'
+    ? '<img src="'+escAttr(url)+'" alt="" referrerpolicy="no-referrer" data-initial="'+initial+'" onerror="avatarImgError(this)">'
     : '<span>'+initial+'</span>';
   const title = def ? def.name+' • Level '+def.level : '';
   return '<span class="avwrap '+(size||'av-sm')+' frame-'+(f||'none')+'" data-no-i18n'
@@ -971,6 +1030,10 @@ function avatarEl(name, photo, level, frame, size){
 }
 function renderMyAvatar(){
   const f = myFrame();
+  ['tgName','profileName','psName'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && state.myName) el.textContent = state.myName;
+  });
   const h=document.getElementById('avatar');
   if(h) h.innerHTML = avatarHTML(state.myName, state.photo, state.level, f, 'av-md');
   const pp=document.getElementById('profilePic');
@@ -2708,7 +2771,7 @@ function shareLudo(){
     document.getElementById('tgName').textContent=name;
     document.getElementById('profileName').textContent=name;
     document.getElementById('profileMeta').textContent='Telegram ID: '+tgUser.id+(tgUser.username?' • @'+tgUser.username:'');
-    state.photo = tgUser.photo_url || state.photo || (API_BASE ? API_BASE + '/api/avatar/tg-' + tgUser.id : '');
+    state.photo = (API_BASE ? API_BASE + '/api/avatar/tg-' + tgUser.id : '') || tgUser.photo_url || state.photo || '';
   }
   if (DEMO) state.uid = localStorage.getItem('ff_uid_demo') || '';
   render(); renderTasks(); renderGames();
