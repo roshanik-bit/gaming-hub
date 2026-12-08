@@ -322,13 +322,38 @@ html[data-theme="light"] .diateaser,html[data-theme="light"] .lbrow{border-botto
 html[data-theme="light"] .ludoboard{border-color:#7c3aed;box-shadow:0 14px 34px #4c1d9533}
 html[data-theme="light"] .vaultbar,html[data-theme="light"] .gatebar{background:#00000014}
 html[data-theme="light"] .progress{background:#ffffff40}
+
+/* ===== Notification center (bell) ===== */
+.bellwrap{position:relative;flex:none}
+.bellbadge{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:linear-gradient(135deg,#ef4444,#ec4899);color:#fff;font-size:9.5px;font-weight:900;display:none;place-items:center;border:2px solid var(--bg2);box-shadow:0 4px 10px #ec489966;z-index:2}
+.bellbadge.show{display:grid}
+.notifrow{display:flex;gap:9px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid var(--border-soft,#26264d)}
+.notifrow:last-child{border-bottom:0}
+.notifrow .nic{width:34px;height:34px;border-radius:11px;background:#26264d;border:1px solid var(--border,#33335f);display:grid;place-items:center;font-size:17px;flex:none}
+.notifrow .nmain{flex:1;min-width:0;font-size:12.5px;line-height:1.35}
+.notifrow .nmain b{color:var(--gold)}
+.notifrow .ntime{color:var(--muted);font-size:10.5px;margin-top:2px}
+.notifrow .namt{color:var(--green);font-weight:900;white-space:nowrap;font-size:12.5px}
+.notifrow.unread{background:linear-gradient(90deg,#7c3aed1f,transparent 70%);border-radius:10px;padding-left:6px;padding-right:6px}
+.notifrow .ndot{width:7px;height:7px;border-radius:50%;background:var(--pink);flex:none;margin-top:6px}
+html[data-theme="light"] .notifrow .nic{background:#eceaf7}
+html[data-theme="light"] .bellbadge{border-color:#fff}
+/* ===== Hero bottom: streak + level/XP ===== */
+.herometa{display:flex;gap:8px;margin-top:10px}
+.herometa .hm{flex:1;min-width:0;background:#ffffff1f;border:1px solid #ffffff33;border-radius:12px;padding:7px 10px}
+.herometa .hmlabel{font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#ede9fe;opacity:.85}
+.herometa .hmvalue{font-size:14px;font-weight:900;color:#fff;margin-top:1px;white-space:nowrap}
+.herometa .hmvalue .xpsub{font-size:10.5px;font-weight:700;color:#ede9fe}
+.hero .progress{height:7px;margin-top:6px;background:#ffffff33}
+.hero .progress i{transition:width .5s var(--ease,ease)}
+.heronote{margin:5px 0 0;color:#ede9fe;opacity:.92}
 </style></head><body>
 <div class="wrap">
 <header class="top">
  <div class="avatar" id="avatar">🎮</div>
  <div class="grow"><div class="muted">Welcome to Gaming Hub</div><div class="namerow"><b id="tgName">Guest Player</b><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
  <div class="pill" id="coinPillWrap"><span class="coin">🪙</span><span id="coinPill">0</span></div>
- <div class="iconbtn" onclick="toast('Notifications: abhi koi naya notification nahi')">🔔</div>
+ <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
  <div class="langcorner" data-no-i18n aria-label="Language">
   <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
   <button data-lang-btn="en" onclick="setLang('en')">EN</button>
@@ -343,9 +368,12 @@ html[data-theme="light"] .progress{background:#ffffff40}
 <!-- HOME -->
 <section id="view-home" class="view active">
  <div class="hero"><div class="small">🎮 GAMING HUB</div><h1>Play games. Earn coins. 🎁</h1>
- <p class="small">Coins non-cash promotional points hain. Cash, deposit, betting ya withdrawal nahi hai.</p>
- <div class="row between small"><span>Daily Streak: <b id="streak">0 din</b></span><span id="levelText">Level 1</span></div>
- <div class="progress" style="margin-top:8px"><i id="xpBar" style="width:28%"></i></div></div>
+ <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
+ <div class="herometa">
+  <div class="hm"><div class="hmlabel">🔥 Daily Streak</div><div class="hmvalue" id="streak">0 days</div></div>
+  <div class="hm"><div class="hmlabel">⭐ <span id="levelText">Level 1</span></div><div class="hmvalue"><span id="heroXp">0 / 7 XP</span></div>
+  <div class="progress"><i id="xpBar" style="width:0%"></i></div></div>
+ </div></div>
 
  <div class="grid2">
   <div class="card stat gold"><div class="muted">Available Coins</div><b id="availCoins">0 FC</b></div>
@@ -660,6 +688,10 @@ html[data-theme="light"] .progress{background:#ffffff40}
   <div class="tx" style="cursor:pointer" onclick="joinChannel()"><span>Support</span><span>›</span></div></div>
  <button class="btn" onclick="show('referral')">👥 Refer &amp; Earn</button>
  <button class="btn secondary" style="margin-top:10px" onclick="shareApp()">Share App</button></section>
+
+<section id="view-notifications" class="view"><h2>🔔 Notifications</h2><p class="muted">Sabke recent claims — tumhare bhi, dusre players ke bhi</p>
+ <div class="card" id="notifCard"><div id="notifList"><p class="muted small">Notifications load ho rahe hain…</p></div></div>
+ <button class="btn secondary" style="margin-top:10px" onclick="show('home')">‹ Wapas</button></section>
 </div>
 
 <nav class="bottomnav">
@@ -794,6 +826,7 @@ function show(name){
   const navName=NAVMAP[name]||name;
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===navName));
   window.scrollTo(0,0);
+  if (name!=='notifications') notifOpen = false;
   if (name==='ludo') openLudo(); else stopLudoPoll();
   if (name==='moregames') renderMoreGames();
 }
@@ -851,6 +884,11 @@ function updateLevelUI(){
   if(xt) xt.textContent='Level '+lvl+' • '+(Number(state.xp)||0)+' XP • agla level '+(Number(state.xpToNext)||0)+' XP baad';
   const pct=Math.max(0,Math.min(100,Number(state.xpPct)||0));
   const xb=document.getElementById('xpBar'); if(xb) xb.style.width=pct+'%';
+  const hx=document.getElementById('heroXp');
+  if(hx){
+    const cur = Number(state.xpCur)||0, need = Number(state.xpNeed)||0;
+    hx.textContent = need > 0 ? cur + ' / ' + need + ' XP' : (Number(state.xp)||0) + ' XP';
+  }
   const pb=document.getElementById('profileXpBar'); if(pb) pb.style.width=pct+'%';
   const set=(id,txt)=>{const e=document.getElementById(id); if(e) e.textContent=txt;};
   const bar=(id,target)=>{const e=document.getElementById(id);
@@ -949,7 +987,7 @@ function renderStreak(){
     }
   }
   const hero = document.getElementById('streak');
-  if (hero) hero.textContent = (info.streak_count||0) + ' din';
+  if (hero) hero.textContent = '🔥 ' + (info.streak_count||0) + ' din';
 }
 function render(){
   renderBalance();
@@ -1157,7 +1195,20 @@ const ACTIVITY_TEXT = {
   spin: ['🎡', 'ne Spin mein jeete'],
   mystery_chest: ['🎁', 'ne Mystery Chest khola'],
   referral: ['👥', 'ko referral bonus mila'],
-  game_activity: ['🎮', 'ne Game Activity complete ki']
+  game_activity: ['🎮', 'ne Game Activity complete ki'],
+  promo: ['🎟️', 'ne Promo Code redeem kiya'],
+  ludo_win: ['🎲', 'ne Ludo match jeeta']
+};
+const ACTIVITY_TEXT_ME = {
+  daily_checkin: 'Tumne Daily Check-in claim kiya',
+  channel_join: 'Tum channel join karke Verified User bane',
+  daily_quiz: 'Tumne Quiz ka sahi jawab diya',
+  spin: 'Tumne Spin mein jeeta',
+  mystery_chest: 'Tumne Mystery Chest khola',
+  referral: 'Tumhe referral bonus mila',
+  game_activity: 'Tumne Game Activity complete ki',
+  promo: 'Tumne Promo Code redeem kiya',
+  ludo_win: 'Tumne Ludo match jeeta'
 };
 const activitySeen = new Set();
 let activityQueue = [], activityFirstLoad = true, activityLastShown = 0, activityHideTimer = null;
@@ -1187,8 +1238,93 @@ function pumpActivityQueue(){
   const ev = activityQueue.shift();
   if (!showActivityPop(ev)) pumpActivityQueue();
 }
+// ===== NOTIFICATION CENTER (bell) =====
+// Sirf asal claims: apne + dusre players ke, backend /api/activity se.
+// Koi fake entry nahi. Unread = last-seen id se naye claims.
+let notifEvents = [], notifLoaded = false, notifOpen = false;
+function notifLastSeen(){ try{ return Number(localStorage.getItem('gh_notif_seen'))||0; }catch(e){ return 0; } }
+function notifSetSeen(id){ try{ localStorage.setItem('gh_notif_seen', String(id)); }catch(e){} }
+function notifKey(ev){ return ev.id != null ? 'id:' + ev.id
+  : [ev.first_name, ev.type, ev.amount, ev.created_at].join('|'); }
+function timeAgo(created){
+  const t = Date.parse(String(created||'').replace(' ','T') + (String(created||'').includes('Z')?'':'Z'));
+  if (!Number.isFinite(t)) return '';
+  const sec = Math.max(0, Math.floor((Date.now()-t)/1000));
+  if (sec < 60) return 'abhi abhi';
+  const min = Math.floor(sec/60);
+  if (min < 60) return min + ' min pehle';
+  const hr = Math.floor(min/60);
+  if (hr < 24) return hr + ' ghante pehle';
+  return Math.floor(hr/24) + ' din pehle';
+}
+function updateBellBadge(){
+  const badge = document.getElementById('bellBadge'); if(!badge) return;
+  const seen = notifLastSeen();
+  const unread = notifOpen ? 0 : notifEvents.filter(ev=>Number(ev.id||0) > seen).length;
+  badge.textContent = unread > 99 ? '99+' : String(unread);
+  badge.classList.toggle('show', unread > 0);
+}
+function renderNotifications(){
+  const box = document.getElementById('notifList'); if(!box) return;
+  box.innerHTML = '';
+  if (DEMO){
+    const p = document.createElement('p'); p.className='muted small';
+    p.textContent = 'DEMO preview: asli notifications backend live hone ke baad dikhengi.';
+    box.appendChild(p); return;
+  }
+  if (!notifLoaded){
+    const p = document.createElement('p'); p.className='muted small';
+    p.textContent = 'Notifications load ho rahe hain…';
+    box.appendChild(p); return;
+  }
+  if (!notifEvents.length){
+    const p = document.createElement('p'); p.className='muted small';
+    p.textContent = 'Abhi koi claim nahi hua hai. Pehla claim tum karo!';
+    box.appendChild(p); return;
+  }
+  const seen = notifLastSeen();
+  notifEvents.forEach(ev=>{
+    const meta = ACTIVITY_TEXT[ev.type]; if(!meta) return;
+    const row = document.createElement('div');
+    row.className = 'notifrow' + (Number(ev.id||0) > seen ? ' unread' : '');
+    const ic = document.createElement('div'); ic.className='nic'; ic.textContent = meta[0];
+    const main = document.createElement('div'); main.className='nmain';
+    if (ev.is_me){
+      const act = document.createElement('span');
+      act.textContent = ACTIVITY_TEXT_ME[ev.type] || 'Tumne claim kiya';
+      main.appendChild(act);
+    } else {
+      const name = document.createElement('b'); name.setAttribute('data-no-i18n','');
+      name.textContent = ev.first_name || 'Player';
+      const act = document.createElement('span'); act.textContent = ' ' + meta[1];
+      main.append(name, act);
+    }
+    const time = document.createElement('div'); time.className='ntime';
+    time.textContent = timeAgo(ev.created_at);
+    main.appendChild(time);
+    const amt = document.createElement('span'); amt.className='namt';
+    amt.setAttribute('data-no-i18n',''); amt.textContent = '+' + ev.amount + ' FC';
+    row.append(ic, main, amt);
+    if (Number(ev.id||0) > seen){
+      const dot = document.createElement('span'); dot.className='ndot'; row.appendChild(dot);
+    }
+    box.appendChild(row);
+  });
+  try{ applyI18n(box); }catch(e){}
+}
+function openNotifications(){
+  show('notifications');
+  notifOpen = true;
+  renderNotifications();
+  // Panel khulte hi badge clear; unread highlight is baar dikhega,
+  // phir last-seen sabse naye claim par set ho jayega.
+  const maxId = notifEvents.reduce((m,ev)=>Math.max(m, Number(ev.id||0)), 0);
+  updateBellBadge();
+  if (maxId) setTimeout(()=>{ notifSetSeen(maxId); updateBellBadge(); }, 600);
+  loadActivity();
+}
 async function loadActivity(){
-  if (DEMO) return;
+  if (DEMO){ renderNotifications(); return; }
   try{
     const r = await api('/api/activity');
     const box = document.getElementById('memberCount');
@@ -1199,10 +1335,26 @@ async function loadActivity(){
       if (box.dataset.raw !== txt){ box.dataset.raw = txt; box.textContent = txt; }
       box.style.display = '';
     }
+    // Notification list: sabke claims + apne claims (dedupe by id), naye pehle.
+    const all = [...(r.recent_activity||[]), ...(r.my_activity||[])]
+      .filter(ev=>ev && ACTIVITY_TEXT[ev.type]);
+    const byKey = new Map();
+    all.forEach(ev=>{ if(!byKey.has(notifKey(ev))) byKey.set(notifKey(ev), ev); });
+    const merged = [...byKey.values()]
+      .sort((a,b)=>(Number(b.id||0)-Number(a.id||0))).slice(0,40);
+    notifEvents = merged;
+    notifLoaded = true;
+    // App khula ho aur naya claim aaye: panel update + badge; dusre ka
+    // claim popup mein, apna claim toast mein (claim ke turant baad refresh).
+    if (notifOpen){
+      renderNotifications();
+      const maxId = notifEvents.reduce((m,ev)=>Math.max(m, Number(ev.id||0)), 0);
+      if (maxId) notifSetSeen(maxId);
+    }
+    updateBellBadge();
     const events = (r.recent_activity || []).filter(ev=>ev && !ev.is_me && ACTIVITY_TEXT[ev.type]);
     const fresh = events.filter(ev=>{
-      const key = ev.id != null ? 'id:' + ev.id
-        : [ev.first_name, ev.type, ev.amount, ev.created_at].join('|');
+      const key = notifKey(ev);
       if (activitySeen.has(key)) return false;
       activitySeen.add(key);
       return true;
@@ -1756,6 +1908,8 @@ function applyProfile(r){
   state.xpNext = r.xp_next_level ?? 0;
   state.xpToNext = r.xp_to_next ?? 0;
   state.xpPct = (r.xp_progress && r.xp_progress.percent) ?? 0;
+  state.xpCur = (r.xp_progress && r.xp_progress.current) ?? 0;
+  state.xpNeed = (r.xp_progress && r.xp_progress.needed) ?? 0;
   if (r.channel_joined || r.user.channel_joined) state.channelJoined=true;
   applyClaimedFromApi(r.claimed_today);
   render(); renderTasks();
@@ -1836,7 +1990,25 @@ const I18N = [
 ["Notifications: abhi koi naya notification nahi","सूचनाएँ: अभी कोई नई सूचना नहीं है","Notifications: no new notifications yet"],
 ["— Backend abhi connected nahi hai. Dikh raha balance/tasks sirf design preview hai, asli coins ya transaction nahi.","— बैकएंड अभी जुड़ा नहीं है। दिख रहा बैलेंस/टास्क सिर्फ़ डिज़ाइन प्रीव्यू है, असली कॉइन या ट्रांज़ैक्शन नहीं।","— The backend is not connected yet. The balance/tasks shown are only a design preview, not real coins or transactions."],
 ["Play games. Earn coins. 🎁","गेम खेलो। कॉइन कमाओ। 🎁","Play games. Earn coins. 🎁"],
-["Coins non-cash promotional points hain. Cash, deposit, betting ya withdrawal nahi hai.","कॉइन नॉन-कैश प्रचार पॉइंट हैं। कैश, डिपॉज़िट, सट्टा या निकासी नहीं है।","Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal."],
+["Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.","कॉइन नॉन-कैश प्रचार पॉइंट हैं। कैश, डिपॉज़िट, सट्टा या निकासी नहीं है।","Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal."],
+["🔥 Daily Streak","🔥 रोज़ की स्ट्रीक","🔥 Daily Streak"],
+["🔔 Notifications","🔔 सूचनाएँ","🔔 Notifications"],
+["Sabke recent claims — tumhare bhi, dusre players ke bhi","सभी के हाल के क्लेम — तुम्हारे भी, दूसरे खिलाड़ियों के भी","Recent claims by everyone — yours and other players'"],
+["Notifications load ho rahe hain…","सूचनाएँ लोड हो रही हैं…","Loading notifications…"],
+["Abhi koi claim nahi hua hai. Pehla claim tum karo!","अभी कोई क्लेम नहीं हुआ है। पहला क्लेम तुम करो!","No claims yet. Be the first to claim!"],
+["DEMO preview: asli notifications backend live hone ke baad dikhengi.","DEMO प्रीव्यू: असली सूचनाएँ बैकएंड लाइव होने के बाद दिखेंगी।","DEMO preview: real notifications will show once the backend is live."],
+["ne Promo Code redeem kiya","ने प्रोमो कोड रिडीम किया","redeemed a Promo Code"],
+["ne Ludo match jeeta","ने लूडो मैच जीता","won a Ludo match"],
+["Tumne Daily Check-in claim kiya","तुमने रोज़ का चेक-इन क्लेम किया","You claimed the Daily Check-in"],
+["Tum channel join karke Verified User bane","तुम चैनल जॉइन करके सत्यापित उपयोगकर्ता बने","You joined the channel and became a Verified User"],
+["Tumne Quiz ka sahi jawab diya","तुमने क्विज़ का सही जवाब दिया","You answered the Quiz correctly"],
+["Tumne Spin mein jeeta","तुमने स्पिन में जीता","You won in the Spin"],
+["Tumne Mystery Chest khola","तुमने मिस्ट्री चेस्ट खोला","You opened the Mystery Chest"],
+["Tumhe referral bonus mila","तुम्हें रेफ़रल बोनस मिला","You got a referral bonus"],
+["Tumne Game Activity complete ki","तुमने गेम गतिविधि पूरी की","You completed a Game Activity"],
+["Tumne Promo Code redeem kiya","तुमने प्रोमो कोड रिडीम किया","You redeemed a Promo Code"],
+["Tumne Ludo match jeeta","तुमने लूडो मैच जीता","You won a Ludo match"],
+["abhi abhi","अभी-अभी","just now"],
 ["Daily Streak:","रोज़ की स्ट्रीक:","Daily Streak:"],
 ["Available Coins","उपलब्ध कॉइन","Available Coins"],
 ["Total Earned","कुल कमाई","Total Earned"],
@@ -2154,6 +2326,19 @@ const I18N = [
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, hindi, english]
 const I18N_PATTERNS = [
+ [/^(\d+) min pehle$/,"$1 min pehle","$1 मिनट पहले","$1 min ago"],
+ [/^(\d+) मिनट पहले$/,"$1 min pehle","$1 मिनट पहले","$1 min ago"],
+ [/^(\d+) min ago$/,"$1 min pehle","$1 मिनट पहले","$1 min ago"],
+ [/^(\d+) ghante pehle$/,"$1 ghante pehle","$1 घंटे पहले","$1 hr ago"],
+ [/^(\d+) घंटे पहले$/,"$1 ghante pehle","$1 घंटे पहले","$1 hr ago"],
+ [/^(\d+) hr ago$/,"$1 ghante pehle","$1 घंटे पहले","$1 hr ago"],
+ [/^(\d+) din pehle$/,"$1 din pehle","$1 दिन पहले","$1 days ago"],
+ [/^(\d+) दिन पहले$/,"$1 din pehle","$1 दिन पहले","$1 days ago"],
+ [/^(\d+) days ago$/,"$1 din pehle","$1 दिन पहले","$1 days ago"],
+ [/^🔥 (\d+) din$/,"🔥 $1 din","🔥 $1 दिन","🔥 $1 days"],
+ [/^🔥 (\d+) दिन$/,"🔥 $1 din","🔥 $1 दिन","🔥 $1 days"],
+ [/^🔥 (\d+) days$/,"🔥 $1 din","🔥 $1 दिन","🔥 $1 days"],
+ [/^(\d+) days$/,"$1 din","$1 दिन","$1 days"],
  [/^🎉 Promo code lag gaya, \+(\d+) FC mile!$/,"🎉 Promo code lag gaya, +$1 FC mile!","🎉 प्रोमो कोड लग गया, +$1 FC मिले!","🎉 Promo code applied, +$1 FC!"],
  [/^Doston ka intezaar hai… \((\d+)\/(\d+) players\)$/,"Doston ka intezaar hai… ($1/$2 players)","दोस्तों का इंतज़ार है… ($1/$2 खिलाड़ी)","Waiting for friends… ($1/$2 players)"],
  [/^दोस्तों का इंतज़ार है… \((\d+)\/(\d+) खिलाड़ी\)$/,"Doston ka intezaar hai… ($1/$2 players)","दोस्तों का इंतज़ार है… ($1/$2 खिलाड़ी)","Waiting for friends… ($1/$2 players)"],
