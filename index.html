@@ -265,7 +265,7 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 // ===== CONFIG =====
 // Backend deploy hone ke baad yahan Cloudflare Worker ka URL daalo, e.g. "https://gaming-hub-api.<account>.workers.dev"
 // Khali rakha to app DEMO mode mein chalegi (design preview, asli coins nahi).
-const API_BASE = "";
+const API_BASE = "https://gaming-hub-api.roshanik-gaminghub.workers.dev";
 const BOT_USERNAME = "GamingHubOfficialBot";
 const CHANNEL_LINK = ""; // PENDING: Muse login ke baad channel khud nikaalega
 
@@ -410,25 +410,35 @@ async function spin(){
   }catch(e){ toast(e.message==='already_spun_today'?'Aaj ka spin ho chuka hai':'Spin fail: '+e.message); }
 }
 let chestOpened = false;
-function openChest(){
+async function openChest(){
   const box = document.getElementById('chestBox'), btn = document.getElementById('chestBtn'),
         res = document.getElementById('chestResult');
   if (chestOpened){ toast('Aaj ka chest khul chuka hai — kal naya Mystery Chest aayega 🎁'); return; }
+  if (!DEMO && !requireChannel()) return;
   box.classList.add('opening'); btn.disabled = true; btn.textContent = 'Khol raha hai… ✨';
-  setTimeout(()=>{
-    box.classList.remove('opening'); chestOpened = true;
-    box.innerHTML = '✨<b>?</b>';
-    if (DEMO){
-      res.innerHTML = '🎉 <b>DEMO preview:</b> Asli Mystery Chest reward backend live hone ke baad milega — abhi koi coins credit nahi hue hain.';
-      btn.textContent = 'Kal Naya Chest Aayega 🎁';
-      toast('DEMO chest — asli reward backend ke baad milega');
-    } else {
-      // Backend mein mystery chest endpoint abhi activate nahi hai — fake reward nahi dikhayenge
-      res.innerHTML = '🔐 Mystery Chest jald activate hoga — reward backend se milega, abhi koi coins credit nahi hue.';
-      btn.textContent = 'Jald Aa Raha Hai 🎁';
-      toast('Mystery Chest jald activate hoga');
-    }
+  const finish = (html, btnText) => setTimeout(()=>{
+    box.classList.remove('opening'); box.innerHTML = '✨<b>?</b>';
+    res.innerHTML = html; btn.textContent = btnText;
   }, 1500);
+  if (DEMO){
+    chestOpened = true;
+    finish('🎉 <b>DEMO preview:</b> Asli Mystery Chest reward backend live hone ke baad milega — abhi koi coins credit nahi hue hain.', 'Kal Naya Chest Aayega 🎁');
+    setTimeout(()=>toast('DEMO chest — asli reward backend ke baad milega'),1500);
+    return;
+  }
+  try{
+    const r = await api('/api/chest',{method:'POST',body:'{}'});
+    chestOpened = true;
+    state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; render();
+    finish('🎉 <b>Mystery Chest khula!</b> Tumhe <b>+'+r.prize+' FC</b> mile — kal naya chest aayega 🎁', 'Kal Naya Chest Aayega 🎁');
+    setTimeout(()=>toast('🎉 +'+r.prize+' FC Mystery Chest se mile!'),1500);
+  }catch(e){
+    btn.disabled = false;
+    if (e.message==='already_opened_today'){ chestOpened = true;
+      finish('🎁 Aaj ka chest pehle hi khul chuka hai — kal naya Mystery Chest aayega.', 'Kal Naya Chest Aayega 🎁'); }
+    else { box.classList.remove('opening'); btn.textContent = 'Chest Kholo 🎁';
+      toast(e.message==='channel_join_required'?'🔒 Pehle channel join + verify karo':'Chest fail: '+e.message); }
+  }
 }
 async function checkin(){
   if(!requireChannel()) return;
