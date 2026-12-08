@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaming Hub</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081321;color:white;font-family:Arial,sans-serif;padding-bottom:80px}
+header{padding:22px;background:#10243b;font-size:23px;font-weight:bold}
+header span{color:#38bdf8}
+main{padding:18px;max-width:600px;margin:auto}
+.page{display:none}.active{display:block}
+.card{background:#122941;border:1px solid #25445f;border-radius:16px;padding:18px;margin:12px 0}
+.balance{background:linear-gradient(120deg,#075985,#164e78);padding:22px;border-radius:17px}
+.coins{font-size:30px;font-weight:bold;margin:12px 0;color:#ffe08a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .card{cursor:pointer;text-align:center}
+.emoji{font-size:30px;margin-bottom:10px}
+p{color:#a9bfd3;font-size:13px;line-height:1.6}
+button{border:0;border-radius:10px;padding:13px;background:#0ea5e9;color:white;font-weight:bold;cursor:pointer}
+.full{width:100%;margin-top:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#10243b;display:flex;justify-content:space-around;padding:15px 3px}
+.nav button{background:none;color:#a9bfd3;padding:5px;font-size:12px}
+.nav button.active{color:#38bdf8}
+.tag{color:#ffd36a;font-size:11px}
+</style>
+</head>
+<body>
+<header>🎮 GAMING <span>HUB</span></header>
+<main>
+
+<section class="page active" id="home">
+<p id="welcome">WELCOME TO GAMING HUB</p>
+<div class="balance">
+YOUR POINTS
+<div class="coins">0 FC 🪙</div>
+<p>Earn points by completing verified tasks.</p>
+</div>
+<h3>Explore Gaming Hub</h3>
+<div class="grid">
+<div class="card" onclick="openPage('ff')"><div class="emoji">🔥</div><b>FF Reward Hub</b><p>Free Fire Rewards</p></div>
+<div class="card" onclick="openPage('daily')"><div class="emoji">🎁</div><b>Daily Rewards</b><p class="tag">COMING SOON</p></div>
+<div class="card" onclick="openPage('games')"><div class="emoji">🎮</div><b>Yono Games</b><p class="tag">COMING SOON</p></div>
+<div class="card" onclick="openPage('patti')"><div class="emoji">🃏</div><b>Teen Patti</b><p class="tag">FREE PLAY ONLY</p></div>
+</div>
+</section>
+
+<section class="page" id="ff">
+<h2>🔥 FF Reward Hub</h2>
+<p>Complete tasks to earn points.</p>
+<div class="card">
+<h3>✈️ Telegram Channel Join</h3>
+<p>Join our official Telegram channel. Then return here for membership verification.</p>
+<a href="https://t.me/+Q4tm7Of_F1VmOTQ1" target="_blank">
+<button class="full">JOIN TELEGRAM CHANNEL</button>
+</a>
+<button class="full" onclick="verify()">VERIFY MEMBERSHIP</button>
+<p id="verifyStatus">Verification backend setup pending.</p>
+</div>
+<div class="card">
+<h3>💎 Diamond Conversion</h3>
+<p class="tag">COMING SOON</p>
+</div>
+<div class="card">
+<h3>👕 Outfit Rewards</h3>
+<p class="tag">COMING SOON</p>
+</div>
+</section>
+
+<section class="page" id="daily">
+<h2>🎁 Daily Rewards</h2>
+<div class="card"><p>Daily free claims will be available after backend setup.</p><span class="tag">COMING SOON</span></div>
+</section>
+
+<section class="page" id="games">
+<h2>🎮 Yono Games</h2>
+<div class="card"><p>Game section will be added later.</p><span class="tag">COMING SOON</span></div>
+</section>
+
+<section class="page" id="patti">
+<h2>🃏 Teen Patti</h2>
+<div class="card"><p>Free-play version only. No real-money betting or deposits.</p><span class="tag">COMING SOON</span></div>
+</section>
+
+<section class="page" id="profile">
+<h2>👤 My Profile</h2>
+<div class="card">
+<p id="username">Player</p>
+<p id="userid">Telegram account</p>
+</div>
+</section>
+</main>
+
+<div class="nav">
+<button class="active" onclick="openPage('home',this)">🏠<br>Home</button>
+<button onclick="openPage('ff',this)">🔥<br>Rewards</button>
+<button onclick="openPage('daily',this)">🎁<br>Daily</button>
+<button onclick="openPage('profile',this)">👤<br>Profile</button>
+</div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){
+tg.ready();
+tg.expand();
+const user=tg.initDataUnsafe?.user;
+if(user){
+document.getElementById('welcome').textContent='WELCOME, '+user.first_name;
+document.getElementById('username').textContent=user.first_name;
+document.getElementById('userid').textContent='Telegram ID: '+user.id;
+}
+}
+function openPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+window.scrollTo(0,0);
+}
+function verify(){
+document.getElementById('verifyStatus').textContent=
+'Membership verification abhi backend se connect nahi hui hai. Reward abhi issue nahi hoga.';
+}
+</script>
+</body>
+</html>
