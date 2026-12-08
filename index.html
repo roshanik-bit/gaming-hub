@@ -105,6 +105,11 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .exreceive{font-size:24px;font-weight:900;color:var(--gold);filter:blur(4px);opacity:.65;user-select:none}
 .exhint{display:none;margin-top:9px;padding:9px;border-radius:11px;background:#451a0355;border:1px solid #f59e0b;color:#fde68a;font-size:12px}
 .langcorner{flex:none;display:flex;gap:2px;background:#0b0b1eb3;border:1px solid #33335f;border-radius:999px;padding:2px}.langcorner button{border:0;background:none;color:var(--muted);border-radius:999px;padding:4px 7px;font-size:10.5px;font-weight:800;cursor:pointer;line-height:1}.langcorner button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff}
+.activitypop{position:fixed;left:max(10px,calc(50% - 230px));bottom:calc(74px + env(safe-area-inset-bottom));z-index:19;max-width:min(320px,calc(100vw - 20px));background:#1e1e42f2;border:1px solid var(--purple2);border-radius:13px;padding:9px 12px;font-size:12.5px;box-shadow:0 12px 28px #00000088;pointer-events:none;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s}
+.activitypop.show{opacity:1;transform:translateY(0)}
+.activitypop b{color:var(--gold)}
+.membercount{margin:2px 0 4px;font-size:11.5px;color:var(--muted)}
+.membercount b{color:#fff}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -136,6 +141,7 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
  <div class="card mystery">
   <div class="row between"><h3 style="margin:0">🏆 Top Players</h3><span class="glowbadge">LEADERBOARD</span></div>
   <div class="muted small" style="margin:3px 0 4px">Sabse zyada coins kamane wale players</div>
+  <div class="membercount" id="memberCount" style="display:none"></div>
   <div id="lbList"><p class="muted small">Leaderboard load ho raha hai…</p></div>
   <div class="lbme" id="lbMe" style="display:none"></div>
  </div>
@@ -345,6 +351,7 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
  <button data-nav="profile" onclick="show('profile')"><span>👤</span>Profile</button>
 </nav>
 <div class="toast" id="toast"></div>
+<div class="activitypop" id="activityPop" aria-live="polite"></div>
 
 <script>
 // ===== CONFIG =====
@@ -673,6 +680,77 @@ async function loadLeaderboard(silent){
     throw e;
   }
 }
+// ===== REAL ACTIVITY POPUP + REAL MEMBER COUNT =====
+// Sirf backend ka asal data: koi fake naam, count ya activity nahi.
+// Activity na ho to popup bilkul nahi aata.
+const ACTIVITY_TEXT = {
+  daily_checkin: ['✅', 'ne Daily Check-in kiya'],
+  channel_join: ['👋', 'channel join karke Verified User bana'],
+  daily_quiz: ['❓', 'ne Quiz ka sahi jawab diya'],
+  spin: ['🎡', 'ne Spin mein jeete'],
+  mystery_chest: ['🎁', 'ne Mystery Chest khola'],
+  referral: ['👥', 'ko referral bonus mila'],
+  game_activity: ['🎮', 'ne Game Activity complete ki']
+};
+const activitySeen = new Set();
+let activityQueue = [], activityFirstLoad = true, activityLastShown = 0, activityHideTimer = null;
+function fmtCount(n){ return Number(n).toLocaleString('en-IN'); }
+function showActivityPop(ev){
+  const pop = document.getElementById('activityPop');
+  if (!pop || document.hidden) return false;
+  const meta = ACTIVITY_TEXT[ev.type];
+  if (!meta) return false;
+  pop.innerHTML = '';
+  const icon = document.createElement('span'); icon.textContent = meta[0] + ' ';
+  const name = document.createElement('b'); name.setAttribute('data-no-i18n','');
+  name.textContent = ev.first_name || 'Player';
+  const action = document.createElement('span'); action.textContent = ' ' + meta[1] + ' ';
+  const amt = document.createElement('b'); amt.setAttribute('data-no-i18n','');
+  amt.textContent = '+' + ev.amount + ' FC';
+  pop.append(icon, name, action, amt);
+  pop.classList.add('show');
+  activityLastShown = Date.now();
+  clearTimeout(activityHideTimer);
+  activityHideTimer = setTimeout(()=>pop.classList.remove('show'), 4500);
+  return true;
+}
+function pumpActivityQueue(){
+  if (!activityQueue.length || document.hidden) return;
+  if (Date.now() - activityLastShown < 20000) return; // ek popup har ~25s poll par
+  const ev = activityQueue.shift();
+  if (!showActivityPop(ev)) pumpActivityQueue();
+}
+async function loadActivity(){
+  if (DEMO) return;
+  try{
+    const r = await api('/api/activity');
+    const box = document.getElementById('memberCount');
+    if (box && Number.isFinite(r.total_users)){
+      let txt = '👥 ' + fmtCount(r.total_users) + ' players joined';
+      if (Number.isFinite(r.channel_members))
+        txt += ' • 📣 ' + fmtCount(r.channel_members) + ' channel members';
+      if (box.dataset.raw !== txt){ box.dataset.raw = txt; box.textContent = txt; }
+      box.style.display = '';
+    }
+    const events = (r.recent_activity || []).filter(ev=>ev && !ev.is_me && ACTIVITY_TEXT[ev.type]);
+    const fresh = events.filter(ev=>{
+      const key = ev.id != null ? 'id:' + ev.id
+        : [ev.first_name, ev.type, ev.amount, ev.created_at].join('|');
+      if (activitySeen.has(key)) return false;
+      activitySeen.add(key);
+      return true;
+    });
+    if (activityFirstLoad){
+      activityFirstLoad = false;
+      // Pehli baar sirf sabse nayi asal activity dikhao, purani queue nahi.
+      if (fresh.length) activityQueue.push(fresh[0]);
+    } else {
+      // Nayi activity purani-se-nayi kram mein queue karo.
+      activityQueue.push(...fresh.slice().reverse());
+    }
+    pumpActivityQueue();
+  }catch(e){ /* silent: popup/count na aaye to app waise hi chalega */ }
+}
 function renderGames(){
   const dl = state.downloads || {};
   const games=[['🔥','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
@@ -921,6 +999,7 @@ async function refreshLive(force){
     api('/api/tasks').then(applyTasks),
     api('/api/wallet').then(r=>{ state.tx=r.transactions||[]; render(); }),
     loadLeaderboard(true),
+    loadActivity(),
     loadDownloads(),
     api('/api/referral').then(r=>{
       document.getElementById('refInvited').textContent=r.history.length;
@@ -974,6 +1053,13 @@ const I18N = [
 ["DEMO preview: asli leaderboard backend live hone ke baad dikhega.","DEMO प्रीव्यू: असली लीडरबोर्ड बैकएंड लाइव होने के बाद दिखेगा।","DEMO preview: the real leaderboard will show once the backend is live."],
 ["Abhi koi player nahi hai — pehle tum bano!","अभी कोई खिलाड़ी नहीं है — पहले तुम बनो!","No players yet — be the first!"],
 ["Leaderboard abhi load nahi ho paya.","लीडरबोर्ड अभी लोड नहीं हो पाया।","The leaderboard could not load right now."],
+["ne Daily Check-in kiya","ने रोज़ का चेक-इन किया","did the Daily Check-in"],
+["channel join karke Verified User bana","चैनल जॉइन करके सत्यापित उपयोगकर्ता बना","joined the channel and became a Verified User"],
+["ne Quiz ka sahi jawab diya","ने क्विज़ का सही जवाब दिया","answered the Quiz correctly"],
+["ne Spin mein jeete","ने स्पिन में जीते","won in the Spin"],
+["ne Mystery Chest khola","ने मिस्ट्री चेस्ट खोला","opened the Mystery Chest"],
+["ko referral bonus mila","को रेफ़रल बोनस मिला","got a referral bonus"],
+["ne Game Activity complete ki","ने गेम गतिविधि पूरी की","completed a Game Activity"],
 ["DAILY MYSTERY","रोज़ का रहस्य","DAILY MYSTERY"],
 ["Aaj ka Mystery Chest","आज का मिस्ट्री चेस्ट","Today's Mystery Chest"],
 ["Band chest ke andar kya hai? Khol kar dekho — andar ka reward sirf khulne par dikhega.","बंद चेस्ट के अंदर क्या है? खोलकर देखो — अंदर का इनाम सिर्फ़ खुलने पर दिखेगा।","What's inside the locked chest? Open it and see — the reward inside shows only when it opens."],
@@ -1214,7 +1300,11 @@ const I18N_PATTERNS = [
  [/^Telegram ID: (.+)$/,"Telegram ID: $1","Telegram ID: $1","Telegram ID: $1"],
  [/^Tumhari rank: #(\d+) • (\d+) FC$/,"Tumhari rank: #$1 • $2 FC","तुम्हारी रैंक: #$1 • $2 FC","Your rank: #$1 • $2 FC"],
  [/^तुम्हारी रैंक: #(\d+) • (\d+) FC$/,"Tumhari rank: #$1 • $2 FC","तुम्हारी रैंक: #$1 • $2 FC","Your rank: #$1 • $2 FC"],
- [/^Your rank: #(\d+) • (\d+) FC$/,"Tumhari rank: #$1 • $2 FC","तुम्हारी रैंक: #$1 • $2 FC","Your rank: #$1 • $2 FC"]
+ [/^Your rank: #(\d+) • (\d+) FC$/,"Tumhari rank: #$1 • $2 FC","तुम्हारी रैंक: #$1 • $2 FC","Your rank: #$1 • $2 FC"],
+ [/^👥 ([\d,]+) players joined$/,"👥 $1 players joined","👥 $1 खिलाड़ी जुड़े","👥 $1 players joined"],
+ [/^👥 ([\d,]+) खिलाड़ी जुड़े$/,"👥 $1 players joined","👥 $1 खिलाड़ी जुड़े","👥 $1 players joined"],
+ [/^👥 ([\d,]+) players joined • 📣 ([\d,]+) channel members$/,"👥 $1 players joined • 📣 $2 channel members","👥 $1 खिलाड़ी जुड़े • 📣 $2 चैनल सदस्य","👥 $1 players joined • 📣 $2 channel members"],
+ [/^👥 ([\d,]+) खिलाड़ी जुड़े • 📣 ([\d,]+) चैनल सदस्य$/,"👥 $1 players joined • 📣 $2 channel members","👥 $1 खिलाड़ी जुड़े • 📣 $2 चैनल सदस्य","👥 $1 players joined • 📣 $2 channel members"]
 ];
 const I18N_MAP = {}, I18N_REV = {};
 I18N.forEach(([h,hi,en])=>{ I18N_MAP[h]={hinglish:h,hi:hi,en:en};
