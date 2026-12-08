@@ -401,6 +401,21 @@ html[data-theme="light"] .framecell{background:#eceaf7;border-color:var(--border
 html[data-theme="light"] .avwrap .avbadge{background:#fff;border-color:#0002}
 .refrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border-soft,#26264d);font-size:12.5px}
 .refrow:last-of-type{border-bottom:0}
+/* ===== Settings (App alag, Profile alag) ===== */
+.setrow{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--border-soft,#26264d);cursor:pointer}
+.setrow:last-child{border-bottom:0}
+.setrow .sic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--surface,#1b1b38);border:1px solid var(--border-soft,#26264d);font-size:16px}
+.setrow .grow{min-width:0}.setrow b{font-size:12.5px}
+.seg{display:flex;gap:2px;background:var(--surface,#0b0b1e);border:1px solid var(--border-soft,#33335f);border-radius:999px;padding:2px;flex:none}
+.seg button{border:0;background:none;color:var(--muted);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;line-height:1.2}
+.seg button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff}
+.switch{position:relative;width:44px;height:24px;flex:none;border:0;border-radius:999px;background:#3a3a5e;cursor:pointer;transition:background .2s;padding:0}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.switch.on{background:linear-gradient(90deg,var(--purple),var(--pink))}
+.switch.on::after{left:23px}
+html[data-theme="light"] .switch{background:#c9c6e3}
+html[data-theme="light"] .seg{background:#eceaf7}
+@media(max-width:430px){.top{gap:4px}.top .grow .muted{display:none}}
 .activitypop .avwrap{margin-right:2px}
 </style></head><body>
 <div class="wrap">
@@ -409,6 +424,7 @@ html[data-theme="light"] .avwrap .avbadge{background:#fff;border-color:#0002}
  <div class="grow"><div class="muted">Welcome to Gaming Hub</div><div class="namerow"><b id="tgName">Guest Player</b><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
  <div class="pill" id="coinPillWrap"><span class="coin">🪙</span><span id="coinPill">0</span></div>
  <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
+ <div class="iconbtn" role="button" aria-label="App Settings" onclick="openAppSettings()">⚙️</div>
  <div class="langcorner" data-no-i18n aria-label="Language">
   <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
   <button data-lang-btn="en" onclick="setLang('en')">EN</button>
@@ -776,10 +792,59 @@ html[data-theme="light"] .avwrap .avbadge{background:#fff;border-color:#0002}
   <div class="tx"><span>Free Fire UID</span><b id="pUid">—</b></div>
   <div class="tx"><span>Referral Code</span><b id="pRefCode">—</b></div>
   <div class="tx"><span>Registration Date</span><b id="pReg">—</b></div>
-  <div class="tx" style="cursor:pointer" onclick="toast('Settings: language upar corner se badlo')"><span>Settings</span><span>›</span></div>
+  <div class="tx" style="cursor:pointer" onclick="openAppSettings('profile')"><span>⚙️ App Settings</span><span>›</span></div>
+  <div class="tx" style="cursor:pointer" onclick="show('profilesettings')"><span>👤 Profile Settings</span><span>›</span></div>
   <div class="tx" style="cursor:pointer" onclick="joinChannel()"><span>Support</span><span>›</span></div></div>
  <button class="btn" onclick="show('referral')">👥 Refer &amp; Earn</button>
  <button class="btn secondary" style="margin-top:10px" onclick="shareApp()">Share App</button></section>
+
+
+<!-- APP SETTINGS (alag) -->
+<section id="view-settings" class="view"><h2>⚙️ App Settings</h2><p class="muted">App ki settings — language, theme, popup aur channels</p>
+ <div class="card">
+  <div class="setrow"><span class="sic">🌐</span><div class="grow"><b>Language</b><div class="muted small">हिंदी ya English chuno</div></div>
+   <div class="seg" data-no-i18n><button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button><button data-lang-btn="en" onclick="setLang('en')">EN</button></div></div>
+  <div class="setrow"><span class="sic">🎨</span><div class="grow"><b>Theme</b><div class="muted small">Dark ya Light mode</div></div>
+   <div class="seg"><button data-theme-btn="dark" onclick="setTheme('dark')">🌙 Dark</button><button data-theme-btn="light" onclick="setTheme('light')">☀️ Light</button></div></div>
+  <div class="setrow"><span class="sic">🔔</span><div class="grow"><b>Activity Popup</b><div class="muted small">Dusre players ke claim ka chhota popup dikhao</div></div>
+   <button class="switch on" id="prefPopup" role="switch" aria-checked="true" aria-label="Activity Popup" onclick="togglePref('popup')"></button></div>
+  <div class="setrow"><span class="sic">📳</span><div class="grow"><b>Vibration</b><div class="muted small">Claim aur message par halki vibration</div></div>
+   <button class="switch on" id="prefVibe" role="switch" aria-checked="true" aria-label="Vibration" onclick="togglePref('vibe')"></button></div>
+ </div>
+ <div class="card"><h3>📣 Channels</h3>
+  <div class="setrow" onclick="joinChannel()"><span class="sic">📣</span><div class="grow"><b>Gaming Hub Channel</b><div class="muted small">Professional updates aur announcements</div></div><span>›</span></div>
+  <div class="setrow" onclick="openPromoChannel()"><span class="sic">🎟️</span><div class="grow"><b>Free FC Codes Channel</b><div class="muted small">Har ghante promo code aur Ludo code</div></div><span>›</span></div>
+ </div>
+ <div class="card"><h3>🆘 Support</h3>
+  <div class="setrow" onclick="openBot()"><span class="sic">🤖</span><div class="grow"><b>Bot Kholo</b><div class="muted small">@GamingHubOfficialBot par /help bhejo</div></div><span>›</span></div>
+  <div class="setrow" onclick="joinChannel()"><span class="sic">💬</span><div class="grow"><b>Channel Support</b><div class="muted small">Gaming Hub channel par updates dekho</div></div><span>›</span></div>
+ </div>
+ <div class="card"><h3>ℹ️ About</h3>
+  <div class="tx"><span>App</span><b>Gaming Hub</b></div>
+  <div class="tx"><span>Version</span><b data-no-i18n>v1.0</b></div>
+  <p class="muted small" style="margin:7px 0 0">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p></div>
+ <button class="btn secondary" style="margin-top:10px" onclick="goSettingsBack()">‹ Wapas</button></section>
+
+<!-- PROFILE SETTINGS (alag) -->
+<section id="view-profilesettings" class="view"><h2>👤 Profile Settings</h2><p class="muted">Tumhari profile ki settings — photo, UID, referral aur frame</p>
+ <div class="card center"><div class="profilepic" id="psPic"></div>
+  <h3 id="psName" style="margin-top:6px">Guest Player</h3>
+  <p class="muted small" id="psMeta">Telegram ID: —</p>
+  <p class="muted small" id="psFrameLabel"></p></div>
+ <div class="card"><h3>⭐ My Level</h3><p class="muted small" id="psXpText">Level 1 • 0 XP</p>
+  <div class="progress"><i id="psXpBar" style="width:0%"></i></div>
+  <div class="tx" style="margin-top:6px"><span>Registration Date</span><b id="psReg">—</b></div></div>
+ <div class="card"><h3>🔥 Free Fire UID</h3>
+  <p class="muted small">UID save karne ke baad Free Fire tasks khulte hain. UID yahan se badal bhi sakte ho.</p>
+  <input id="psUidInput" inputmode="numeric" placeholder="Free Fire UID daalo (sirf numbers)">
+  <button class="btn" style="margin-top:10px" onclick="saveUidFromProfile()">UID Save / Update karo</button></div>
+ <div class="card"><h3>👥 Referral Code</h3>
+  <div class="linkrow"><input id="psRefCode" readonly value="—"><button class="btn smallbtn" onclick="copyRefCode()">Copy</button></div>
+  <button class="btn secondary" style="margin-top:10px" onclick="show('referral')">👥 Refer &amp; Earn</button></div>
+ <div class="card"><h3>👑 Premium Avatar Frames</h3>
+  <p class="muted small">Level 5 par Frame 1 (Silver), Level 6 par Frame 2 (Gold) — phir har premium frame level se khulta hai. Khula frame tap karke lagao.</p>
+  <div class="framegrid" id="psFrameGrid"></div></div>
+ <button class="btn secondary" style="margin-top:10px" onclick="show('profile')">‹ Wapas</button></section>
 
 <section id="view-notifications" class="view"><h2>🔔 Notifications</h2><p class="muted">Tumhare apne claims — sirf tumhari activity</p>
  <div class="card" id="notifCard"><div id="notifList"><p class="muted small">Notifications load ho rahe hain…</p></div></div>
@@ -900,6 +965,8 @@ function renderMyAvatar(){
   if(h) h.innerHTML = avatarHTML(state.myName, state.photo, state.level, f, 'av-md');
   const pp=document.getElementById('profilePic');
   if(pp) pp.innerHTML = avatarHTML(state.myName, state.photo, state.level, f, 'av-lg');
+  const ps=document.getElementById('psPic');
+  if(ps) ps.innerHTML = avatarHTML(state.myName, state.photo, state.level, f, 'av-lg');
   const fl=document.getElementById('frameLabel');
   if(fl){
     const def=f?frameDef(f):null;
@@ -908,7 +975,8 @@ function renderMyAvatar(){
   renderFrameGrid();
 }
 function renderFrameGrid(){
-  const grid=document.getElementById('frameGrid'); if(!grid) return;
+  ['frameGrid','psFrameGrid'].forEach(gid=>{
+  const grid=document.getElementById(gid); if(!grid) return;
   const lvl=Number(state.level)||1, cur=myFrame();
   grid.innerHTML='';
   FRAMES.forEach((f,i)=>{
@@ -923,6 +991,7 @@ function renderFrameGrid(){
     grid.appendChild(cell);
   });
   try{ applyI18n(grid); }catch(e){}
+  });
 }
 async function selectFrame(id){
   if(!frameUnlocked(id, state.level)){ toast('🔒 Ye frame abhi locked hai'); return; }
@@ -1017,6 +1086,59 @@ function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg
   setTimeout(()=>t.style.display='none',3200); }
 
 function openPromoChannel(){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(PROMO_CHANNEL_LINK); else if(tg&&tg.openLink) tg.openLink(PROMO_CHANNEL_LINK); else window.open(PROMO_CHANNEL_LINK,'_blank'); }
+// ===== SETTINGS: App Settings alag, Profile Settings alag =====
+let prefs = { popup:true, vibe:true };
+try{ const _p = JSON.parse(localStorage.getItem('gh_prefs')||'{}');
+  if (typeof _p.popup==='boolean') prefs.popup=_p.popup;
+  if (typeof _p.vibe==='boolean') prefs.vibe=_p.vibe; }catch(e){}
+function savePrefs(){ try{ localStorage.setItem('gh_prefs', JSON.stringify(prefs)); }catch(e){} }
+function buzz(ms){ if(!prefs.vibe) return;
+  try{ if(tg&&tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+       else if(navigator.vibrate) navigator.vibrate(ms||15); }catch(e){} }
+function renderPrefs(){
+  [['prefPopup',prefs.popup],['prefVibe',prefs.vibe]].forEach(([id,on])=>{
+    const el=document.getElementById(id); if(!el) return;
+    el.classList.toggle('on', !!on); el.setAttribute('aria-checked', on?'true':'false'); });
+  document.querySelectorAll('[data-lang-btn]').forEach(b=>
+    b.classList.toggle('active', b.dataset.langBtn===(typeof curLang!=='undefined'?curLang:'hi')));
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>
+    b.classList.toggle('active', b.dataset.themeBtn===(document.documentElement.dataset.theme||'dark')));
+}
+function togglePref(key){
+  prefs[key] = !prefs[key]; savePrefs(); renderPrefs();
+  if(key==='popup' && !prefs.popup){ activityQueue=[]; const pop=document.getElementById('activityPop'); if(pop) pop.classList.remove('show'); }
+  if(key==='vibe' && prefs.vibe) buzz(30);
+  toast(key==='popup' ? (prefs.popup?'Activity popup on ho gaya':'Activity popup band ho gaya')
+                      : (prefs.vibe?'Vibration on ho gaya':'Vibration band ho gaya'));
+}
+let settingsReturn = 'home';
+function openAppSettings(from){ settingsReturn = from || 'home'; show('settings'); }
+function goSettingsBack(){ show(settingsReturn || 'home'); }
+function openBot(){ const url='https://t.me/'+BOT_USERNAME;
+  if(tg&&tg.openTelegramLink) tg.openTelegramLink(url); else if(tg&&tg.openLink) tg.openLink(url); else window.open(url,'_blank'); }
+function renderProfileSettings(){
+  const set=(id,txt)=>{const e=document.getElementById(id); if(e) e.textContent=txt;};
+  const pn=document.getElementById('profileName'), pm=document.getElementById('profileMeta');
+  if(pn) set('psName', pn.textContent);
+  if(pm) set('psMeta', pm.textContent);
+  const fl=document.getElementById('frameLabel'); if(fl) set('psFrameLabel', fl.textContent);
+  const xt=document.getElementById('xpText'); if(xt) set('psXpText', xt.textContent);
+  const pb=document.getElementById('profileXpBar'), sb=document.getElementById('psXpBar');
+  if(pb&&sb) sb.style.width=pb.style.width;
+  const pr=document.getElementById('pReg'); if(pr) set('psReg', pr.textContent);
+  const rc=document.getElementById('psRefCode'); if(rc) rc.value=state.refCode||'—';
+  const ui=document.getElementById('psUidInput');
+  if(ui && document.activeElement!==ui) ui.value=state.uid||'';
+  try{ renderMyAvatar(); }catch(e){}
+}
+function saveUidFromProfile(){
+  const v=document.getElementById('psUidInput').value.trim();
+  const main=document.getElementById('uidInput'); if(main) main.value=v;
+  saveUid();
+}
+function copyRefCode(){ const v=state.refCode||'';
+  if(navigator.clipboard) navigator.clipboard.writeText(v);
+  toast('Referral code copy ho gaya'); }
 function openPromo(){ show('tasks'); setTimeout(()=>{ const i=document.getElementById('promoCode'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); i.focus(); } },80); }
 
 let promoTimerInt = null;
@@ -1103,7 +1225,7 @@ function show(name){
   const view=document.getElementById('view-'+name); if(!view) return;
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   view.classList.add('active');
-  const NAVMAP={diamond:'wallet',exchange:'wallet',freefire:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',referral:'tasks'};
+  const NAVMAP={diamond:'wallet',exchange:'wallet',freefire:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',referral:'tasks',settings:'profile',profilesettings:'profile'};
   const navName=NAVMAP[name]||name;
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===navName));
   window.scrollTo(0,0);
@@ -1111,6 +1233,8 @@ function show(name){
   if (name==='ludo') openLudo(); else stopLudoPoll();
   if (name==='moregames') renderMoreGames();
   if (name==='freefire'){ renderFFTasks(); loadFFTasks(); }
+  if (name==='settings') renderPrefs();
+  if (name==='profilesettings') renderProfileSettings();
 }
 function goHomeSection(id){ show('home'); setTimeout(()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
 function setExchangeAmount(amount){
@@ -1384,6 +1508,9 @@ function render(){
   document.getElementById('pUid').textContent = state.uid || '—';
   document.getElementById('refCode').textContent = state.refCode;
   document.getElementById('pRefCode').textContent = state.refCode;
+  const _psrc=document.getElementById('psRefCode'); if(_psrc) _psrc.value=state.refCode;
+  const _psui=document.getElementById('psUidInput');
+  if(_psui && document.activeElement!==_psui) _psui.value=state.uid||'';
   document.getElementById('refLink').value = 'https://t.me/' + BOT_USERNAME + '?start=' + state.refCode;
   const esc = v => String(v??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('txList').innerHTML = state.tx.length ? state.tx.map(t =>
@@ -1607,6 +1734,7 @@ const activitySeen = new Set();
 let activityQueue = [], activityFirstLoad = true, activityLastShown = 0, activityHideTimer = null;
 function fmtCount(n){ return Number(n).toLocaleString('en-IN'); }
 function showActivityPop(ev){
+  if (typeof prefs!=='undefined' && !prefs.popup) return false;
   const pop = document.getElementById('activityPop');
   if (!pop || document.hidden) return false;
   const meta = ACTIVITY_TEXT[ev.type];
@@ -1627,6 +1755,7 @@ function showActivityPop(ev){
   return true;
 }
 function pumpActivityQueue(){
+  if (typeof prefs!=='undefined' && !prefs.popup){ activityQueue=[]; return; }
   if (!activityQueue.length || document.hidden) return;
   if (Date.now() - activityLastShown < 20000) return; // ek popup har ~25s poll par
   const ev = activityQueue.shift();
@@ -2596,6 +2725,41 @@ if (!DEMO) startRealtime();
 // ===== LANGUAGE (हिंदी / English) =====
 // Dictionary keyed by the original Hinglish string: [hinglish, hindi, english]
 const I18N = [
+["⚙️ App Settings","⚙️ ऐप सेटिंग्स","⚙️ App Settings"],
+["👤 Profile Settings","👤 प्रोफ़ाइल सेटिंग्स","👤 Profile Settings"],
+["App ki settings — language, theme, popup aur channels","ऐप की सेटिंग्स — भाषा, थीम, पॉपअप और चैनल","App settings — language, theme, popup and channels"],
+["Tumhari profile ki settings — photo, UID, referral aur frame","तुम्हारी प्रोफ़ाइल की सेटिंग्स — फ़ोटो, UID, रेफ़रल और फ़्रेम","Your profile settings — photo, UID, referral and frame"],
+["Language","भाषा","Language"],
+["हिंदी ya English chuno","हिंदी या English चुनो","Choose Hindi or English"],
+["Theme","थीम","Theme"],
+["Dark ya Light mode","डार्क या लाइट मोड","Dark or Light mode"],
+["🌙 Dark","🌙 डार्क","🌙 Dark"],
+["☀️ Light","☀️ लाइट","☀️ Light"],
+["Activity Popup","गतिविधि पॉपअप","Activity Popup"],
+["Dusre players ke claim ka chhota popup dikhao","दूसरे खिलाड़ियों के क्लेम का छोटा पॉपअप दिखाओ","Show a small popup for other players' claims"],
+["Vibration","वाइब्रेशन","Vibration"],
+["Claim aur message par halki vibration","क्लेम और संदेश पर हल्की वाइब्रेशन","Light vibration on claims and messages"],
+["📣 Channels","📣 चैनल","📣 Channels"],
+["Gaming Hub Channel","Gaming Hub चैनल","Gaming Hub Channel"],
+["Professional updates aur announcements","प्रोफ़ेशनल अपडेट और घोषणाएँ","Professional updates and announcements"],
+["Free FC Codes Channel","Free FC Codes चैनल","Free FC Codes Channel"],
+["Har ghante promo code aur Ludo code","हर घंटे प्रोमो कोड और लूडो कोड","Promo code and Ludo code every hour"],
+["🆘 Support","🆘 सहायता","🆘 Support"],
+["Bot Kholo","बॉट खोलो","Open the Bot"],
+["@GamingHubOfficialBot par /help bhejo","@GamingHubOfficialBot पर /help भेजो","Send /help to @GamingHubOfficialBot"],
+["Channel Support","चैनल सहायता","Channel Support"],
+["Gaming Hub channel par updates dekho","Gaming Hub चैनल पर अपडेट देखो","See updates on the Gaming Hub channel"],
+["ℹ️ About","ℹ️ जानकारी","ℹ️ About"],
+["App","ऐप","App"],
+["Version","संस्करण","Version"],
+["🔥 Free Fire UID","🔥 Free Fire UID","🔥 Free Fire UID"],
+["UID save karne ke baad Free Fire tasks khulte hain. UID yahan se badal bhi sakte ho.","UID सेव करने के बाद Free Fire टास्क खुलते हैं। UID यहाँ से बदल भी सकते हो।","Free Fire tasks unlock after saving your UID. You can also change your UID here."],
+["👥 Referral Code","👥 रेफ़रल कोड","👥 Referral Code"],
+["Activity popup on ho gaya","गतिविधि पॉपअप चालू हो गया","Activity popup turned on"],
+["Activity popup band ho gaya","गतिविधि पॉपअप बंद हो गया","Activity popup turned off"],
+["Vibration on ho gaya","वाइब्रेशन चालू हो गया","Vibration turned on"],
+["Vibration band ho gaya","वाइब्रेशन बंद हो गया","Vibration turned off"],
+["Referral code copy ho gaya","रेफ़रल कोड कॉपी हो गया","Referral code copied"],
 ["👑 Premium Avatar Frames","👑 प्रीमियम अवतार फ़्रेम","👑 Premium Avatar Frames"],
 ["Level 5 par Frame 1 (Silver), Level 6 par Frame 2 (Gold) — phir har premium frame level se khulta hai. Khula frame tap karke lagao.","स्तर 5 पर फ़्रेम 1 (Silver), स्तर 6 पर फ़्रेम 2 (Gold) — फिर हर प्रीमियम फ़्रेम स्तर से खुलता है। खुला फ़्रेम टैप करके लगाओ।","Frame 1 (Silver) at Level 5, Frame 2 (Gold) at Level 6 — then each premium frame unlocks by level. Tap an unlocked frame to wear it."],
 ["Level 5 par pehla premium frame khulega","स्तर 5 पर पहला प्रीमियम फ़्रेम खुलेगा","First premium frame unlocks at Level 5"],
@@ -3186,7 +3350,7 @@ function setLang(lang){
 }
 // Translate toast messages too
 const _toastOrig = toast;
-toast = function(msg){ _toastOrig(trText(String(msg))); };
+toast = function(msg){ _toastOrig(trText(String(msg))); try{ buzz(15); }catch(e){} };
 // Re-translate dynamically rendered content (tasks, wallet, quiz, etc.)
 let i18nTimer = null;
 new MutationObserver(()=>{
