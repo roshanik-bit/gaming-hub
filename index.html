@@ -477,6 +477,81 @@ html[data-theme="light"] .seg{background:#eceaf7}
 .miningbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,var(--gold));box-shadow:0 0 10px #fbbf2488;transition:width 1s linear}
 .miningtime{font-variant-numeric:tabular-nums;font-weight:900;color:var(--gold)}
 html[data-theme="light"] .miningbar{background:#00000014}
+
+/* ===== DESKTOP LAYOUT (laptop/PC >=1024px; mobile unchanged) ===== */
+.sidebar{display:none}
+@media(min-width:1024px){
+  body{font-size:14.5px}
+  .wrap{max-width:1460px;margin:0 auto;padding:22px 30px 44px 272px}
+  .bottomnav{display:none}
+  /* Left sidebar navigation */
+  .sidebar{display:flex;flex-direction:column;gap:6px;position:fixed;left:0;top:0;bottom:0;width:238px;padding:24px 16px;z-index:15;background:linear-gradient(180deg,#14142e,#0b0b1e);border-right:1px solid var(--border,#33335f);box-shadow:8px 0 30px #00000055;overflow-y:auto}
+  .sidebrand{display:flex;align-items:center;gap:10px;padding:2px 8px 18px;font-size:20px;font-weight:900;letter-spacing:.2px}
+  .sidebrand .sidelogo{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--purple),var(--pink));box-shadow:0 10px 24px #7c3aed66}
+  .sidebar button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:13px;color:var(--muted);font:inherit;font-size:15px;font-weight:800;padding:12px 14px;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+  .sidebar button span{font-size:19px;line-height:1;width:24px;text-align:center;flex:none}
+  .sidebar button:hover{background:#7c3aed26;color:var(--text);transform:translateX(2px)}
+  .sidebar button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;box-shadow:0 10px 24px #7c3aed55}
+  .sidedivider{height:1px;background:var(--border,#33335f);margin:12px 6px}
+  .sidefoot{margin-top:auto;padding:12px 8px 0;color:var(--muted);font-size:11.5px;line-height:1.45}
+  html[data-theme="light"] .sidebar{background:linear-gradient(180deg,#ffffff,#f3f1ff);box-shadow:8px 0 30px #4c1d9514}
+  html[data-theme="light"] .sidebar button:hover{background:#ede9fe}
+  /* Full-width sticky header */
+  .top{position:sticky;top:14px;z-index:9;background:#12122bd9;backdrop-filter:blur(14px);border:1px solid var(--border,#33335f);border-radius:18px;padding:13px 18px;box-shadow:0 14px 34px #00000044}
+  html[data-theme="light"] .top{background:#ffffffd9;box-shadow:0 14px 34px #4c1d9518}
+  #tgName{font-size:17px}
+  .hero{padding:24px 26px;border-radius:22px}
+  .hero h1{font-size:29px}
+  .card{padding:16px;border-radius:18px}
+  .btn{padding:12px 14px;font-size:14px}
+  h2{font-size:21px;margin:4px 0 0}
+  /* Multi-column content: 2 columns, 3 on wide screens */
+  .view.active{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;animation:fade .2s}
+  .view.active>*{min-width:0}
+  .view.active>.card,.view.active>button.card,.view.active>.notifbanner{margin-top:0}
+  .view.active>h2,.view.active>.hero,.view.active>.annbanner,.view.active>.grid2,.view.active>.grid3,
+  .view.active>#miningHome,.view.active>#miningTasks,.view.active>#dailyTargetHome,.view.active>#dailyTargetTasks,
+  .view.active>#taskList,.view.active>#gamesList,.view.active>#moreGamesList,.view.active>#ffTasksCard,
+  .view.active>.ffhead,.view.active>.profilepic{grid-column:1/-1}
+  .view.active>p.muted{grid-column:1/-1;margin:-8px 0 0}
+  .grid2,.grid3,.grid4{gap:14px}
+  .gamecard .thumb{height:82px;font-size:36px;border-radius:14px;margin-bottom:9px}
+  .gamecard b{font-size:16px}
+  .moregame .thumb{height:70px;font-size:30px}
+  #view-moregames .grid4{grid-template-columns:repeat(3,1fr)}
+  #view-wallet .grid2{grid-template-columns:repeat(4,1fr)}
+  #view-wallet>.card:last-child{grid-column:1/-1}
+  #gamesList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  #gamesList>.card{margin-top:0}
+  #taskList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  #taskList>.card,#taskList>.lockedwrap{margin-top:0}
+  #ffTaskList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  #ffTaskList>.card,#ffTaskList>.lockedwrap{margin-top:0}
+  .framegrid{grid-template-columns:repeat(8,1fr)}
+  .dppresets{grid-template-columns:repeat(8,1fr)}
+  .wheel{width:230px;height:230px}
+  .streak div{padding:9px 2px}
+  /* Ludo: big centered board */
+  #view-ludo>#ludoLobby,#view-ludo>#ludoRoom{grid-column:1/-1}
+  #ludoLobby{max-width:760px;width:100%;margin:0 auto}
+  #ludoRoom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;align-items:start}
+  #ludoRoom>.card{margin-top:0}
+  .ludoboard{width:min(640px,100%)}
+  .ludoplayers{grid-template-columns:repeat(4,1fr)}
+  .ludodice{font-size:72px;min-height:76px}
+  /* Exchange / diamond / notifications stay readable, not stretched */
+  #view-notifications>.card{grid-column:1/-1;max-width:860px;width:100%}
+  .footstrip{margin-top:22px;padding:8px 10px}
+  .toast{left:calc(50% + 119px);bottom:30px}
+  .activitypop{left:258px;bottom:26px}
+  .gamecard:hover,.moregame:hover{transform:translateY(-2px);box-shadow:0 16px 34px #00000055}
+  .gamecard,.moregame{transition:transform .15s,box-shadow .15s}
+}
+@media(min-width:1440px){
+  .view.active{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #taskList{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #view-moregames .grid4{grid-template-columns:repeat(3,1fr)}
+}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -960,6 +1035,20 @@ html[data-theme="light"] .miningbar{background:#00000014}
  </div>
 </div>
 
+
+<aside class="sidebar" aria-label="Gaming Hub">
+ <div class="sidebrand"><span class="sidelogo">🎮</span>Gaming Hub</div>
+ <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span>Home</button>
+ <button data-nav="tasks" onclick="show('tasks')"><span>✅</span>Tasks</button>
+ <button data-nav="wallet" onclick="show('wallet')"><span>⭐</span>Wallet</button>
+ <button data-nav="games" onclick="show('games')"><span>🎮</span>Games</button>
+ <button data-nav="profile" onclick="show('profile')"><span>👤</span>Profile</button>
+ <div class="sidedivider"></div>
+ <button onclick="show('ludo')"><span>🎲</span>Ludo</button>
+ <button onclick="show('referral')"><span>👥</span>Refer &amp; Earn</button>
+ <button onclick="openAppSettings()"><span>⚙️</span>Settings</button>
+ <div class="sidefoot">Play games. Earn coins. 🎁</div>
+</aside>
 <nav class="bottomnav">
  <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span>Home</button>
  <button data-nav="tasks" onclick="show('tasks')"><span>✅</span>Tasks</button>
@@ -2930,7 +3019,7 @@ function renderLudo(){
   if (!lobby) return;
   const d = ludo.data;
   lobby.style.display = d ? 'none' : 'block';
-  roomBox.style.display = d ? 'block' : 'none';
+  roomBox.style.display = d ? '' : 'none'; /* '' = CSS decides: block mobile, grid desktop */
   if (!d) return;
   buildLudoBoard();
   const room = d.room;
@@ -3252,6 +3341,7 @@ const I18N = [
 ["Pehle Free FC Codes channel join karo, phir verify karo","पहले Free FC Codes चैनल जॉइन करो, फिर वेरिफ़ाई करो","First join the Free FC Codes channel, then verify"],
 ["Channel join karke wapas aao, phir dobara Verify dabao","चैनल जॉइन करके वापस आओ, फिर दोबारा Verify दबाओ","Join the channel, come back, then tap Verify again"],
 ["Settings","सेटिंग्स","Settings"],["Profile","प्रोफ़ाइल","Profile"],
+["Ludo","लूडो","Ludo"],["Refer & Earn","रेफ़र करो और कमाओ","Refer & Earn"],
 ["⚙️ App Settings","⚙️ ऐप सेटिंग्स","⚙️ App Settings"],
 ["👤 Profile Settings","👤 प्रोफ़ाइल सेटिंग्स","👤 Profile Settings"],
 ["📸 Meri DP","📸 मेरी DP","📸 My DP"],
