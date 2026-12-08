@@ -40,6 +40,12 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .demo{background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:12px;padding:8px 10px;font-size:12px;margin-top:8px}
 .tx{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #26264d}.plus{color:var(--green);font-weight:800}.minus{color:#f87171;font-weight:800}
 .profilepic{width:64px;height:64px;border-radius:50%;margin:8px auto;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:28px;border:3px solid var(--purple2);overflow:hidden}.profilepic img{width:100%;height:100%;object-fit:cover}
+.dppresets{display:flex;gap:10px;margin-top:8px}
+.dppreset{flex:1;aspect-ratio:1;border-radius:50%;padding:0;border:2px solid var(--border);background:var(--surface);overflow:hidden;cursor:pointer;position:relative;transition:transform .12s,border-color .12s,box-shadow .12s}
+.dppreset img{width:100%;height:100%;object-fit:cover;display:block}
+.dppreset:active{transform:scale(.94)}
+.dppreset.selected{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 6px 16px #f59e0b55}
+.dppreset:disabled{opacity:.55;cursor:default}
 .center{text-align:center}.linkrow{display:flex;gap:8px}.linkrow input{flex:1}
 
 /* Mystery / lalach elements */
@@ -864,6 +870,14 @@ html[data-theme="light"] .seg{background:#eceaf7}
   <p class="muted small">Apni photo lagao — har jagah tumhari DP level frame ke saath dikhegi. Photo na lagao to Telegram DP dikhegi.</p>
   <input type="file" id="dpFile" accept="image/*" style="display:none" onchange="onDpPicked(this)">
   <button class="btn" id="dpUploadBtn" style="margin-top:10px" onclick="document.getElementById('dpFile').click()">📸 Apni DP Lagao</button>
+  <h3 style="margin-top:14px">👑 Premium DP Logo</h3>
+  <p class="muted small">Ek logo chuno — tap karte hi DP lag jayega, level frame ke saath.</p>
+  <div class="dppresets">
+   <button class="dppreset" data-preset="1" aria-label="Premium DP Logo 1" onclick="applyPresetDp(1)"><img src="dp1.jpg" alt="Premium DP Logo 1" loading="lazy"></button>
+   <button class="dppreset" data-preset="2" aria-label="Premium DP Logo 2" onclick="applyPresetDp(2)"><img src="dp2.jpg" alt="Premium DP Logo 2" loading="lazy"></button>
+   <button class="dppreset" data-preset="3" aria-label="Premium DP Logo 3" onclick="applyPresetDp(3)"><img src="dp3.jpg" alt="Premium DP Logo 3" loading="lazy"></button>
+   <button class="dppreset" data-preset="4" aria-label="Premium DP Logo 4" onclick="applyPresetDp(4)"><img src="dp4.jpg" alt="Premium DP Logo 4" loading="lazy"></button>
+  </div>
   <button class="btn secondary" id="dpRemoveBtn" style="margin-top:8px;display:none" onclick="removeManualDp()">↩️ Telegram DP wapas</button>
   <p class="muted small" id="dpStatus" style="margin-top:8px"></p></div>
  <div class="card"><h3>⭐ My Level</h3><p class="muted small" id="psXpText">Level 1 • 0 XP</p>
@@ -1205,13 +1219,18 @@ function renderProfileSettings(){
   try{ renderMyAvatar(); }catch(e){}
   renderDpCard();
 }
+let dpBusy=false;
 function renderDpCard(){
   const rm=document.getElementById('dpRemoveBtn'), st=document.getElementById('dpStatus');
   if(rm) rm.style.display = state.hasManualAvatar ? 'block' : 'none';
   if(st) st.textContent = trText(state.hasManualAvatar
     ? '✅ Tumhari apni DP lagi hai' : 'Abhi Telegram DP dikh rahi hai');
+  let sel=0; try{ sel=+localStorage.getItem('gh_dp_preset')||0; }catch(e){}
+  document.querySelectorAll('.dppreset').forEach(b=>{
+    b.classList.toggle('selected', state.hasManualAvatar && +b.dataset.preset===sel);
+    b.disabled = dpBusy;
+  });
 }
-let dpBusy=false;
 function onDpPicked(input){
   const file=input.files && input.files[0]; input.value='';
   if(!file || dpBusy) return;
@@ -1233,6 +1252,7 @@ function onDpPicked(input){
       if(DEMO){ toast('DEMO: DP preview lag gaya, asli save backend par hoga'); return; }
       const r=await api('/api/profile/avatar',{method:'POST',body:JSON.stringify({image:dataUrl})});
       state.hasManualAvatar=true;
+      try{ localStorage.removeItem('gh_dp_preset'); }catch(e){}
       if(r.photo_url) state.photo=r.photo_url;
       renderMyAvatar(); renderDpCard();
       toast('✅ DP lag gayi!');
@@ -1250,6 +1270,32 @@ function onDpPicked(input){
     toast('Photo khul nahi payi — dusri photo try karo'); };
   img.src=url;
 }
+async function applyPresetDp(n){
+  if(dpBusy) return; dpBusy=true; renderDpCard();
+  try{
+    const res=await fetch('dp'+n+'.jpg');
+    if(!res.ok) throw new Error('logo_load_failed');
+    const blob=await res.blob();
+    const dataUrl=await new Promise((resolve,reject)=>{
+      const fr=new FileReader();
+      fr.onload=()=>resolve(fr.result); fr.onerror=()=>reject(new Error('logo_load_failed'));
+      fr.readAsDataURL(blob);
+    });
+    state.photo=dataUrl; renderMyAvatar(); // preview turant, level frame ke saath
+    if(DEMO){ try{ localStorage.setItem('gh_dp_preset',String(n)); }catch(e){}
+      state.hasManualAvatar=true; renderDpCard();
+      toast('DEMO: Premium DP preview lag gaya, asli save backend par hoga'); return; }
+    const r=await api('/api/profile/avatar',{method:'POST',body:JSON.stringify({image:dataUrl})});
+    state.hasManualAvatar=true;
+    try{ localStorage.setItem('gh_dp_preset',String(n)); }catch(e){}
+    if(r.photo_url) state.photo=r.photo_url;
+    renderMyAvatar();
+    toast('👑 Premium DP lag gaya!');
+  }catch(e){
+    toast('Premium DP nahi laga — dobara try karo');
+    refreshLive(true);
+  }finally{ dpBusy=false; renderDpCard(); }
+}
 async function removeManualDp(){
   if(dpBusy) return; dpBusy=true;
   try{
@@ -1260,6 +1306,7 @@ async function removeManualDp(){
       state.photo=(tgUser && tgUser.photo_url) || '';
     }
     state.hasManualAvatar=false;
+    try{ localStorage.removeItem('gh_dp_preset'); }catch(e){}
     renderMyAvatar(); renderDpCard();
     toast('↩️ Telegram DP wapas lag gayi');
   }catch(e){ toast('DP hat nahi payi: '+e.message); }
@@ -2905,6 +2952,11 @@ const I18N = [
 ["Sirf photo wali file chuno","सिर्फ़ फ़ोटो वाली फ़ाइल चुनो","Choose an image file only"],
 ["Photo bahut badi hai — chhoti photo try karo","फ़ोटो बहुत बड़ी है — छोटी फ़ोटो ट्राई करो","Photo is too large — try a smaller photo"],
 ["Photo khul nahi payi — dusri photo try karo","फ़ोटो खुल नहीं पाई — दूसरी फ़ोटो ट्राई करो","Could not open the photo — try another one"],
+["👑 Premium DP Logo","👑 प्रीमियम DP लोगो","👑 Premium DP Logo"],
+["Ek logo chuno — tap karte hi DP lag jayega, level frame ke saath.","एक लोगो चुनो — टैप करते ही DP लग जाएगा, लेवल फ़्रेम के साथ।","Pick a logo — tap and it becomes your DP, with your level frame."],
+["👑 Premium DP lag gaya!","👑 प्रीमियम DP लग गया!","👑 Premium DP set!"],
+["Premium DP nahi laga — dobara try karo","प्रीमियम DP नहीं लगा — दोबारा ट्राई करो","Premium DP could not be set — try again"],
+["DEMO: Premium DP preview lag gaya, asli save backend par hoga","DEMO: प्रीमियम DP प्रीव्यू लग गया, असली सेव बैकएंड पर होगा","DEMO: Premium DP preview set, real save happens on the backend"],
 ["App ki settings — language, theme, popup aur channels","ऐप की सेटिंग्स — भाषा, थीम, पॉपअप और चैनल","App settings — language, theme, popup and channels"],
 ["Tumhari profile ki settings — photo, UID, referral aur frame","तुम्हारी प्रोफ़ाइल की सेटिंग्स — फ़ोटो, UID, रेफ़रल और फ़्रेम","Your profile settings — photo, UID, referral and frame"],
 ["Language","भाषा","Language"],
