@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaming Hub</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('gh_theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#070714;--bg2:#12122b;--card:#171733;--card2:#1e1e42;--purple:#7c3aed;--purple2:#a855f7;--pink:#ec4899;--blue:#38bdf8;--gold:#fbbf24;--text:#fff;--muted:#a5a3c7;--green:#22c55e;--radius:16px}
@@ -164,6 +165,19 @@ h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
 .bottomnav button span{font-size:15px}
 .bottomnav .center span{width:38px;height:38px;margin:-15px auto 1px;font-size:17px}
 .streak{gap:4px}.streak div{border-radius:8px;padding:5px 1px;font-size:9.5px}
+.streak .sday{border:1px solid #4c1d95;line-height:1.3}
+.streak .sday .sic{font-size:15px;line-height:1.25}
+.streak .sday .srw{font-weight:900;color:var(--gold);font-size:9.5px;white-space:nowrap}
+.streak .sday .sst{font-size:8.5px;color:var(--muted);white-space:nowrap}
+.streak .sday.claimed{background:#14142c;border-color:#33335f;opacity:.62;animation:none}
+.streak .sday.claimed .srw{color:var(--muted)}
+.streak .sday.claimed .sst{color:#86efac;font-weight:800}
+.streak .sday.today{background:linear-gradient(160deg,#713f12,#451a03);border:2px solid var(--gold);animation:pulseGlow 1.3s infinite;transform:translateY(-2px)}
+.streak .sday.today .sst{color:var(--gold);font-weight:900}
+.streak .sday.locked{opacity:.55}
+.streak .sday.locked .srw{color:#c4b5fd}
+.streak .sday.tomorrow{opacity:.85;border-style:dashed;border-color:var(--gold)}
+.streakstatus{margin:0 0 7px;font-size:11.5px;font-weight:800;color:var(--gold)}
 .wheel{width:168px;height:168px;margin:6px auto;border-width:5px}
 .chestbox{width:54px;height:54px;border-radius:14px;font-size:29px}
 .chestbox b{width:19px;height:19px;font-size:12px}
@@ -256,6 +270,58 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
 .langcorner{border-color:var(--border)}
 .langcorner button{transition:background .15s,color .15s}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ===== Light theme (dark is default; corner toggle, gh_theme) ===== */
+.themecorner{flex:none;display:flex;gap:2px;background:#0b0b1eb3;border:1px solid var(--border);border-radius:999px;padding:2px}
+.themecorner button{border:0;background:none;color:var(--muted);border-radius:999px;padding:4px 6px;font-size:11px;line-height:1;cursor:pointer;transition:background .15s}
+.themecorner button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff}
+html[data-theme="light"]{--bg:#f3f2fa;--bg2:#e9e7f7;--card:#ffffff;--card2:#f8f7ff;--text:#1b1b33;--muted:#5b5a7d;--gold:#b45309;--blue:#0284c7;--green:#16a34a;--border:#d8d5ef;--border-soft:#e7e5f6;--surface:#ffffff;--shadow-card:0 6px 18px #4c1d9514,inset 0 1px 0 #ffffff;--shadow-btn:0 8px 20px #7c3aed40,inset 0 1px 0 #ffffff55;color-scheme:light}
+html[data-theme="light"] body{background:radial-gradient(900px 500px at 50% -10%,#ddd6fe 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+html[data-theme="light"] .hero{color:#fff}
+html[data-theme="light"] .hero .muted,html[data-theme="light"] .hero .small{color:#ede9fe}
+html[data-theme="light"] .gamecard,html[data-theme="light"] .moregame{color:var(--text)}
+html[data-theme="light"] .mystery{background:radial-gradient(220px 120px at 85% 0,#a855f733,transparent 65%),linear-gradient(135deg,#f5f0ff,#ede9fe 60%,#fdf2f8);border-color:#c4b5fd;color:var(--text)!important}
+html[data-theme="light"] .joincard{background:radial-gradient(220px 120px at 85% 0,#38bdf844,transparent 65%),linear-gradient(135deg,#eff6ff,#dbeafe 60%,#ede9fe)}
+html[data-theme="light"] .notifbanner{background:linear-gradient(90deg,#fffbeb,#fef3c7);color:var(--text)}
+html[data-theme="light"] .notifbanner .nbar{background:#00000014}
+html[data-theme="light"] .btn.secondary{background:#eceaf7;color:var(--text)}
+html[data-theme="light"] .btn.claimed{background:#e7e5f6!important}
+html[data-theme="light"] .card.claimed-card{background:linear-gradient(180deg,#f1f0fa,#eceaf7)!important;border-color:var(--border)!important}
+html[data-theme="light"] .claimed-card .glowbadge{background:#e7e5f6;color:var(--muted)}
+html[data-theme="light"] .task .ic,html[data-theme="light"] .tier,html[data-theme="light"] .lbmedal,html[data-theme="light"] .ludoplayer{background:#eceaf7}
+html[data-theme="light"] .lbme{background:#ede9fe}
+html[data-theme="light"] .membercount b{color:var(--text)}
+html[data-theme="light"] .badge{background:#ede9fe;color:#6d28d9}
+html[data-theme="light"] .badge.green{background:#dcfce7;color:#15803d}
+html[data-theme="light"] .badge.grey{background:#eceaf7;color:var(--muted)}
+html[data-theme="light"] .statuschip.locked{background:#f1f0fa}
+html[data-theme="light"] .moregame .thumb{background:linear-gradient(135deg,#eceaf7,#e0d7fb)}
+html[data-theme="light"] input{color:var(--text)}
+html[data-theme="light"] input::placeholder{color:#8a89a8}
+html[data-theme="light"] .exchip{background:#eceaf7;color:var(--text)}
+html[data-theme="light"] .exchip.active{color:#2a1503}
+html[data-theme="light"] .exbox{background:#f8f7ff}
+html[data-theme="light"] .exhint{background:#fffbeb;color:#92400e}
+html[data-theme="light"] .demo{background:#fffbeb;color:#92400e}
+html[data-theme="light"] .langcorner,html[data-theme="light"] .themecorner{background:#ffffffd9}
+html[data-theme="light"] .bottomnav{background:#fffffff5;box-shadow:0 -8px 24px #4c1d951f}
+html[data-theme="light"] .bottomnav button.active{color:var(--purple)}
+html[data-theme="light"] .toast{background:#1b1b33;color:#fff}
+html[data-theme="light"] .activitypop{background:#1b1b33f2;color:#fff}
+html[data-theme="light"] .activitypop b{color:#fbbf24}
+html[data-theme="light"] .tasklock{background:#ffffffa6}
+html[data-theme="light"] .lockoverlay{background:#ffffffb8}
+html[data-theme="light"] .skel{background:linear-gradient(100deg,#e7e5f6 40%,#f5f3ff 50%,#e7e5f6 60%);background-size:200% 100%}
+html[data-theme="light"] .streak div{background:#ede9fe}
+html[data-theme="light"] .streak .sday{border-color:#c4b5fd}
+html[data-theme="light"] .streak .sday.claimed{background:#f1f0fa;border-color:var(--border)}
+html[data-theme="light"] .streak .sday.claimed .sst{color:#15803d}
+html[data-theme="light"] .streak .sday.today{background:linear-gradient(160deg,#fef3c7,#fde68a);border-color:#f59e0b}
+html[data-theme="light"] .streak .sday.locked .srw{color:#7c3aed}
+html[data-theme="light"] .streak .day7{background:linear-gradient(135deg,#fef3c7,#fde68a)}
+html[data-theme="light"] .diateaser,html[data-theme="light"] .lbrow{border-bottom-color:var(--border-soft)}
+html[data-theme="light"] .ludoboard{border-color:#7c3aed;box-shadow:0 14px 34px #4c1d9533}
+html[data-theme="light"] .vaultbar,html[data-theme="light"] .gatebar{background:#00000014}
+html[data-theme="light"] .progress{background:#ffffff40}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -266,6 +332,10 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
  <div class="langcorner" data-no-i18n aria-label="Language">
   <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
   <button data-lang-btn="en" onclick="setLang('en')">EN</button>
+ </div>
+ <div class="themecorner" data-no-i18n aria-label="Theme">
+  <button data-theme-btn="dark" onclick="setTheme('dark')" aria-label="Dark theme">🌙</button>
+  <button data-theme-btn="light" onclick="setTheme('light')" aria-label="Light theme">☀️</button>
  </div>
 </header>
 <div id="demoBanner" class="demo" style="display:none">⚠️ <b>DEMO MODE</b> — Backend abhi connected nahi hai. Dikh raha balance/tasks sirf design preview hai, asli coins ya transaction nahi.</div>
@@ -337,8 +407,9 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
   </div>
  </div>
 
- <div class="card"><h3>🔥 Daily Streak</h3><div class="muted small" style="margin-bottom:7px">Roz aao, aag jalti rahegi — <b style="color:var(--gold)">Day 7 par bada Mystery ? box</b> tumhara intezaar kar raha hai. Kal ka reward bhi surprise hai!</div><div class="streak" id="streakCards"></div>
- <button class="btn" style="margin-top:12px" id="checkinBtn" onclick="checkin()">Daily Check-in Claim (+10 FC)</button></div>
+ <div class="card"><h3>🔥 Daily Streak</h3><div class="muted small" style="margin-bottom:7px">Roz aao, aag jalti rahegi — <b style="color:var(--gold)">Day 7 par bada Mystery ? box</b> tumhara intezaar kar raha hai. Ek din miss kiya to streak Day 1 se phir shuru hogi!</div>
+ <div class="streakstatus" id="streakStatus">Aaj Day 1 ka claim hai</div><div class="streak" id="streakCards"></div>
+ <button class="btn" style="margin-top:12px" id="checkinBtn" onclick="checkin()">Day 1 Claim Karo +10 FC</button></div>
 
  <div class="card wheelwrap" id="spinCard"><h3>🎡 Spin it to win it</h3><div class="pointer">▼</div>
  <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Ek segment <b style="color:var(--gold)">? Mystery</b> hai — wahan ruka to surprise! Result backend decide karega.</p>
@@ -618,14 +689,14 @@ if (DEMO) document.getElementById('demoBanner').style.display = 'block';
 
 // Demo state — clearly labelled, kabhi asli transaction nahi dikhayenge
 let state = { level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
-  streak: DEMO ? 2 : 0, uid: '', refCode: 'DEMO123', tx: DEMO ? [
+  streak: DEMO ? 2 : 0, streakInfo: null, uid: '', refCode: 'DEMO123', tx: DEMO ? [
     {description:'Daily Check-in (DEMO)', amount:10}, {description:'Channel Join (DEMO)', amount:20},
     {description:'Quiz Reward (DEMO)', amount:10}] : [] };
 
 // Claimed state: backend is source of truth; localStorage same-day fallback
 // so the UI is correct immediately after a claim and across reloads.
 const CLAIM_KEYS = ['daily_checkin','channel_join','daily_quiz','spin','chest','game_activity','referral'];
-function claimDayKey(){ return new Date().toISOString().slice(0,10); } // UTC, backend today()
+function claimDayKey(){ return new Date(Date.now()+19800000).toISOString().slice(0,10); } // IST (UTC+5:30), backend today()
 function loadClaimedLocal(){
   try{
     const raw = JSON.parse(localStorage.getItem('gh_claimed')||'{}');
@@ -651,7 +722,7 @@ function claimBtn(btn, label){
   btn.disabled = true; btn.classList.add('claimed'); btn.textContent = label || '✅ Claimed';
 }
 function applyClaimedUI(){
-  if (isClaimed('daily_checkin')) claimBtn(document.getElementById('checkinBtn'));
+  if (typeof renderStreak==='function') renderStreak();
   if (isClaimed('spin')){
     claimBtn(document.getElementById('spinBtn'));
     const w=document.getElementById('wheel'); if(w) w.classList.add('claimed');
@@ -818,6 +889,68 @@ function updateLevelUI(){
   bar('exchangeGateBar',100);
   if (updateLevelUI._lvl !== lvl){ updateLevelUI._lvl = lvl; try{ renderGames(); }catch(e){} }
 }
+// Daily streak: backend streak_info is the source of truth for which cycle
+// day today is, which days are claimed, and today's reward. The local
+// fallback only covers first paint / DEMO before the profile loads.
+const STREAK_REWARDS = [10,12,15,18,22,28,null]; // Day 7 = Mystery
+function streakInfoLocal(){
+  if (state.streakInfo) return state.streakInfo;
+  const claimed = isClaimed('daily_checkin');
+  const count = Math.max(0, Number(state.streak)||0);
+  let todayDay, claimedDays = [];
+  if (claimed){ todayDay = count>0 ? ((count-1)%7)+1 : 1;
+    claimedDays = Array.from({length:todayDay},(_,i)=>i+1); }
+  else if (count>0){ todayDay = (count%7)+1;
+    claimedDays = todayDay===1 ? [] : Array.from({length:todayDay-1},(_,i)=>i+1); }
+  else todayDay = 1;
+  return { streak_count:count, claimed_today:claimed, broken:false,
+    today_day:todayDay, claimed_days:claimedDays, next_day:(todayDay%7)+1,
+    reward_today: claimed ? null : STREAK_REWARDS[todayDay-1],
+    rewards:STREAK_REWARDS };
+}
+function streakRewardText(day, rewards){
+  const r = (rewards||STREAK_REWARDS)[day-1];
+  return r==null ? '? Mystery' : '+'+r+' FC';
+}
+function renderStreak(){
+  const box = document.getElementById('streakCards'); if(!box) return;
+  const info = streakInfoLocal();
+  const rewards = info.rewards || STREAK_REWARDS;
+  const claimedSet = new Set(info.claimed_days||[]);
+  box.innerHTML = [1,2,3,4,5,6,7].map(d=>{
+    const isClaimedDay = claimedSet.has(d);
+    const isToday = !info.claimed_today && d===info.today_day;
+    const isTomorrow = info.claimed_today && d===info.next_day;
+    const cls = isClaimedDay ? 'claimed' : isToday ? 'today'
+      : isTomorrow ? 'locked tomorrow' : 'locked';
+    const icon = isClaimedDay ? '✅' : d===7 ? '🎁' : isToday ? '🔥' : '🔒';
+    const status = isClaimedDay ? 'Claimed' : isToday ? 'Aaj ka'
+      : isTomorrow ? 'Kal' : 'Locked';
+    return `<div class="sday ${d===7?'day7 ':''}${cls}"><div>Day ${d}</div>`+
+      `<div class="sic">${icon}</div><div class="srw">${streakRewardText(d,rewards)}</div>`+
+      `<div class="sst">${status}</div></div>`;
+  }).join('');
+  const st = document.getElementById('streakStatus');
+  if (st) st.textContent = info.claimed_today
+    ? '✅ Day '+info.today_day+' claimed — kal Day '+info.next_day+' ka claim hoga ('+streakRewardText(info.next_day,rewards)+')'
+    : info.broken
+      ? '💔 Streak toot gaya — aaj Day 1 se phir shuru karo (+10 FC)'
+      : '👉 Aaj Day '+info.today_day+' ka claim hai — '+streakRewardText(info.today_day,rewards);
+  const btn = document.getElementById('checkinBtn');
+  if (btn){
+    if (info.claimed_today || isClaimed('daily_checkin')){
+      btn.disabled = true; btn.classList.add('claimed');
+      btn.textContent = '✅ Day '+info.today_day+' Claimed — kal Day '+info.next_day;
+    } else {
+      btn.disabled = false; btn.classList.remove('claimed');
+      btn.textContent = info.today_day===7
+        ? 'Day 7 Claim Karo 🎁 Mystery'
+        : 'Day '+info.today_day+' Claim Karo +'+(info.reward_today ?? STREAK_REWARDS[info.today_day-1])+' FC';
+    }
+  }
+  const hero = document.getElementById('streak');
+  if (hero) hero.textContent = (info.streak_count||0) + ' din';
+}
 function render(){
   renderBalance();
   updateLevelUI();
@@ -829,7 +962,6 @@ function render(){
   document.getElementById('wTxCount').textContent = state.tx.length;
   document.getElementById('pEarn').textContent = state.earned;
   document.getElementById('pRedeem').textContent = state.redeemed;
-  document.getElementById('streak').textContent = state.streak + ' din';
   document.getElementById('savedUid').textContent = state.uid || 'set nahi hai';
   document.getElementById('pUid').textContent = state.uid || '—';
   document.getElementById('refCode').textContent = state.refCode;
@@ -839,8 +971,7 @@ function render(){
   document.getElementById('txList').innerHTML = state.tx.length ? state.tx.map(t =>
     `<div class="tx"><span>${esc(t.description||t.type)}</span><span class="${t.amount>=0?'plus':'minus'}">${t.amount>=0?'+':''}${Number(t.amount)||0} FC</span></div>`).join('')
     : '<p class="muted">Abhi koi transaction nahi hai.</p>';
-  document.getElementById('streakCards').innerHTML = [1,2,3,4,5,6,7].map(d =>
-    `<div class="${d===7?'day7':''}">Day ${d}<div style="font-size:16px">${d<=state.streak?'🔥':(d===7?'🎁':'🪙')}</div><div>${d===7?'<b style="color:var(--gold)">? Mystery</b>':(d<=state.streak?'done':'locked')}</div></div>`).join('');
+  renderStreak();
   // Reward Vault near-goal progress (500 FC target, honest — reward backend/Admin decide karega)
   const vaultTarget = 500, vaultLeft = Math.max(0, vaultTarget - state.balance);
   const vb = document.getElementById('vaultBar'), vt = document.getElementById('vaultText');
@@ -864,11 +995,18 @@ function renderTasks(doneSlugs){
   const locked = !state.channelJoined;
   document.getElementById('taskList').innerHTML = TASKS.filter(t=>t.slug!=='channel_join').map(t => {
    const isDone = done.includes(t.slug) || !!state.claimed[t.slug];
+   if (t.slug==='daily_checkin'){
+     const si = streakInfoLocal();
+     t = { ...t, reward: si.claimed_today ? (STREAK_REWARDS[si.today_day-1] ?? '?')
+             : (si.reward_today ?? '?'),
+       desc: si.claimed_today ? 'Day '+si.today_day+' claimed — kal Day '+si.next_day
+             : 'Aaj Day '+si.today_day+' ka claim hai' };
+   }
    const doneLabel = t.slug==='channel_join' ? '✅ Verified User' : '✅ Claimed';
    const inner = `<div class="card task${isDone?' claimed-card':''}"><div class="ic">${t.icon}</div>
     <div class="grow"><b>${t.name}</b><div class="muted small">${t.desc}</div>
     ${isDone?`<span class="badge grey">${doneLabel}</span>`:''}</div>
-    <div><div class="reward">+${t.reward} 🪙</div>
+    <div><div class="reward">${t.reward==='?'?'? Mystery':'+'+t.reward+' 🪙'}</div>
     ${isDone
       ? `<button class="btn smallbtn claimed" style="margin-top:6px" disabled>${doneLabel}</button>`
       : `<button class="btn smallbtn" style="margin-top:6px" onclick="${t.action}">${t.btn}</button>`}</div></div>`;
@@ -1211,12 +1349,25 @@ async function openChest(){
 async function checkin(){
   if (isClaimed('daily_checkin')){ toast('Aaj ka check-in ho chuka hai'); return; }
   if(!requireChannel()) return;
-  if (DEMO){ markClaimed('daily_checkin'); renderTasks(); toast('DEMO: Daily Check-in +10 FC (asli backend se milega)'); return; }
+  const dayBefore = streakInfoLocal().today_day;
+  if (DEMO){
+    state.streak = (state.streak||0)+1;
+    state.streakInfo = { streak_count:state.streak, claimed_today:true, broken:false,
+      today_day:dayBefore, claimed_days:Array.from({length:dayBefore},(_,i)=>i+1),
+      next_day:(dayBefore%7)+1, reward_today:null, rewards:STREAK_REWARDS };
+    markClaimed('daily_checkin'); render(); renderTasks();
+    toast('DEMO: Day '+dayBefore+' check-in (asli backend se milega)'); return;
+  }
   try{ const r=await api('/api/tasks/checkin',{method:'POST',body:'{}'});
     markClaimed('daily_checkin');
     if(!state.doneSlugs.includes('daily_checkin')) state.doneSlugs.push('daily_checkin');
-    state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; state.streak=r.streak||state.streak; render(); renderTasks(); toast('✅ Check-in ho gaya, +'+r.reward+' FC'); refreshLive(true);
-  }catch(e){ if(e.message==='already_completed'){ markClaimed('daily_checkin'); renderTasks(); }
+    state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned;
+    if (r.streak_info){ state.streakInfo=r.streak_info; state.streak=r.streak_info.streak_count; }
+    else if (r.streak) state.streak=r.streak;
+    render(); renderTasks();
+    toast('✅ Day '+(r.streak_day||dayBefore)+' check-in ho gaya, +'+r.reward+' FC');
+    refreshLive(true);
+  }catch(e){ if(e.message==='already_completed'){ markClaimed('daily_checkin'); renderTasks(); refreshLive(true); }
     toast(e.message==='already_completed'?'Aaj ka check-in ho chuka hai':'Fail: '+e.message); }
 }
 async function channelTask(){ verifyChannel(); }
@@ -1595,7 +1746,9 @@ function shareLudo(){
 let rtInFlight = false, rtQueued = false, rtFails = 0, rtTimer = null, rtLast = 0, rtDay = claimDayKey();
 function applyProfile(r){
   state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned;
-  state.redeemed=r.wallet.total_redeemed; state.streak=r.user.streak_count;
+  state.redeemed=r.wallet.total_redeemed;
+  if (r.streak_info){ state.streakInfo=r.streak_info; state.streak=r.streak_info.streak_count; }
+  else state.streak=r.user.streak_count;
   state.uid=r.user.free_fire_uid||''; state.refCode=r.user.referral_code;
   document.getElementById('pReg').textContent=(r.user.created_at||'').slice(0,10)||'—';
   state.level = r.level ?? r.user.level ?? 1;
@@ -1613,6 +1766,7 @@ function applyTasks(r){
   else if (Array.isArray(r.done)) done=r.done;
   else if (Array.isArray(r.tasks)) done=r.tasks.filter(t=>t.completed||t.done||t.status==='completed').map(t=>t.slug).filter(Boolean);
   if (r.channel_joined) state.channelJoined=true;
+  if (r.streak_info){ state.streakInfo=r.streak_info; state.streak=r.streak_info.streak_count; }
   applyClaimedFromApi(r.claimed_today);
   done.forEach(slug=>{ if(CLAIM_KEYS.includes(slug)) state.claimed[slug]=true; });
   renderTasks(done);
@@ -1622,6 +1776,7 @@ function rtDayRollover(){
   if (todayKey === rtDay) return;
   rtDay = todayKey;
   CLAIM_KEYS.forEach(k=>{ if(k!=='channel_join') delete state.claimed[k]; });
+  state.streakInfo = null; // backend refetch decides the new day's cycle day
   state.doneSlugs = state.doneSlugs.filter(s=>s==='channel_join');
   chestOpened = false;
   const qo=document.getElementById('quizOpts'); if(qo) qo.innerHTML='';
@@ -1752,7 +1907,12 @@ const I18N = [
 ["🔥 Daily Streak","🔥 रोज़ की स्ट्रीक","🔥 Daily Streak"],
 ["Roz aao, aag jalti rahegi —","रोज़ आओ, आग जलती रहेगी —","Come daily and keep the flame burning —"],
 ["Day 7 par bada Mystery ? box","दिन 7 पर बड़ा मिस्ट्री ? बॉक्स","a big Mystery ? box on Day 7"],
-["tumhara intezaar kar raha hai. Kal ka reward bhi surprise hai!","तुम्हारा इंतज़ार कर रहा है। कल का इनाम भी सरप्राइज़ है!","is waiting for you. Tomorrow's reward is a surprise too!"],
+["tumhara intezaar kar raha hai. Ek din miss kiya to streak Day 1 se phir shuru hogi!","तुम्हारा इंतज़ार कर रहा है। एक दिन छूटा तो स्ट्रीक दिन 1 से फिर शुरू होगी!","is waiting for you. Miss a day and the streak restarts from Day 1!"],
+["Aaj ka","आज का","Today"],
+["Kal","कल","Tomorrow"],
+["Locked","बंद है","Locked"],
+["Claimed","क्लेम हो गया","Claimed"],
+["Day 7 Claim Karo 🎁 Mystery","दिन 7 क्लेम करो 🎁 मिस्ट्री","Claim Day 7 🎁 Mystery"],
 ["Daily Check-in Claim (+10 FC)","रोज़ का चेक-इन लो (+10 FC)","Claim Daily Check-in (+10 FC)"],
 ["🎡 Spin it to win it","🎡 घुमाओ और जीतो","🎡 Spin it to win it"],
 ["Roz 1 spin. Ek segment","रोज़ 1 स्पिन। एक हिस्सा","1 spin daily. One segment is"],
@@ -1976,7 +2136,21 @@ const I18N = [
 ["🔓 Level 100 poora — exchange launch jald aa raha hai","🔓 स्तर 100 पूरा — एक्सचेंज लॉन्च जल्द आ रहा है","🔓 Level 100 reached — exchange launch coming soon"],
 ["Level 100 poora ho gaya — exchange launch par rate announce hoga, abhi koi rate ka vaada nahi hai.","स्तर 100 पूरा हो गया — एक्सचेंज लॉन्च पर रेट घोषित होगा, अभी कोई रेट का वादा नहीं है।","Level 100 reached — the rate will be announced at exchange launch, no rate is promised yet."],
 ["💵 Dollar Exchange — Level 100 par khulega","💵 डॉलर एक्सचेंज — स्तर 100 पर खुलेगा","💵 Dollar Exchange — Unlocks at Level 100"],
-["💎 Diamond Redeem: Level 50 par khulega • 💵 Dollar Exchange: Level 100 par khulega","💎 Diamond Redeem: स्तर 50 पर खुलेगा • 💵 डॉलर एक्सचेंज: स्तर 100 पर खुलेगा","💎 Diamond Redeem: unlocks at Level 50 • 💵 Dollar Exchange: unlocks at Level 100"]
+["💎 Diamond Redeem: Level 50 par khulega • 💵 Dollar Exchange: Level 100 par khulega","💎 Diamond Redeem: स्तर 50 पर खुलेगा • 💵 डॉलर एक्सचेंज: स्तर 100 पर खुलेगा","💎 Diamond Redeem: unlocks at Level 50 • 💵 Dollar Exchange: unlocks at Level 100"],
+["🎟️ Promo Code","🎟️ प्रोमो कोड","🎟️ Promo Code"],
+["Channel par mile promo code yahan daalo aur FC points pao. Code sirf kuch samay ke liye hota hai, jaldi redeem karo!","चैनल पर मिला प्रोमो कोड यहाँ डालो और FC पॉइंट पाओ। कोड सिर्फ़ कुछ समय के लिए होता है, जल्दी रिडीम करो!","Enter the promo code from the channel here and get FC points. Codes are valid for a short time, redeem quickly!"],
+["Promo code daalo (jaise GH-XXXXXX)","प्रोमो कोड डालो (जैसे GH-XXXXXX)","Enter promo code (like GH-XXXXXX)"],
+["Redeem","रिडीम करो","Redeem"],
+["Channel wala promo code redeem karo","चैनल वाला प्रोमो कोड रिडीम करो","Redeem the channel promo code"],
+["Har ghante channel par naya code aata hai — code daalo, free FC pao ›","हर घंटे चैनल पर नया कोड आता है — कोड डालो, मुफ़्त FC पाओ ›","A new code drops on the channel every hour — enter it and get free FC ›"],
+["Pehle promo code daalo","पहले प्रोमो कोड डालो","Enter a promo code first"],
+["DEMO: Promo code backend live hone ke baad chalega","DEMO: प्रोमो कोड बैकएंड लाइव होने के बाद चलेगा","DEMO: Promo codes will work once the backend is live"],
+["🔒 Pehle Telegram channel join + verify karo, phir promo code chalega","🔒 पहले Telegram चैनल जॉइन + सत्यापित करो, फिर प्रोमो कोड चलेगा","🔒 Join and verify the Telegram channel first, then promo codes will work"],
+["❌ Ye promo code galat hai","❌ यह प्रोमो कोड गलत है","❌ This promo code is invalid"],
+["⌛ Ye promo code expire ho gaya hai — channel par naya code dekho","⌛ यह प्रोमो कोड समाप्त हो गया है — चैनल पर नया कोड देखो","⌛ This promo code has expired — check the channel for a new code"],
+["😔 Is code ke saare uses khatam ho gaye — agla code channel par aayega","😔 इस कोड के सारे उपयोग खत्म हो गए — अगला कोड चैनल पर आएगा","😔 All uses of this code are finished — the next code will come on the channel"],
+["✅ Ye code tum pehle hi redeem kar chuke ho","✅ यह कोड तुम पहले ही रिडीम कर चुके हो","✅ You have already redeemed this code"],
+["Bahut zyada try ho gaya — thodi der baad phir try karo","बहुत ज़्यादा कोशिश हो गई — थोड़ी देर बाद फिर कोशिश करो","Too many tries — try again after a while"],
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, hindi, english]
 const I18N_PATTERNS = [
@@ -1996,6 +2170,36 @@ const I18N_PATTERNS = [
  [/^स्तर (\d+)$/,"Level $1","स्तर $1","Level $1"],
  [/^Day (\d+)$/,"Day $1","दिन $1","Day $1"],
  [/^दिन (\d+)$/,"Day $1","दिन $1","Day $1"],
+ [/^Day (\d+) Claim Karo \+(\d+) FC$/,"Day $1 Claim Karo +$2 FC","दिन $1 क्लेम करो +$2 FC","Claim Day $1 +$2 FC"],
+ [/^दिन (\d+) क्लेम करो \+(\d+) FC$/,"Day $1 Claim Karo +$2 FC","दिन $1 क्लेम करो +$2 FC","Claim Day $1 +$2 FC"],
+ [/^Claim Day (\d+) \+(\d+) FC$/,"Day $1 Claim Karo +$2 FC","दिन $1 क्लेम करो +$2 FC","Claim Day $1 +$2 FC"],
+ [/^✅ Day (\d+) Claimed — kal Day (\d+)$/,"✅ Day $1 Claimed — kal Day $2","✅ दिन $1 क्लेम हो गया — कल दिन $2","✅ Day $1 Claimed — tomorrow Day $2"],
+ [/^✅ दिन (\d+) क्लेम हो गया — कल दिन (\d+)$/,"✅ Day $1 Claimed — kal Day $2","✅ दिन $1 क्लेम हो गया — कल दिन $2","✅ Day $1 Claimed — tomorrow Day $2"],
+ [/^✅ Day (\d+) Claimed — tomorrow Day (\d+)$/,"✅ Day $1 Claimed — kal Day $2","✅ दिन $1 क्लेम हो गया — कल दिन $2","✅ Day $1 Claimed — tomorrow Day $2"],
+ [/^👉 Aaj Day (\d+) ka claim hai — \+(\d+) FC$/,"👉 Aaj Day $1 ka claim hai — +$2 FC","👉 आज दिन $1 का क्लेम है — +$2 FC","👉 Today is the Day $1 claim — +$2 FC"],
+ [/^👉 आज दिन (\d+) का क्लेम है — \+(\d+) FC$/,"👉 Aaj Day $1 ka claim hai — +$2 FC","👉 आज दिन $1 का क्लेम है — +$2 FC","👉 Today is the Day $1 claim — +$2 FC"],
+ [/^👉 Today is the Day (\d+) claim — \+(\d+) FC$/,"👉 Aaj Day $1 ka claim hai — +$2 FC","👉 आज दिन $1 का क्लेम है — +$2 FC","👉 Today is the Day $1 claim — +$2 FC"],
+ [/^👉 Aaj Day (\d+) ka claim hai — \? Mystery$/,"👉 Aaj Day $1 ka claim hai — ? Mystery","👉 आज दिन $1 का क्लेम है — ? मिस्ट्री","👉 Today is the Day $1 claim — ? Mystery"],
+ [/^👉 आज दिन (\d+) का क्लेम है — \? मिस्ट्री$/,"👉 Aaj Day $1 ka claim hai — ? Mystery","👉 आज दिन $1 का क्लेम है — ? मिस्ट्री","👉 Today is the Day $1 claim — ? Mystery"],
+ [/^👉 Today is the Day (\d+) claim — \? Mystery$/,"👉 Aaj Day $1 ka claim hai — ? Mystery","👉 आज दिन $1 का क्लेम है — ? मिस्ट्री","👉 Today is the Day $1 claim — ? Mystery"],
+ [/^✅ Day (\d+) claimed — kal Day (\d+) ka claim hoga \(\+(\d+) FC\)$/,"✅ Day $1 claimed — kal Day $2 ka claim hoga (+$3 FC)","✅ दिन $1 क्लेम हो गया — कल दिन $2 का क्लेम होगा (+$3 FC)","✅ Day $1 claimed — tomorrow is the Day $2 claim (+$3 FC)"],
+ [/^✅ दिन (\d+) क्लेम हो गया — कल दिन (\d+) का क्लेम होगा \(\+(\d+) FC\)$/,"✅ Day $1 claimed — kal Day $2 ka claim hoga (+$3 FC)","✅ दिन $1 क्लेम हो गया — कल दिन $2 का क्लेम होगा (+$3 FC)","✅ Day $1 claimed — tomorrow is the Day $2 claim (+$3 FC)"],
+ [/^✅ Day (\d+) claimed — tomorrow is the Day (\d+) claim \(\+(\d+) FC\)$/,"✅ Day $1 claimed — kal Day $2 ka claim hoga (+$3 FC)","✅ दिन $1 क्लेम हो गया — कल दिन $2 का क्लेम होगा (+$3 FC)","✅ Day $1 claimed — tomorrow is the Day $2 claim (+$3 FC)"],
+ [/^✅ Day (\d+) claimed — kal Day (\d+) ka claim hoga \(\? Mystery\)$/,"✅ Day $1 claimed — kal Day $2 ka claim hoga (? Mystery)","✅ दिन $1 क्लेम हो गया — कल दिन $2 का क्लेम होगा (? मिस्ट्री)","✅ Day $1 claimed — tomorrow is the Day $2 claim (? Mystery)"],
+ [/^✅ दिन (\d+) क्लेम हो गया — कल दिन (\d+) का क्लेम होगा \(\? मिस्ट्री\)$/,"✅ Day $1 claimed — kal Day $2 ka claim hoga (? Mystery)","✅ दिन $1 क्लेम हो गया — कल दिन $2 का क्लेम होगा (? मिस्ट्री)","✅ Day $1 claimed — tomorrow is the Day $2 claim (? Mystery)"],
+ [/^✅ Day (\d+) claimed — tomorrow is the Day (\d+) claim \(\? Mystery\)$/,"✅ Day $1 claimed — kal Day $2 ka claim hoga (? Mystery)","✅ दिन $1 क्लेम हो गया — कल दिन $2 का क्लेम होगा (? मिस्ट्री)","✅ Day $1 claimed — tomorrow is the Day $2 claim (? Mystery)"],
+ [/^💔 Streak toot gaya — aaj Day 1 se phir shuru karo \(\+10 FC\)$/,"💔 Streak toot gaya — aaj Day 1 se phir shuru karo (+10 FC)","💔 स्ट्रीक टूट गई — आज दिन 1 से फिर शुरू करो (+10 FC)","💔 Streak broken — restart from Day 1 today (+10 FC)"],
+ [/^💔 स्ट्रीक टूट गई — आज दिन 1 से फिर शुरू करो \(\+10 FC\)$/,"💔 Streak toot gaya — aaj Day 1 se phir shuru karo (+10 FC)","💔 स्ट्रीक टूट गई — आज दिन 1 से फिर शुरू करो (+10 FC)","💔 Streak broken — restart from Day 1 today (+10 FC)"],
+ [/^💔 Streak broken — restart from Day 1 today \(\+10 FC\)$/,"💔 Streak toot gaya — aaj Day 1 se phir shuru karo (+10 FC)","💔 स्ट्रीक टूट गई — आज दिन 1 से फिर शुरू करो (+10 FC)","💔 Streak broken — restart from Day 1 today (+10 FC)"],
+ [/^Aaj Day (\d+) ka claim hai$/,"Aaj Day $1 ka claim hai","आज दिन $1 का क्लेम है","Today is the Day $1 claim"],
+ [/^आज दिन (\d+) का क्लेम है$/,"Aaj Day $1 ka claim hai","आज दिन $1 का क्लेम है","Today is the Day $1 claim"],
+ [/^Today is the Day (\d+) claim$/,"Aaj Day $1 ka claim hai","आज दिन $1 का क्लेम है","Today is the Day $1 claim"],
+ [/^Day (\d+) claimed — kal Day (\d+)$/,"Day $1 claimed — kal Day $2","दिन $1 क्लेम हो गया — कल दिन $2","Day $1 claimed — tomorrow Day $2"],
+ [/^दिन (\d+) क्लेम हो गया — कल दिन (\d+)$/,"Day $1 claimed — kal Day $2","दिन $1 क्लेम हो गया — कल दिन $2","Day $1 claimed — tomorrow Day $2"],
+ [/^Day (\d+) claimed — tomorrow Day (\d+)$/,"Day $1 claimed — kal Day $2","दिन $1 क्लेम हो गया — कल दिन $2","Day $1 claimed — tomorrow Day $2"],
+ [/^✅ Day (\d+) check-in ho gaya, \+(\d+) FC$/,"✅ Day $1 check-in ho gaya, +$2 FC","✅ दिन $1 चेक-इन हो गया, +$2 FC","✅ Day $1 check-in done, +$2 FC"],
+ [/^✅ दिन (\d+) चेक-इन हो गया, \+(\d+) FC$/,"✅ Day $1 check-in ho gaya, +$2 FC","✅ दिन $1 चेक-इन हो गया, +$2 FC","✅ Day $1 check-in done, +$2 FC"],
+ [/^✅ Day (\d+) check-in done, \+(\d+) FC$/,"✅ Day $1 check-in ho gaya, +$2 FC","✅ दिन $1 चेक-इन हो गया, +$2 FC","✅ Day $1 check-in done, +$2 FC"],
  [/^Sirf$/,"Sirf","सिर्फ़","Only"],
  [/^सिर्फ़$/,"Sirf","सिर्फ़","Only"],
  [/^Only$/,"Sirf","सिर्फ़","Only"],
@@ -2036,23 +2240,8 @@ const I18N_PATTERNS = [
  [/^Level 50 par Diamond Redeem khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level 50 par Diamond Redeem khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Diamond Redeem unlocks at Level 50 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
  [/^स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।$/,"Level 50 par Diamond Redeem khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Diamond Redeem unlocks at Level 50 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
  [/^Level 100 par Dollar Exchange khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
- [/^स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
-["🎟️ Promo Code","🎟️ प्रोमो कोड","🎟️ Promo Code"],
-["Channel par mile promo code yahan daalo aur FC points pao. Code sirf kuch samay ke liye hota hai, jaldi redeem karo!","चैनल पर मिला प्रोमो कोड यहाँ डालो और FC पॉइंट पाओ। कोड सिर्फ़ कुछ समय के लिए होता है, जल्दी रिडीम करो!","Enter the promo code from the channel here and get FC points. Codes are valid for a short time, redeem quickly!"],
-["Promo code daalo (jaise GH-XXXXXX)","प्रोमो कोड डालो (जैसे GH-XXXXXX)","Enter promo code (like GH-XXXXXX)"],
-["Redeem","रिडीम करो","Redeem"],
-["Channel wala promo code redeem karo","चैनल वाला प्रोमो कोड रिडीम करो","Redeem the channel promo code"],
-["Har ghante channel par naya code aata hai — code daalo, free FC pao ›","हर घंटे चैनल पर नया कोड आता है — कोड डालो, मुफ़्त FC पाओ ›","A new code drops on the channel every hour — enter it and get free FC ›"],
-["Pehle promo code daalo","पहले प्रोमो कोड डालो","Enter a promo code first"],
-["DEMO: Promo code backend live hone ke baad chalega","DEMO: प्रोमो कोड बैकएंड लाइव होने के बाद चलेगा","DEMO: Promo codes will work once the backend is live"],
-["🔒 Pehle Telegram channel join + verify karo, phir promo code chalega","🔒 पहले Telegram चैनल जॉइन + सत्यापित करो, फिर प्रोमो कोड चलेगा","🔒 Join and verify the Telegram channel first, then promo codes will work"],
-["❌ Ye promo code galat hai","❌ यह प्रोमो कोड गलत है","❌ This promo code is invalid"],
-["⌛ Ye promo code expire ho gaya hai — channel par naya code dekho","⌛ यह प्रोमो कोड समाप्त हो गया है — चैनल पर नया कोड देखो","⌛ This promo code has expired — check the channel for a new code"],
-["😔 Is code ke saare uses khatam ho gaye — agla code channel par aayega","😔 इस कोड के सारे उपयोग खत्म हो गए — अगला कोड चैनल पर आएगा","😔 All uses of this code are finished — the next code will come on the channel"],
-["✅ Ye code tum pehle hi redeem kar chuke ho","✅ यह कोड तुम पहले ही रिडीम कर चुके हो","✅ You have already redeemed this code"],
-["Bahut zyada try ho gaya — thodi der baad phir try karo","बहुत ज़्यादा कोशिश हो गई — थोड़ी देर बाद फिर कोशिश करो","Too many tries — try again after a while"]
-];
-const I18N_MAP = {}, I18N_REV = {};
+ [/^स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."]
+];const I18N_MAP = {}, I18N_REV = {};
 I18N.forEach(([h,hi,en])=>{ I18N_MAP[h]={hinglish:h,hi:hi,en:en};
   if(hi && hi!==h && !I18N_REV[hi]) I18N_REV[hi]=h;
   if(en && en!==h && !I18N_REV[en]) I18N_REV[en]=h; });
@@ -2107,4 +2296,20 @@ new MutationObserver(()=>{
   clearTimeout(i18nTimer); i18nTimer = setTimeout(()=>applyI18n(), 30);
 }).observe(document.body, {childList:true, subtree:true, characterData:true});
 setLang(curLang);
+// ===== THEME (Dark default / Light, corner toggle, shared gh_theme) =====
+let curTheme = 'dark';
+try{ curTheme = localStorage.getItem('gh_theme')==='light' ? 'light' : 'dark'; }catch(e){}
+function setTheme(theme){
+  curTheme = theme==='light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = curTheme;
+  try{ localStorage.setItem('gh_theme', curTheme); }catch(e){}
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>{
+    b.classList.toggle('active', b.dataset.themeBtn===curTheme);
+    b.setAttribute('aria-label', b.dataset.themeBtn==='dark'
+      ? (curLang==='hi' ? 'डार्क थीम' : 'Dark theme')
+      : (curLang==='hi' ? 'लाइट थीम' : 'Light theme'));
+  });
+  try{ if (tg && tg.setHeaderColor) tg.setHeaderColor(curTheme==='light' ? '#e9e7f7' : '#12122b'); }catch(e){}
+}
+setTheme(curTheme);
 </script></body></html>
