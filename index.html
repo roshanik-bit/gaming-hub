@@ -351,9 +351,9 @@ function markClaimed(key){
   applyClaimedUI();
 }
 function isClaimed(key){ return !!state.claimed[key] || (state.doneSlugs||[]).includes(key); }
-function claimBtn(btn){
+function claimBtn(btn, label){
   if(!btn) return;
-  btn.disabled = true; btn.classList.add('claimed'); btn.textContent = '✅ Claimed';
+  btn.disabled = true; btn.classList.add('claimed'); btn.textContent = label || '✅ Claimed';
 }
 function applyClaimedUI(){
   if (isClaimed('daily_checkin')) claimBtn(document.getElementById('checkinBtn'));
@@ -461,12 +461,13 @@ function renderTasks(doneSlugs){
   const locked = !state.channelJoined;
   document.getElementById('taskList').innerHTML = TASKS.filter(t=>t.slug!=='channel_join').map(t => {
    const isDone = done.includes(t.slug) || !!state.claimed[t.slug];
+   const doneLabel = t.slug==='channel_join' ? '✅ Verified User' : '✅ Claimed';
    const inner = `<div class="card task${isDone?' claimed-card':''}"><div class="ic">${t.icon}</div>
     <div class="grow"><b>${t.name}</b><div class="muted small">${t.desc}</div>
-    ${isDone?'<span class="badge grey">✅ Claimed</span>':''}</div>
+    ${isDone?`<span class="badge grey">${doneLabel}</span>`:''}</div>
     <div><div class="reward">+${t.reward} 🪙</div>
     ${isDone
-      ? '<button class="btn smallbtn claimed" style="margin-top:6px" disabled>✅ Claimed</button>'
+      ? `<button class="btn smallbtn claimed" style="margin-top:6px" disabled>${doneLabel}</button>`
       : `<button class="btn smallbtn" style="margin-top:6px" onclick="${t.action}">${t.btn}</button>`}</div></div>`;
    return locked
      ? `<div class="lockedwrap"><div class="lockedinner">${inner}</div><div class="tasklock"><div><div class="lock">🔒</div><b class="small">${t.name}</b><div class="muted small">Channel join karne ke baad active hoga</div></div></div></div>`
@@ -483,8 +484,8 @@ function updateJoinCard(){
   if (!st) return;
   if (dn) dn.style.display = DEMO ? 'block' : 'none';
   if (state.channelJoined){
-    st.innerHTML='✅ <b>Channel verified!</b> Saare tasks active ho gaye hain — ab coins kamao 🎉';
-    claimBtn(jb); claimBtn(vb);
+    st.innerHTML='✅ <b>Verified User!</b> Saare tasks active ho gaye hain — ab coins kamao 🎉';
+    claimBtn(jb, '✅ Verified User'); claimBtn(vb, '✅ Verified User');
     const jc=document.getElementById('joinCard'); if(jc) jc.classList.add('claimed-card');
   }
 }
@@ -931,6 +932,8 @@ const I18N = [
 ["Invite","आमंत्रित करो","Invite"],
 ["Completed ✓","पूरा हुआ ✓","Completed ✓"],
 ["✅ Claimed","✅ क्लेम हो गया","✅ Claimed"],
+["✅ Verified User","✅ सत्यापित उपयोगकर्ता","✅ Verified User"],
+["Verified User!","सत्यापित उपयोगकर्ता!","Verified User!"],
 ["Channel verified!","चैनल सत्यापित!","Channel verified!"],
 ["Saare tasks active ho gaye hain — ab coins kamao 🎉","सभी टास्क सक्रिय हो गए हैं — अब कॉइन कमाओ 🎉","All tasks are active now — go earn coins 🎉"],
 ["✅ Joined","✅ जॉइन किया","✅ Joined"],
