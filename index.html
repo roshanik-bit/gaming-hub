@@ -89,13 +89,15 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .chestbox.claimed b{background:#4b4b73;color:#d6d6e8;box-shadow:none}
 .wheel.claimed{filter:grayscale(.85);opacity:.55;box-shadow:none}
 .task.claimed-card .ic{filter:grayscale(.8);opacity:.7}
+@keyframes balancePop{0%{transform:scale(1)}35%{transform:scale(1.14);border-color:var(--gold);box-shadow:0 0 14px #fbbf2488}100%{transform:scale(1)}}
+.pill.balance-pop{animation:balancePop .65s ease}
 .langcorner{flex:none;display:flex;gap:2px;background:#0b0b1eb3;border:1px solid #33335f;border-radius:999px;padding:2px}.langcorner button{border:0;background:none;color:var(--muted);border-radius:999px;padding:4px 7px;font-size:10.5px;font-weight:800;cursor:pointer;line-height:1}.langcorner button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff}
 </style></head><body>
 <div class="wrap">
 <header class="top">
  <div class="avatar" id="avatar">🎮</div>
  <div class="grow"><div class="muted">Welcome to Gaming Hub</div><b id="tgName">Guest Player</b></div>
- <div class="pill"><span class="coin">🪙</span><span id="coinPill">0</span></div>
+ <div class="pill" id="coinPillWrap"><span class="coin">🪙</span><span id="coinPill">0</span></div>
  <div class="iconbtn" onclick="toast('Notifications: abhi koi naya notification nahi')">🔔</div>
  <div class="langcorner" data-no-i18n aria-label="Language">
   <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
@@ -395,8 +397,28 @@ function show(name){
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===name));
   window.scrollTo(0,0);
 }
+let displayedBalance = null, balanceAnim = null;
+function renderBalance(){
+  const el = document.getElementById('coinPill');
+  const target = Number(state.balance) || 0;
+  if (displayedBalance === null || displayedBalance === target){
+    displayedBalance = target; el.textContent = target; return;
+  }
+  const from = displayedBalance, start = performance.now(), dur = 600;
+  if (balanceAnim) cancelAnimationFrame(balanceAnim);
+  const wrap = document.getElementById('coinPillWrap');
+  if (wrap){ wrap.classList.remove('balance-pop'); void wrap.offsetWidth; wrap.classList.add('balance-pop'); }
+  const step = now => {
+    const t = Math.min(1, (now - start) / dur);
+    displayedBalance = Math.round(from + (target - from) * (1 - Math.pow(1 - t, 3)));
+    el.textContent = displayedBalance;
+    if (t < 1) balanceAnim = requestAnimationFrame(step);
+    else { displayedBalance = target; el.textContent = target; balanceAnim = null; }
+  };
+  balanceAnim = requestAnimationFrame(step);
+}
 function render(){
-  document.getElementById('coinPill').textContent = state.balance;
+  renderBalance();
   document.getElementById('availCoins').textContent = state.balance + ' FC';
   document.getElementById('totalEarned').textContent = state.earned + ' FC';
   document.querySelectorAll('.coinBal').forEach(e=>e.textContent = state.balance + ' FC');
@@ -485,7 +507,7 @@ async function verifyChannel(){
     if(!state.doneSlugs.includes('channel_join')) state.doneSlugs.push('channel_join');
     render(); renderTasks();
     const tl=document.getElementById('taskList'); tl.classList.remove('just-unlocked'); void tl.offsetWidth; tl.classList.add('just-unlocked');
-    toast('🎉 Channel verified'+(r.reward?', +'+r.reward+' FC':'')+' — saare tasks active ho gaye!');
+    toast('🎉 Channel verified'+(r.reward?', +'+r.reward+' FC':'')+' — saare tasks active ho gaye!'); refreshLive(true);
   }catch(e){ toast(e.message==='not_member'?'Pehle channel join karo, phir verify karo':'Verify fail: '+e.message); }
 }
 // ===== Admin-added Download links (GET /api/games) =====
@@ -513,8 +535,7 @@ function renderDownloads(){
     const links = state.downloads[slug] || [];
     const box = document.getElementById('dl-'+slug);
     if (box){ box.innerHTML=''; links.forEach(l=>box.appendChild(makeDownloadBtn(l))); }
-    if (links.length)
-      document.querySelectorAll('.pending-'+slug).forEach(el=>el.style.display='none');
+    document.querySelectorAll('.pending-'+slug).forEach(el=>el.style.display = links.length ? 'none' : '');
   });
 }
 async function loadDownloads(){
@@ -532,11 +553,11 @@ async function loadDownloads(){
       if (!safeHttpsUrl(l.url)) return;
       (bySlug[slug] = bySlug[slug] || []).push(l);
     });
-    state.downloads = bySlug;
-    renderDownloads(); renderGames();
+    const sig = JSON.stringify(bySlug);
+    if (sig !== loadDownloads._sig){ loadDownloads._sig = sig; state.downloads = bySlug; renderDownloads(); renderGames(); }
   }catch(e){ /* fetch fail: existing pending copy rehti hai, koi toast nahi */ }
 }
-async function loadLeaderboard(){
+async function loadLeaderboard(silent){
   const box = document.getElementById('lbList'), meBox = document.getElementById('lbMe');
   if (!box) return;
   if (DEMO){
@@ -545,6 +566,9 @@ async function loadLeaderboard(){
   }
   try{
     const r = await api('/api/leaderboard');
+    const sig = JSON.stringify([r.leaders, r.me]);
+    if (sig === loadLeaderboard._sig) return;
+    loadLeaderboard._sig = sig;
     const leaders = (r.leaders || []).slice(0, 5);
     box.innerHTML = '';
     if (!leaders.length){
@@ -571,7 +595,8 @@ async function loadLeaderboard(){
       meBox.textContent = 'Tumhari rank: #' + r.me.rank + ' • ' + r.me.total_earned + ' FC';
     }
   }catch(e){
-    box.innerHTML = '<p class="muted small">Leaderboard abhi load nahi ho paya.</p>';
+    if (!silent) box.innerHTML = '<p class="muted small">Leaderboard abhi load nahi ho paya.</p>';
+    throw e;
   }
 }
 function renderGames(){
@@ -604,7 +629,7 @@ async function spin(){
     document.getElementById('wheel').classList.remove('claimed'); // spin animation ke dauraan wheel chamke, baad mein render() phir muted kar dega
     wheelDeg+=1440; document.getElementById('wheel').style.transform=`rotate(${wheelDeg}deg)`;
     setTimeout(()=>{ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; render();
-      toast('🎉 Tumhe '+r.prize+' Coins mile!'); },4100);
+      toast('🎉 Tumhe '+r.prize+' Coins mile!'); refreshLive(true); },4100);
   }catch(e){ if(e.message==='already_spun_today') markClaimed('spin');
     toast(e.message==='already_spun_today'?'Aaj ka spin ho chuka hai':'Spin fail: '+e.message); }
 }
@@ -631,7 +656,7 @@ async function openChest(){
     chestOpened = true;
     state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; render();
     finish('🎉 <b>Mystery Chest khula!</b> Tumhe <b>+'+r.prize+' FC</b> mile — kal naya chest aayega 🎁', '✅ Claimed');
-    setTimeout(()=>toast('🎉 +'+r.prize+' FC Mystery Chest se mile!'),1500);
+    setTimeout(()=>{ toast('🎉 +'+r.prize+' FC Mystery Chest se mile!'); refreshLive(true); },1500);
   }catch(e){
     btn.disabled = false;
     if (e.message==='already_opened_today'){ chestOpened = true;
@@ -647,7 +672,7 @@ async function checkin(){
   try{ const r=await api('/api/tasks/checkin',{method:'POST',body:'{}'});
     markClaimed('daily_checkin');
     if(!state.doneSlugs.includes('daily_checkin')) state.doneSlugs.push('daily_checkin');
-    state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; state.streak=r.streak||state.streak; render(); renderTasks(); toast('✅ Check-in ho gaya, +'+r.reward+' FC');
+    state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; state.streak=r.streak||state.streak; render(); renderTasks(); toast('✅ Check-in ho gaya, +'+r.reward+' FC'); refreshLive(true);
   }catch(e){ if(e.message==='already_completed'){ markClaimed('daily_checkin'); renderTasks(); }
     toast(e.message==='already_completed'?'Aaj ka check-in ho chuka hai':'Fail: '+e.message); }
 }
@@ -671,7 +696,7 @@ async function answerQuiz(i){
     if(r.correct && !state.doneSlugs.includes('daily_quiz')) state.doneSlugs.push('daily_quiz');
     if(r.wallet){state.balance=r.wallet.available_balance;state.earned=r.wallet.total_earned;render();}
     renderTasks();
-    toast(r.correct?'✅ Sahi jawab, +'+r.reward+' FC':'❌ Galat jawab, kal phir try karo');
+    toast(r.correct?'✅ Sahi jawab, +'+r.reward+' FC':'❌ Galat jawab, kal phir try karo'); refreshLive(true);
   }catch(e){ if(e.message==='already_attempted_today'){ markClaimed('daily_quiz'); renderTasks(); }
     toast(e.message==='already_attempted_today'?'Aaj ka quiz ho chuka hai':'Fail: '+e.message); }
 }
@@ -679,7 +704,7 @@ async function saveUid(){
   const uid=document.getElementById('uidInput').value.trim();
   if(!/^\d{5,15}$/.test(uid)){ toast('UID sirf numbers mein daalo (5-15 digit)'); return; }
   if (DEMO){ state.uid=uid; localStorage.setItem('ff_uid_demo',uid); render(); toast('DEMO: UID phone mein save hua, asli backend DB mein hoga'); return; }
-  try{ await api('/api/freefire-uid',{method:'POST',body:JSON.stringify({uid})}); state.uid=uid; render(); toast('✅ UID save ho gaya');
+  try{ await api('/api/freefire-uid',{method:'POST',body:JSON.stringify({uid})}); state.uid=uid; render(); toast('✅ UID save ho gaya'); refreshLive(true);
   }catch(e){ toast('UID save fail: '+e.message); }
 }
 function copyRef(){ const v=document.getElementById('refLink').value;
@@ -701,36 +726,89 @@ function shareApp(){ invite(); }
   }
   if (DEMO) state.uid = localStorage.getItem('ff_uid_demo') || '';
   render(); renderTasks(); renderGames();
-  loadLeaderboard();
-  if (!DEMO){
-    loadDownloads();
-    api('/api/profile').then(r=>{
-      state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned;
-      state.redeemed=r.wallet.total_redeemed; state.streak=r.user.streak_count;
-      state.uid=r.user.free_fire_uid||''; state.refCode=r.user.referral_code;
-      document.getElementById('pReg').textContent=(r.user.created_at||'').slice(0,10)||'—';
-      if (r.channel_joined || r.user.channel_joined) state.channelJoined=true;
-      applyClaimedFromApi(r.claimed_today);
-      render(); renderTasks();
-    }).catch(()=>toast('Backend se connect nahi ho paya'));
-    api('/api/tasks').then(r=>{
-      let done=[];
-      if (Array.isArray(r.completed_slugs)) done=r.completed_slugs;
-      else if (Array.isArray(r.done)) done=r.done;
-      else if (Array.isArray(r.tasks)) done=r.tasks.filter(t=>t.completed||t.done||t.status==='completed').map(t=>t.slug).filter(Boolean);
-      if (r.channel_joined) state.channelJoined=true;
-      applyClaimedFromApi(r.claimed_today);
-      done.forEach(slug=>{ if(CLAIM_KEYS.includes(slug)) state.claimed[slug]=true; });
-      renderTasks(done);
-    }).catch(()=>{});
-    api('/api/wallet').then(r=>{ state.tx=r.transactions; render(); }).catch(()=>{});
+  if (DEMO) loadLeaderboard();
+})();
+
+// ===== REAL-TIME REFRESH (live mode only) =====
+// Polls profile/wallet, tasks claimed state, leaderboard, downloads and
+// referral counts every ~25s while visible; pauses when hidden, refreshes
+// immediately on return/focus and after every claim action. Silent on
+// failure with backoff, so admin changes (coins, download links) and
+// rewards from elsewhere appear without reload.
+let rtInFlight = false, rtQueued = false, rtFails = 0, rtTimer = null, rtLast = 0, rtDay = claimDayKey();
+function applyProfile(r){
+  state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned;
+  state.redeemed=r.wallet.total_redeemed; state.streak=r.user.streak_count;
+  state.uid=r.user.free_fire_uid||''; state.refCode=r.user.referral_code;
+  document.getElementById('pReg').textContent=(r.user.created_at||'').slice(0,10)||'—';
+  if (r.channel_joined || r.user.channel_joined) state.channelJoined=true;
+  applyClaimedFromApi(r.claimed_today);
+  render(); renderTasks();
+}
+function applyTasks(r){
+  let done=[];
+  if (Array.isArray(r.completed_slugs)) done=r.completed_slugs;
+  else if (Array.isArray(r.done)) done=r.done;
+  else if (Array.isArray(r.tasks)) done=r.tasks.filter(t=>t.completed||t.done||t.status==='completed').map(t=>t.slug).filter(Boolean);
+  if (r.channel_joined) state.channelJoined=true;
+  applyClaimedFromApi(r.claimed_today);
+  done.forEach(slug=>{ if(CLAIM_KEYS.includes(slug)) state.claimed[slug]=true; });
+  renderTasks(done);
+}
+function rtDayRollover(){
+  const todayKey = claimDayKey();
+  if (todayKey === rtDay) return;
+  rtDay = todayKey;
+  CLAIM_KEYS.forEach(k=>{ if(k!=='channel_join') delete state.claimed[k]; });
+  state.doneSlugs = state.doneSlugs.filter(s=>s==='channel_join');
+  chestOpened = false;
+  const qo=document.getElementById('quizOpts'); if(qo) qo.innerHTML='';
+  loadClaimedLocal(); render(); renderTasks();
+}
+async function refreshLive(force){
+  if (DEMO) return;
+  if (rtInFlight){ if (force) rtQueued = true; return; }
+  if (!force && Date.now() - rtLast < 5000) return; // focus/visibility throttle
+  rtInFlight = true; rtLast = Date.now();
+  rtDayRollover();
+  const jobs = [
+    api('/api/profile').then(applyProfile),
+    api('/api/tasks').then(applyTasks),
+    api('/api/wallet').then(r=>{ state.tx=r.transactions||[]; render(); }),
+    loadLeaderboard(true),
+    loadDownloads(),
     api('/api/referral').then(r=>{
       document.getElementById('refInvited').textContent=r.history.length;
       document.getElementById('refSuccess').textContent=r.history.filter(x=>x.status==='rewarded').length;
       document.getElementById('pRefs').textContent=r.history.length;
-    }).catch(()=>{});
-  }
-})();
+    }),
+  ];
+  const results = await Promise.allSettled(jobs);
+  rtInFlight = false;
+  const okCount = results.filter(r=>r.status==='fulfilled').length;
+  if (okCount === 0){
+    rtFails++;
+    if (!refreshLive._warned){ refreshLive._warned = true; toast('Backend se connect nahi ho paya'); }
+  } else rtFails = 0;
+  scheduleRealtime();
+  if (rtQueued){ rtQueued = false; refreshLive(true); }
+}
+function scheduleRealtime(){
+  if (DEMO) return;
+  clearTimeout(rtTimer);
+  const base = 25000;
+  const delay = rtFails ? Math.min(120000, base * Math.pow(2, rtFails)) : base;
+  rtTimer = setTimeout(()=>{ if (!document.hidden) refreshLive(); else scheduleRealtime(); }, delay);
+}
+function startRealtime(){
+  refreshLive(true);
+  document.addEventListener('visibilitychange', ()=>{
+    if (!document.hidden) refreshLive();
+  });
+  window.addEventListener('focus', ()=>refreshLive());
+  window.addEventListener('online', ()=>refreshLive(true));
+}
+if (!DEMO) startRealtime();
 
 // ===== LANGUAGE (हिंदी / English) =====
 // Dictionary keyed by the original Hinglish string: [hinglish, hindi, english]
