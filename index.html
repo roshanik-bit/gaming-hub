@@ -48,6 +48,9 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .dppreset:disabled{opacity:.55;cursor:default}
 .dppreset.locked img{filter:grayscale(1) blur(2px);opacity:.6}
 .dppreset.locked::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:20px;text-shadow:0 2px 8px #000}
+.dpwrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dplabel{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.dplabel.unlocked{color:var(--gold,#f59e0b)}
 .center{text-align:center}.linkrow{display:flex;gap:8px}.linkrow input{flex:1}
 
 /* Mystery / lalach elements */
@@ -899,14 +902,14 @@ html[data-theme="light"] .miningbar{background:#00000014}
   <h3 style="margin-top:14px">👑 Premium DP Logo</h3>
   <p class="muted small" id="dpPresetHint">Ek logo chuno — tap karte hi DP lag jayega, level frame ke saath.</p>
   <div class="dppresets">
-   <button class="dppreset" data-preset="1" aria-label="Premium DP Logo 1" onclick="applyPresetDp(1)"><img src="dp1.jpg" alt="Premium DP Logo 1" loading="lazy"></button>
-   <button class="dppreset" data-preset="2" aria-label="Premium DP Logo 2" onclick="applyPresetDp(2)"><img src="dp2.jpg" alt="Premium DP Logo 2" loading="lazy"></button>
-   <button class="dppreset" data-preset="3" aria-label="Premium DP Logo 3" onclick="applyPresetDp(3)"><img src="dp3.jpg" alt="Premium DP Logo 3" loading="lazy"></button>
-   <button class="dppreset" data-preset="4" aria-label="Premium DP Logo 4" onclick="applyPresetDp(4)"><img src="dp4.jpg" alt="Premium DP Logo 4" loading="lazy"></button>
-   <button class="dppreset" data-preset="5" aria-label="Premium DP Logo 5" onclick="applyPresetDp(5)"><img src="dp5.jpg" alt="Premium DP Logo 5" loading="lazy"></button>
-   <button class="dppreset" data-preset="6" aria-label="Premium DP Logo 6" onclick="applyPresetDp(6)"><img src="dp6.jpg" alt="Premium DP Logo 6" loading="lazy"></button>
-   <button class="dppreset" data-preset="7" aria-label="Premium DP Logo 7" onclick="applyPresetDp(7)"><img src="dp7.jpg" alt="Premium DP Logo 7" loading="lazy"></button>
-   <button class="dppreset" data-preset="8" aria-label="Premium DP Logo 8" onclick="applyPresetDp(8)"><img src="dp8.jpg" alt="Premium DP Logo 8" loading="lazy"></button>
+   <div class="dpwrap"><button class="dppreset" data-preset="1" data-level="5" aria-label="Premium DP Logo 1 Level 5" onclick="applyPresetDp(1)"><img src="dp1.jpg" alt="Premium DP Logo 1" loading="lazy"></button><span class="dplabel" data-dplabel="1">⭐ Level 5</span></div>
+   <div class="dpwrap"><button class="dppreset" data-preset="2" data-level="6" aria-label="Premium DP Logo 2 Level 6" onclick="applyPresetDp(2)"><img src="dp2.jpg" alt="Premium DP Logo 2" loading="lazy"></button><span class="dplabel" data-dplabel="2">⭐ Level 6</span></div>
+   <div class="dpwrap"><button class="dppreset" data-preset="3" data-level="7" aria-label="Premium DP Logo 3 Level 7" onclick="applyPresetDp(3)"><img src="dp3.jpg" alt="Premium DP Logo 3" loading="lazy"></button><span class="dplabel" data-dplabel="3">⭐ Level 7</span></div>
+   <div class="dpwrap"><button class="dppreset" data-preset="4" data-level="8" aria-label="Premium DP Logo 4 Level 8" onclick="applyPresetDp(4)"><img src="dp4.jpg" alt="Premium DP Logo 4" loading="lazy"></button><span class="dplabel" data-dplabel="4">⭐ Level 8</span></div>
+   <div class="dpwrap"><button class="dppreset" data-preset="5" data-level="9" aria-label="Premium DP Logo 5 Level 9" onclick="applyPresetDp(5)"><img src="dp5.jpg" alt="Premium DP Logo 5" loading="lazy"></button><span class="dplabel" data-dplabel="5">⭐ Level 9</span></div>
+   <div class="dpwrap"><button class="dppreset" data-preset="6" data-level="10" aria-label="Premium DP Logo 6 Level 10" onclick="applyPresetDp(6)"><img src="dp6.jpg" alt="Premium DP Logo 6" loading="lazy"></button><span class="dplabel" data-dplabel="6">⭐ Level 10</span></div>
+   <div class="dpwrap"><button class="dppreset" data-preset="7" data-level="12" aria-label="Premium DP Logo 7 Level 12" onclick="applyPresetDp(7)"><img src="dp7.jpg" alt="Premium DP Logo 7" loading="lazy"></button><span class="dplabel" data-dplabel="7">⭐ Level 12</span></div>
+   <div class="dpwrap"><button class="dppreset" data-preset="8" data-level="15" aria-label="Premium DP Logo 8 Level 15" onclick="applyPresetDp(8)"><img src="dp8.jpg" alt="Premium DP Logo 8" loading="lazy"></button><span class="dplabel" data-dplabel="8">⭐ Level 15</span></div>
   </div>
   <button class="btn secondary" id="dpRemoveBtn" style="margin-top:8px;display:none" onclick="removeManualDp()">↩️ Telegram DP wapas</button>
   <p class="muted small" id="dpStatus" style="margin-top:8px"></p></div>
@@ -1284,22 +1287,26 @@ function renderProfileSettings(){
   renderDpCard();
 }
 let dpBusy=false;
+const DP_PRESET_LEVELS={1:5,2:6,3:7,4:8,5:9,6:10,7:12,8:15};
 function renderDpCard(){
   const rm=document.getElementById('dpRemoveBtn'), st=document.getElementById('dpStatus');
   if(rm) rm.style.display = state.hasManualAvatar ? 'block' : 'none';
   if(st) st.textContent = trText(state.hasManualAvatar
     ? '✅ Tumhari apni DP lagi hai' : 'Abhi Telegram DP dikh rahi hai');
   let sel=0; try{ sel=+localStorage.getItem('gh_dp_preset')||0; }catch(e){}
-  const presetLocked = (Number(state.level)||1) < 5;
+  const myLevel = Number(state.level)||1;
   const hint=document.getElementById('dpPresetHint');
-  if(hint) hint.textContent = trText(presetLocked
-    ? '🔒 Premium DP Logo Level 5 par unlock hoga — tumhara level ' + (Number(state.level)||1) + '/5. Apni photo abhi bhi laga sakte ho.'
-    : 'Ek logo chuno — tap karte hi DP lag jayega, level frame ke saath.');
+  if(hint) hint.textContent = trText('Har logo apne level par khulta hai — tumhara level ' + myLevel + '. Apni photo abhi bhi laga sakte ho.');
   document.querySelectorAll('.dppreset').forEach(b=>{
-    b.classList.toggle('selected', !presetLocked && state.hasManualAvatar && +b.dataset.preset===sel);
-    b.classList.toggle('locked', presetLocked);
-    b.disabled = dpBusy || presetLocked;
-    b.setAttribute('aria-disabled', presetLocked ? 'true' : 'false');
+    const need = DP_PRESET_LEVELS[+b.dataset.preset] || 5;
+    const locked = myLevel < need;
+    b.classList.toggle('selected', !locked && state.hasManualAvatar && +b.dataset.preset===sel);
+    b.classList.toggle('locked', locked);
+    b.disabled = dpBusy || locked;
+    b.setAttribute('aria-disabled', locked ? 'true' : 'false');
+    const lab=document.querySelector('[data-dplabel="'+b.dataset.preset+'"]');
+    if(lab){ lab.textContent = (locked ? '🔒 ' : '⭐ ') + trText('Level') + ' ' + need;
+      lab.classList.toggle('unlocked', !locked); }
   });
 }
 function onDpPicked(input){
@@ -1343,8 +1350,9 @@ function onDpPicked(input){
 }
 async function applyPresetDp(n){
   if(dpBusy) return;
-  if((Number(state.level)||1) < 5){
-    toast('🔒 Premium DP Logo Level 5 par unlock hoga'); renderDpCard(); return; }
+  const needLevel = DP_PRESET_LEVELS[n] || 5;
+  if((Number(state.level)||1) < needLevel){
+    toast('🔒 Ye DP Logo Level ' + needLevel + ' par unlock hoga'); renderDpCard(); return; }
   dpBusy=true; renderDpCard();
   try{
     const res=await fetch('dp'+n+'.jpg');
@@ -1367,7 +1375,7 @@ async function applyPresetDp(n){
     toast('👑 Premium DP lag gaya!');
   }catch(e){
     toast(e.message==='preset_locked'
-      ? '🔒 Premium DP Logo Level 5 par unlock hoga'
+      ? '🔒 Ye DP Logo Level ' + needLevel + ' par unlock hoga'
       : 'Premium DP nahi laga — dobara try karo');
     refreshLive(true);
   }finally{ dpBusy=false; renderDpCard(); }
@@ -3212,6 +3220,7 @@ const I18N = [
 ["Photo bahut badi hai — chhoti photo try karo","फ़ोटो बहुत बड़ी है — छोटी फ़ोटो ट्राई करो","Photo is too large — try a smaller photo"],
 ["Photo khul nahi payi — dusri photo try karo","फ़ोटो खुल नहीं पाई — दूसरी फ़ोटो ट्राई करो","Could not open the photo — try another one"],
 ["👑 Premium DP Logo","👑 प्रीमियम DP लोगो","👑 Premium DP Logo"],
+["Level","स्तर","Level"],
 ["Ek logo chuno — tap karte hi DP lag jayega, level frame ke saath.","एक लोगो चुनो — टैप करते ही DP लग जाएगा, लेवल फ़्रेम के साथ।","Pick a logo — tap and it becomes your DP, with your level frame."],
 ["👑 Premium DP lag gaya!","👑 प्रीमियम DP लग गया!","👑 Premium DP set!"],
 ["Premium DP nahi laga — dobara try karo","प्रीमियम DP नहीं लगा — दोबारा ट्राई करो","Premium DP could not be set — try again"],
@@ -3686,6 +3695,8 @@ const I18N = [
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, hindi, english]
 const I18N_PATTERNS = [
+ [/^Har logo apne level par khulta hai — tumhara level (\d+)\. Apni photo abhi bhi laga sakte ho\.$/,"Har logo apne level par khulta hai — tumhara level $1. Apni photo abhi bhi laga sakte ho.","हर लोगो अपने स्तर पर खुलता है — तुम्हारा स्तर $1। अपनी फ़ोटो अभी भी लगा सकते हो।","Each logo unlocks at its own level — your level is $1. You can still set your own photo."],
+ [/^🔒 Ye DP Logo Level (\d+) par unlock hoga$/,"🔒 Ye DP Logo Level $1 par unlock hoga","🔒 यह DP लोगो स्तर $1 पर खुलेगा","🔒 This DP Logo unlocks at Level $1"],
  [/^🔒 Premium DP Logo Level 5 par unlock hoga — tumhara level (\d+)\/5\. Apni photo abhi bhi laga sakte ho\.$/,"🔒 Premium DP Logo Level 5 par unlock hoga — tumhara level $1/5. Apni photo abhi bhi laga sakte ho.","🔒 प्रीमियम DP लोगो स्तर 5 पर खुलेगा — तुम्हारा स्तर $1/5। अपनी फ़ोटो अभी भी लगा सकते हो।","🔒 Premium DP Logo unlocks at Level 5 — your level is $1/5. You can still set your own photo."],
  [/^⏳ ([0-9]{2}:[0-9]{2}:[0-9]{2}) baaki$/,"⏳ $1 baaki","⏳ $1 बाकी","⏳ $1 left"],
  [/^🎉 Mining reward mila, \+(\d+) FC!$/,"🎉 Mining reward mila, +$1 FC!","🎉 माइनिंग इनाम मिला, +$1 FC!","🎉 Mining reward received, +$1 FC!"],
