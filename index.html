@@ -5,41 +5,64 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#070714;--bg2:#12122b;--card:#171733;--card2:#1e1e42;--purple:#7c3aed;--purple2:#a855f7;--pink:#ec4899;--blue:#38bdf8;--gold:#fbbf24;--text:#fff;--muted:#a5a3c7;--green:#22c55e;--radius:22px}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#4c1d95 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);min-height:100vh}
-a{color:inherit}.wrap{max-width:480px;margin:0 auto;padding:16px 16px 110px}
-.top{display:flex;align-items:center;gap:12px}.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:800;border:2px solid var(--purple2);overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}.grow{flex:1}.muted{color:var(--muted);font-size:13px}.small{font-size:12px}
-.pill{display:inline-flex;align-items:center;gap:6px;background:#0b0b1e;border:1px solid #33335f;border-radius:999px;padding:7px 12px;font-weight:800}
-.coin{color:var(--gold)}.iconbtn{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid #33335f;display:grid;place-items:center}
-.hero{margin-top:18px;border-radius:28px;padding:22px;background:linear-gradient(135deg,#2e1065,#7c3aed 55%,#db2777);box-shadow:0 18px 40px #7c3aed55;position:relative;overflow:hidden}
-.hero h1{margin:6px 0;font-size:28px;line-height:1.1}.progress{height:14px;background:#ffffff2b;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:999px}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #33335f;border-radius:var(--radius);padding:16px;margin-top:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat b{font-size:24px;color:var(--blue)}.stat.gold b{color:var(--gold)}
-.gamecard{cursor:pointer;text-align:left;color:#fff;width:100%}.gamecard .thumb{height:86px;border-radius:16px;display:grid;place-items:center;font-size:42px;margin-bottom:10px}
+:root{--bg:#070714;--bg2:#12122b;--card:#171733;--card2:#1e1e42;--purple:#7c3aed;--purple2:#a855f7;--pink:#ec4899;--blue:#38bdf8;--gold:#fbbf24;--text:#fff;--muted:#a5a3c7;--green:#22c55e;--radius:16px}
+body{margin:0;font-size:13.5px;line-height:1.35;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#4c1d95 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);min-height:100vh}
+a{color:inherit}.wrap{max-width:480px;margin:0 auto;padding:10px 10px 78px}
+.top{display:flex;align-items:center;gap:8px}.avatar{width:36px;height:36px;font-size:17px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:800;border:2px solid var(--purple2);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}.grow{flex:1}.muted{color:var(--muted);font-size:12px}.small{font-size:11px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#0b0b1e;border:1px solid #33335f;border-radius:999px;padding:5px 9px;font-weight:800;font-size:12px}
+.coin{color:var(--gold)}.iconbtn{width:32px;height:32px;font-size:14px;border-radius:50%;background:var(--card);border:1px solid #33335f;display:grid;place-items:center}
+.hero{margin-top:10px;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,#2e1065,#7c3aed 55%,#db2777);box-shadow:0 18px 40px #7c3aed55;position:relative;overflow:hidden}
+.hero h1{margin:3px 0;font-size:19px;line-height:1.1}.progress{height:8px;background:#ffffff2b;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:999px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #33335f;border-radius:var(--radius);padding:11px;margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat b{font-size:17px;color:var(--blue)}.stat.gold b{color:var(--gold)}
+.gamecard{cursor:pointer;text-align:left;color:#fff;width:100%}.gamecard .thumb{height:48px;border-radius:12px;display:grid;place-items:center;font-size:26px;margin-bottom:6px}
 .ff{background:linear-gradient(135deg,#f97316,#dc2626)}.tp{background:linear-gradient(135deg,#065f46,#16a34a)}.yono{background:linear-gradient(135deg,#1d4ed8,#7c3aed)}.dia{background:linear-gradient(135deg,#0ea5e9,#6366f1)}
-.btn{display:block;width:100%;border:0;border-radius:16px;padding:14px 16px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,var(--purple),var(--purple2),var(--pink));cursor:pointer;box-shadow:0 10px 24px #7c3aed66}
-.btn.secondary{background:#26264d;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.smallbtn{width:auto;padding:9px 14px;font-size:13px}
-.row{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}
-.task{display:flex;gap:12px;align-items:center}.task .ic{width:46px;height:46px;border-radius:14px;background:#26264d;display:grid;place-items:center;font-size:22px;flex:none}
-.reward{color:var(--gold);font-weight:900;white-space:nowrap}.badge{font-size:11px;padding:3px 8px;border-radius:999px;background:#3b0764;color:#e9d5ff}.badge.green{background:#052e16;color:#86efac}.badge.grey{background:#26264d;color:var(--muted)}
-input{width:100%;padding:13px;border-radius:14px;border:1px solid #33335f;background:#0b0b1e;color:#fff;font-size:15px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:10px 12px;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(90deg,var(--purple),var(--purple2),var(--pink));cursor:pointer;box-shadow:0 10px 24px #7c3aed66}
+.btn.secondary{background:#26264d;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.smallbtn{width:auto;padding:7px 11px;font-size:12px}
+.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}
+.task{display:flex;gap:9px;align-items:center}.task .ic{width:36px;height:36px;border-radius:11px;background:#26264d;display:grid;place-items:center;font-size:18px;flex:none}
+.reward{color:var(--gold);font-weight:900;white-space:nowrap}.badge{font-size:10px;padding:2px 7px;border-radius:999px;background:#3b0764;color:#e9d5ff}.badge.green{background:#052e16;color:#86efac}.badge.grey{background:#26264d;color:var(--muted)}
+input{width:100%;padding:10px;border-radius:11px;border:1px solid #33335f;background:#0b0b1e;color:#fff;font-size:13px}
 .view{display:none}.view.active{display:block;animation:fade .2s}@keyframes fade{from{opacity:.4;transform:translateY(4px)}}
-h2{margin:20px 0 4px}h3{margin:0 0 8px}
-.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);background:#0d0d24f2;backdrop-filter:blur(12px);border-top:1px solid #33335f;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
-.bottomnav button{background:none;border:0;color:var(--muted);font-size:11px;padding:6px 0;cursor:pointer}.bottomnav button span{display:block;font-size:21px}.bottomnav button.active{color:#fff}
-.bottomnav .center span{width:52px;height:52px;margin:-24px auto 2px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:24px;box-shadow:0 10px 24px #7c3aed88;color:#fff}
-.streak{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.streak div{background:#3b0764;border-radius:14px;padding:10px;text-align:center}
-.wheelwrap{text-align:center}.wheel{width:250px;height:250px;margin:14px auto;border-radius:50%;position:relative;transition:transform 4s cubic-bezier(.12,.8,.16,1);background:conic-gradient(#7c3aed 0 45deg,#4c1d95 45deg 90deg,#a855f7 90deg 135deg,#5b21b6 135deg 180deg,#7c3aed 180deg 225deg,#4c1d95 225deg 270deg,#a855f7 270deg 315deg,#5b21b6 315deg 360deg);border:8px solid #2e1065;box-shadow:0 0 40px #7c3aed77}
-.wheel:after{content:"🪙";position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);background:#0d0d24f2;backdrop-filter:blur(12px);border-top:1px solid #33335f;display:grid;grid-template-columns:repeat(5,1fr);padding:5px 6px calc(5px + env(safe-area-inset-bottom));z-index:10}
+.bottomnav button{background:none;border:0;color:var(--muted);font-size:10px;padding:3px 0;cursor:pointer}.bottomnav button span{display:block;font-size:17px;line-height:1.15}.bottomnav button.active{color:#fff}
+.bottomnav .center span{width:42px;height:42px;margin:-18px auto 1px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:19px;box-shadow:0 8px 18px #7c3aed88;color:#fff}
+.streak{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.streak div{background:#3b0764;border-radius:10px;padding:6px 2px;text-align:center;font-size:10px}.streak .day7{background:linear-gradient(135deg,#451a03,#7c2d12);border:1px solid var(--gold);animation:pulseGlow 1.6s infinite}
+.wheelwrap{text-align:center}.wheel{width:190px;height:190px;margin:8px auto;border-radius:50%;position:relative;transition:transform 4s cubic-bezier(.12,.8,.16,1);background:conic-gradient(#7c3aed 0 45deg,#4c1d95 45deg 90deg,#a855f7 90deg 135deg,#5b21b6 135deg 180deg,#7c3aed 180deg 225deg,#4c1d95 225deg 270deg,#a855f7 270deg 315deg,#5b21b6 315deg 360deg);border:6px solid #2e1065;box-shadow:0 0 40px #7c3aed77}
+.wheel:after{content:"🪙";position:absolute;inset:0;display:grid;place-items:center;font-size:26px}
 .wheel span{position:absolute;left:50%;top:50%;font-weight:900;transform-origin:0 0}
-.pointer{font-size:28px;color:var(--gold);margin-bottom:-8px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#1e1e42;border:1px solid var(--purple2);padding:12px 16px;border-radius:14px;display:none;z-index:20;max-width:90%}
-.demo{background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:14px;padding:10px 12px;font-size:13px;margin-top:12px}
-.tx{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #26264d}.plus{color:var(--green);font-weight:800}.minus{color:#f87171;font-weight:800}
-.profilepic{width:96px;height:96px;border-radius:50%;margin:8px auto;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:40px;border:4px solid var(--purple2);overflow:hidden}.profilepic img{width:100%;height:100%;object-fit:cover}
+.pointer{font-size:20px;color:var(--gold);margin-bottom:-6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;background:#1e1e42;border:1px solid var(--purple2);padding:10px 13px;border-radius:12px;font-size:12.5px;display:none;z-index:20;max-width:90%}
+.demo{background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:12px;padding:8px 10px;font-size:12px;margin-top:8px}
+.tx{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #26264d}.plus{color:var(--green);font-weight:800}.minus{color:#f87171;font-weight:800}
+.profilepic{width:64px;height:64px;border-radius:50%;margin:8px auto;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:28px;border:3px solid var(--purple2);overflow:hidden}.profilepic img{width:100%;height:100%;object-fit:cover}
 .center{text-align:center}.linkrow{display:flex;gap:8px}.linkrow input{flex:1}
+
+/* Mystery / lalach elements */
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 4px #fbbf2466}50%{box-shadow:0 0 16px #fbbf24cc}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes shakeBox{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg) scale(1.05)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg) scale(1.08)}80%{transform:rotate(3deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.mystery{background:radial-gradient(220px 120px at 85% 0,#7c3aed66,transparent 65%),linear-gradient(135deg,#1e1033,#2e1065 60%,#170b2e);border:1px solid #7c3aed;position:relative;overflow:hidden}
+.mystery:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff14 50%,transparent 70%);background-size:200% 100%;animation:shimmer 3.2s infinite;pointer-events:none}
+.chestbox{width:62px;height:62px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,#451a03,#92400e);border:2px solid var(--gold);animation:pulseGlow 1.8s infinite,floaty 2.6s ease-in-out infinite;position:relative}
+.chestbox b{position:absolute;right:-6px;top:-8px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#451a03;display:grid;place-items:center;font-size:14px;box-shadow:0 0 12px #fbbf24}
+.chestbox.opening{animation:shakeBox .7s ease-in-out 2}
+.glowbadge{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.4px;padding:2px 8px;border-radius:999px;background:linear-gradient(90deg,#92400e,var(--gold));color:#451a03;animation:pulseGlow 1.8s infinite}
+.secretcard{position:relative;overflow:hidden}
+.blurred{filter:blur(5px);opacity:.55;user-select:none;pointer-events:none}
+.lockoverlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#07071466;padding:10px}
+.lockoverlay .lock{font-size:26px;animation:floaty 2.4s ease-in-out infinite}
+.vaultbar{height:10px;background:#ffffff1f;border-radius:999px;overflow:hidden;margin:7px 0 5px}
+.vaultbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--purple2),var(--gold));box-shadow:0 0 10px #fbbf2488;transition:width .6s}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;text-align:center}
+.tier{background:#26264d;border:1px solid #33335f;border-radius:12px;padding:8px 3px;font-size:11px}
+.tier .tic{font-size:20px}.tier.locked{opacity:.75;border-style:dashed}
+.tier.open{border-color:var(--gold);box-shadow:0 0 10px #fbbf2444}
+.diateaser{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #26264d}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -52,7 +75,7 @@ h2{margin:20px 0 4px}h3{margin:0 0 8px}
 
 <!-- HOME -->
 <section id="view-home" class="view active">
- <div class="hero"><div class="small">🎮 GAMING HUB</div><h1>Play games.<br>Earn coins.</h1>
+ <div class="hero"><div class="small">🎮 GAMING HUB</div><h1>Play games. Earn coins. 🎁</h1>
  <p class="small">Coins non-cash promotional points hain. Cash, deposit, betting ya withdrawal nahi hai.</p>
  <div class="row between small"><span>Daily Streak: <b id="streak">0 din</b></span><span id="levelText">Level 1</span></div>
  <div class="progress" style="margin-top:8px"><i id="xpBar" style="width:28%"></i></div></div>
@@ -60,6 +83,34 @@ h2{margin:20px 0 4px}h3{margin:0 0 8px}
  <div class="grid2">
   <div class="card stat gold"><div class="muted">Available Coins</div><b id="availCoins">0 FC</b></div>
   <div class="card stat"><div class="muted">Total Earned</div><b id="totalEarned">0 FC</b></div>
+ </div>
+
+
+ <div class="card mystery"><div class="row">
+  <div class="chestbox" id="chestBox">🎁<b>?</b></div>
+  <div class="grow"><span class="glowbadge">DAILY MYSTERY</span>
+  <h3 style="margin-top:4px">Aaj ka Mystery Chest</h3>
+  <div class="muted small" id="chestText">Band chest ke andar kya hai? Khol kar dekho — andar ka reward sirf khulne par dikhega.</div></div>
+ </div>
+ <button class="btn" style="margin-top:9px" id="chestBtn" onclick="openChest()">🔓 Chest Kholna Hai</button>
+ <div class="muted small" id="chestResult" style="margin-top:6px"></div></div>
+
+ <div class="grid2">
+  <div class="card secretcard">
+   <div class="blurred"><h3>🕵️ Secret Drop</h3><div class="reward">+??? 🪙</div>
+   <div class="muted small">Chhupa hua bonus task yahan hai…</div></div>
+   <div class="lockoverlay"><div><div class="lock">🔒</div>
+   <b class="small">Aaj ka Secret Task</b>
+   <div class="muted small">Daily Check-in complete karne ke baad khulega</div>
+   <button class="btn smallbtn" style="margin-top:6px" onclick="checkin()">Pehle Check-in Karo</button></div></div>
+  </div>
+  <div class="card mystery">
+   <span class="glowbadge">🔐 REWARD VAULT</span>
+   <h3 style="margin-top:4px">Locked Vault</h3>
+   <div class="vaultbar"><i id="vaultBar" style="width:0%"></i></div>
+   <div class="small" id="vaultText">Vault tak pahuchne ke liye coins jama karo</div>
+   <div class="muted small">500 FC par Vault khulega — andar kya milega, woh Admin/backend decide karega.</div>
+  </div>
  </div>
 
  <h2>Games</h2><p class="muted">Apna game chuno</p>
@@ -70,17 +121,17 @@ h2{margin:20px 0 4px}h3{margin:0 0 8px}
   <button class="card gamecard" onclick="show('diamond')"><div class="thumb dia">💎</div><b>Diamond Redeem</b><div><span class="badge">Coming Soon</span></div></button>
  </div>
 
- <div class="card"><h3>📅 Daily Streak</h3><div class="streak" id="streakCards"></div>
+ <div class="card"><h3>🔥 Daily Streak</h3><div class="muted small" style="margin-bottom:7px">Roz aao, aag jalti rahegi — <b style="color:var(--gold)">Day 7 par bada Mystery ? box</b> tumhara intezaar kar raha hai. Kal ka reward bhi surprise hai!</div><div class="streak" id="streakCards"></div>
  <button class="btn" style="margin-top:12px" onclick="checkin()">Daily Check-in Claim (+10 FC)</button></div>
 
  <div class="card wheelwrap"><h3>🎡 Spin it to win it</h3><div class="pointer">▼</div>
- <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Result backend decide karega.</p>
+ <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Ek segment <b style="color:var(--gold)">? Mystery</b> hai — wahan ruka to surprise! Result backend decide karega.</p>
  <button class="btn" onclick="spin()">Spin now</button></div>
 </section>
 
 <!-- FREE FIRE -->
 <section id="view-freefire" class="view"><h2>🔥 Free Fire</h2><p class="muted">Game information aur tumhara UID</p>
- <div class="card"><div class="thumb ff" style="height:130px;border-radius:16px;display:grid;place-items:center;font-size:56px">🔥</div>
+ <div class="card"><div class="thumb ff" style="height:64px;border-radius:12px;display:grid;place-items:center;font-size:34px">🔥</div>
  <p>Free Fire tasks complete karke FC coins kamao. Diamond Redeem abhi <b>Coming Soon</b> hai.</p></div>
  <div class="card"><h3>Mera Free Fire UID</h3><p class="muted small">Saved UID: <b id="savedUid">set nahi hai</b></p>
  <input id="uidInput" inputmode="numeric" placeholder="Free Fire UID daalo (sirf numbers)">
@@ -104,10 +155,18 @@ h2{margin:20px 0 4px}h3{margin:0 0 8px}
 
 <!-- DIAMOND -->
 <section id="view-diamond" class="view"><h2>💎 Diamond Redeem</h2><p class="muted">Coming Soon</p>
- <div class="card center"><div style="font-size:64px">💎</div><h3>Coming Soon</h3>
+ <div class="card center"><div style="font-size:40px;animation:floaty 2.6s ease-in-out infinite">💎</div><h3>Coming Soon</h3>
  <p class="muted">Abhi redeem band hai. Asli diamonds ka koi vaada nahi hai — jab legitimate process ready hoga, Admin ise enable karega.</p>
  <div class="pill">🪙 <span class="coinBal">0</span> FC available</div></div>
- <div class="card"><h3>Future redemption options</h3><p class="muted">Options launch ke time dikhenge.</p>
+ <div class="card secretcard"><h3>🔒 Andar kya chhupa hai?</h3>
+  <div class="blurred">
+   <div class="diateaser"><span>💎</span><div class="grow"><b>???? Diamonds</b><div class="muted small">??? FC mein</div></div><span class="reward">?</span></div>
+   <div class="diateaser"><span>💎</span><div class="grow"><b>???? Diamonds</b><div class="muted small">??? FC mein</div></div><span class="reward">?</span></div>
+   <div class="diateaser"><span>🎁</span><div class="grow"><b>Secret Bonus Pack</b><div class="muted small">??? FC mein</div></div><span class="reward">?</span></div>
+  </div>
+  <div class="lockoverlay"><div><div class="lock">🔒</div><span class="glowbadge">COMING SOON</span>
+  <div class="muted small" style="margin-top:5px">Redeem options abhi locked hain — launch par khulenge. Tab tak coins jama karte raho!</div></div></div>
+  <h3 style="margin-top:10px">Future redemption options</h3><p class="muted">Options launch ke time dikhenge.</p>
  <button class="btn" disabled>Redeem — Coming Soon</button></div>
  <div class="card"><h3>Redeem History</h3><p class="muted">Abhi koi redeem history nahi hai.</p></div></section>
 
@@ -155,6 +214,12 @@ h2{margin:20px 0 4px}h3{margin:0 0 8px}
   <button class="btn" style="margin-top:12px" onclick="show('tasks')">Earn More ›</button></div>
  <div class="card"><h3>My Level</h3><p class="muted small" id="xpText">140/500 XP • LV-1 (demo)</p>
  <div class="progress"><i style="width:28%"></i></div></div>
+ <div class="card"><h3>🏆 Level Tiers</h3><div class="tiers">
+  <div class="tier open"><div class="tic">🥉</div><b>Bronze</b><div class="badge green">Khula hai</div></div>
+  <div class="tier locked"><div class="tic">🔒</div><b>Silver</b><div class="muted">? reward</div></div>
+  <div class="tier locked"><div class="tic">🔒</div><b>Gold</b><div class="muted">? reward</div></div>
+  <div class="tier locked"><div class="tic">💎</div><b>Diamond</b><div class="muted">? mystery</div></div>
+ </div><p class="muted small" style="margin:7px 0 0">Upar wale tiers locked hain — level badhao, ek-ek karke khulenge. Har tier ka reward surprise rahega.</p></div>
  <div class="card">
   <div class="tx"><span>Free Fire UID</span><b id="pUid">—</b></div>
   <div class="tx"><span>Referral Code</span><b id="pRefCode">—</b></div>
@@ -229,8 +294,15 @@ function render(){
   document.getElementById('txList').innerHTML = state.tx.length ? state.tx.map(t =>
     `<div class="tx"><span>${t.description||t.type}</span><span class="${t.amount>=0?'plus':'minus'}">${t.amount>=0?'+':''}${t.amount} FC</span></div>`).join('')
     : '<p class="muted">Abhi koi transaction nahi hai.</p>';
-  document.getElementById('streakCards').innerHTML = [1,2,3,4].map(d =>
-    `<div>Day ${d}<div style="font-size:20px">${d<=state.streak?'✅':'🪙'}</div><div class="small">${d*100}</div></div>`).join('');
+  document.getElementById('streakCards').innerHTML = [1,2,3,4,5,6,7].map(d =>
+    `<div class="${d===7?'day7':''}">Day ${d}<div style="font-size:16px">${d<=state.streak?'🔥':(d===7?'🎁':'🪙')}</div><div>${d===7?'<b style="color:var(--gold)">? Mystery</b>':(d<=state.streak?'done':'locked')}</div></div>`).join('');
+  // Reward Vault near-goal progress (500 FC target, honest — reward backend/Admin decide karega)
+  const vaultTarget = 500, vaultLeft = Math.max(0, vaultTarget - state.balance);
+  const vb = document.getElementById('vaultBar'), vt = document.getElementById('vaultText');
+  if (vb) vb.style.width = Math.min(100, Math.round(state.balance / vaultTarget * 100)) + '%';
+  if (vt) vt.innerHTML = vaultLeft > 0
+    ? 'Sirf <b style="color:var(--gold)">' + vaultLeft + ' FC</b> aur, phir Vault khulega! (' + state.balance + '/' + vaultTarget + ' FC)'
+    : '🎉 Vault khulne ke liye coins poore hain — andar ka reward backend/Admin activate karega.';
 }
 const TASKS = [
  {slug:'daily_checkin',icon:'📅',name:'Daily Check-in',desc:'Roz check-in karo',reward:10,action:'checkin()',btn:'Claim'},
@@ -256,9 +328,9 @@ function renderGames(){
    <button class="btn smallbtn" onclick="show('${g[3]}')">Play</button></div>`).join('');
 }
 // Spin wheel labels
-(function(){ const w=document.getElementById('wheel'); [20,2,5,8,4,10,7,1].forEach((n,i)=>{
+(function(){ const w=document.getElementById('wheel'); [20,2,'?',8,4,10,7,1].forEach((n,i)=>{
   const s=document.createElement('span'); s.textContent=n;
-  const a=i*45+22; s.style.transform=`rotate(${a}deg) translate(88px,-8px)`; w.appendChild(s); }); })();
+  const a=i*45+22; if(n==='?'){s.style.color='var(--gold)';s.style.fontSize='17px';} s.style.transform=`rotate(${a}deg) translate(66px,-8px)`; w.appendChild(s); }); })();
 let wheelDeg=0;
 async function spin(){
   if (DEMO){ wheelDeg+=720+Math.floor(Math.random()*360);
@@ -269,6 +341,27 @@ async function spin(){
     setTimeout(()=>{ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; render();
       toast('🎉 Tumhe '+r.prize+' Coins mile!'); },4100);
   }catch(e){ toast(e.message==='already_spun_today'?'Aaj ka spin ho chuka hai':'Spin fail: '+e.message); }
+}
+let chestOpened = false;
+function openChest(){
+  const box = document.getElementById('chestBox'), btn = document.getElementById('chestBtn'),
+        res = document.getElementById('chestResult');
+  if (chestOpened){ toast('Aaj ka chest khul chuka hai — kal naya Mystery Chest aayega 🎁'); return; }
+  box.classList.add('opening'); btn.disabled = true; btn.textContent = 'Khol raha hai… ✨';
+  setTimeout(()=>{
+    box.classList.remove('opening'); chestOpened = true;
+    box.innerHTML = '✨<b>?</b>';
+    if (DEMO){
+      res.innerHTML = '🎉 <b>DEMO preview:</b> Asli Mystery Chest reward backend live hone ke baad milega — abhi koi coins credit nahi hue hain.';
+      btn.textContent = 'Kal Naya Chest Aayega 🎁';
+      toast('DEMO chest — asli reward backend ke baad milega');
+    } else {
+      // Backend mein mystery chest endpoint abhi activate nahi hai — fake reward nahi dikhayenge
+      res.innerHTML = '🔐 Mystery Chest jald activate hoga — reward backend se milega, abhi koi coins credit nahi hue.';
+      btn.textContent = 'Jald Aa Raha Hai 🎁';
+      toast('Mystery Chest jald activate hoga');
+    }
+  }, 1500);
 }
 async function checkin(){
   if (DEMO){ toast('DEMO: Daily Check-in +10 FC (asli backend se milega)'); return; }
