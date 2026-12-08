@@ -416,12 +416,22 @@ html[data-theme="light"] .avwrap .avbadge{background:#fff;border-color:#0002}
 .setrow .grow{min-width:0}.setrow b{font-size:12.5px}
 .seg{display:flex;gap:2px;background:var(--surface,#0b0b1e);border:1px solid var(--border-soft,#33335f);border-radius:999px;padding:2px;flex:none}
 .seg button{border:0;background:none;color:var(--muted);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;line-height:1.2}
-.seg button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff}
-.switch{position:relative;width:44px;height:24px;flex:none;border:0;border-radius:999px;background:#3a3a5e;cursor:pointer;transition:background .2s;padding:0}
-.switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
-.switch.on{background:linear-gradient(90deg,var(--purple),var(--pink))}
-.switch.on::after{left:23px}
-html[data-theme="light"] .switch{background:#c9c6e3}
+.seg button.active{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;box-shadow:0 2px 10px #a855f788,inset 0 1px 0 #ffffff55}
+.switch{position:relative;width:58px;height:28px;flex:none;border:0;border-radius:999px;background:#3a3a5e;cursor:pointer;transition:all .2s;padding:0;font:inherit}
+.switch::before{content:'OFF';position:absolute;right:7px;top:50%;transform:translateY(-50%);font-size:8.5px;font-weight:900;letter-spacing:.5px;color:#b9b9d6}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#d8d8ea;box-shadow:0 2px 6px #0008;transition:left .2s,background .2s}
+.switch.on{background:linear-gradient(90deg,#16a34a,#22c55e 55%,#7c3aed);box-shadow:0 0 0 2px #22c55e55,0 4px 14px #22c55e66}
+.switch.on::before{content:'ON';right:auto;left:9px;color:#fff;text-shadow:0 1px 2px #0008}
+.switch.on::after{left:33px;background:#fff}
+html[data-theme="light"] .switch{background:#b9b5d6}
+html[data-theme="light"] .switch::before{color:#55517a}
+html[data-theme="light"] .switch.on{background:linear-gradient(90deg,#16a34a,#22c55e 55%,#7c3aed)}
+html[data-theme="light"] .switch.on::before{color:#fff}
+html[data-theme="light"] .seg button.active{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff}
+body.compact .card{padding:9px 10px;margin-top:8px;border-radius:13px}
+body.compact .btn{padding:8px 10px}
+body.compact h2{margin-top:9px}body.compact .setrow{padding:6px 0}
+body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!important;transition:none!important}
 html[data-theme="light"] .seg{background:#eceaf7}
 @media(max-width:430px){.top{gap:4px}.top .grow .muted{display:none}}
 .activitypop .avwrap{margin-right:2px}
@@ -845,6 +855,22 @@ html[data-theme="light"] .miningbar{background:#00000014}
    <button class="switch on" id="prefPopup" role="switch" aria-checked="true" aria-label="Activity Popup" onclick="togglePref('popup')"></button></div>
   <div class="setrow"><span class="sic">📳</span><div class="grow"><b>Vibration</b><div class="muted small">Claim aur message par halki vibration</div></div>
    <button class="switch on" id="prefVibe" role="switch" aria-checked="true" aria-label="Vibration" onclick="togglePref('vibe')"></button></div>
+  <div class="setrow"><span class="sic">⛏️</span><div class="grow"><b>Mining Reminder</b><div class="muted small">Mining claim ready hone par yaad dilao</div></div>
+   <button class="switch on" id="prefMiningRemind" role="switch" aria-checked="true" aria-label="Mining Reminder" onclick="togglePref('miningRemind')"></button></div>
+  <div class="setrow"><span class="sic">🎟️</span><div class="grow"><b>Promo Reminder</b><div class="muted small">Naya promo code aane par yaad dilao</div></div>
+   <button class="switch on" id="prefPromoRemind" role="switch" aria-checked="true" aria-label="Promo Reminder" onclick="togglePref('promoRemind')"></button></div>
+  <div class="setrow"><span class="sic">🔊</span><div class="grow"><b>Sound Effects</b><div class="muted small">Claim par chhoti si beep awaaz</div></div>
+   <button class="switch on" id="prefSound" role="switch" aria-checked="true" aria-label="Sound Effects" onclick="togglePref('sound')"></button></div>
+  <div class="setrow"><span class="sic">🗜️</span><div class="grow"><b>Compact Mode</b><div class="muted small">Cards chhote aur tight dikhao</div></div>
+   <button class="switch" id="prefCompact" role="switch" aria-checked="false" aria-label="Compact Mode" onclick="togglePref('compact')"></button></div>
+  <div class="setrow"><span class="sic">✨</span><div class="grow"><b>Animations</b><div class="muted small">App ke animation effects</div></div>
+   <button class="switch on" id="prefAnim" role="switch" aria-checked="true" aria-label="Animations" onclick="togglePref('anim')"></button></div>
+  <div class="setrow"><span class="sic">🏠</span><div class="grow"><b>Default Tab</b><div class="muted small">App khulte hi kaun sa page dikhe</div></div>
+   <div class="seg"><button data-deftab-btn="home" onclick="setDefaultTab('home')">Home</button><button data-deftab-btn="games" onclick="setDefaultTab('games')">Games</button><button data-deftab-btn="tasks" onclick="setDefaultTab('tasks')">Tasks</button></div></div>
+ </div>
+ <div class="card"><h3>🛠️ More</h3>
+  <div class="setrow" onclick="shareApp()"><span class="sic">📤</span><div class="grow"><b>Share App</b><div class="muted small">Doston ko Gaming Hub bhejo</div></div><span>›</span></div>
+  <div class="setrow" onclick="clearAppCache()"><span class="sic">🧹</span><div class="grow"><b>Clear Cache</b><div class="muted small">Saved settings reset karo</div></div><span>›</span></div>
  </div>
  <div class="card"><h3>📣 Channels</h3>
   <div class="setrow" onclick="joinChannel()"><span class="sic">📣</span><div class="grow"><b>Gaming Hub Channel</b><div class="muted small">Professional updates aur announcements</div></div><span>›</span></div>
@@ -1188,33 +1214,53 @@ async function api(path, opts = {}) {
   return data;
 }
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block';
+  try{ if(typeof beep==='function' && /\+\d+ FC|claim/i.test(msg)) beep(); }catch(e){}
   setTimeout(()=>t.style.display='none',3200); }
 
 function openPromoChannel(){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(PROMO_CHANNEL_LINK); else if(tg&&tg.openLink) tg.openLink(PROMO_CHANNEL_LINK); else window.open(PROMO_CHANNEL_LINK,'_blank'); }
 // ===== SETTINGS: App Settings alag, Profile Settings alag =====
-let prefs = { popup:true, vibe:true };
+let prefs = { popup:true, vibe:true, miningRemind:true, promoRemind:true, sound:true, compact:false, anim:true, defaultTab:'home' };
 try{ const _p = JSON.parse(localStorage.getItem('gh_prefs')||'{}');
-  if (typeof _p.popup==='boolean') prefs.popup=_p.popup;
-  if (typeof _p.vibe==='boolean') prefs.vibe=_p.vibe; }catch(e){}
+  ['popup','vibe','miningRemind','promoRemind','sound','compact','anim'].forEach(k=>{ if(typeof _p[k]==='boolean') prefs[k]=_p[k]; });
+  if(['home','games','tasks'].includes(_p.defaultTab)) prefs.defaultTab=_p.defaultTab; }catch(e){}
+function applyPrefs(){ document.body.classList.toggle('compact', !!prefs.compact);
+  document.body.classList.toggle('noanim', !prefs.anim); }
+let _audioCtx=null;
+function beep(){ if(!prefs.sound) return;
+  try{ _audioCtx=_audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=_audioCtx.createOscillator(), g=_audioCtx.createGain();
+    o.type='sine'; o.frequency.value=880; g.gain.setValueAtTime(.12,_audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,_audioCtx.currentTime+.18);
+    o.connect(g); g.connect(_audioCtx.destination); o.start(); o.stop(_audioCtx.currentTime+.2); }catch(e){} }
+function setDefaultTab(tab){ prefs.defaultTab=tab; savePrefs(); renderPrefs(); toast('Default tab set ho gaya'); }
+function clearAppCache(){ try{ ['gh_prefs','gh_lang','gh_theme','gh_dp_preset','gh_notif_seen_me','gh_promo_until'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
+  prefs={popup:true,vibe:true,miningRemind:true,promoRemind:true,sound:true,compact:false,anim:true,defaultTab:'home'};
+  applyPrefs(); renderPrefs(); toast('🧹 Cache clear ho gaya — settings reset'); }
 function savePrefs(){ try{ localStorage.setItem('gh_prefs', JSON.stringify(prefs)); }catch(e){} }
 function buzz(ms){ if(!prefs.vibe) return;
   try{ if(tg&&tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
        else if(navigator.vibrate) navigator.vibrate(ms||15); }catch(e){} }
 function renderPrefs(){
-  [['prefPopup',prefs.popup],['prefVibe',prefs.vibe]].forEach(([id,on])=>{
+  applyPrefs();
+  [['prefPopup',prefs.popup],['prefVibe',prefs.vibe],['prefMiningRemind',prefs.miningRemind],
+   ['prefPromoRemind',prefs.promoRemind],['prefSound',prefs.sound],['prefCompact',prefs.compact],
+   ['prefAnim',prefs.anim]].forEach(([id,on])=>{
     const el=document.getElementById(id); if(!el) return;
     el.classList.toggle('on', !!on); el.setAttribute('aria-checked', on?'true':'false'); });
   document.querySelectorAll('[data-lang-btn]').forEach(b=>
     b.classList.toggle('active', b.dataset.langBtn===(typeof curLang!=='undefined'?curLang:'hi')));
   document.querySelectorAll('[data-theme-btn]').forEach(b=>
     b.classList.toggle('active', b.dataset.themeBtn===(document.documentElement.dataset.theme||'dark')));
+  document.querySelectorAll('[data-deftab-btn]').forEach(b=>
+    b.classList.toggle('active', b.dataset.deftabBtn===prefs.defaultTab));
 }
 function togglePref(key){
   prefs[key] = !prefs[key]; savePrefs(); renderPrefs();
   if(key==='popup' && !prefs.popup){ activityQueue=[]; const pop=document.getElementById('activityPop'); if(pop) pop.classList.remove('show'); }
   if(key==='vibe' && prefs.vibe) buzz(30);
-  toast(key==='popup' ? (prefs.popup?'Activity popup on ho gaya':'Activity popup band ho gaya')
-                      : (prefs.vibe?'Vibration on ho gaya':'Vibration band ho gaya'));
+  if(key==='sound' && prefs.sound) beep();
+  const names={popup:'Activity popup',vibe:'Vibration',miningRemind:'Mining reminder',promoRemind:'Promo reminder',sound:'Sound effects',compact:'Compact mode',anim:'Animations'};
+  toast((names[key]||key)+(prefs[key]?' on ho gaya':' band ho gaya'));
 }
 let settingsReturn = 'home';
 function openAppSettings(from){ settingsReturn = from || 'home'; show('settings'); }
@@ -1382,6 +1428,7 @@ function startPromoTimer(until){
       try{ localStorage.removeItem('gh_promo_until'); }catch(e){}
       box.style.display = 'block';
       box.textContent = trText('🎟️ Naya code channel par aa gaya hoga — check karo!');
+      try{ if(prefs.promoRemind) toast('🎟️ Naya promo code channel par aa gaya — Get Promo dabao!'); }catch(e){}
       if (home) home.textContent = trText('🎟️ Naya code channel par aa gaya hoga — check karo!');
       if (inp) inp.disabled = false;
       if (btn){ btn.disabled = false; btn.textContent = trText('Redeem'); }
@@ -1472,7 +1519,8 @@ function paintMiningTimes(){
   const left = Math.max(0, (m.ready_at || 0) - Date.now());
   const dur = (m.duration_seconds || 10800) * 1000;
   const pct = Math.min(100, Math.floor((dur - left) / dur * 100));
-  if (left <= 0){ m.status = 'ready'; m.progress_percent = 100; renderMining(); return; }
+  if (left <= 0){ m.status = 'ready'; m.progress_percent = 100; renderMining();
+    try{ if(prefs.miningRemind) toast('⛏️ Mining ready hai — 100–300 FC claim karo!'); }catch(e){} return; }
   document.querySelectorAll('[data-mining-count]').forEach(el=>{
     el.innerHTML = '⛏️ Mining chal rahi hai — claim <span class="miningtime">'
       + fmtCountdown(left) + '</span> mein khulega'; });
@@ -1531,6 +1579,7 @@ async function claimMining(){
   } finally { miningBusy = false; }
 }
 setTimeout(()=>{ renderMining(); loadMining(); }, 80);
+setTimeout(()=>{ try{ applyPrefs(); if(prefs.defaultTab && prefs.defaultTab!=='home') show(prefs.defaultTab); }catch(e){} }, 120);
 function show(name){
   const view=document.getElementById('view-'+name); if(!view) return;
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
@@ -3190,6 +3239,38 @@ const I18N = [
 ["Activity popup band ho gaya","गतिविधि पॉपअप बंद हो गया","Activity popup turned off"],
 ["Vibration on ho gaya","वाइब्रेशन चालू हो गया","Vibration turned on"],
 ["Vibration band ho gaya","वाइब्रेशन बंद हो गया","Vibration turned off"],
+["Mining Reminder","माइनिंग रिमाइंडर","Mining Reminder"],
+["Mining claim ready hone par yaad dilao","माइनिंग क्लेम तैयार होने पर याद दिलाओ","Remind me when mining claim is ready"],
+["Promo Reminder","प्रोमो रिमाइंडर","Promo Reminder"],
+["Naya promo code aane par yaad dilao","नया प्रोमो कोड आने पर याद दिलाओ","Remind me when a new promo code arrives"],
+["Sound Effects","साउंड इफ़ेक्ट","Sound Effects"],
+["Claim par chhoti si beep awaaz","क्लेम पर छोटी सी बीप आवाज़","A small beep sound on claim"],
+["Compact Mode","कॉम्पैक्ट मोड","Compact Mode"],
+["Cards chhote aur tight dikhao","कार्ड छोटे और टाइट दिखाओ","Show smaller, tighter cards"],
+["Animations","एनिमेशन","Animations"],
+["App ke animation effects","ऐप के एनिमेशन इफ़ेक्ट","App animation effects"],
+["Default Tab","डिफ़ॉल्ट टैब","Default Tab"],
+["App khulte hi kaun sa page dikhe","ऐप खुलते ही कौन सा पेज दिखे","Which page shows when the app opens"],
+["Games","गेम्स","Games"],["Tasks","टास्क","Tasks"],["Home","होम","Home"],
+["🛠️ More","🛠️ और विकल्प","🛠️ More"],
+["Share App","ऐप शेयर करो","Share App"],
+["Doston ko Gaming Hub bhejo","दोस्तों को Gaming Hub भेजो","Send Gaming Hub to friends"],
+["Clear Cache","कैश साफ़ करो","Clear Cache"],
+["Saved settings reset karo","सेव की गई सेटिंग्स रीसेट करो","Reset saved settings"],
+["Default tab set ho gaya","डिफ़ॉल्ट टैब सेट हो गया","Default tab set"],
+["🧹 Cache clear ho gaya — settings reset","🧹 कैश साफ़ हो गया — सेटिंग्स रीसेट","🧹 Cache cleared — settings reset"],
+["Mining reminder on ho gaya","माइनिंग रिमाइंडर चालू हो गया","Mining reminder turned on"],
+["Mining reminder band ho gaya","माइनिंग रिमाइंडर बंद हो गया","Mining reminder turned off"],
+["Promo reminder on ho gaya","प्रोमो रिमाइंडर चालू हो गया","Promo reminder turned on"],
+["Promo reminder band ho gaya","प्रोमो रिमाइंडर बंद हो गया","Promo reminder turned off"],
+["Sound effects on ho gaya","साउंड इफ़ेक्ट चालू हो गया","Sound effects turned on"],
+["Sound effects band ho gaya","साउंड इफ़ेक्ट बंद हो गया","Sound effects turned off"],
+["Compact mode on ho gaya","कॉम्पैक्ट मोड चालू हो गया","Compact mode turned on"],
+["Compact mode band ho gaya","कॉम्पैक्ट मोड बंद हो गया","Compact mode turned off"],
+["Animations on ho gaya","एनिमेशन चालू हो गया","Animations turned on"],
+["Animations band ho gaya","एनिमेशन बंद हो गया","Animations turned off"],
+["🎟️ Naya promo code channel par aa gaya — Get Promo dabao!","🎟️ नया प्रोमो कोड चैनल पर आ गया — Get Promo दबाओ!","🎟️ New promo code is on the channel — tap Get Promo!"],
+["⛏️ Mining ready hai — 100–300 FC claim karo!","⛏️ माइनिंग तैयार है — 100–300 FC क्लेम करो!","⛏️ Mining is ready — claim 100–300 FC!"],
 ["Referral code copy ho gaya","रेफ़रल कोड कॉपी हो गया","Referral code copied"],
 ["👑 Premium Avatar Frames","👑 प्रीमियम अवतार फ़्रेम","👑 Premium Avatar Frames"],
 ["Level 5 par Frame 1 (Silver), Level 6 par Frame 2 (Gold) — phir har premium frame level se khulta hai. Khula frame tap karke lagao.","स्तर 5 पर फ़्रेम 1 (Silver), स्तर 6 पर फ़्रेम 2 (Gold) — फिर हर प्रीमियम फ़्रेम स्तर से खुलता है। खुला फ़्रेम टैप करके लगाओ।","Frame 1 (Silver) at Level 5, Frame 2 (Gold) at Level 6 — then each premium frame unlocks by level. Tap an unlocked frame to wear it."],
