@@ -71,6 +71,7 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:rgba(124,58,237,.12
   <button data-v="coins" onclick="show('coins')">🪙 <span data-i="coins">Coins</span></button>
   <button data-v="tasks" onclick="show('tasks')">✅ <span data-i="tasks">Tasks</span></button>
   <button data-v="games" onclick="show('games')">⬇️ <span data-i="downloads">Downloads</span></button>
+  <button data-v="promo" onclick="show('promo')">🎟️ <span data-i="promoCodes">Promo Codes</span></button>
   <button data-v="referrals" onclick="show('referrals')">🔗 <span data-i="referrals">Referrals</span></button>
   <button data-v="settings" onclick="show('settings')">⚙️ <span data-i="settings">Settings</span></button>
  </nav>
@@ -175,6 +176,20 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:rgba(124,58,237,.12
    <div id="liveLinks"><p class="muted">…</p></div>
    <button class="btn sm secondary" onclick="loadLiveLinks()" data-i="refresh">↻ Refresh</button>
   </div>
+ </section>
+
+ <section id="view-promo" class="view"><h1>🎟️ <span data-i="promoCodes">Promo Codes</span></h1>
+  <div class="card"><h3 data-i="promoCreate">Naya promo code banao</h3>
+   <p class="muted" data-i="promoSub">Code banao aur channel par post karo. Users app ke Wallet mein code daal kar FC points paayenge. Har ghante ke post ke liye 25 FC, 50 uses, 2 ghante sahi rahega.</p>
+   <div class="row">
+    <div><label data-i="rewardFc">Reward (FC)</label><input id="promoReward" value="25" inputmode="numeric"></div>
+    <div><label data-i="promoMaxUses">Kitne users use kar sakte hain</label><input id="promoMaxUses" value="50" inputmode="numeric"></div>
+    <div><label data-i="promoHours">Kitne ghante valid</label><input id="promoHours" value="2" inputmode="numeric"></div>
+   </div>
+   <br><button class="btn gold" id="promoCreateBtn" onclick="createPromo()" data-i="promoMake">🎟️ Code banao</button>
+   <div id="promoNew"></div>
+  </div>
+  <div class="card"><h3 data-i="promoRecent">Haal ke codes</h3><div id="promoList"><p class="muted">…</p></div></div>
  </section>
 
  <section id="view-referrals" class="view"><h1 data-i="referrals">Referrals</h1>
@@ -293,6 +308,20 @@ const STR = {
  coinsGiven:['दिए गए कॉइन्स','Coins Distributed','Coins Distributed'], totalTasks:['कुल टास्क','Total Tasks','Total Tasks'],
  tasksDone:['पूरे हुए टास्क','Completed Tasks','Completed Tasks'], totalRefs:['कुल रेफ़रल','Total Referrals','Total Referrals'],
  pendingVer:['Pending सत्यापन','Pending Verifications','Pending Verifications'],
+ promoCodes:['प्रोमो कोड','Promo Codes','Promo Codes'],
+ promoCreate:['नया प्रोमो कोड बनाएँ','Create a new promo code','Naya promo code banao'],
+ promoSub:['कोड बनाएँ और चैनल पर पोस्ट करें। यूज़र्स ऐप के Wallet में कोड डालकर FC पॉइंट पाएँगे। हर घंटे के पोस्ट के लिए 25 FC, 50 uses, 2 घंटे सही रहेगा।','Create a code and post it on the channel. Users enter it in the app Wallet to get FC points. For hourly posts, 25 FC, 50 uses, 2 hours works well.','Code banao aur channel par post karo. Users app ke Wallet mein code daal kar FC points paayenge. Har ghante ke post ke liye 25 FC, 50 uses, 2 ghante sahi rahega.'],
+ promoMaxUses:['कितने यूज़र्स उपयोग कर सकते हैं','How many users can use it','Kitne users use kar sakte hain'],
+ promoHours:['कितने घंटे मान्य','Valid for how many hours','Kitne ghante valid'],
+ promoMake:['🎟️ कोड बनाएँ','🎟️ Create code','🎟️ Code banao'],
+ promoRecent:['हाल के कोड','Recent codes','Haal ke codes'],
+ promoCopy:['कॉपी करें','Copy','Copy karo'],
+ promoCopied:['✅ कोड कॉपी हो गया — चैनल पर पोस्ट करें','✅ Code copied — post it on the channel','✅ Code copy ho gaya — channel par post karo'],
+ promoDone:['✅ प्रोमो कोड बन गया','✅ Promo code created','✅ Promo code ban gaya'],
+ promoNone:['अभी कोई प्रोमो कोड नहीं बना। ऊपर से पहला कोड बनाएँ।','No promo codes yet. Create the first one above.','Abhi koi promo code nahi bana. Upar se pehla code banao.'],
+ promoUsed:['उपयोग हुए','used','used'],
+ promoExpires:['समाप्त','expires','expires'],
+ promoExpired:['समाप्त हो गया','Expired','Expire ho gaya'],
 };
 let curLang = 'hi';
 try { curLang = localStorage.getItem('gh_lang') || 'hi'; } catch(e) {}
@@ -308,6 +337,7 @@ function setLang(lang){
   $('sysStatus').textContent = DEMO ? t('demoMode') : t('online');
   if (lastStats) renderStats(lastStats);
   if (lastLinks) renderLiveLinks(lastLinks);
+  if (lastPromos) renderPromos(lastPromos);
 }
 
 // ---------- API (unchanged endpoints/payloads) ----------
@@ -329,6 +359,7 @@ function show(name){
   document.querySelectorAll('aside nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===name));
   if (name==='users' && !usersLoaded) loadUsers();
   if (name==='games') loadLiveLinks();
+  if (name==='promo') loadPromos();
   window.scrollTo(0,0);
 }
 
@@ -441,6 +472,45 @@ async function loadLiveLinks(){
   if(DEMO){ renderLiveLinks([]); return; }
   try{ const r=await api('/api/games'); renderLiveLinks(r.links||[]); }
   catch(e){ $('liveLinks').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
+}
+
+
+// ---------- Promo codes ----------
+let lastPromos=null;
+async function createPromo(){
+  if(DEMO){ toast(t('demoAction')); return; }
+  const reward=Number($('promoReward').value), maxUses=Number($('promoMaxUses').value), hours=Number($('promoHours').value);
+  if(!(reward>=1)||!(maxUses>=1)||!(hours>0)){ toast(t('fillAll')); return; }
+  const btn=$('promoCreateBtn'); btn.disabled=true;
+  try{ const r=await api('/api/admin/promo/create',{method:'POST',body:JSON.stringify({
+    reward_fc:reward, max_uses:maxUses, hours_valid:hours})});
+    toast(t('promoDone'));
+    $('promoNew').innerHTML =
+     `<div class="linkrow" style="margin-top:12px"><div><b style="font-size:22px;letter-spacing:1px">${esc(r.code)}</b><br>
+      <span class="muted">+${esc(r.reward_fc)} FC • 0/${esc(r.max_uses)} ${t('promoUsed')} • ${t('promoExpires')} ${esc(r.expires_at)} UTC</span></div>
+      <button class="btn sm gold" onclick="copyPromo('${esc(r.code)}')">${t('promoCopy')}</button></div>`;
+    loadPromos();
+  }catch(e){ toast(t('fail')+e.message); }
+  btn.disabled=false;
+}
+function copyPromo(code){
+  if(navigator.clipboard) navigator.clipboard.writeText(code);
+  toast(t('promoCopied'));
+}
+function renderPromos(promos){
+  lastPromos=promos;
+  const now=new Date().toISOString().slice(0,19).replace('T',' ');
+  $('promoList').innerHTML = promos.length ? promos.map(x=>{
+    const dead = !x.is_active || x.expires_at<=now || x.used_count>=x.max_uses;
+    return `<div class="linkrow"><div><b>${esc(x.code)}</b> <span class="pill ${dead?'pend':'live'}">${dead?t('promoExpired'):t('live')}</span><br>
+     <span class="muted">+${esc(x.reward_fc)} FC • ${esc(x.used_count)}/${esc(x.max_uses)} ${t('promoUsed')} • ${t('promoExpires')} ${esc(x.expires_at)} UTC</span></div>
+     <button class="btn sm secondary" onclick="copyPromo('${esc(x.code)}')">${t('promoCopy')}</button></div>`;}).join('')
+   : `<p class="muted">${t('promoNone')}</p>`;
+}
+async function loadPromos(){
+  if(DEMO){ renderPromos([]); return; }
+  try{ const r=await api('/api/admin/promo/list'); renderPromos(r.promos||[]); }
+  catch(e){ $('promoList').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
 }
 
 // ---------- Referrals / Settings ----------

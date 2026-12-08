@@ -222,6 +222,10 @@ h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
  </div>
 
 
+ <button class="card" style="width:100%;text-align:left;cursor:pointer" onclick="openPromo()"><span class="glowbadge">🎟️ PROMO CODE</span>
+  <h3 style="margin-top:5px">Channel wala promo code redeem karo</h3>
+  <div class="muted small">Har ghante channel par naya code aata hai — code daalo, free FC pao ›</div></button>
+
  <div class="card mystery">
   <div class="row between"><h3 style="margin:0">🏆 Top Players</h3><span class="glowbadge">LEADERBOARD</span></div>
   <div class="muted small" style="margin:3px 0 4px">Sabse zyada coins kamane wale players</div>
@@ -368,6 +372,9 @@ h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
   <p class="muted small" style="margin-top:8px">Apne FC points ko exchange karne ka option jald aa raha hai.</p>
   <p class="muted small">Abhi FC sirf app ke points hain, exchange launch par details milengi.</p>
   <button class="btn" style="margin-top:8px">Exchange Kholo ›</button></div>
+ <div class="card mystery"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE FC</span></div>
+  <p class="muted small" style="margin:4px 0 8px">Channel par mile promo code yahan daalo aur FC points pao. Code sirf kuch samay ke liye hota hai, jaldi redeem karo!</p>
+  <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off"><button class="btn smallbtn" id="promoBtn" onclick="redeemPromo()">Redeem</button></div></div>
  <div class="card"><h3>Points History</h3><div id="txList"><p class="muted">Abhi koi transaction nahi hai.</p></div></div></section>
 
 <!-- DOLLAR EXCHANGE -->
@@ -590,6 +597,35 @@ async function api(path, opts = {}) {
 }
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block';
   setTimeout(()=>t.style.display='none',3200); }
+
+function openPromo(){ show('wallet'); setTimeout(()=>{ const i=document.getElementById('promoCode'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); i.focus(); } },80); }
+let promoBusy = false;
+async function redeemPromo(){
+  if (promoBusy) return;
+  const inp = document.getElementById('promoCode'), btn = document.getElementById('promoBtn');
+  const code = (inp.value || '').trim().toUpperCase();
+  if (!code){ toast('Pehle promo code daalo'); return; }
+  if (DEMO){ toast('DEMO: Promo code backend live hone ke baad chalega'); return; }
+  if (!state.channelJoined){ toast('🔒 Pehle Telegram channel join + verify karo, phir promo code chalega'); return; }
+  promoBusy = true; btn.disabled = true; const old = btn.textContent; btn.textContent = '…';
+  try{
+    const r = await api('/api/promo/redeem',{method:'POST',body:JSON.stringify({code})});
+    if (r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; render(); }
+    inp.value='';
+    toast('🎉 Promo code lag gaya, +'+r.reward+' FC mile!');
+    refreshLive(true);
+  }catch(e){
+    const msgs = {
+      invalid_code:'❌ Ye promo code galat hai',
+      expired:'⌛ Ye promo code expire ho gaya hai — channel par naya code dekho',
+      fully_used:'😔 Is code ke saare uses khatam ho gaye — agla code channel par aayega',
+      already_redeemed:'✅ Ye code tum pehle hi redeem kar chuke ho',
+      channel_join_required:'🔒 Pehle Telegram channel join + verify karo, phir promo code chalega',
+      rate_limited:'Bahut zyada try ho gaya — thodi der baad phir try karo'
+    };
+    toast(msgs[e.message] || 'Promo fail: '+e.message);
+  } finally { promoBusy=false; btn.disabled=false; btn.textContent=old; }
+}
 function show(name){
   const view=document.getElementById('view-'+name); if(!view) return;
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
@@ -1841,6 +1877,7 @@ const I18N = [
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, hindi, english]
 const I18N_PATTERNS = [
+ [/^🎉 Promo code lag gaya, \+(\d+) FC mile!$/,"🎉 Promo code lag gaya, +$1 FC mile!","🎉 प्रोमो कोड लग गया, +$1 FC मिले!","🎉 Promo code applied, +$1 FC!"],
  [/^Doston ka intezaar hai… \((\d+)\/(\d+) players\)$/,"Doston ka intezaar hai… ($1/$2 players)","दोस्तों का इंतज़ार है… ($1/$2 खिलाड़ी)","Waiting for friends… ($1/$2 players)"],
  [/^दोस्तों का इंतज़ार है… \((\d+)\/(\d+) खिलाड़ी\)$/,"Doston ka intezaar hai… ($1/$2 players)","दोस्तों का इंतज़ार है… ($1/$2 खिलाड़ी)","Waiting for friends… ($1/$2 players)"],
  [/^⏳ (.+) ki turn hai…$/,"⏳ $1 ki turn hai…","⏳ $1 की बारी है…","⏳ $1's turn…"],
@@ -1894,7 +1931,21 @@ const I18N_PATTERNS = [
  [/^Level 50 par Diamond Redeem khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level 50 par Diamond Redeem khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Diamond Redeem unlocks at Level 50 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
  [/^स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।$/,"Level 50 par Diamond Redeem khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Diamond Redeem unlocks at Level 50 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
  [/^Level 100 par Dollar Exchange khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
- [/^स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."]
+ [/^स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
+["🎟️ Promo Code","🎟️ प्रोमो कोड","🎟️ Promo Code"],
+["Channel par mile promo code yahan daalo aur FC points pao. Code sirf kuch samay ke liye hota hai, jaldi redeem karo!","चैनल पर मिला प्रोमो कोड यहाँ डालो और FC पॉइंट पाओ। कोड सिर्फ़ कुछ समय के लिए होता है, जल्दी रिडीम करो!","Enter the promo code from the channel here and get FC points. Codes are valid for a short time, redeem quickly!"],
+["Promo code daalo (jaise GH-XXXXXX)","प्रोमो कोड डालो (जैसे GH-XXXXXX)","Enter promo code (like GH-XXXXXX)"],
+["Redeem","रिडीम करो","Redeem"],
+["Channel wala promo code redeem karo","चैनल वाला प्रोमो कोड रिडीम करो","Redeem the channel promo code"],
+["Har ghante channel par naya code aata hai — code daalo, free FC pao ›","हर घंटे चैनल पर नया कोड आता है — कोड डालो, मुफ़्त FC पाओ ›","A new code drops on the channel every hour — enter it and get free FC ›"],
+["Pehle promo code daalo","पहले प्रोमो कोड डालो","Enter a promo code first"],
+["DEMO: Promo code backend live hone ke baad chalega","DEMO: प्रोमो कोड बैकएंड लाइव होने के बाद चलेगा","DEMO: Promo codes will work once the backend is live"],
+["🔒 Pehle Telegram channel join + verify karo, phir promo code chalega","🔒 पहले Telegram चैनल जॉइन + सत्यापित करो, फिर प्रोमो कोड चलेगा","🔒 Join and verify the Telegram channel first, then promo codes will work"],
+["❌ Ye promo code galat hai","❌ यह प्रोमो कोड गलत है","❌ This promo code is invalid"],
+["⌛ Ye promo code expire ho gaya hai — channel par naya code dekho","⌛ यह प्रोमो कोड समाप्त हो गया है — चैनल पर नया कोड देखो","⌛ This promo code has expired — check the channel for a new code"],
+["😔 Is code ke saare uses khatam ho gaye — agla code channel par aayega","😔 इस कोड के सारे उपयोग खत्म हो गए — अगला कोड चैनल पर आएगा","😔 All uses of this code are finished — the next code will come on the channel"],
+["✅ Ye code tum pehle hi redeem kar chuke ho","✅ यह कोड तुम पहले ही रिडीम कर चुके हो","✅ You have already redeemed this code"],
+["Bahut zyada try ho gaya — thodi der baad phir try karo","बहुत ज़्यादा कोशिश हो गई — थोड़ी देर बाद फिर कोशिश करो","Too many tries — try again after a while"]
 ];
 const I18N_MAP = {}, I18N_REV = {};
 I18N.forEach(([h,hi,en])=>{ I18N_MAP[h]={hinglish:h,hi:hi,en:en};
