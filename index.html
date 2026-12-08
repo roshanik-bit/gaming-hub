@@ -9,7 +9,7 @@
 body{margin:0;font-size:13.5px;line-height:1.35;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#4c1d95 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);min-height:100vh}
 a{color:inherit}.wrap{max-width:480px;margin:0 auto;padding:10px 10px 78px}
 .top{display:flex;align-items:center;gap:8px}.avatar{width:36px;height:36px;font-size:17px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:800;border:2px solid var(--purple2);overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}.grow{flex:1}.muted{color:var(--muted);font-size:12px}.small{font-size:11px}
+.avatar img{width:100%;height:100%;object-fit:cover}.grow{flex:1;min-width:0}#tgName{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.muted{color:var(--muted);font-size:12px}.small{font-size:11px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:#0b0b1e;border:1px solid #33335f;border-radius:999px;padding:5px 9px;font-weight:800;font-size:12px}
 .coin{color:var(--gold)}.iconbtn{width:32px;height:32px;font-size:14px;border-radius:50%;background:var(--card);border:1px solid #33335f;display:grid;place-items:center}
 .hero{margin-top:10px;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,#2e1065,#7c3aed 55%,#db2777);box-shadow:0 18px 40px #7c3aed55;position:relative;overflow:hidden}
@@ -75,7 +75,7 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .stepnum{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--gold);color:#451a03;font-size:11px;font-weight:900;margin-right:4px;vertical-align:-3px}
 .btn.download{background:linear-gradient(90deg,#92400e,var(--gold) 55%,var(--purple2));color:#2a1503;box-shadow:0 10px 24px #fbbf2455;margin-top:8px}
 .dlwrap{margin-top:2px}.dlwrap:empty{display:none}
-.langbar{display:flex;gap:6px;margin-top:9px}.langbar button{flex:1;background:#0b0b1e;border:1px solid #33335f;color:var(--muted);border-radius:999px;padding:5px 4px;font-size:11.5px;font-weight:800;cursor:pointer}.langbar button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;border-color:transparent;box-shadow:0 6px 16px #7c3aed66}
+.langcorner{flex:none;display:flex;gap:2px;background:#0b0b1eb3;border:1px solid #33335f;border-radius:999px;padding:2px}.langcorner button{border:0;background:none;color:var(--muted);border-radius:999px;padding:4px 7px;font-size:10.5px;font-weight:800;cursor:pointer;line-height:1}.langcorner button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -83,12 +83,11 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
  <div class="grow"><div class="muted">Welcome to Gaming Hub</div><b id="tgName">Guest Player</b></div>
  <div class="pill"><span class="coin">🪙</span><span id="coinPill">0</span></div>
  <div class="iconbtn" onclick="toast('Notifications: abhi koi naya notification nahi')">🔔</div>
+ <div class="langcorner" data-no-i18n aria-label="Language">
+  <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
+  <button data-lang-btn="en" onclick="setLang('en')">EN</button>
+ </div>
 </header>
-<div class="langbar" data-no-i18n>
- <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
- <button data-lang-btn="en" onclick="setLang('en')">English</button>
- <button data-lang-btn="hinglish" onclick="setLang('hinglish')">Hinglish</button>
-</div>
 <div id="demoBanner" class="demo" style="display:none">⚠️ <b>DEMO MODE</b> — Backend abhi connected nahi hai. Dikh raha balance/tasks sirf design preview hai, asli coins ya transaction nahi.</div>
 
 <!-- HOME -->
@@ -584,7 +583,7 @@ function shareApp(){ invite(); }
   }
 })();
 
-// ===== LANGUAGE (Hinglish / हिंदी / English) =====
+// ===== LANGUAGE (हिंदी / English) =====
 // Dictionary keyed by the original Hinglish string: [hinglish, hindi, english]
 const I18N = [
 ["Welcome to Gaming Hub","Gaming Hub में स्वागत है","Welcome to Gaming Hub"],
@@ -811,9 +810,9 @@ const I18N_MAP = {}, I18N_REV = {};
 I18N.forEach(([h,hi,en])=>{ I18N_MAP[h]={hinglish:h,hi:hi,en:en};
   if(hi && hi!==h && !I18N_REV[hi]) I18N_REV[hi]=h;
   if(en && en!==h && !I18N_REV[en]) I18N_REV[en]=h; });
-let curLang = 'hinglish';
-try{ curLang = localStorage.getItem('gh_lang') || 'hinglish'; }catch(e){}
-if(!['hinglish','hi','en'].includes(curLang)) curLang='hinglish';
+let curLang = 'hi';
+try{ curLang = localStorage.getItem('gh_lang') || 'hi'; }catch(e){}
+if(!['hi','en'].includes(curLang)) curLang='hi';
 function trText(s){
   if(!s || !s.trim()) return s;
   const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
@@ -845,7 +844,8 @@ function applyI18n(root){
   } finally { i18nApplying = false; }
 }
 function setLang(lang){
-  curLang = lang;
+  curLang = ['hi','en'].includes(lang) ? lang : 'hi';
+  lang = curLang;
   try{ localStorage.setItem('gh_lang', lang); }catch(e){}
   document.querySelectorAll('[data-lang-btn]').forEach(b=>
     b.classList.toggle('active', b.dataset.langBtn===lang));
