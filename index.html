@@ -2270,7 +2270,7 @@ function ensureFFTimer(){
   }, 1000);
 }
 // ===== Free Fire app kholo (installed game deep link) =====
-const FF_PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.dts.freefireth';
+const FF_PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.dts.freefiremax';
 let ffOpenBusyUntil = 0;
 function openFFPlayStore(){
   if (tg && tg.openLink) tg.openLink(FF_PLAY_STORE); else window.open(FF_PLAY_STORE,'_blank');
@@ -2306,7 +2306,7 @@ function openFreeFire(fromTask){
     ()=>{ try{ window.location.href = intentUrl('com.dts.freefireth'); }catch(e){} },
     ()=> anchorGo(intentUrl('com.dts.freefiremax')),
     ()=>{ try{ if (tg && tg.openLink) tg.openLink(intentUrl('com.dts.freefiremax')); }catch(e){} },
-    ()=> anchorGo('market://details?id=com.dts.freefireth'),
+    ()=> anchorGo('market://details?id=com.dts.freefiremax'),
   ];
   let i = 0;
   const next = ()=>{
