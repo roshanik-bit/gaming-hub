@@ -73,6 +73,7 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .joincard{background:radial-gradient(220px 120px at 85% 0,#38bdf855,transparent 65%),linear-gradient(135deg,#0b1e3a,#1d4ed8 60%,#2e1065);border:1px solid var(--blue);position:relative;overflow:hidden}
 .stepbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
 .stepnum{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--gold);color:#451a03;font-size:11px;font-weight:900;margin-right:4px;vertical-align:-3px}
+.langbar{display:flex;gap:6px;margin-top:9px}.langbar button{flex:1;background:#0b0b1e;border:1px solid #33335f;color:var(--muted);border-radius:999px;padding:5px 4px;font-size:11.5px;font-weight:800;cursor:pointer}.langbar button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;border-color:transparent;box-shadow:0 6px 16px #7c3aed66}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -81,6 +82,11 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
  <div class="pill"><span class="coin">🪙</span><span id="coinPill">0</span></div>
  <div class="iconbtn" onclick="toast('Notifications: abhi koi naya notification nahi')">🔔</div>
 </header>
+<div class="langbar" data-no-i18n>
+ <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
+ <button data-lang-btn="en" onclick="setLang('en')">English</button>
+ <button data-lang-btn="hinglish" onclick="setLang('hinglish')">Hinglish</button>
+</div>
 <div id="demoBanner" class="demo" style="display:none">⚠️ <b>DEMO MODE</b> — Backend abhi connected nahi hai. Dikh raha balance/tasks sirf design preview hai, asli coins ya transaction nahi.</div>
 
 <!-- HOME -->
@@ -517,4 +523,280 @@ function shareApp(){ invite(); }
     }).catch(()=>{});
   }
 })();
+
+// ===== LANGUAGE (Hinglish / हिंदी / English) =====
+// Dictionary keyed by the original Hinglish string: [hinglish, hindi, english]
+const I18N = [
+["Welcome to Gaming Hub","Gaming Hub में स्वागत है","Welcome to Gaming Hub"],
+["Guest Player","गेस्ट खिलाड़ी","Guest Player"],
+["Notifications: abhi koi naya notification nahi","सूचनाएँ: अभी कोई नई सूचना नहीं है","Notifications: no new notifications yet"],
+["— Backend abhi connected nahi hai. Dikh raha balance/tasks sirf design preview hai, asli coins ya transaction nahi.","— बैकएंड अभी जुड़ा नहीं है। दिख रहा बैलेंस/टास्क सिर्फ़ डिज़ाइन प्रीव्यू है, असली कॉइन या ट्रांज़ैक्शन नहीं।","— The backend is not connected yet. The balance/tasks shown are only a design preview, not real coins or transactions."],
+["Play games. Earn coins. 🎁","गेम खेलो। कॉइन कमाओ। 🎁","Play games. Earn coins. 🎁"],
+["Coins non-cash promotional points hain. Cash, deposit, betting ya withdrawal nahi hai.","कॉइन नॉन-कैश प्रचार पॉइंट हैं। कैश, डिपॉज़िट, सट्टा या निकासी नहीं है।","Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal."],
+["Daily Streak:","रोज़ की स्ट्रीक:","Daily Streak:"],
+["Available Coins","उपलब्ध कॉइन","Available Coins"],
+["Total Earned","कुल कमाई","Total Earned"],
+["DAILY MYSTERY","रोज़ का रहस्य","DAILY MYSTERY"],
+["Aaj ka Mystery Chest","आज का मिस्ट्री चेस्ट","Today's Mystery Chest"],
+["Band chest ke andar kya hai? Khol kar dekho — andar ka reward sirf khulne par dikhega.","बंद चेस्ट के अंदर क्या है? खोलकर देखो — अंदर का इनाम सिर्फ़ खुलने पर दिखेगा।","What's inside the locked chest? Open it and see — the reward inside shows only when it opens."],
+["🔓 Chest Kholna Hai","🔓 चेस्ट खोलना है","🔓 Open the Chest"],
+["Khol raha hai… ✨","खोल रहा है… ✨","Opening… ✨"],
+["Kal Naya Chest Aayega 🎁","कल नया चेस्ट आएगा 🎁","A New Chest Comes Tomorrow 🎁"],
+["Chest Kholo 🎁","चेस्ट खोलो 🎁","Open Chest 🎁"],
+["🕵️ Secret Drop","🕵️ गुप्त ड्रॉप","🕵️ Secret Drop"],
+["Chhupa hua bonus task yahan hai…","छिपा हुआ बोनस टास्क यहाँ है…","A hidden bonus task is here…"],
+["Aaj ka Secret Task","आज का गुप्त टास्क","Today's Secret Task"],
+["Telegram channel join karne ke baad khulega","Telegram चैनल जॉइन करने के बाद खुलेगा","Unlocks after you join the Telegram channel"],
+["Pehle Channel Join Karo","पहले चैनल जॉइन करो","Join the Channel First"],
+["🔐 REWARD VAULT","🔐 इनाम तिजोरी","🔐 REWARD VAULT"],
+["Locked Vault","बंद तिजोरी","Locked Vault"],
+["Vault tak pahuchne ke liye coins jama karo","तिजोरी तक पहुँचने के लिए कॉइन जमा करो","Collect coins to reach the Vault"],
+["500 FC par Vault khulega — andar kya milega, woh Admin/backend decide karega.","500 FC पर तिजोरी खुलेगी — अंदर क्या मिलेगा, वह एडमिन/बैकएंड तय करेगा।","The Vault opens at 500 FC — what you get inside is decided by the Admin/backend."],
+["🎉 Vault khulne ke liye coins poore hain — andar ka reward backend/Admin activate karega.","🎉 तिजोरी खुलने के लिए कॉइन पूरे हैं — अंदर का इनाम बैकएंड/एडमिन सक्रिय करेगा।","🎉 You have enough coins to open the Vault — the reward inside will be activated by the backend/Admin."],
+["Games","गेम्स","Games"],
+["Apna game chuno","अपना गेम चुनो","Choose your game"],
+["UID save karo, tasks karo","UID सेव करो, टास्क करो","Save your UID, do tasks"],
+["Free practice only","सिर्फ़ मुफ़्त प्रैक्टिस","Free practice only"],
+["Game details","गेम की जानकारी","Game details"],
+["Coming Soon","जल्द आ रहा है","Coming Soon"],
+["🔥 Daily Streak","🔥 रोज़ की स्ट्रीक","🔥 Daily Streak"],
+["Roz aao, aag jalti rahegi —","रोज़ आओ, आग जलती रहेगी —","Come daily and keep the flame burning —"],
+["Day 7 par bada Mystery ? box","दिन 7 पर बड़ा मिस्ट्री ? बॉक्स","a big Mystery ? box on Day 7"],
+["tumhara intezaar kar raha hai. Kal ka reward bhi surprise hai!","तुम्हारा इंतज़ार कर रहा है। कल का इनाम भी सरप्राइज़ है!","is waiting for you. Tomorrow's reward is a surprise too!"],
+["Daily Check-in Claim (+10 FC)","रोज़ का चेक-इन लो (+10 FC)","Claim Daily Check-in (+10 FC)"],
+["🎡 Spin it to win it","🎡 घुमाओ और जीतो","🎡 Spin it to win it"],
+["Roz 1 spin. Ek segment","रोज़ 1 स्पिन। एक हिस्सा","1 spin daily. One segment is"],
+["? Mystery","? मिस्ट्री","? Mystery"],
+["hai — wahan ruka to surprise! Result backend decide karega.","है — वहाँ रुका तो सरप्राइज़! परिणाम बैकएंड तय करेगा।","— land there for a surprise! The backend decides the result."],
+["Spin now","अभी घुमाओ","Spin now"],
+["Game information aur tumhara UID","गेम की जानकारी और तुम्हारा UID","Game information and your UID"],
+["Free Fire tasks complete karke FC coins kamao. Diamond Redeem abhi","Free Fire टास्क पूरे करके FC कॉइन कमाओ। Diamond Redeem अभी","Complete Free Fire tasks to earn FC coins. Diamond Redeem is currently"],
+["hai.","है।","."],
+["Mera Free Fire UID","मेरा Free Fire UID","My Free Fire UID"],
+["Saved UID:","सेव किया UID:","Saved UID:"],
+["set nahi hai","सेट नहीं है","not set"],
+["Free Fire UID daalo (sirf numbers)","Free Fire UID डालो (सिर्फ़ नंबर)","Enter Free Fire UID (numbers only)"],
+["UID Save / Update karo","UID सेव / अपडेट करो","Save / Update UID"],
+["UID tumhare account ke saath backend database mein save hoga, sirf phone mein nahi.","UID तुम्हारे खाते के साथ बैकएंड डेटाबेस में सेव होगा, सिर्फ़ फ़ोन में नहीं।","Your UID will be saved with your account in the backend database, not just on your phone."],
+["Free Fire tasks dekho","Free Fire टास्क देखो","See Free Fire tasks"],
+["Sirf free practice","सिर्फ़ मुफ़्त प्रैक्टिस","Free practice only"],
+["Yahan sirf","यहाँ सिर्फ़","Here, only"],
+["free practice","मुफ़्त प्रैक्टिस","free practice"],
+["games ke approved links aayenge.","गेम्स के स्वीकृत लिंक आएँगे।","game links approved for practice will appear here."],
+["Deposit, betting, cash withdrawal ya real-money gambling wale links yahan kabhi activate nahi honge.","डिपॉज़िट, सट्टा, कैश निकासी या असली पैसे के जुए वाले लिंक यहाँ कभी सक्रिय नहीं होंगे।","Links for deposit, betting, cash withdrawal or real-money gambling will never be activated here."],
+["Open Game — Link verification pending","गेम खोलो — लिंक सत्यापन बाकी है","Open Game — Link verification pending"],
+["Abhi diya gaya link unverified hai, isliye disabled rakha hai.","अभी दिया गया लिंक असत्यापित है, इसलिए बंद रखा है।","The link provided so far is unverified, so it is kept disabled."],
+["Game details aur approved links","गेम की जानकारी और स्वीकृत लिंक","Game details and approved links"],
+["Admin yahan multiple game links add/remove kar sakega, lekin har link pehle review aur approve hoga.","एडमिन यहाँ कई गेम लिंक जोड़/हटा सकेगा, लेकिन हर लिंक पहले जाँचा और स्वीकृत होगा।","The Admin can add/remove multiple game links here, but every link will be reviewed and approved first."],
+["Deposit, betting, withdrawal ya commission-promotion links publish nahi honge.","डिपॉज़िट, सट्टा, निकासी या कमीशन-प्रचार वाले लिंक प्रकाशित नहीं होंगे।","Deposit, betting, withdrawal or commission-promotion links will not be published."],
+["Abhi submitted link verification pending hai, isliye disabled hai.","अभी भेजा गया लिंक सत्यापन में है, इसलिए बंद है।","The submitted link is pending verification, so it is disabled."],
+["Abhi redeem band hai. Asli diamonds ka koi vaada nahi hai — jab legitimate process ready hoga, Admin ise enable karega.","अभी रिडीम बंद है। असली डायमंड का कोई वादा नहीं है — जब सही प्रक्रिया तैयार होगी, एडमिन इसे चालू करेगा।","Redemption is closed right now. There is no promise of real diamonds — the Admin will enable it when a legitimate process is ready."],
+["FC available","FC उपलब्ध","FC available"],
+["🔒 Andar kya chhupa hai?","🔒 अंदर क्या छिपा है?","🔒 What's hidden inside?"],
+["???? Diamonds","???? डायमंड","???? Diamonds"],
+["??? FC mein","??? FC में","for ??? FC"],
+["Secret Bonus Pack","गुप्त बोनस पैक","Secret Bonus Pack"],
+["Redeem options abhi locked hain — launch par khulenge. Tab tak coins jama karte raho!","रिडीम विकल्प अभी बंद हैं — लॉन्च पर खुलेंगे। तब तक कॉइन जमा करते रहो!","Redeem options are locked for now — they will open at launch. Keep collecting coins until then!"],
+["Future redemption options","आने वाले रिडीम विकल्प","Future redemption options"],
+["Options launch ke time dikhenge.","विकल्प लॉन्च के समय दिखेंगे।","Options will appear at launch time."],
+["Redeem — Coming Soon","रिडीम — जल्द आ रहा है","Redeem — Coming Soon"],
+["Redeem History","रिडीम इतिहास","Redeem History"],
+["Abhi koi redeem history nahi hai.","अभी कोई रिडीम इतिहास नहीं है।","No redeem history yet."],
+["✅ Tasks to do 👋","✅ करने वाले टास्क 👋","✅ Tasks to do 👋"],
+["Tasks complete karo, FC coins kamao. Reward backend dega, duplicate nahi milega.","टास्क पूरे करो, FC कॉइन कमाओ। इनाम बैकएंड देगा, दोबारा नहीं मिलेगा।","Complete tasks and earn FC coins. The backend gives rewards; duplicates are not paid."],
+["📣 SABSE PEHLE YE KARO","📣 सबसे पहले यह करो","📣 DO THIS FIRST"],
+["Pehle Channel Join Karo","पहले चैनल जॉइन करो","Join the Channel First"],
+["Channel join + verify karte hi baaki saare tasks active ho jayenge. Bina join kiye tasks locked rahenge 🔒","चैनल जॉइन + सत्यापन करते ही बाकी सभी टास्क सक्रिय हो जाएँगे। बिना जॉइन किए टास्क बंद रहेंगे 🔒","As soon as you join + verify the channel, all other tasks will activate. Without joining, tasks stay locked 🔒"],
+["Join Channel","चैनल जॉइन करो","Join Channel"],
+["Verify Join","जॉइन सत्यापित करो","Verify Join"],
+["🤖 Bot ko","🤖 बॉट को","🤖 Send the bot"],
+["karne par bhi naye tasks aur updates milenge — @GamingHubOfficialBot","करने पर भी नए टास्क और अपडेट मिलेंगे — @GamingHubOfficialBot","to also get new tasks and updates — @GamingHubOfficialBot"],
+["👀 DEMO preview: design dekhne ke liye hai — asli channel verification backend live hone ke baad hogi, abhi koi fake verified ya reward nahi milega.","👀 डेमो प्रीव्यू: डिज़ाइन देखने के लिए है — असली चैनल सत्यापन बैकएंड लाइव होने के बाद होगा, अभी कोई नकली सत्यापन या इनाम नहीं मिलेगा।","👀 DEMO preview: this is for viewing the design — real channel verification will happen once the backend is live; no fake verification or reward right now."],
+["❓ Daily Quiz","❓ रोज़ का क्विज़","❓ Daily Quiz"],
+["Quiz load karne ke liye button dabao.","क्विज़ लोड करने के लिए बटन दबाओ।","Press the button to load the quiz."],
+["Quiz shuru karo (+10 FC)","क्विज़ शुरू करो (+10 FC)","Start Quiz (+10 FC)"],
+["Channel join karne ke baad active hoga","चैनल जॉइन करने के बाद सक्रिय होगा","Activates after joining the channel"],
+["Daily Check-in","रोज़ का चेक-इन","Daily Check-in"],
+["Roz check-in karo","रोज़ चेक-इन करो","Check in daily"],
+["Claim","लो","Claim"],
+["Join Our Telegram Channel","हमारा Telegram चैनल जॉइन करो","Join Our Telegram Channel"],
+["Channel join karo aur Verify Join dabao","चैनल जॉइन करो और जॉइन सत्यापित करो दबाओ","Join the channel and press Verify Join"],
+["Daily Quiz","रोज़ का क्विज़","Daily Quiz"],
+["Aaj ka quiz sahi jawab do","आज के क्विज़ का सही जवाब दो","Answer today's quiz correctly"],
+["Start","शुरू करो","Start"],
+["Verified Game Activity","सत्यापित गेम गतिविधि","Verified Game Activity"],
+["Verified activity complete karo","सत्यापित गतिविधि पूरी करो","Complete the verified activity"],
+["Referral Completed","रेफ़रल पूरा हुआ","Referral Completed"],
+["Dost qualifying task kare","दोस्त योग्य टास्क करे","Your friend completes a qualifying task"],
+["Invite","आमंत्रित करो","Invite"],
+["Completed ✓","पूरा हुआ ✓","Completed ✓"],
+["Channel verified!","चैनल सत्यापित!","Channel verified!"],
+["Saare tasks active ho gaye hain — ab coins kamao 🎉","सभी टास्क सक्रिय हो गए हैं — अब कॉइन कमाओ 🎉","All tasks are active now — go earn coins 🎉"],
+["✅ Joined","✅ जॉइन किया","✅ Joined"],
+["✅ Verified","✅ सत्यापित","✅ Verified"],
+["👛 Wallet","👛 वॉलेट","👛 Wallet"],
+["Coins non-cash promotional points hain — cash/deposit/withdrawal/transfer nahi.","कॉइन नॉन-कैश प्रचार पॉइंट हैं — कैश/डिपॉज़िट/निकासी/ट्रांसफ़र नहीं।","Coins are non-cash promotional points — no cash/deposit/withdrawal/transfer."],
+["Available Balance","उपलब्ध बैलेंस","Available Balance"],
+["Total Redeemed","कुल रिडीम","Total Redeemed"],
+["Transactions","ट्रांज़ैक्शन","Transactions"],
+["Points History","पॉइंट इतिहास","Points History"],
+["Abhi koi transaction nahi hai.","अभी कोई ट्रांज़ैक्शन नहीं है।","No transactions yet."],
+["🎮 All Games","🎮 सभी गेम्स","🎮 All Games"],
+["Top games aur saare sections","टॉप गेम्स और सभी सेक्शन","Top games and all sections"],
+["Play tasks and earn FC","टास्क खेलो और FC कमाओ","Play tasks and earn FC"],
+["Links verification pending","लिंक सत्यापन बाकी है","Links verification pending"],
+["Play","खेलो","Play"],
+["👥 Refer & Earn","👥 रेफ़र करो और कमाओ","👥 Refer & Earn"],
+["Dost ko invite karo, woh qualifying task kare to coins milenge.","दोस्त को आमंत्रित करो, वह योग्य टास्क करे तो कॉइन मिलेंगे।","Invite a friend; when they complete a qualifying task, you get coins."],
+["Invite Friends","दोस्तों को आमंत्रित करो","Invite Friends"],
+["Tumhara referral code:","तुम्हारा रेफ़रल कोड:","Your referral code:"],
+["Copy","कॉपी","Copy"],
+["Invite Friend","दोस्त को आमंत्रित करो","Invite Friend"],
+["Invited","आमंत्रित","Invited"],
+["Successful","सफल","Successful"],
+["Referral Missions","रेफ़रल मिशन","Referral Missions"],
+["Invite 1 friend","1 दोस्त को आमंत्रित करो","Invite 1 friend"],
+["Invite 20 friends","20 दोस्तों को आमंत्रित करो","Invite 20 friends"],
+["Invite 50 friends","50 दोस्तों को आमंत्रित करो","Invite 50 friends"],
+["Mission rewards FC mein hain aur Admin badal sakta hai. Self-referral aur duplicate rewards blocked hain.","मिशन इनाम FC में हैं और एडमिन बदल सकता है। खुद को रेफ़र करना और दोहरे इनाम बंद हैं।","Mission rewards are in FC and the Admin can change them. Self-referral and duplicate rewards are blocked."],
+["Profile","प्रोफ़ाइल","Profile"],
+["Coins","कॉइन","Coins"],
+["Referrals","रेफ़रल","Referrals"],
+["Redeem","रिडीम","Redeem"],
+["Earn","कमाई","Earn"],
+["Earn More ›","और कमाओ ›","Earn More ›"],
+["My Level","मेरा स्तर","My Level"],
+["🏆 Level Tiers","🏆 स्तर श्रेणियाँ","🏆 Level Tiers"],
+["Khula hai","खुला है","Unlocked"],
+["? reward","? इनाम","? reward"],
+["? mystery","? रहस्य","? mystery"],
+["Upar wale tiers locked hain — level badhao, ek-ek karke khulenge. Har tier ka reward surprise rahega.","ऊपर वाली श्रेणियाँ बंद हैं — स्तर बढ़ाओ, एक-एक करके खुलेंगी। हर श्रेणी का इनाम सरप्राइज़ रहेगा।","The upper tiers are locked — level up and they will open one by one. Each tier's reward stays a surprise."],
+["Free Fire UID","Free Fire UID","Free Fire UID"],
+["Referral Code","रेफ़रल कोड","Referral Code"],
+["Registration Date","पंजीकरण तिथि","Registration Date"],
+["Settings","सेटिंग्स","Settings"],
+["Support","सहायता","Support"],
+["Share App","ऐप साझा करो","Share App"],
+["Home","होम","Home"],
+["Tasks","टास्क","Tasks"],
+["Wallet","वॉलेट","Wallet"],
+["done","पूरा","done"],
+["locked","बंद","locked"],
+["DEMO preview:","डेमो प्रीव्यू:","DEMO preview:"],
+["Asli Mystery Chest reward backend live hone ke baad milega — abhi koi coins credit nahi hue hain.","असली मिस्ट्री चेस्ट इनाम बैकएंड लाइव होने के बाद मिलेगा — अभी कोई कॉइन जमा नहीं हुआ है।","The real Mystery Chest reward will come once the backend is live — no coins have been credited yet."],
+["Mystery Chest khula!","मिस्ट्री चेस्ट खुला!","Mystery Chest opened!"],
+["🎁 Aaj ka chest pehle hi khul chuka hai — kal naya Mystery Chest aayega.","🎁 आज का चेस्ट पहले ही खुल चुका है — कल नया मिस्ट्री चेस्ट आएगा।","🎁 Today's chest is already open — a new Mystery Chest comes tomorrow."],
+["DEMO Quiz: Free Fire Battle Royale mein kitne players hote hain?","डेमो क्विज़: Free Fire Battle Royale में कितने खिलाड़ी होते हैं?","DEMO Quiz: How many players are there in a Free Fire Battle Royale?"],
+["Free Fire mein ek match mein kitne players hote hain (Battle Royale)?","Free Fire के एक मैच में कितने खिलाड़ी होते हैं (Battle Royale)?","How many players are there in one Free Fire match (Battle Royale)?"],
+["Daily Check-in (DEMO)","रोज़ का चेक-इन (डेमो)","Daily Check-in (DEMO)"],
+["Channel Join (DEMO)","चैनल जॉइन (डेमो)","Channel Join (DEMO)"],
+["Quiz Reward (DEMO)","क्विज़ इनाम (डेमो)","Quiz Reward (DEMO)"],
+// toasts / messages
+["Aaj ka chest khul chuka hai — kal naya Mystery Chest aayega 🎁","आज का चेस्ट खुल चुका है — कल नया मिस्ट्री चेस्ट आएगा 🎁","Today's chest is already open — a new Mystery Chest comes tomorrow 🎁"],
+["DEMO chest — asli reward backend ke baad milega","डेमो चेस्ट — असली इनाम बैकएंड के बाद मिलेगा","DEMO chest — the real reward comes after the backend"],
+["🔒 Pehle channel join + verify karo","🔒 पहले चैनल जॉइन + सत्यापन करो","🔒 Join + verify the channel first"],
+["🔒 Pehle Telegram channel join + verify karo, phir ye active hoga","🔒 पहले Telegram चैनल जॉइन + सत्यापन करो, फिर यह सक्रिय होगा","🔒 Join + verify the Telegram channel first, then this will activate"],
+["Channel join karke wapas aao, phir Step 2 Verify Join dabao","चैनल जॉइन करके वापस आओ, फिर चरण 2 जॉइन सत्यापित करो दबाओ","Join the channel and come back, then press Step 2 Verify Join"],
+["Channel link jald set hoga — abhi link pending hai","चैनल लिंक जल्द सेट होगा — अभी लिंक बाकी है","The channel link will be set soon — it is pending right now"],
+["✅ Channel pehle se verified hai","✅ चैनल पहले से सत्यापित है","✅ The channel is already verified"],
+["DEMO: Asli channel verification backend live hone ke baad hogi — abhi fake verified nahi hoga","डेमो: असली चैनल सत्यापन बैकएंड लाइव होने के बाद होगा — अभी नकली सत्यापन नहीं होगा","DEMO: Real channel verification will happen once the backend is live — no fake verification right now"],
+["Pehle channel join karo, phir verify karo","पहले चैनल जॉइन करो, फिर सत्यापन करो","Join the channel first, then verify"],
+["Ye task backend verification se complete hoga","यह टास्क बैकएंड सत्यापन से पूरा होगा","This task will be completed through backend verification"],
+["DEMO spin — asli coins backend se milenge","डेमो स्पिन — असली कॉइन बैकएंड से मिलेंगे","DEMO spin — real coins will come from the backend"],
+["Aaj ka spin ho chuka hai","आज का स्पिन हो चुका है","Today's spin is already done"],
+["DEMO: Daily Check-in +10 FC (asli backend se milega)","डेमो: रोज़ का चेक-इन +10 FC (असली बैकएंड से मिलेगा)","DEMO: Daily Check-in +10 FC (the real one comes from the backend)"],
+["Aaj ka check-in ho chuka hai","आज का चेक-इन हो चुका है","Today's check-in is already done"],
+["DEMO jawab — asli quiz backend se chalega","डेमो जवाब — असली क्विज़ बैकएंड से चलेगा","DEMO answer — the real quiz will run from the backend"],
+["❌ Galat jawab, kal phir try karo","❌ गलत जवाब, कल फिर कोशिश करो","❌ Wrong answer, try again tomorrow"],
+["Aaj ka quiz ho chuka hai","आज का क्विज़ हो चुका है","Today's quiz is already done"],
+["UID sirf numbers mein daalo (5-15 digit)","UID सिर्फ़ नंबरों में डालो (5-15 अंक)","Enter the UID in numbers only (5-15 digits)"],
+["DEMO: UID phone mein save hua, asli backend DB mein hoga","डेमो: UID फ़ोन में सेव हुआ, असली बैकएंड डेटाबेस में होगा","DEMO: UID saved on the phone; the real one will be in the backend DB"],
+["✅ UID save ho gaya","✅ UID सेव हो गया","✅ UID saved"],
+["Referral link copy ho gaya","रेफ़रल लिंक कॉपी हो गया","Referral link copied"],
+["Backend se connect nahi ho paya","बैकएंड से जुड़ नहीं पाया","Could not connect to the backend"]
+];
+// Pattern translations for strings with numbers: [regex, hinglish, hindi, english]
+const I18N_PATTERNS = [
+ [/^(\d+) din$/,"$1 din","$1 दिन","$1 days"],
+ [/^(\d+) दिन$/,"$1 din","$1 दिन","$1 days"],
+ [/^(\d+) days$/,"$1 din","$1 दिन","$1 days"],
+ [/^Level (\d+)$/,"Level $1","स्तर $1","Level $1"],
+ [/^स्तर (\d+)$/,"Level $1","स्तर $1","Level $1"],
+ [/^Day (\d+)$/,"Day $1","दिन $1","Day $1"],
+ [/^दिन (\d+)$/,"Day $1","दिन $1","Day $1"],
+ [/^Sirf$/,"Sirf","सिर्फ़","Only"],
+ [/^सिर्फ़$/,"Sirf","सिर्फ़","Only"],
+ [/^Only$/,"Sirf","सिर्फ़","Only"],
+ [/^aur, phir Vault khulega! \((\d+)\/(\d+) FC\)$/,"aur, phir Vault khulega! ($1/$2 FC)","और, फिर तिजोरी खुलेगी! ($1/$2 FC)","more, then the Vault opens! ($1/$2 FC)"],
+ [/^और, फिर तिजोरी खुलेगी! \((\d+)\/(\d+) FC\)$/,"aur, phir Vault khulega! ($1/$2 FC)","और, फिर तिजोरी खुलेगी! ($1/$2 FC)","more, then the Vault opens! ($1/$2 FC)"],
+ [/^more, then the Vault opens! \((\d+)\/(\d+) FC\)$/,"aur, phir Vault khulega! ($1/$2 FC)","और, फिर तिजोरी खुलेगी! ($1/$2 FC)","more, then the Vault opens! ($1/$2 FC)"],
+ [/^Tumhe$/,"Tumhe","तुम्हें","You got"],
+ [/^तुम्हें$/,"Tumhe","तुम्हें","You got"],
+ [/^You got$/,"Tumhe","तुम्हें","You got"],
+ [/^mile — kal naya chest aayega 🎁$/,"mile — kal naya chest aayega 🎁","मिले — कल नया चेस्ट आएगा 🎁","— a new chest comes tomorrow 🎁"],
+ [/^मिले — कल नया चेस्ट आएगा 🎁$/,"mile — kal naya chest aayega 🎁","मिले — कल नया चेस्ट आएगा 🎁","— a new chest comes tomorrow 🎁"],
+ [/^— a new chest comes tomorrow 🎁$/,"mile — kal naya chest aayega 🎁","मिले — कल नया चेस्ट आएगा 🎁","— a new chest comes tomorrow 🎁"],
+ [/^🎉 Channel verified, \+(\d+) FC — saare tasks active ho gaye!$/,"🎉 Channel verified, +$1 FC — saare tasks active ho gaye!","🎉 चैनल सत्यापित, +$1 FC — सभी टास्क सक्रिय हो गए!","🎉 Channel verified, +$1 FC — all tasks are active now!"],
+ [/^🎉 Channel verified — saare tasks active ho gaye!$/,"🎉 Channel verified — saare tasks active ho gaye!","🎉 चैनल सत्यापित — सभी टास्क सक्रिय हो गए!","🎉 Channel verified — all tasks are active now!"],
+ [/^🎉 Tumhe (\d+) Coins mile!$/,"🎉 Tumhe $1 Coins mile!","🎉 तुम्हें $1 कॉइन मिले!","🎉 You got $1 Coins!"],
+ [/^✅ Check-in ho gaya, \+(\d+) FC$/,"✅ Check-in ho gaya, +$1 FC","✅ चेक-इन हो गया, +$1 FC","✅ Check-in done, +$1 FC"],
+ [/^✅ Sahi jawab, \+(\d+) FC$/,"✅ Sahi jawab, +$1 FC","✅ सही जवाब, +$1 FC","✅ Correct answer, +$1 FC"],
+ [/^🎉 \+(\d+) FC Mystery Chest se mile!$/,"🎉 +$1 FC Mystery Chest se mile!","🎉 +$1 FC मिस्ट्री चेस्ट से मिले!","🎉 +$1 FC from the Mystery Chest!"],
+ [/^(Verify fail|Spin fail|Chest fail|UID save fail|Quiz load fail|Fail): (.+)$/,"$1: $2","विफल: $2","$1: $2"],
+ [/^Telegram ID: (.+)$/,"Telegram ID: $1","Telegram ID: $1","Telegram ID: $1"]
+];
+const I18N_MAP = {}, I18N_REV = {};
+I18N.forEach(([h,hi,en])=>{ I18N_MAP[h]={hinglish:h,hi:hi,en:en};
+  if(hi && hi!==h && !I18N_REV[hi]) I18N_REV[hi]=h;
+  if(en && en!==h && !I18N_REV[en]) I18N_REV[en]=h; });
+let curLang = 'hinglish';
+try{ curLang = localStorage.getItem('gh_lang') || 'hinglish'; }catch(e){}
+if(!['hinglish','hi','en'].includes(curLang)) curLang='hinglish';
+function trText(s){
+  if(!s || !s.trim()) return s;
+  const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  const core = m[2];
+  let out = null;
+  const key = I18N_MAP[core] ? core : I18N_REV[core];
+  if(key) out = I18N_MAP[key][curLang];
+  else for(const [re,hing,hi,en] of I18N_PATTERNS){
+    if(re.test(core)){ out = core.replace(re, curLang==='hi'?hi:(curLang==='en'?en:hing)); break; }
+  }
+  return out===null ? s : m[1]+out+m[3];
+}
+let i18nApplying = false;
+function applyI18n(root){
+  if(i18nApplying) return; i18nApplying = true;
+  try{
+    const walker = document.createTreeWalker(root||document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(n){
+        const p = n.parentElement;
+        if(!p || ['SCRIPT','STYLE'].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
+        if(p.closest && p.closest('[data-no-i18n]')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }});
+    const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n=>{ const t=trText(n.nodeValue); if(t!==n.nodeValue) n.nodeValue=t; });
+    document.querySelectorAll('input[placeholder]').forEach(inp=>{
+      const t=trText(inp.placeholder); if(t!==inp.placeholder) inp.placeholder=t; });
+    document.documentElement.lang = curLang==='hi' ? 'hi' : 'en';
+  } finally { i18nApplying = false; }
+}
+function setLang(lang){
+  curLang = lang;
+  try{ localStorage.setItem('gh_lang', lang); }catch(e){}
+  document.querySelectorAll('[data-lang-btn]').forEach(b=>
+    b.classList.toggle('active', b.dataset.langBtn===lang));
+  applyI18n();
+}
+// Translate toast messages too
+const _toastOrig = toast;
+toast = function(msg){ _toastOrig(trText(String(msg))); };
+// Re-translate dynamically rendered content (tasks, wallet, quiz, etc.)
+let i18nTimer = null;
+new MutationObserver(()=>{
+  if(i18nApplying) return;
+  clearTimeout(i18nTimer); i18nTimer = setTimeout(()=>applyI18n(), 30);
+}).observe(document.body, {childList:true, subtree:true, characterData:true});
+setLang(curLang);
 </script></body></html>
