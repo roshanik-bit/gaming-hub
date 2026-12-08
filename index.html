@@ -497,6 +497,7 @@ html[data-theme="light"] .miningbar{background:#00000014}
  </div>
 
 
+ <div id="miningHome"></div>
  <h2>Games</h2><p class="muted">Apna game chuno</p>
  <div class="grid3">
   <button class="card gamecard" onclick="show('freefire')"><div class="thumb ff"><span class="fflogo sm" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span><span class="statuschip" data-no-i18n>LIVE</span></div><b>Free Fire</b><div class="muted small">UID save karo, tasks karo</div></button>
@@ -517,7 +518,6 @@ html[data-theme="light"] .miningbar{background:#00000014}
   <div class="muted small" id="promoHomeSub">Har ghante channel par naya code aata hai — 20/30/50/100 FC tak mil sakta hai ›</div></button>
  <button class="btn secondary" style="width:100%;margin:-4px 0 10px" onclick="openPromoChannel()">📣 Channel par Code Dhundho</button>
 
- <div id="miningHome"></div>
  <div id="dailyTargetHome"></div>
 
  <div class="card mystery">
@@ -645,6 +645,7 @@ html[data-theme="light"] .miningbar{background:#00000014}
 
 <!-- TASKS -->
 <section id="view-tasks" class="view"><h2>✅ Tasks to do 👋</h2><p class="muted">Tasks complete karo, FC coins kamao. Reward backend dega, duplicate nahi milega.</p>
+ <div id="miningTasks"></div>
  <div class="card joincard" id="joinCard">
   <span class="glowbadge">📣 SABSE PEHLE YE KARO</span>
   <h3 style="margin-top:5px">Pehle Channel Join Karo <span class="reward">+20 🪙</span></h3>
@@ -661,7 +662,6 @@ html[data-theme="light"] .miningbar{background:#00000014}
   <div id="promoTimer" data-no-i18n style="display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px"></div>
   <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off"><button class="btn smallbtn" id="promoBtn" onclick="redeemPromo()">Redeem</button></div>
   <button class="btn" style="width:100%;margin:10px 0 2px;padding:13px 12px;font-size:14px;background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899);box-shadow:0 10px 24px #f9731666" onclick="openPromoChannel()">🎟️ Get Promo Code — Channel se lao</button></div>
- <div id="miningTasks"></div>
  <div id="dailyTargetTasks"></div>
  <div id="taskList"></div>
  <div class="lockedwrap" id="quizWrap"><div class="card" id="quizCard"><h3>❓ Daily Quiz</h3><p id="quizQ" class="muted">Quiz load karne ke liye button dabao.</p><div id="quizOpts"></div>
@@ -1480,35 +1480,35 @@ async function redeemPromo(){
   } finally { promoBusy=false; if(!promoTimerInt){ btn.disabled=false; btn.textContent=old; } }
 }
 
-// ===== ⛏️ MINING: 3 ghante timer, phir 100-300 FC claim =====
+// ===== ⛏️ MINING: 3 ghante timer, phir 200-300 FC claim =====
 let miningState = null, miningTimerInt = null, miningBusy = false;
 function miningCardHtml(){
   const m = miningState;
   let sub, btn;
   if (DEMO){
-    sub = 'DEMO preview: asli mining backend live hone ke baad chalegi — 3 ghante mein 100–300 FC.';
+    sub = 'DEMO preview: asli mining backend live hone ke baad chalegi — 3 ghante mein 200–300 FC.';
     btn = '<button class="btn" style="margin-top:9px" disabled>⛏️ Mining Shuru Karo</button>';
   } else if (!state.channelJoined){
     sub = 'Channel join + verify karne ke baad mining khulegi 🔒';
-    btn = '<button class="btn" style="margin-top:9px" onclick="show(\'tasks\')">🔒 Pehle Channel Join Karo</button>';
+    btn = '<button class="btn" style="margin-top:9px" onclick="event.stopPropagation();show(\'tasks\')">🔒 Pehle Channel Join Karo</button>';
   } else if (!m){
     sub = 'Mining load ho rahi hai…';
     btn = '<button class="btn" style="margin-top:9px" disabled>⛏️ Mining Shuru Karo</button>';
   } else if (m.status === 'idle'){
-    sub = 'Mining shuru karo — 3 ghante baad 100–300 FC claim milega.';
-    btn = '<button class="btn" style="margin-top:9px" onclick="startMining()">⛏️ Mining Shuru Karo</button>';
+    sub = 'Mining shuru karo — 3 ghante baad 200–300 FC claim milega.';
+    btn = '<button class="btn" style="margin-top:9px" onclick="event.stopPropagation();startMining()">⛏️ Mining Shuru Karo</button>';
   } else if (m.status === 'mining'){
     sub = '<span data-mining-count data-no-i18n></span>';
     btn = '<button class="btn" style="margin-top:9px" disabled data-mining-btn>⏳ Mining chal rahi hai…</button>';
   } else {
     sub = '🎉 Mining poori ho gayi — apna reward claim karo!';
-    btn = '<button class="btn" style="margin-top:9px;background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899)" onclick="claimMining()">🎁 Claim Karo (100–300 FC)</button>';
+    btn = '<button class="btn" style="margin-top:9px;background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899)" onclick="event.stopPropagation();claimMining()">🎁 Claim Karo (200–300 FC)</button>';
   }
   const pct = m ? (m.progress_percent || 0) : 0;
-  return '<div class="card miningcard"><div class="row">'
+  return '<div class="card miningcard" role="button" tabindex="0" style="cursor:pointer" onclick="tapMining()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();tapMining()}"><div class="row">'
     + '<div class="miningicon">⛏️</div>'
     + '<div class="grow"><span class="glowbadge">⛏️ MINING • 3 GHANTE</span>'
-    + '<h3 style="margin-top:4px">Mining — 100–300 FC</h3>'
+    + '<h3 style="margin-top:4px">Mining — 200–300 FC</h3>'
     + '<div class="muted small">' + sub + '</div></div></div>'
     + '<div class="miningbar"><i data-mining-bar style="width:' + pct + '%"></i></div>'
     + '<div class="muted small" data-mining-pct data-no-i18n>' + pct + '%</div>'
@@ -1520,7 +1520,7 @@ function paintMiningTimes(){
   const dur = (m.duration_seconds || 10800) * 1000;
   const pct = Math.min(100, Math.floor((dur - left) / dur * 100));
   if (left <= 0){ m.status = 'ready'; m.progress_percent = 100; renderMining();
-    try{ if(prefs.miningRemind) toast('⛏️ Mining ready hai — 100–300 FC claim karo!'); }catch(e){} return; }
+    try{ if(prefs.miningRemind) toast('⛏️ Mining ready hai — 200–300 FC claim karo!'); }catch(e){} return; }
   document.querySelectorAll('[data-mining-count]').forEach(el=>{
     el.innerHTML = '⛏️ Mining chal rahi hai — claim <span class="miningtime">'
       + fmtCountdown(left) + '</span> mein khulega'; });
@@ -1537,6 +1537,15 @@ function renderMining(){
   clearInterval(miningTimerInt); miningTimerInt = null;
   if (miningState && miningState.status === 'mining')
     miningTimerInt = setInterval(paintMiningTimes, 1000);
+}
+function tapMining(){
+  if (miningBusy) return;
+  if (DEMO){ toast('DEMO preview: asli mining backend live hone ke baad chalegi — 3 ghante mein 200–300 FC.'); return; }
+  if (!state.channelJoined){ show('tasks'); return; }
+  if (!miningState){ loadMining(); return; }
+  if (miningState.status === 'idle') startMining();
+  else if (miningState.status === 'ready') claimMining();
+  else toast('⛏️ Mining chal rahi hai — timer khatm hone par 200–300 FC claim khulega');
 }
 async function loadMining(){
   if (DEMO){ renderMining(); return; }
@@ -3160,14 +3169,14 @@ if (!DEMO) startRealtime();
 const I18N = [
 ["🔒 Premium DP Logo Level 5 par unlock hoga","🔒 प्रीमियम DP लोगो स्तर 5 पर खुलेगा","🔒 Premium DP Logo unlocks at Level 5"],
 ["⛏️ MINING • 3 GHANTE","⛏️ माइनिंग • 3 घंटे","⛏️ MINING • 3 HOURS"],
-["Mining — 100–300 FC","माइनिंग — 100–300 FC","Mining — 100–300 FC"],
-["Mining shuru karo — 3 ghante baad 100–300 FC claim milega.","माइनिंग शुरू करो — 3 घंटे बाद 100–300 FC क्लेम मिलेगा।","Start mining — claim 100–300 FC after 3 hours."],
+["Mining — 200–300 FC","माइनिंग — 200–300 FC","Mining — 200–300 FC"],
+["Mining shuru karo — 3 ghante baad 200–300 FC claim milega.","माइनिंग शुरू करो — 3 घंटे बाद 200–300 FC क्लेम मिलेगा।","Start mining — claim 200–300 FC after 3 hours."],
 ["⛏️ Mining Shuru Karo","⛏️ माइनिंग शुरू करो","⛏️ Start Mining"],
 ["🎉 Mining poori ho gayi — apna reward claim karo!","🎉 माइनिंग पूरी हो गई — अपना इनाम क्लेम करो!","🎉 Mining complete — claim your reward!"],
-["🎁 Claim Karo (100–300 FC)","🎁 क्लेम करो (100–300 FC)","🎁 Claim (100–300 FC)"],
+["🎁 Claim Karo (200–300 FC)","🎁 क्लेम करो (200–300 FC)","🎁 Claim (200–300 FC)"],
 ["Mining load ho rahi hai…","माइनिंग लोड हो रही है…","Loading mining…"],
 ["Channel join + verify karne ke baad mining khulegi 🔒","चैनल जॉइन + वेरिफ़ाई करने के बाद माइनिंग खुलेगी 🔒","Mining unlocks after joining + verifying the channel 🔒"],
-["DEMO preview: asli mining backend live hone ke baad chalegi — 3 ghante mein 100–300 FC.","DEMO प्रीव्यू: असली माइनिंग बैकएंड लाइव होने के बाद चलेगी — 3 घंटे में 100–300 FC।","DEMO preview: real mining runs once the backend is live — 100–300 FC in 3 hours."],
+["DEMO preview: asli mining backend live hone ke baad chalegi — 3 ghante mein 200–300 FC.","DEMO प्रीव्यू: असली माइनिंग बैकएंड लाइव होने के बाद चलेगी — 3 घंटे में 200–300 FC।","DEMO preview: real mining runs once the backend is live — 200–300 FC in 3 hours."],
 ["⛏️ Mining shuru ho gayi — 3 ghante baad claim khulega","⛏️ माइनिंग शुरू हो गई — 3 घंटे बाद क्लेम खुलेगा","⛏️ Mining started — claim unlocks after 3 hours"],
 ["⏳ Mining abhi poori nahi hui — timer khatm hone do","⏳ माइनिंग अभी पूरी नहीं हुई — टाइमर खत्म होने दो","⏳ Mining is not finished yet — let the timer end"],
 ["✅ Mining reward pehle hi claim ho chuka hai","✅ माइनिंग इनाम पहले ही क्लेम हो चुका है","✅ Mining reward already claimed"],
@@ -3270,7 +3279,7 @@ const I18N = [
 ["Animations on ho gaya","एनिमेशन चालू हो गया","Animations turned on"],
 ["Animations band ho gaya","एनिमेशन बंद हो गया","Animations turned off"],
 ["🎟️ Naya promo code channel par aa gaya — Get Promo dabao!","🎟️ नया प्रोमो कोड चैनल पर आ गया — Get Promo दबाओ!","🎟️ New promo code is on the channel — tap Get Promo!"],
-["⛏️ Mining ready hai — 100–300 FC claim karo!","⛏️ माइनिंग तैयार है — 100–300 FC क्लेम करो!","⛏️ Mining is ready — claim 100–300 FC!"],
+["⛏️ Mining ready hai — 200–300 FC claim karo!","⛏️ माइनिंग तैयार है — 200–300 FC क्लेम करो!","⛏️ Mining is ready — claim 200–300 FC!"],
 ["Referral code copy ho gaya","रेफ़रल कोड कॉपी हो गया","Referral code copied"],
 ["👑 Premium Avatar Frames","👑 प्रीमियम अवतार फ़्रेम","👑 Premium Avatar Frames"],
 ["Level 5 par Frame 1 (Silver), Level 6 par Frame 2 (Gold) — phir har premium frame level se khulta hai. Khula frame tap karke lagao.","स्तर 5 पर फ़्रेम 1 (Silver), स्तर 6 पर फ़्रेम 2 (Gold) — फिर हर प्रीमियम फ़्रेम स्तर से खुलता है। खुला फ़्रेम टैप करके लगाओ।","Frame 1 (Silver) at Level 5, Frame 2 (Gold) at Level 6 — then each premium frame unlocks by level. Tap an unlocked frame to wear it."],
