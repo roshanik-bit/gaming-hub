@@ -464,12 +464,17 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
 <section id="view-freefire" class="view"><h2>🔥 Free Fire</h2><p class="muted">Game information aur tumhara UID</p>
  <div class="card"><div class="thumb ff" style="height:64px;border-radius:12px;display:grid;place-items:center;font-size:34px">🔥</div>
  <p>Free Fire tasks complete karke FC coins kamao.</p>
+ <button class="btn" style="margin-top:10px;font-size:16px;padding:14px" onclick="openFreeFire()">🎮 Free Fire Kholo</button>
+ <p class="muted small" style="margin-top:6px">Mobile mein installed Free Fire / Free Fire MAX khul jayega</p>
+ <button class="btn secondary" style="margin-top:6px" onclick="openFFPlayStore()">⬇️ Game nahi hai? Play Store se download karo</button>
  <div class="dlwrap" id="dl-free_fire"></div></div>
  <div class="card"><h3>Mera Free Fire UID</h3><p class="muted small">Saved UID: <b id="savedUid">set nahi hai</b></p>
  <input id="uidInput" inputmode="numeric" placeholder="Free Fire UID daalo (sirf numbers)">
  <button class="btn" style="margin-top:10px" onclick="saveUid()">UID Save / Update karo</button>
  <p class="muted small">UID tumhare account ke saath backend database mein save hoga, sirf phone mein nahi.</p></div>
- <button class="btn secondary" onclick="show('tasks')">Free Fire tasks dekho</button></section>
+ <div class="card" id="ffTasksCard"><h3>🔥 Free Fire Tasks</h3>
+ <p class="muted small" id="ffTasksSub">UID save karne ke baad Free Fire tasks khulenge 🔒</p>
+ <div id="ffTaskList"></div></div></section>
 
 <!-- TEEN PATTI -->
 <section id="view-teenpatti" class="view"><h2>🃏 Teen Patti</h2><p class="muted">Sirf free practice</p>
@@ -752,7 +757,7 @@ if (DEMO) document.getElementById('demoBanner').style.display = 'block';
 
 // Demo state — clearly labelled, kabhi asli transaction nahi dikhayenge
 let state = { level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
-  streak: DEMO ? 2 : 0, streakInfo: null, uid: '', refCode: 'DEMO123', tx: DEMO ? [
+  streak: DEMO ? 2 : 0, streakInfo: null, uid: '', ffTasks: null, refCode: 'DEMO123', tx: DEMO ? [
     {description:'Daily Check-in (DEMO)', amount:10}, {description:'Channel Join (DEMO)', amount:20},
     {description:'Quiz Reward (DEMO)', amount:10}] : [] };
 
@@ -914,6 +919,7 @@ function show(name){
   if (name!=='notifications') notifOpen = false;
   if (name==='ludo') openLudo(); else stopLudoPoll();
   if (name==='moregames') renderMoreGames();
+  if (name==='freefire'){ renderFFTasks(); loadFFTasks(); }
 }
 function goHomeSection(id){ show('home'); setTimeout(()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
 function setExchangeAmount(amount){
@@ -1197,6 +1203,7 @@ function render(){
     ? 'Sirf <b style="color:var(--gold)">' + vaultLeft + ' FC</b> aur, phir Vault khulega! (' + state.balance + '/' + vaultTarget + ' FC)'
     : '🎉 Vault khulne ke liye coins poore hain — andar ka reward backend/Admin activate karega.';
   applyClaimedUI();
+  renderFFTasks();
   renderDailyTarget();
   validateExchange();
   validateDiamond();
@@ -1379,7 +1386,11 @@ const ACTIVITY_TEXT = {
   referral: ['👥', 'ko referral bonus mila'],
   game_activity: ['🎮', 'ne Game Activity complete ki'],
   promo: ['🎟️', 'ne Promo Code redeem kiya'],
-  ludo_win: ['🎲', 'ne Ludo match jeeta']
+  ludo_win: ['🎲', 'ne Ludo match jeeta'],
+  ff_uid_bonus: ['🔥', 'ne Free Fire UID Bonus liya'],
+  ff_daily_play: ['🔥', 'ne Free Fire Daily Play task kiya'],
+  ff_booyah: ['🏆', 'ne Booyah Challenge complete kiya'],
+  ff_3matches: ['🔥', 'ne 3 Matches Challenge complete kiya']
 };
 const ACTIVITY_TEXT_ME = {
   daily_checkin: 'Tumne Daily Check-in claim kiya',
@@ -1390,7 +1401,11 @@ const ACTIVITY_TEXT_ME = {
   referral: 'Tumhe referral bonus mila',
   game_activity: 'Tumne Game Activity complete ki',
   promo: 'Tumne Promo Code redeem kiya',
-  ludo_win: 'Tumne Ludo match jeeta'
+  ludo_win: 'Tumne Ludo match jeeta',
+  ff_uid_bonus: 'Tumne Free Fire UID Bonus liya',
+  ff_daily_play: 'Tumne Free Fire Daily Play task kiya',
+  ff_booyah: 'Tumne Booyah Challenge complete kiya',
+  ff_3matches: 'Tumne 3 Matches Challenge complete kiya'
 };
 const activitySeen = new Set();
 let activityQueue = [], activityFirstLoad = true, activityLastShown = 0, activityHideTimer = null;
@@ -1767,9 +1782,205 @@ async function answerQuiz(i, btnEl){
 async function saveUid(){
   const uid=document.getElementById('uidInput').value.trim();
   if(!/^\d{5,15}$/.test(uid)){ toast('UID sirf numbers mein daalo (5-15 digit)'); return; }
-  if (DEMO){ state.uid=uid; localStorage.setItem('ff_uid_demo',uid); render(); toast('DEMO: UID phone mein save hua, asli backend DB mein hoga'); return; }
-  try{ await api('/api/freefire-uid',{method:'POST',body:JSON.stringify({uid})}); state.uid=uid; render(); toast('✅ UID save ho gaya'); refreshLive(true);
+  if (DEMO){ state.uid=uid; localStorage.setItem('ff_uid_demo',uid); render(); toast('🎉 UID save ho gaya — Free Fire tasks khul gaye! (DEMO)'); return; }
+  try{ await api('/api/freefire-uid',{method:'POST',body:JSON.stringify({uid})}); state.uid=uid; render(); toast('🎉 UID save ho gaya — Free Fire tasks khul gaye!'); loadFFTasks(); refreshLive(true);
   }catch(e){ toast('UID save fail: '+e.message); }
+}
+// ===== FREE FIRE TASKS (UID save ke baad khulte hain) =====
+const FF_TASKS_DEMO = [
+ {slug:'ff_uid_bonus',icon:'🆔',name:'UID Bonus',desc:'Free Fire UID save karne ka bonus — sirf ek baar',reward:20,play_min_seconds:0},
+ {slug:'ff_daily_play',icon:'🎮',name:'Daily Free Fire Play',desc:'Aaj Free Fire mein ek match khelo, phir claim karo',reward:10,play_min_seconds:600},
+ {slug:'ff_booyah',icon:'🏆',name:'Booyah Challenge',desc:'Aaj ek match mein Booyah (jeet) karo, phir claim karo',reward:15,play_min_seconds:600},
+ {slug:'ff_3matches',icon:'🔥',name:'3 Matches Challenge',desc:'Aaj Free Fire mein 3 match khelo, phir claim karo',reward:20,play_min_seconds:1500}];
+const FF_ICONS = {ff_uid_bonus:'🆔',ff_daily_play:'🎮',ff_booyah:'🏆',ff_3matches:'🔥'};
+let ffBusy = false;
+function ffClaimedLocal(){
+  try{ return JSON.parse(localStorage.getItem('gh_ff_claimed')||'{}'); }catch(e){ return {}; }
+}
+function renderFFTasks(){
+  const list=document.getElementById('ffTaskList'), sub=document.getElementById('ffTasksSub');
+  if(!list) return;
+  const esc = v => String(v??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tasks = state.ffTasks || FF_TASKS_DEMO;
+  const local = ffClaimedLocal();
+  const uidSaved = !!state.uid;
+  const channelLocked = !DEMO && !state.channelJoined;
+  if (sub) sub.textContent = !uidSaved
+    ? 'UID save karne ke baad Free Fire tasks khulenge 🔒'
+    : channelLocked
+      ? 'Tasks khul gaye hain — claim ke liye pehle channel join + verify karo 🔒'
+      : 'Roz ke Free Fire tasks — pehle Khelo dabao, khelne ka time wahi se ginna jayega, time poora hone par claim khulega 🎉';
+  list.innerHTML = tasks.map(t=>{
+    const claimed = !!t.claimed || local[t.slug]==='once' || local[t.slug]===claimDayKey();
+    const inner = `<div class="card task${claimed?' claimed-card':''}" style="margin-top:10px"><div class="ic">${FF_ICONS[t.slug]||'🔥'}</div>
+     <div class="grow"><b>${esc(t.name)}</b><div class="muted small">${esc(t.description||t.desc||'')}</div>
+     ${claimed?'<span class="badge grey">✅ Claimed</span>':''}</div>
+     <div><div class="reward">+${Number(t.reward)||0} 🪙</div>
+     ${ffTaskButton(t, claimed)}</div></div>`;
+    if (!uidSaved)
+      return `<div class="lockedwrap"><div class="lockedinner">${inner}</div><div class="tasklock"><div><div class="lock">🔒</div><b class="small">${esc(t.name)}</b><div class="muted small">UID save karne ke baad khulega</div></div></div></div>`;
+    if (channelLocked && !claimed)
+      return `<div class="lockedwrap"><div class="lockedinner">${inner}</div><div class="tasklock"><div><div class="lock">🔒</div><b class="small">${esc(t.name)}</b><div class="muted small">Channel join karne ke baad active hoga</div></div></div></div>`;
+    return inner;
+  }).join('');
+}
+function ffPlayLocal(){
+  try{ return JSON.parse(localStorage.getItem('gh_ff_play')||'{}'); }catch(e){ return {}; }
+}
+function ffRemaining(t){
+  const min = Number(t.play_min_seconds)||0;
+  if (!min) return 0;
+  let startedAt = t.play_started_at || null;
+  if (!startedAt && DEMO){
+    const rec = ffPlayLocal()[t.slug];
+    if (rec && rec.date===claimDayKey()) startedAt = rec.startedAt;
+  }
+  if (!startedAt) return null; // abhi Khelo nahi dabaya
+  return Math.max(0, Math.ceil((startedAt + min*1000 - Date.now())/1000));
+}
+function ffFmtTime(sec){
+  const m = Math.floor(sec/60), r = sec%60;
+  return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
+}
+function ffTaskButton(t, claimed){
+  if (claimed)
+    return '<button class="btn smallbtn claimed" style="margin-top:6px" disabled>✅ Claimed</button>';
+  const remaining = ffRemaining(t);
+  if (remaining === null)
+    return `<button class="btn smallbtn" style="margin-top:6px" onclick="startFFTask('${t.slug}')">▶ Khelo</button>`;
+  if (remaining > 0)
+    return `<button class="btn smallbtn claimed" style="margin-top:6px" disabled data-ff-timer="${t.slug}">⏳ ${ffFmtTime(remaining)} baaki</button>`;
+  return `<button class="btn smallbtn" style="margin-top:6px" onclick="claimFFTask('${t.slug}')">Claim</button>`;
+}
+let ffTimerInt = null;
+function ensureFFTimer(){
+  if (ffTimerInt) return;
+  ffTimerInt = setInterval(()=>{
+    const btns = document.querySelectorAll('[data-ff-timer]');
+    if (!btns.length){ clearInterval(ffTimerInt); ffTimerInt=null; return; }
+    let needRender = false;
+    btns.forEach(b=>{
+      const tasks = state.ffTasks || FF_TASKS_DEMO;
+      const t = tasks.find(x=>x.slug===b.dataset.ffTimer);
+      if (!t) return;
+      const remaining = ffRemaining(t);
+      if (remaining===null || remaining<=0) needRender = true;
+      else b.textContent = '⏳ ' + ffFmtTime(remaining) + ' baaki';
+    });
+    if (needRender) renderFFTasks();
+  }, 1000);
+}
+// ===== Free Fire app kholo (installed game deep link) =====
+const FF_PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.dts.freefireth';
+let ffOpenBusyUntil = 0;
+function openFFPlayStore(){
+  if (tg && tg.openLink) tg.openLink(FF_PLAY_STORE); else window.open(FF_PLAY_STORE,'_blank');
+}
+function openFreeFire(fromTask){
+  const failMsg = fromTask
+    ? 'Free Fire nahi khula to game manually kholo, timer chal raha hai'
+    : 'Free Fire nahi khula to game manually kholo, ya Play Store se download karo';
+  if (!/Android/i.test(navigator.userAgent || '')){
+    toast(failMsg);
+    openFFPlayStore();
+    return;
+  }
+  if (Date.now() < ffOpenBusyUntil) return;
+  ffOpenBusyUntil = Date.now() + 3500;
+  let opened = false;
+  const markOpened = ()=>{ if (document.hidden) opened = true; };
+  document.addEventListener('visibilitychange', markOpened);
+  const cleanup = ()=> document.removeEventListener('visibilitychange', markOpened);
+  const tryPkg = (pkg)=>{ try{ window.location.href = 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=' + pkg + ';end'; }catch(e){} };
+  tryPkg('com.dts.freefireth');
+  setTimeout(()=>{
+    if (opened || document.hidden){ cleanup(); return; }
+    tryPkg('com.dts.freefiremax');
+    setTimeout(()=>{
+      cleanup();
+      if (!opened && !document.hidden) toast(failMsg);
+    }, 1400);
+  }, 1400);
+}
+async function startFFTask(slug){
+  if (ffBusy) return;
+  if (!state.uid){ toast('🔒 Pehle apna Free Fire UID save karo, phir tasks khulenge'); return; }
+  if (!DEMO && !state.channelJoined){ toast('🔒 Pehle Telegram channel join + verify karo, phir ye active hoga'); show('tasks'); return; }
+  ffBusy = true;
+  try{
+    let mins = 10;
+    if (DEMO){
+      const t = FF_TASKS_DEMO.find(x=>x.slug===slug);
+      mins = Math.round((t.play_min_seconds||600)/60);
+      const rec = ffPlayLocal();
+      if (!rec[slug] || rec[slug].date!==claimDayKey()){
+        rec[slug] = {date: claimDayKey(), startedAt: Date.now()};
+        try{ localStorage.setItem('gh_ff_play', JSON.stringify(rec)); }catch(e){}
+      }
+    } else {
+      const r = await api('/api/freefire/tasks/start',{method:'POST',body:JSON.stringify({slug})});
+      if (Array.isArray(r.tasks)) state.ffTasks = r.tasks;
+      mins = Math.round((r.play_min_seconds||600)/60);
+    }
+    renderFFTasks(); ensureFFTimer();
+    toast('▶ Timer start! '+mins+' minute khelo, phir claim khulega');
+    openFreeFire(true);
+  }catch(e){
+    const msgs = {
+      uid_required:'🔒 Pehle apna Free Fire UID save karo, phir tasks khulenge',
+      channel_join_required:'🔒 Pehle Telegram channel join + verify karo, phir ye active hoga',
+      already_completed:'Ye task aaj ho chuka hai — kal phir milega'
+    };
+    toast(msgs[e.message] || 'Start fail: '+e.message);
+  } finally { ffBusy = false; }
+}
+async function loadFFTasks(){
+  if (DEMO || !state.uid) { renderFFTasks(); return; }
+  try{
+    const r = await api('/api/freefire/tasks');
+    if (Array.isArray(r.tasks)) state.ffTasks = r.tasks;
+    if (r.channel_joined) state.channelJoined = true;
+    renderFFTasks();
+  }catch(e){ /* purana backend ho to teaser list hi dikhegi */ }
+}
+async function claimFFTask(slug){
+  if (ffBusy) return;
+  if (!state.uid){ toast('🔒 Pehle apna Free Fire UID save karo, phir tasks khulenge'); return; }
+  if (!DEMO && !state.channelJoined){ toast('🔒 Pehle Telegram channel join + verify karo, phir ye active hoga'); show('tasks'); return; }
+  ffBusy = true;
+  try{
+    if (DEMO){
+      const local = ffClaimedLocal();
+      local[slug] = slug==='ff_uid_bonus' ? 'once' : claimDayKey();
+      try{ localStorage.setItem('gh_ff_claimed', JSON.stringify(local)); }catch(e){}
+      renderFFTasks();
+      toast('DEMO: Asli FC backend live hone par milega — abhi fake coin nahi hoga');
+      return;
+    }
+    const r = await api('/api/freefire/tasks/claim',{method:'POST',body:JSON.stringify({slug})});
+    if (Array.isArray(r.tasks)) state.ffTasks = r.tasks;
+    const local = ffClaimedLocal();
+    local[slug] = slug==='ff_uid_bonus' ? 'once' : claimDayKey();
+    try{ localStorage.setItem('gh_ff_claimed', JSON.stringify(local)); }catch(e){}
+    if (r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+    render(); renderFFTasks();
+    toast('🎉 Task complete, +'+r.reward+' FC mil gaye!');
+    refreshLive(true);
+  }catch(e){
+    const msgs = {
+      uid_required:'🔒 Pehle apna Free Fire UID save karo, phir tasks khulenge',
+      channel_join_required:'🔒 Pehle Telegram channel join + verify karo, phir ye active hoga',
+      already_completed:'Ye task aaj ho chuka hai — kal phir milega',
+      play_time_required:'⏳ Abhi khelne ka time poora nahi hua — timer khatm hone par claim hoga'
+    };
+    if (e.message==='already_completed'){
+      const local = ffClaimedLocal();
+      local[slug] = slug==='ff_uid_bonus' ? 'once' : claimDayKey();
+      try{ localStorage.setItem('gh_ff_claimed', JSON.stringify(local)); }catch(err){}
+      renderFFTasks(); loadFFTasks();
+    }
+    toast(msgs[e.message] || 'Claim fail: '+e.message);
+  } finally { ffBusy = false; }
 }
 function copyRef(){ const v=document.getElementById('refLink').value;
   if(navigator.clipboard) navigator.clipboard.writeText(v); toast('Referral link copy ho gaya'); }
@@ -2133,6 +2344,7 @@ async function refreshLive(force){
     loadLeaderboard(true),
     loadActivity(),
     loadDownloads(),
+    loadFFTasks(),
     api('/api/referral').then(r=>{
       document.getElementById('refInvited').textContent=r.history.length;
       document.getElementById('refSuccess').textContent=r.history.filter(x=>x.status==='rewarded').length;
@@ -2291,6 +2503,40 @@ const I18N = [
 ["UID Save / Update karo","UID सेव / अपडेट करो","Save / Update UID"],
 ["UID tumhare account ke saath backend database mein save hoga, sirf phone mein nahi.","UID तुम्हारे खाते के साथ बैकएंड डेटाबेस में सेव होगा, सिर्फ़ फ़ोन में नहीं।","Your UID will be saved with your account in the backend database, not just on your phone."],
 ["Free Fire tasks dekho","Free Fire टास्क देखो","See Free Fire tasks"],
+["🔥 Free Fire Tasks","🔥 Free Fire टास्क","🔥 Free Fire Tasks"],
+["UID save karne ke baad Free Fire tasks khulenge 🔒","UID सेव करने के बाद Free Fire टास्क खुलेंगे 🔒","Free Fire tasks will unlock after you save your UID 🔒"],
+["UID save karne ke baad khulega","UID सेव करने के बाद खुलेगा","Unlocks after saving your UID"],
+["Tasks khul gaye hain — claim ke liye pehle channel join + verify karo 🔒","टास्क खुल गए हैं — क्लेम के लिए पहले चैनल जॉइन + वेरिफ़ाई करो 🔒","Tasks are unlocked — join + verify the channel first to claim 🔒"],
+["Roz ke Free Fire tasks — match khelo aur FC kamao 🎉","रोज़ के Free Fire टास्क — मैच खेलो और FC कमाओ 🎉","Daily Free Fire tasks — play matches and earn FC 🎉"],
+["UID Bonus","UID बोनस","UID Bonus"],
+["Free Fire UID save karne ka bonus — sirf ek baar","Free Fire UID सेव करने का बोनस — सिर्फ़ एक बार","Bonus for saving your Free Fire UID — one time only"],
+["Daily Free Fire Play","रोज़ Free Fire खेलो","Daily Free Fire Play"],
+["Aaj Free Fire mein ek match khelo, phir claim karo","आज Free Fire में एक मैच खेलो, फिर क्लेम करो","Play one Free Fire match today, then claim"],
+["Booyah Challenge","बूया चैलेंज","Booyah Challenge"],
+["Aaj ek match mein Booyah (jeet) karo, phir claim karo","आज एक मैच में बूया (जीत) करो, फिर क्लेम करो","Get a Booyah (win) in a match today, then claim"],
+["3 Matches Challenge","3 मैच चैलेंज","3 Matches Challenge"],
+["Aaj Free Fire mein 3 match khelo, phir claim karo","आज Free Fire में 3 मैच खेलो, फिर क्लेम करो","Play 3 Free Fire matches today, then claim"],
+["🎉 UID save ho gaya — Free Fire tasks khul gaye!","🎉 UID सेव हो गया — Free Fire टास्क खुल गए!","🎉 UID saved — Free Fire tasks unlocked!"],
+["🎉 UID save ho gaya — Free Fire tasks khul gaye! (DEMO)","🎉 UID सेव हो गया — Free Fire टास्क खुल गए! (DEMO)","🎉 UID saved — Free Fire tasks unlocked! (DEMO)"],
+["🔒 Pehle apna Free Fire UID save karo, phir tasks khulenge","🔒 पहले अपना Free Fire UID सेव करो, फिर टास्क खुलेंगे","🔒 Save your Free Fire UID first, then tasks will unlock"],
+["Ye task aaj ho chuka hai — kal phir milega","यह टास्क आज हो चुका है — कल फिर मिलेगा","This task is done for today — come back tomorrow"],
+["Thoda ruko — agla Free Fire claim 1 minute baad hoga","थोड़ा रुको — अगला Free Fire क्लेम 1 मिनट बाद होगा","Wait a bit — the next Free Fire claim is after 1 minute"],
+["Tumne Free Fire UID Bonus liya","तुमने Free Fire UID बोनस लिया","You claimed the Free Fire UID Bonus"],
+["Tumne Free Fire Daily Play task kiya","तुमने Free Fire डेली प्ले टास्क किया","You did the Free Fire Daily Play task"],
+["Tumne Booyah Challenge complete kiya","तुमने बूया चैलेंज पूरा किया","You completed the Booyah Challenge"],
+["Tumne 3 Matches Challenge complete kiya","तुमने 3 मैच चैलेंज पूरा किया","You completed the 3 Matches Challenge"],
+["ne Free Fire UID Bonus liya","ने Free Fire UID बोनस लिया","claimed the Free Fire UID Bonus"],
+["ne Free Fire Daily Play task kiya","ने Free Fire डेली प्ले टास्क किया","did the Free Fire Daily Play task"],
+["ne Booyah Challenge complete kiya","ने बूया चैलेंज पूरा किया","completed the Booyah Challenge"],
+["ne 3 Matches Challenge complete kiya","ने 3 मैच चैलेंज पूरा किया","completed the 3 Matches Challenge"],
+["▶ Khelo","▶ खेलो","▶ Play"],
+["🎮 Free Fire Kholo","🎮 Free Fire खोलो","🎮 Open Free Fire"],
+["Mobile mein installed Free Fire / Free Fire MAX khul jayega","मोबाइल में इंस्टॉल Free Fire / Free Fire MAX खुल जाएगा","The Free Fire / Free Fire MAX installed on your mobile will open"],
+["⬇️ Game nahi hai? Play Store se download karo","⬇️ गेम नहीं है? Play Store से डाउनलोड करो","⬇️ Don't have the game? Download from Play Store"],
+["Free Fire nahi khula to game manually kholo, timer chal raha hai","Free Fire नहीं खुला तो गेम मैन्युअली खोलो, टाइमर चल रहा है","If Free Fire didn't open, open the game manually — the timer is running"],
+["Free Fire nahi khula to game manually kholo, ya Play Store se download karo","Free Fire नहीं खुला तो गेम मैन्युअली खोलो, या Play Store से डाउनलोड करो","If Free Fire didn't open, open the game manually, or download it from Play Store"],
+["Roz ke Free Fire tasks — pehle Khelo dabao, khelne ka time wahi se ginna jayega, time poora hone par claim khulega 🎉","रोज़ के Free Fire टास्क — पहले खेलो दबाओ, खेलने का समय वहीं से गिना जाएगा, समय पूरा होने पर क्लेम खुलेगा 🎉","Daily Free Fire tasks — tap Play first, play time counts from there, claim unlocks when the time is complete 🎉"],
+["⏳ Abhi khelne ka time poora nahi hua — timer khatm hone par claim hoga","⏳ अभी खेलने का समय पूरा नहीं हुआ — टाइमर खत्म होने पर क्लेम होगा","⏳ Play time is not complete yet — claim after the timer ends"],
 ["Sirf free practice","सिर्फ़ मुफ़्त प्रैक्टिस","Free practice only"],
 ["Yahan sirf","यहाँ सिर्फ़","Here, only"],
 ["free practice","मुफ़्त प्रैक्टिस","free practice"],
@@ -2539,6 +2785,13 @@ const I18N_PATTERNS = [
  [/^🔥 (\d+) दिन$/,"🔥 $1 din","🔥 $1 दिन","🔥 $1 days"],
  [/^🔥 (\d+) days$/,"🔥 $1 din","🔥 $1 दिन","🔥 $1 days"],
  [/^(\d+) days$/,"$1 din","$1 दिन","$1 days"],
+ [/^⏳ ([0-9]{2}:[0-9]{2}) baaki$/,"⏳ $1 baaki","⏳ $1 बाकी","⏳ $1 left"],
+ [/^⏳ ([0-9]{2}:[0-9]{2}) बाकी$/,"⏳ $1 baaki","⏳ $1 बाकी","⏳ $1 left"],
+ [/^⏳ ([0-9]{2}:[0-9]{2}) left$/,"⏳ $1 baaki","⏳ $1 बाकी","⏳ $1 left"],
+ [/^▶ Timer start! (\d+) minute khelo, phir claim khulega$/,"▶ Timer start! $1 minute khelo, phir claim khulega","▶ टाइमर शुरू! $1 मिनट खेलो, फिर क्लेम खुलेगा","▶ Timer started! Play $1 minutes, then claim unlocks"],
+ [/^▶ टाइमर शुरू! (\d+) मिनट खेलो, फिर क्लेम खुलेगा$/,"▶ Timer start! $1 minute khelo, phir claim khulega","▶ टाइमर शुरू! $1 मिनट खेलो, फिर क्लेम खुलेगा","▶ Timer started! Play $1 minutes, then claim unlocks"],
+ [/^▶ Timer started! Play (\d+) minutes, then claim unlocks$/,"▶ Timer start! $1 minute khelo, phir claim khulega","▶ टाइमर शुरू! $1 मिनट खेलो, फिर क्लेम खुलेगा","▶ Timer started! Play $1 minutes, then claim unlocks"],
+ [/^🎉 Task complete, \+(\d+) FC mil gaye!$/,"🎉 Task complete, +$1 FC mil gaye!","🎉 टास्क पूरा, +$1 FC मिल गए!","🎉 Task complete, +$1 FC!"],
  [/^🎉 Promo code lag gaya, \+(\d+) FC mile!$/,"🎉 Promo code lag gaya, +$1 FC mile!","🎉 प्रोमो कोड लग गया, +$1 FC मिले!","🎉 Promo code applied, +$1 FC!"],
  [/^Doston ka intezaar hai… \((\d+)\/(\d+) players\)$/,"Doston ka intezaar hai… ($1/$2 players)","दोस्तों का इंतज़ार है… ($1/$2 खिलाड़ी)","Waiting for friends… ($1/$2 players)"],
  [/^दोस्तों का इंतज़ार है… \((\d+)\/(\d+) खिलाड़ी\)$/,"Doston ka intezaar hai… ($1/$2 players)","दोस्तों का इंतज़ार है… ($1/$2 खिलाड़ी)","Waiting for friends… ($1/$2 players)"],
