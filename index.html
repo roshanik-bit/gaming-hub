@@ -91,6 +91,11 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .task.claimed-card .ic{filter:grayscale(.8);opacity:.7}
 @keyframes balancePop{0%{transform:scale(1)}35%{transform:scale(1.14);border-color:var(--gold);box-shadow:0 0 14px #fbbf2488}100%{transform:scale(1)}}
 .pill.balance-pop{animation:balancePop .65s ease}
+.notifbanner{display:flex;align-items:center;gap:9px;width:100%;text-align:left;cursor:pointer;color:var(--text,#fff);background:linear-gradient(90deg,#2a1a4d,#171733);border:1px solid var(--gold);border-radius:13px;padding:8px 11px;margin:0 0 10px;box-shadow:0 0 12px #fbbf2440;position:relative;overflow:hidden}
+.notifbanner:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff22 50%,transparent 60%);animation:notifShimmer 2.8s infinite}
+@keyframes notifShimmer{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+.notifbanner .nicon{font-size:19px;flex:none}.notifbanner b{font-size:13px;display:block;line-height:1.25}.notifbanner .nsub{font-size:11px;opacity:.75;display:block;line-height:1.3}
+.notifbanner .nchev{margin-left:auto;color:var(--gold);font-weight:900;flex:none}
 .langcorner{flex:none;display:flex;gap:2px;background:#0b0b1eb3;border:1px solid #33335f;border-radius:999px;padding:2px}.langcorner button{border:0;background:none;color:var(--muted);border-radius:999px;padding:4px 7px;font-size:10.5px;font-weight:800;cursor:pointer;line-height:1}.langcorner button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff}
 </style></head><body>
 <div class="wrap">
@@ -108,6 +113,7 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 
 <!-- HOME -->
 <section id="view-home" class="view active">
+ <button class="notifbanner" onclick="show('wallet')" aria-label="Dollar Exchange Coming Soon"><span class="nicon">📣</span><span class="grow"><b>💵 Dollar Exchange — Coming Soon!</b><span class="nsub">FC points ko dollars mein exchange karna jald aa raha hai</span></span><span class="nchev">›</span></button>
  <div class="hero"><div class="small">🎮 GAMING HUB</div><h1>Play games. Earn coins. 🎁</h1>
  <p class="small">Coins non-cash promotional points hain. Cash, deposit, betting ya withdrawal nahi hai.</p>
  <div class="row between small"><span>Daily Streak: <b id="streak">0 din</b></span><span id="levelText">Level 1</span></div>
@@ -160,10 +166,6 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
   <button class="card gamecard" onclick="show('yono')"><div class="thumb yono">🎲</div><b>Yono Game</b><div class="muted small">Game details</div></button>
   <button class="card gamecard" onclick="show('diamond')"><div class="thumb dia">💎</div><b>Diamond Redeem</b><div><span class="badge">Coming Soon</span></div></button>
  </div>
-
- <button class="card" style="width:100%;text-align:left;cursor:pointer" onclick="show('wallet')"><span class="glowbadge">💵 COMING SOON</span>
-  <h3 style="margin-top:5px">💵 Dollar Exchange</h3>
-  <div class="muted small">Apne FC points ko dollars mein exchange karne ka option jald aa raha hai. 💵 🔒</div></button>
 
  <div class="card"><h3>🔥 Daily Streak</h3><div class="muted small" style="margin-bottom:7px">Roz aao, aag jalti rahegi — <b style="color:var(--gold)">Day 7 par bada Mystery ? box</b> tumhara intezaar kar raha hai. Kal ka reward bhi surprise hai!</div><div class="streak" id="streakCards"></div>
  <button class="btn" style="margin-top:12px" id="checkinBtn" onclick="checkin()">Daily Check-in Claim (+10 FC)</button></div>
@@ -853,6 +855,8 @@ const I18N = [
 ["Game details","गेम की जानकारी","Game details"],
 ["Coming Soon","जल्द आ रहा है","Coming Soon"],
 ["💵 Dollar Exchange","💵 डॉलर एक्सचेंज","💵 Dollar Exchange"],
+["💵 Dollar Exchange — Coming Soon!","💵 डॉलर एक्सचेंज — जल्द आ रहा है!","💵 Dollar Exchange — Coming Soon!"],
+["FC points ko dollars mein exchange karna jald aa raha hai","FC पॉइंट्स को डॉलर में एक्सचेंज करना जल्द आ रहा है","Exchanging FC points for dollars is coming soon"],
 ["???? Dollars","???? डॉलर","???? Dollars"],
 ["Apne FC points ko exchange karne ka option jald aa raha hai.","अपने FC पॉइंट्स को एक्सचेंज करने का विकल्प जल्द आ रहा है।","The option to exchange your FC points is coming soon."],
 ["Apne FC points ko dollars mein exchange karne ka option jald aa raha hai. 💵 🔒","अपने FC पॉइंट्स को डॉलर में एक्सचेंज करने का विकल्प जल्द आ रहा है। 💵 🔒","The option to exchange your FC points for dollars is coming soon. 💵 🔒"],
