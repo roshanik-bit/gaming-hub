@@ -406,7 +406,7 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
 
  <button class="card" style="width:100%;text-align:left;cursor:pointer" onclick="openPromo()"><span class="glowbadge">🎟️ PROMO CODE</span>
   <h3 style="margin-top:5px">Channel wala promo code redeem karo</h3>
-  <div class="muted small">Har ghante channel par naya code aata hai — code daalo, free FC pao ›</div></button>
+  <div class="muted small" id="promoHomeSub">Har ghante channel par naya code aata hai — 20/30/50/100 FC tak mil sakta hai ›</div></button>
 
  <div id="dailyTargetHome"></div>
 
@@ -542,7 +542,8 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
   <div class="muted small" id="joinDemoNote" style="display:none;margin-top:4px">👀 DEMO preview: design dekhne ke liye hai — asli channel verification backend live hone ke baad hogi, abhi koi fake verified ya reward nahi milega.</div>
  </div>
  <div class="card mystery"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE FC</span></div>
-  <p class="muted small" style="margin:4px 0 8px">Channel par mile promo code yahan daalo aur FC points pao. Code sirf kuch samay ke liye hota hai, jaldi redeem karo!</p>
+  <p class="muted small" style="margin:4px 0 8px">Channel par mile promo code yahan daalo — 20/30/50/100 FC tak mil sakta hai. Har ghante channel par naya code post hota hai, jaldi redeem karo!</p>
+  <div id="promoTimer" data-no-i18n style="display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px"></div>
   <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off"><button class="btn smallbtn" id="promoBtn" onclick="redeemPromo()">Redeem</button></div></div>
  <div id="dailyTargetTasks"></div>
  <div id="taskList"></div>
@@ -821,6 +822,58 @@ function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg
   setTimeout(()=>t.style.display='none',3200); }
 
 function openPromo(){ show('tasks'); setTimeout(()=>{ const i=document.getElementById('promoCode'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); i.focus(); } },80); }
+
+let promoTimerInt = null;
+function nextPromoPostTs(){
+  const IST = 5.5*3600*1000, now = Date.now();
+  const ist = new Date(now + IST);
+  const cand = new Date(ist); cand.setMinutes(45,0,0);
+  if (cand.getTime() <= ist.getTime()) cand.setHours(cand.getHours()+1);
+  return cand.getTime() - IST;
+}
+function fmtCountdown(ms){
+  const t = Math.max(0, Math.floor(ms/1000));
+  const h = String(Math.floor(t/3600)).padStart(2,'0'),
+        m = String(Math.floor(t%3600/60)).padStart(2,'0'),
+        sec = String(t%60).padStart(2,'0');
+  return h+':'+m+':'+sec;
+}
+function startPromoTimer(until){
+  const box = document.getElementById('promoTimer'),
+        inp = document.getElementById('promoCode'),
+        btn = document.getElementById('promoBtn'),
+        home = document.getElementById('promoHomeSub');
+  if (!box) return;
+  try{ localStorage.setItem('gh_promo_until', String(until)); }catch(e){}
+  clearInterval(promoTimerInt);
+  const tick = () => {
+    const left = until - Date.now();
+    if (left <= 0){
+      clearInterval(promoTimerInt); promoTimerInt = null;
+      try{ localStorage.removeItem('gh_promo_until'); }catch(e){}
+      box.style.display = 'block';
+      box.textContent = trText('🎟️ Naya code channel par aa gaya hoga — check karo!');
+      if (home) home.textContent = trText('🎟️ Naya code channel par aa gaya hoga — check karo!');
+      if (inp) inp.disabled = false;
+      if (btn){ btn.disabled = false; btn.textContent = trText('Redeem'); }
+      return;
+    }
+    const txt = '✅ Claimed — agla promo code channel par ' + fmtCountdown(left) + ' mein post hoga';
+    box.style.display = 'block';
+    box.textContent = trText(txt);
+    if (home) home.textContent = trText(txt);
+    if (inp) inp.disabled = true;
+    if (btn){ btn.disabled = true; btn.textContent = trText('✅ Claimed'); }
+  };
+  tick();
+  promoTimerInt = setInterval(tick, 1000);
+}
+function initPromoTimer(){
+  let until = 0;
+  try{ until = parseInt(localStorage.getItem('gh_promo_until')||'0',10); }catch(e){}
+  if (until > Date.now()) startPromoTimer(until);
+}
+setTimeout(initPromoTimer, 60);
 let promoBusy = false;
 async function redeemPromo(){
   if (promoBusy) return;
@@ -835,6 +888,7 @@ async function redeemPromo(){
     if (r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; render(); }
     inp.value='';
     toast('🎉 Promo code lag gaya, +'+r.reward+' FC mile!');
+    startPromoTimer(nextPromoPostTs());
     refreshLive(true);
   }catch(e){
     const msgs = {
@@ -846,7 +900,8 @@ async function redeemPromo(){
       rate_limited:'Bahut zyada try ho gaya — thodi der baad phir try karo'
     };
     toast(msgs[e.message] || 'Promo fail: '+e.message);
-  } finally { promoBusy=false; btn.disabled=false; btn.textContent=old; }
+    if (e.message==='already_redeemed') startPromoTimer(nextPromoPostTs());
+  } finally { promoBusy=false; if(!promoTimerInt){ btn.disabled=false; btn.textContent=old; } }
 }
 function show(name){
   const view=document.getElementById('view-'+name); if(!view) return;
@@ -1086,7 +1141,7 @@ function renderDailyTarget(){
      amt: quizAmt>0 ? '+'+quizAmt+' FC' : isClaimed('daily_quiz') ? '0 FC' : '+10 FC',
      done:isClaimed('daily_quiz'), act:"show('tasks')"},
     {icon:'🎟️', name:'Promo Code (har ghante naya)',
-     amt: promoAmt>0 ? '+'+promoAmt+' FC' : '+25 FC',
+     amt: promoAmt>0 ? '+'+promoAmt+' FC' : '20–100 FC',
      done:promoAmt>0, act:'openPromo()'},
     {icon:'🎮', name:'Game Activity Task',
      amt: gameAmt>0 ? '+'+gameAmt+' FC' : '+15 FC',
@@ -2462,10 +2517,15 @@ const I18N = [
 ["Daily Quiz (sahi jawab par)","रोज़ का क्विज़ (सही जवाब पर)","Daily Quiz (on correct answer)"],
 ["Promo Code (har ghante naya)","प्रोमो कोड (हर घंटे नया)","Promo Code (new every hour)"],
 ["Game Activity Task","गेम गतिविधि टास्क","Game Activity Task"],
-["Redeem karne ke liye FC amount","रिडीम करने के लिए FC राशि","FC amount to redeem"]
+["Redeem karne ke liye FC amount","रिडीम करने के लिए FC राशि","FC amount to redeem"],
+["Har ghante channel par naya code aata hai — 20/30/50/100 FC tak mil sakta hai ›","हर घंटे चैनल पर नया कोड आता है — 20/30/50/100 FC तक मिल सकता है ›","A new code drops on the channel every hour — win up to 20/30/50/100 FC ›"],
+["Channel par mile promo code yahan daalo — 20/30/50/100 FC tak mil sakta hai. Har ghante channel par naya code post hota hai, jaldi redeem karo!","चैनल पर मिला प्रोमो कोड यहाँ डालो — 20/30/50/100 FC तक मिल सकता है। हर घंटे चैनल पर नया कोड पोस्ट होता है, जल्दी रिडीम करो!","Enter the promo code from the channel here — win up to 20/30/50/100 FC. A new code is posted on the channel every hour, redeem quickly!"],
+["🎟️ Naya code channel par aa gaya hoga — check karo!","🎟️ नया कोड चैनल पर आ गया होगा — चेक करो!","🎟️ A new code should be on the channel now — check it!"],
+["✅ Claimed","✅ क्लेम हो गया","✅ Claimed"]
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, hindi, english]
 const I18N_PATTERNS = [
+ [/^✅ Claimed — agla promo code channel par ([0-9:]+) mein post hoga$/,"✅ Claimed — agla promo code channel par $1 mein post hoga","✅ क्लेम हो गया — अगला प्रोमो कोड चैनल पर $1 में पोस्ट होगा","✅ Claimed — next promo code will be posted on the channel in $1"],
  [/^(\d+) min pehle$/,"$1 min pehle","$1 मिनट पहले","$1 min ago"],
  [/^(\d+) मिनट पहले$/,"$1 min pehle","$1 मिनट पहले","$1 min ago"],
  [/^(\d+) min ago$/,"$1 min pehle","$1 मिनट पहले","$1 min ago"],
