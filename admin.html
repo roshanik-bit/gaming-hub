@@ -90,6 +90,18 @@ html[data-theme="light"] .modal{background:rgba(27,27,51,.45)}
 html[data-theme="light"] .linkrow a{color:#6d28d9}
 html[data-theme="light"] .lang,html[data-theme="light"] .theme{background:rgba(255,255,255,.9)}
 html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
+
+/* Analytics mini charts (CSS bars, real stats only) */
+.chartgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.chart h4{margin:0 0 8px;font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:92px;border-bottom:1px solid var(--line);padding-top:14px}
+.barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bar{width:min(26px,80%);border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--pink),var(--purp));min-height:3px;transition:height .5s ease}
+.bar.gold{background:linear-gradient(180deg,var(--gold),#d97706)}
+.bar.blue{background:linear-gradient(180deg,#38bdf8,#2563eb)}
+.barval{font-size:10px;font-weight:800;color:var(--mut);margin-bottom:3px;white-space:nowrap}
+.barlbl{font-size:9.5px;color:var(--mut);margin-top:4px;white-space:nowrap}
+.emptystate{text-align:center;padding:16px 8px;color:var(--mut)}
 </style></head><body>
 <div class="lang" aria-label="Language">
  <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
@@ -123,6 +135,7 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
  </div>
  <div id="demoBanner" class="banner demo">⚠️ <b>DEMO MODE</b> — <span data-i="demoText">Backend connected nahi hai. Numbers demo hain, asli data nahi.</span></div>
  <div id="errBanner" class="banner err"></div>
+ <div id="maintBanner" class="banner demo">🛠️ <b data-i="maintenance">Maintenance mode</b> — <span data-i="maintOnText">ON hai: users ke claims band hain, app mein banner dikh raha hai. Settings se band karo.</span></div>
  <div id="noAuthCard" class="card" style="display:none;text-align:center;padding:26px 18px">
   <div style="font-size:40px">👑</div>
   <h1 data-i="openFromBotT">Admin panel bot ke andar se kholo</h1>
@@ -135,6 +148,8 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
   <h1 data-i="welcome">Welcome Back! 👋</h1>
   <p class="muted" data-i="welcomeSub">Aaj Gaming Hub mein kya ho raha hai, ye raha.</p>
   <div class="grid" id="statsGrid"></div>
+  <div class="card"><h3>📈 <span data-i="analytics">Analytics (pichhle 7 din)</span></h3>
+   <div id="analyticsBox"><p class="muted">…</p></div></div>
   <div class="row">
    <div class="card"><h3>👥 <span data-i="userMgmt">User Management</span></h3>
     <p class="muted" data-i="userMgmtSub">Users dekho, coins manage karo.</p>
@@ -155,6 +170,8 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
    <div style="flex:1"><button class="btn" style="width:100%" onclick="loadUsers()" data-i="search">Search</button></div>
   </div>
   <p class="muted" data-i="tapUserHint">User par tap karne se Coins page mein uski ID bhar jayegi.</p>
+  <p><button class="btn gold" id="exportBtn" onclick="exportUsersCsv()" data-i="exportCsv">⬇️ Users CSV Export Karo</button>
+  <span class="muted" data-i="exportHint">Naye 1000 users tak ki asli list CSV file mein download hogi.</span></p>
   <div class="card tblwrap"><table><thead><tr>
    <th>Telegram ID</th><th>Username</th><th>Free Fire UID</th><th>Level / XP</th><th>🔥 Streak</th><th data-i="channelCol">Channel</th><th data-i="coins">Coins</th><th data-i="joined">Joined</th>
   </tr></thead><tbody id="usersBody"></tbody></table></div>
@@ -286,8 +303,10 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
    </div>
    <label>📣 <span data-i="announcement">Announcement (app mein dikhega)</span></label>
    <textarea id="setAnnouncement" rows="2" data-ph="announcementPh" placeholder="Announcement likho — khaali chhodo to kuch nahi dikhega"></textarea>
+   <p class="muted" data-i="announcementHint">Announcement save karte hi app ke Home par banner dikhega. Khaali chhodo to banner hat jayega.</p>
    <label style="display:flex;gap:8px;align-items:center;margin-top:14px">
-    <input type="checkbox" id="setMaintenance" style="width:auto"> <span data-i="maintenance">Maintenance mode</span></label>
+    <input type="checkbox" id="setMaintenance" style="width:auto" onchange="renderMaintBanner(this.checked)"> <span data-i="maintenance">Maintenance mode</span></label>
+   <p class="muted" data-i="maintenanceHint">ON karne par users ko app mein maintenance banner dikhega aur unke claims ruk jayenge. Tum (owner) phir bhi test kar sakte ho. Save dabana mat bhoolna.</p>
    <br><button class="btn" onclick="saveSettings()" data-i="saveSettings">Settings save karo</button>
   </div>
  </section>
@@ -428,6 +447,25 @@ const STR = {
  openFromBot:['एडमिन पैनल बॉट के अंदर से खोलो — Gaming Hub ऐप → प्रोफ़ाइल → 👑 एडमिन पैनल। ब्राउज़र में सीधा खोलने से Telegram पहचान नहीं मिलती, इसलिए डेटा नहीं दिखता।','Open the admin panel from inside the bot — Gaming Hub app → Profile → 👑 Admin Panel. Opening it directly in a browser gives no Telegram identity, so no data loads.','Admin panel bot ke andar se kholo — Gaming Hub app → Profile → 👑 Admin Panel. Browser mein seedha kholne se Telegram pehchan nahi milti, isliye data nahi dikhta.'],
  openBot:['🤖 बॉट खोलो','🤖 Open Bot','🤖 Bot Kholo'],
  backToApp:['‹ ऐप पर वापस','‹ Back to App','‹ App par wapas'],
+ analytics:['एनालिटिक्स (पिछले 7 दिन)','Analytics (last 7 days)','Analytics (pichhle 7 din)'],
+ chartNewUsers:['नए यूज़र्स / दिन','New users / day','Naye users / din'],
+ chartCoins:['दिए गए FC / दिन','FC given / day','Diye gaye FC / din'],
+ chartClaims:['Claims / दिन','Claims / day','Claims / din'],
+ analyticsEmpty:['चार्ट के लिए डेटा नहीं मिला — नया Worker deploy करने पर असली 7 दिन का डेटा दिखेगा।','No chart data yet — deploy the new Worker to see real 7-day data.','Chart ke liye data nahi mila — naya Worker deploy karne par asli 7 din ka data dikhega.'],
+ exportCsv:['⬇️ यूज़र्स CSV Export करो','⬇️ Export Users CSV','⬇️ Users CSV Export Karo'],
+ exportHint:['नए 1000 यूज़र्स तक की असली सूची CSV फ़ाइल में डाउनलोड होगी।','Downloads a real CSV list of up to the newest 1000 users.','Naye 1000 users tak ki asli list CSV file mein download hogi.'],
+ exportDone:['✅ CSV डाउनलोड हो गई','✅ CSV downloaded','✅ CSV download ho gayi'],
+ exportFail:['CSV नहीं मिली — नया Worker deploy किया है? ','CSV failed — is the new Worker deployed? ','CSV nahi mili — naya Worker deploy kiya hai? '],
+ maintOnText:['ON है: यूज़र्स के claims बंद हैं, ऐप में banner दिख रहा है। Settings से बंद करो।','ON: user claims are paused and the app shows a banner. Turn it off in Settings.','ON hai: users ke claims band hain, app mein banner dikh raha hai. Settings se band karo.'],
+ announcementHint:['Announcement सेव करते ही ऐप के Home पर banner दिखेगा। खाली छोड़ो तो banner हट जाएगा।','Saving an announcement shows a banner on the app Home. Leave it empty to hide the banner.','Announcement save karte hi app ke Home par banner dikhega. Khaali chhodo to banner hat jayega.'],
+ maintenanceHint:['ON करने पर यूज़र्स को ऐप में maintenance banner दिखेगा और उनके claims रुक जाएँगे। तुम (owner) फिर भी test कर सकते हो। Save दबाना मत भूलना।','When ON, users see a maintenance banner in the app and their claims pause. You (owner) can still test. Do not forget to Save.','ON karne par users ko app mein maintenance banner dikhega aur unke claims ruk jayenge. Tum (owner) phir bhi test kar sakte ho. Save dabana mat bhoolna.'],
+ channelJoinedUsers:['चैनल join किए यूज़र्स','Channel-joined users','Channel join kiye users'],
+ coinsToday:['आज दिए FC','FC given today','Aaj diye FC'],
+ claimsTodayStat:['आज के claims','Claims today','Aaj ke claims'],
+ badgesClaimed:['Claim हुए badges','Badges claimed','Claim hue badges'],
+ ludoWins:['Ludo जीत','Ludo wins','Ludo jeet'],
+ miningClaims:['Mining claims','Mining claims','Mining claims'],
+ promoUsedStat:['Promo उपयोग','Promo redemptions','Promo use hue'],
 };
 let curLang = 'hi';
 try { curLang = localStorage.getItem('gh_lang') || 'hi'; } catch(e) {}
@@ -483,14 +521,69 @@ function show(name){
 
 // ---------- Dashboard ----------
 let lastStats=null, lastLinks=null, usersLoaded=false;
+function renderMaintBanner(on){
+  const b=$('maintBanner'); if(b) b.style.display = on ? 'block' : 'none';
+}
+function renderAnalytics(s){
+  const box=$('analyticsBox'); if(!box) return;
+  const series = s && s.series;
+  if (!series || !Array.isArray(series.new_users)){
+    box.innerHTML = `<div class="emptystate">📈<br>${t('analyticsEmpty')}</div>`;
+    return;
+  }
+  const chart=(titleKey, rows, cls)=>{
+    const max=Math.max(1, ...rows.map(r=>Number(r.value)||0));
+    return `<div class="chart"><h4>${t(titleKey)}</h4><div class="bars">`
+      + rows.map(r=>{
+          const v=Number(r.value)||0;
+          const h=Math.max(3, Math.round(v/max*64));
+          const lbl=String(r.date||'').slice(5); // MM-DD
+          return `<div class="barcol" title="${esc(r.date)}: ${v}"><span class="barval">${v}</span>`
+            + `<div class="bar ${cls}" style="height:${h}px"></div><span class="barlbl">${esc(lbl)}</span></div>`;
+        }).join('')
+      + `</div></div>`;
+  };
+  box.innerHTML = `<div class="chartgrid">`
+    + chart('chartNewUsers', series.new_users, '')
+    + chart('chartCoins', series.coins || [], 'gold')
+    + chart('chartClaims', series.claims || [], 'blue')
+    + `</div>`;
+}
 function renderStats(s){
   lastStats=s;
   const items=[['👥','totalUsers',s.total_users],['🔥','activeToday',s.active_users],
    ['🪙','coinsGiven',s.coins_distributed,'gold'],['✅','totalTasks',s.total_tasks],
    ['🏆','tasksDone',s.completed_tasks],['🔗','totalRefs',s.total_referrals],
    ['⏳','pendingVer',s.pending_verifications]];
+  // Extended real stats (new worker); older worker simply omits them.
+  if (s.channel_joined_users !== undefined) items.push(['📣','channelJoinedUsers',s.channel_joined_users]);
+  if (s.coins_today !== undefined) items.push(['🎁','coinsToday',s.coins_today,'gold']);
+  if (s.claims_today !== undefined) items.push(['✅','claimsTodayStat',s.claims_today]);
+  if (s.achievements_claimed !== undefined) items.push(['🏅','badgesClaimed',s.achievements_claimed]);
+  if (s.ludo_wins !== undefined) items.push(['🎲','ludoWins',s.ludo_wins]);
+  if (s.mining_claims !== undefined) items.push(['⛏️','miningClaims',s.mining_claims]);
+  if (s.promo_redemptions !== undefined) items.push(['🎟️','promoUsedStat',s.promo_redemptions]);
   $('statsGrid').innerHTML=items.map(i=>
    `<div class="stat ${i[3]||''}"><span class="ic">${i[0]}</span><b>${esc(i[2] ?? 0)}</b><span class="lbl">${t(i[1])}</span></div>`).join('');
+  renderAnalytics(s);
+  if (s.maintenance_mode !== undefined) renderMaintBanner(!!s.maintenance_mode);
+}
+async function exportUsersCsv(){
+  if(DEMO){ toast(t('demoAction')); return; }
+  const btn=$('exportBtn'); if(btn) btn.disabled=true;
+  try{
+    const r=await fetch(API_BASE+'/api/admin/users/export',
+      {headers:{'x-telegram-init-data':initData}});
+    if(!r.ok) throw new Error('http_'+r.status);
+    const blob=await r.blob();
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download='gaming-hub-users.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 4000);
+    toast(t('exportDone'));
+  }catch(e){ toast(t('exportFail')+e.message); }
+  finally{ if(btn) btn.disabled=false; }
 }
 if (initData) renderStats({total_users:0,active_users:0,coins_distributed:0,total_tasks:0,completed_tasks:0,total_referrals:0,pending_verifications:0});
 $('activity').textContent = '…';
@@ -655,6 +748,7 @@ async function saveSettings(){
     daily_target_fc:$('setDailyTarget').value,
     announcement:$('setAnnouncement').value,
     maintenance_mode:$('setMaintenance').checked?'1':'0'}})});
+    renderMaintBanner($('setMaintenance').checked);
     toast(t('settingsDone'));
   }catch(e){ toast(t('fail')+e.message); }
 }
@@ -744,6 +838,7 @@ async function loadSettings(){
     if(st.daily_target_fc) $('setDailyTarget').value=st.daily_target_fc;
     if(st.announcement!==undefined) $('setAnnouncement').value=st.announcement;
     $('setMaintenance').checked = st.maintenance_mode==='1';
+    renderMaintBanner(st.maintenance_mode==='1');
   }catch(e){ showErr(e); }
 }
 

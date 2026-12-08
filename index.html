@@ -606,6 +606,38 @@ html[data-theme="light"] .dlrow .soon{background:#fef3c7;color:#92400e}
 html[data-theme="light"] .dlmodal{background:#1b1b3366}
 html[data-theme="light"] .dlstep{border-top-color:#00000012}
 @media(min-width:1024px){.view.active>.dlcard{grid-column:1/-1}.dlrows{grid-template-columns:1fr 1fr}}
+
+/* ===== Achievements / missions / filters / FAQ / maintenance ===== */
+.maintbanner{display:none;margin-top:8px;border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.5;background:#451a03;border:1px solid #f59e0b;color:#fde68a}
+.maintbanner.show{display:block}
+html[data-theme="light"] .maintbanner{background:#fffbeb;color:#92400e}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.fchip{border:1px solid #33335f;background:#26264d;color:var(--muted);border-radius:999px;padding:6px 11px;font-weight:800;font-size:11.5px;cursor:pointer;transition:all .15s}
+.fchip.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;border-color:transparent}
+html[data-theme="light"] .fchip{background:#eceaf7}
+.missionrow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #26264d;color:var(--text);padding:8px 2px;cursor:pointer;font-size:12.5px}
+.missionrow:last-child{border-bottom:0}.missionrow.done{opacity:.65}.missionrow .grow{font-weight:700}
+.achgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ach{border:1px solid #33335f;border-radius:13px;padding:10px;background:#14142c;position:relative}
+.ach.unlocked{border-color:var(--gold);box-shadow:0 0 12px #fbbf2433}
+.ach.claimed{opacity:.72}.ach .aic{font-size:24px}.ach b{display:block;font-size:12.5px;margin:3px 0 1px}
+.ach .gatebar{margin:6px 0 4px}.ach .btn{margin-top:7px}
+html[data-theme="light"] .ach{background:#f4f2fd}
+.emptystate{text-align:center;padding:18px 10px;color:var(--muted)}
+.emptystate .eic{font-size:30px;display:block;margin-bottom:5px}
+.faq details{border-bottom:1px solid #26264d;padding:9px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;font-weight:800;font-size:13px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"›";float:right;color:var(--gold);font-weight:900}
+.faq details[open] summary:after{transform:rotate(90deg);display:inline-block}
+.faq p{margin:6px 0 2px}
+.starbtn{background:none;border:0;font-size:19px;cursor:pointer;padding:2px 4px;line-height:1;color:var(--muted);flex:none}
+.starbtn.fav{color:var(--gold);filter:drop-shadow(0 0 5px #fbbf2488)}
+.dlfilebtn{display:block;text-align:center;text-decoration:none;margin-top:8px}
+.tierrow{padding:8px 0;border-bottom:1px solid #26264d}.tierrow:last-child{border-bottom:0}
+@media(min-width:1024px){.achgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:360px){.achgrid{grid-template-columns:1fr}}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -631,6 +663,7 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
    <button data-theme-btn="light" onclick="setTheme('light')" aria-label="Light theme">☀️</button>
   </div>
  </div>
+<div id="maintenanceBanner" class="maintbanner" role="alert">🛠️ <b>Maintenance Mode</b> — <span>App mein sudhaar chal raha hai. Kuch der ke liye claims band hain, balance aur history dikh raha hai. Thodi der baad phir try karo.</span></div>
 <div id="demoBanner" class="demo" style="display:none">⚠️ <b>DEMO MODE</b> — Backend abhi connected nahi hai. Dikh raha balance/tasks sirf design preview hai, asli coins ya transaction nahi.</div>
 
 <!-- HOME -->
@@ -651,6 +684,8 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
  </div>
 
 
+ <div id="dailyMissionsHome"></div>
+ <div id="achievementsHome"></div>
  <div id="miningHome"></div>
  <h2>Games</h2><p class="muted">Apna game chuno</p>
  <div class="grid3">
@@ -672,6 +707,7 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
   <h3 style="margin-top:4px">📲 Download App</h3>
   <div class="muted small">Gaming Hub app phone ya laptop par install karo — home screen se seedha kholo, bina browser khole</div></div></div>
   <button class="btn" style="margin-top:10px" id="downloadBtnHome" onclick="installApp()">📲 Download / Install Karo</button>
+  <a class="btn secondary dlfilebtn" href="GamingHub-Install.html" download="GamingHub-Install.html">⬇️ Install File Download Karo</a>
  <div class="dlrows">
   <div class="dlrow" aria-disabled="true"><span>🤖 Android APK — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
   <div class="dlrow" aria-disabled="true"><span>🍎 iOS App — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
@@ -740,7 +776,7 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
 <section id="view-freefire" class="view"><div class="ffhead"><span class="fflogo lg" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span></div><p class="muted">Game information aur tumhara UID</p>
  <div class="card"><div class="thumb ff" style="height:72px;border-radius:12px;display:grid;place-items:center"><span class="fflogo lg" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span></div>
  <p>Free Fire tasks complete karke FC coins kamao.</p>
- <button class="btn" style="margin-top:10px;font-size:16px;padding:14px" onclick="openFreeFire()">🎮 Free Fire Kholo</button>
+ <button class="btn" id="ffOpenBtn" style="margin-top:10px;font-size:16px;padding:14px" onclick="openFreeFire()">🎮 Free Fire Kholo</button>
  <p class="muted small" style="margin-top:6px">Mobile mein installed Free Fire / Free Fire MAX khul jayega</p>
  <button class="btn secondary" id="ffStoreBtn" style="margin-top:6px" onclick="openFFPlayStore()">⬇️ Game nahi hai? Play Store se download karo</button>
  <div class="dlwrap" id="dl-free_fire"></div></div>
@@ -864,7 +900,7 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
    <div class="diateaser"><span>💎</span><div class="grow"><b>???? Diamonds</b><div class="muted small">??? FC mein</div></div><span class="reward">?</span></div>
   </div>
   <p class="muted small" style="margin-top:8px">FC points se diamond redeem ka option jald aa raha hai. Rate launch par announce hoga.</p>
-  <button class="btn" style="margin-top:8px">Redeem Kholo ›</button></div>
+  <button class="btn" style="margin-top:8px" onclick="show('diamond')">Redeem Kholo ›</button></div>
  <div class="card secretcard" style="cursor:pointer" onclick="show('exchange')"><span class="glowbadge" id="walletDollarBadge">🔒 LEVEL 100</span>
   <h3 style="margin-top:5px">💵 Dollar Exchange</h3>
   <div class="gatebar"><i id="walletDollarBar" style="width:1%"></i></div>
@@ -874,8 +910,16 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
   </div>
   <p class="muted small" style="margin-top:8px">Apne FC points ko exchange karne ka option jald aa raha hai.</p>
   <p class="muted small">Abhi FC sirf app ke points hain, exchange launch par details milengi.</p>
-  <button class="btn" style="margin-top:8px">Exchange Kholo ›</button></div>
- <div class="card"><h3>Points History</h3><div id="txList"><p class="muted">Abhi koi transaction nahi hai.</p></div></div></section>
+  <button class="btn" style="margin-top:8px" onclick="show('exchange')">Exchange Kholo ›</button></div>
+ <div class="card"><h3>Points History</h3>
+ <div class="chiprow" id="txFilters">
+  <button class="fchip active" data-tx-filter="all" onclick="setTxFilter('all')">All</button>
+  <button class="fchip" data-tx-filter="earned" onclick="setTxFilter('earned')">Earned</button>
+  <button class="fchip" data-tx-filter="spent" onclick="setTxFilter('spent')">Spent</button>
+  <button class="fchip" data-tx-filter="tasks" onclick="setTxFilter('tasks')">Tasks</button>
+  <button class="fchip" data-tx-filter="games" onclick="setTxFilter('games')">Games</button>
+ </div>
+ <div id="txList"><p class="muted">Abhi koi transaction nahi hai.</p></div></div></section>
 
 <!-- DOLLAR EXCHANGE -->
 <section id="view-exchange" class="view">
@@ -953,7 +997,10 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
 </section>
 
 <!-- GAMES -->
-<section id="view-games" class="view"><h2>🎮 All Games</h2><p class="muted">Sirf games — khelo aur FC kamao</p><div id="gamesList"></div></section>
+<section id="view-games" class="view"><h2>🎮 All Games</h2><p class="muted">Sirf games — khelo aur FC kamao</p>
+ <input id="gameSearch" type="search" placeholder="Game dhundho…" aria-label="Game dhundho" oninput="setGameQuery(this.value)" style="margin-top:8px">
+ <div class="chiprow"><button class="fchip active" id="favAllChip" onclick="setFavOnly(false)">Saare Games</button><button class="fchip" id="favOnlyChip" onclick="setFavOnly(true)">⭐ Favorites</button></div>
+ <div id="gamesList"></div></section>
 
 <!-- MORE GAMES (mystery / coming soon; naye games MORE_GAMES array se aate hain) -->
 <section id="view-moregames" class="view"><h2>🎮 More Games</h2><p class="muted">Naye games jald aa rahe hain — naam abhi mystery hai ❓</p>
@@ -969,11 +1016,10 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
  <button class="btn" style="margin-top:10px" onclick="invite()">Invite Friend</button>
  <div class="grid2" style="margin-top:12px"><div class="card stat"><div class="muted">Invited</div><b id="refInvited">0</b></div>
  <div class="card stat"><div class="muted">Successful</div><b id="refSuccess">0</b></div></div></div>
- <div class="card"><h3>Referral Missions</h3>
-  <div class="tx"><span>Invite 1 friend</span><span class="reward">+500 🪙</span></div>
-  <div class="tx"><span>Invite 20 friends</span><span class="reward">+2000 🪙</span></div>
-  <div class="tx"><span>Invite 50 friends</span><span class="reward">+5000 🪙</span></div>
-  <p class="muted small">Mission rewards FC mein hain aur Admin badal sakta hai. Self-referral aur duplicate rewards blocked hain.</p></div>
+ <div class="card"><h3>🏅 Referral Tiers</h3>
+  <p class="muted small" style="margin:0 0 4px">Tier tumhare <b>successful</b> doston par hai — dost qualifying task kare tabhi gintee badhti hai. Har successful dost par referral reward milta hai, aur 1 / 5 dost par Achievement badge bhi claim hoga.</p>
+  <div id="refTiers"></div>
+  <p class="muted small">Self-referral aur duplicate rewards blocked hain.</p></div>
  <div class="card"><h3>👥 Mere Invited Dost</h3><div id="refList"><p class="muted small">Abhi koi dost invite nahi hua hai.</p></div></div></section>
 
 <!-- PROFILE -->
@@ -990,6 +1036,9 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
  <div class="card"><h3>My Level</h3><p class="muted small" id="xpText">Level 1 • 0 XP</p>
  <div class="progress"><i id="profileXpBar" style="width:0%"></i></div>
  <p class="muted small" id="profileGateText" style="margin:6px 0 0">💎 Diamond Redeem: Level 50 par khulega • 💵 Dollar Exchange: Level 100 par khulega</p></div>
+ <div class="card"><div class="row between"><h3 style="margin:0">🏅 Achievements</h3><span class="glowbadge" id="achBadge">BADGES</span></div>
+  <p class="muted small" style="margin:4px 0 0">Asli milestones poore karo, badge khulega — phir ek baar FC claim karo.</p>
+  <div id="achievementsBox"><div class="skelrow"><span class="skel circ"></span><span class="skel line"></span><span class="skel num"></span></div><p class="muted small">Achievements load ho rahe hain…</p></div></div>
  <div class="card"><h3>🏆 Level Tiers</h3><div class="tiers">
   <div class="tier open"><div class="tic">🥉</div><b>Bronze</b><div class="badge green">Khula hai</div></div>
   <div class="tier locked"><div class="tic">🔒</div><b>Silver</b><div class="muted">? reward</div></div>
@@ -1005,7 +1054,8 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
   <div class="tx"><span>Registration Date</span><b id="pReg">—</b></div>
   <div class="tx" style="cursor:pointer" onclick="openAppSettings('profile')"><span>⚙️ App Settings</span><span>›</span></div>
   <div class="tx" style="cursor:pointer" onclick="show('profilesettings')"><span>👤 Profile Settings</span><span>›</span></div>
-  <div class="tx" style="cursor:pointer" onclick="joinChannel()"><span>Support</span><span>›</span></div></div>
+  <div class="tx" style="cursor:pointer" onclick="show('help')"><span>❓ Help / FAQ</span><span>›</span></div>
+  <div class="tx" style="cursor:pointer" onclick="openSupport()"><span>Support</span><span>›</span></div></div>
  <button class="btn" onclick="show('referral')">👥 Refer &amp; Earn</button>
  <button class="btn secondary" style="margin-top:10px" onclick="shareApp()">Share App</button></section>
 
@@ -1038,6 +1088,7 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
   <div class="setrow" onclick="installApp()"><span class="sic">📲</span><div class="grow"><b id="installTitle">Gaming Hub App Install Karo</b><div class="muted small" id="installSub">Mobile ya desktop par home screen se seedha kholo</div></div><span>›</span></div>
   <p class="muted small" id="installHint" style="margin:6px 0 0"></p>
   <button class="btn" style="margin-top:10px" id="downloadBtnSettings" onclick="installApp()">📲 Download / Install Karo</button>
+  <a class="btn secondary dlfilebtn" href="GamingHub-Install.html" download="GamingHub-Install.html">⬇️ Install File Download Karo</a>
  <div class="dlrows">
   <div class="dlrow" aria-disabled="true"><span>🤖 Android APK — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
   <div class="dlrow" aria-disabled="true"><span>🍎 iOS App — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
@@ -1045,6 +1096,7 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
  </div>
  <div class="card"><h3>🛠️ More</h3>
   <div class="setrow" onclick="shareApp()"><span class="sic">📤</span><div class="grow"><b>Share App</b><div class="muted small">Doston ko Gaming Hub bhejo</div></div><span>›</span></div>
+  <div class="setrow" onclick="show('help')"><span class="sic">❓</span><div class="grow"><b>Help / FAQ</b><div class="muted small">Aam sawaal aur support</div></div><span>›</span></div>
   <div class="setrow" onclick="clearAppCache()"><span class="sic">🧹</span><div class="grow"><b>Clear Cache</b><div class="muted small">Saved settings reset karo</div></div><span>›</span></div>
  </div>
  <div class="card"><h3>📣 Channels</h3>
@@ -1100,6 +1152,27 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
   <div class="framegrid" id="psFrameGrid"></div></div>
  <button class="btn secondary" style="margin-top:10px" onclick="show('profile')">‹ Wapas</button></section>
 
+
+<!-- HELP / FAQ + SUPPORT -->
+<section id="view-help" class="view"><h2>❓ Help / FAQ</h2><p class="muted">Aam sawaalon ke jawab — phir bhi dikkat ho to support se baat karo</p>
+ <div class="card faq">
+  <details><summary>FC coins kya hain? Cash milega?</summary><p class="muted small">FC sirf app ke non-cash promotional points hain. Cash, deposit, betting ya withdrawal nahi hai. 💎 Diamond Redeem Level 50 par aur 💵 Dollar Exchange Level 100 par khulega — dono abhi Coming Soon hain, koi rate ka vaada nahi hai.</p></details>
+  <details><summary>Tasks locked kyun dikh rahe hain?</summary><p class="muted small">Pehle Telegram channel join karo, phir Tasks page par Verify Join dabao. Verify hote hi saare tasks active ho jayenge.</p></details>
+  <details><summary>Daily claim kab reset hota hai?</summary><p class="muted small">Roz raat 12 baje (IST) naya din shuru hota hai — check-in, quiz, spin aur chest phir se claim ho sakte hain. Ek din miss kiya to streak Day 1 se shuru hoga.</p></details>
+  <details><summary>Promo code kahan milega?</summary><p class="muted small">Har ghante Free FC Codes channel par naya code aata hai. Code Tasks page ke Promo Code box mein daalo. Ek code ek user sirf ek baar use kar sakta hai.</p></details>
+  <details><summary>Mining ka reward kab milega?</summary><p class="muted small">Mining shuru karne ke 3 ghante baad claim khulega, 200–300 FC milega. Timer server par chalta hai, app band karne se nahi rukta.</p></details>
+  <details><summary>Referral reward kab milta hai?</summary><p class="muted small">Dost tumhare link se join karke qualifying task complete kare, tab reward milta hai. Sirf join karne par nahi. Self-referral blocked hai.</p></details>
+  <details><summary>Achievement badge kaise claim karoon?</summary><p class="muted small">Profile page par Achievements dekho. Milestone poora hote hi badge khul jayega — Claim dabao, FC ek baar milega. Progress asli activity se banta hai.</p></details>
+  <details><summary>App download / install kaise karoon?</summary><p class="muted small">Home ya Settings mein Download App dabao. Android APK abhi Coming Soon hai — abhi phone/laptop par install wala tareeka hi asli hai.</p></details>
+  <details><summary>Free Fire UID galat save ho gaya?</summary><p class="muted small">Free Fire page par naya sahi UID daal kar phir se Save dabao, purana badal jayega.</p></details>
+ </div>
+ <div class="card"><h3>🆘 Support</h3>
+  <div class="setrow" onclick="openSupport()"><span class="sic">💬</span><div class="grow"><b>Support se baat karo</b><div class="muted small">Admin ka support link, warna bot khulega</div></div><span>›</span></div>
+  <div class="setrow" onclick="openBot()"><span class="sic">🤖</span><div class="grow"><b>Bot Kholo</b><div class="muted small">@GamingHubOfficialBot par /help bhejo</div></div><span>›</span></div>
+  <div class="setrow" onclick="joinChannel()"><span class="sic">📣</span><div class="grow"><b>Gaming Hub Channel</b><div class="muted small">Professional updates aur announcements</div></div><span>›</span></div>
+ </div>
+ <button class="btn secondary" style="margin-top:10px" onclick="show('profile')">‹ Wapas</button></section>
+
 <section id="view-notifications" class="view"><h2>🔔 Notifications</h2><p class="muted">Tumhare apne claims — sirf tumhari activity</p>
  <div class="card" id="notifCard"><div id="notifList"><p class="muted small">Notifications load ho rahe hain…</p></div></div>
  <button class="btn secondary" style="margin-top:10px" onclick="show('home')">‹ Wapas</button></section>
@@ -1136,6 +1209,8 @@ html[data-theme="light"] .dlstep{border-top-color:#00000012}
   <div class="dlstep"><span class="sic">🍎</span><div><b>iPhone / iPad (Safari)</b><div class="muted small">Neeche Share button dabao, phir "Add to Home Screen" chuno</div></div></div>
   <div class="dlstep"><span class="sic">💻</span><div><b>Laptop / Desktop (Chrome ya Edge)</b><div class="muted small">Address bar ke install icon par click karo, ya ⋮ menu se "Install Gaming Hub" chuno</div></div></div>
   <div class="dlstep"><span class="sic">✈️</span><div><b>Telegram ke andar ho?</b><div class="muted small">Pehle ye page Chrome/Safari browser mein kholo, phir upar wale steps follow karo</div></div></div>
+  <a class="btn secondary dlfilebtn" href="GamingHub-Install.html" download="GamingHub-Install.html">⬇️ Install File Download Karo</a>
+  <p class="muted small" style="margin:8px 0 0">🤖 Android APK — Coming Soon. Abhi asli APK nahi hai, upar wala install hi sahi tareeka hai.</p>
   <button class="btn" style="margin-top:12px" onclick="closeInstallHelp()">Samajh Gaya</button>
  </div>
 </div>
@@ -1165,7 +1240,7 @@ let state = { isAdmin:false, level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, chann
 // Admin-managed app settings from /api/profile app_settings
 // {diamond_unlock_level, dollar_unlock_level, daily_target_fc, announcement}.
 // Defaults match backend seeds; admin panel changes apply on next profile load.
-state.settings = { diamond:50, dollar:100, target:100, announcement:'' };
+state.settings = { diamond:50, dollar:100, target:100, announcement:'', maintenance:false, support:'' };
 function posInt(v, dflt){ const n = Math.floor(Number(v)); return (Number.isFinite(n) && n>0) ? n : dflt; }
 function gateDiamond(){ return posInt(state.settings && state.settings.diamond, 50); }
 function gateDollar(){ return posInt(state.settings && state.settings.dollar, 100); }
@@ -1176,9 +1251,17 @@ function applyAppSettings(a){
     diamond: posInt(a.diamond_unlock_level, 50),
     dollar: posInt(a.dollar_unlock_level, 100),
     target: posInt(a.daily_target_fc, 100),
-    announcement: typeof a.announcement === 'string' ? a.announcement.trim() : ''
+    announcement: typeof a.announcement === 'string' ? a.announcement.trim() : '',
+    maintenance: a.maintenance_mode === true || String(a.maintenance_mode) === '1',
+    support: (typeof a.support_link === 'string' && /^https:\/\//i.test(a.support_link.trim()))
+      ? a.support_link.trim() : ''
   };
   renderAnnouncement();
+  renderMaintenance();
+}
+function renderMaintenance(){
+  const box = document.getElementById('maintenanceBanner');
+  if (box) box.classList.toggle('show', !!(state.settings && state.settings.maintenance));
 }
 function renderAnnouncement(){
   const box = document.getElementById('announcementBanner');
@@ -1423,7 +1506,7 @@ function beep(){ if(!prefs.sound) return;
     g.gain.exponentialRampToValueAtTime(.001,_audioCtx.currentTime+.18);
     o.connect(g); g.connect(_audioCtx.destination); o.start(); o.stop(_audioCtx.currentTime+.2); }catch(e){} }
 function setDefaultTab(tab){ prefs.defaultTab=tab; savePrefs(); renderPrefs(); toast('Default tab set ho gaya'); }
-function clearAppCache(){ try{ ['gh_prefs','gh_lang','gh_theme','gh_dp_preset','gh_notif_seen_me','gh_promo_until'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
+function clearAppCache(){ try{ ['gh_prefs','gh_lang','gh_theme','gh_dp_preset','gh_notif_seen_me','gh_promo_until','gh_fav_games'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
   prefs={popup:true,vibe:true,miningRemind:true,promoRemind:true,sound:true,compact:false,anim:true,defaultTab:'home'};
   applyPrefs(); renderPrefs(); toast('🧹 Cache clear ho gaya — settings reset'); }
 // ===== PWA INSTALL (mobile + desktop) =====
@@ -1823,7 +1906,7 @@ function show(name){
   const view=document.getElementById('view-'+name); if(!view) return;
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   view.classList.add('active');
-  const NAVMAP={diamond:'wallet',exchange:'wallet',freefire:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',referral:'tasks',settings:'profile',profilesettings:'profile'};
+  const NAVMAP={diamond:'wallet',exchange:'wallet',freefire:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',referral:'tasks',settings:'profile',profilesettings:'profile',help:'profile'};
   const navName=NAVMAP[name]||name;
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===navName));
   window.scrollTo(0,0);
@@ -1833,6 +1916,10 @@ function show(name){
   if (name==='freefire'){ renderFFTasks(); loadFFTasks(); }
   if (name==='settings') renderPrefs();
   if (name==='profilesettings') renderProfileSettings();
+  if (name==='games') renderGames();
+  if (name==='profile') renderAchievements();
+  if (name==='referral') renderRefTiers();
+  if (name==='wallet') renderTxList();
 }
 function goHomeSection(id){ show('home'); setTimeout(()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
 function setExchangeAmount(amount){
@@ -2110,10 +2197,9 @@ function render(){ try{ renderDpCard(); }catch(e){}
   const _psui=document.getElementById('psUidInput');
   if(_psui && document.activeElement!==_psui) _psui.value=state.uid||'';
   document.getElementById('refLink').value = 'https://t.me/' + BOT_USERNAME + '?start=' + state.refCode;
-  const esc = v => String(v??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('txList').innerHTML = state.tx.length ? state.tx.map(t =>
-    `<div class="tx"><span>${esc(t.description||t.type)}</span><span class="${t.amount>=0?'plus':'minus'}">${t.amount>=0?'+':''}${Number(t.amount)||0} FC</span></div>`).join('')
-    : '<p class="muted">Abhi koi transaction nahi hai.</p>';
+  renderTxList();
+  renderDailyMissions();
+  renderRefTiers();
   renderStreak();
   // Reward Vault near-goal progress (500 FC target, honest — reward backend/Admin decide karega)
   const vaultTarget = 500, vaultLeft = Math.max(0, vaultTarget - state.balance);
@@ -2564,19 +2650,54 @@ function moreGameTap(id){
   toast('Jald aa raha hai 🔒');
 }
 const FF_LOGO_SM = '<span class="fflogo sm" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span>';
+let gameQuery = '', favOnly = false;
+function favGames(){ try{ const a=JSON.parse(localStorage.getItem('gh_fav_games')||'[]');
+  return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]; }catch(e){ return []; } }
+function toggleFav(id){
+  let favs = favGames();
+  const on = favs.includes(id);
+  favs = on ? favs.filter(x=>x!==id) : favs.concat(id);
+  try{ localStorage.setItem('gh_fav_games', JSON.stringify(favs)); }catch(e){}
+  toast(on ? '⭐ Favorite se hat gaya' : '⭐ Favorite mein add ho gaya');
+  renderGames();
+}
+function setGameQuery(v){ gameQuery = String(v||'').trim().toLowerCase(); renderGames(); }
+function setFavOnly(on){
+  favOnly = !!on;
+  const a=document.getElementById('favAllChip'), b=document.getElementById('favOnlyChip');
+  if(a) a.classList.toggle('active', !favOnly);
+  if(b) b.classList.toggle('active', favOnly);
+  renderGames();
+}
 function renderGames(){
+  const box = document.getElementById('gamesList'); if(!box) return;
   const dl = state.downloads || {};
-  const games=[['FFLOGO','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
+  const favs = favGames();
+  let games=[['FFLOGO','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
    ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],
    ['🎲','Ludo Multiplayer','2-4 players, jeet par +50 FC','ludo',null],['❓','More Games','6 naye mystery games — Coming Soon','moregames',null,'Dekho']];
-  document.getElementById('gamesList').innerHTML = games.map(g=>`
+  if (favOnly) games = games.filter(g=>favs.includes(g[3]));
+  if (gameQuery) games = games.filter(g=>(g[1]+' '+g[2]).toLowerCase().includes(gameQuery));
+  games = games.slice().sort((a,b)=>(favs.includes(b[3])?1:0)-(favs.includes(a[3])?1:0));
+  if (!games.length){
+    box.innerHTML = '<div class="card emptystate"><span class="eic">'+(favOnly?'⭐':'🔍')+'</span>'
+      + (favOnly && !gameQuery
+        ? L('Abhi koi favorite game nahi hai — kisi game par ☆ dabao, woh yahan dikhega.',
+            'No favorite games yet — tap ☆ on a game and it will show here.')
+        : L('Is naam ka koi game nahi mila. Doosra naam try karo.',
+            'No game found with that name. Try another search.'))
+      + '</div>';
+    return;
+  }
+  box.innerHTML = games.map(g=>`
    <div class="card"><div class="task"><div class="ic" style="${g[0]==='FFLOGO'?'width:auto;height:auto;background:transparent;font-size:26px':'font-size:26px'}">${g[0]==='FFLOGO'?FF_LOGO_SM:g[0]}</div>
    <div class="grow"><b>${g[1]}</b><div class="muted small">${g[2]}</div></div>
-   <button class="btn smallbtn" onclick="show('${g[3]}')">${g[5]||'Play'}</button></div>
+   <button class="starbtn${favs.includes(g[3])?' fav':''}" aria-label="Favorite" aria-pressed="${favs.includes(g[3])}" onclick="toggleFav('${g[3]}')">${favs.includes(g[3])?'★':'☆'}</button>
+   <button class="btn smallbtn" onclick="show('${g[3]}')">${g[5]||'Play'}</button>${g[3]==='freefire'?'<button class="btn smallbtn" onclick="openFreeFire()">🎮 Kholo</button>':''}</div>
    ${g[4]?`<div class="dlwrap" id="dl-games-${g[4]}"></div>`:''}</div>`).join('');
   ['free_fire','teen_patti','yono'].forEach(slug=>{
-    const box = document.getElementById('dl-games-'+slug);
-    if (box) (dl[slug]||[]).forEach(l=>box.appendChild(makeDownloadBtn(l)));
+    const b = document.getElementById('dl-games-'+slug);
+    if (b) (dl[slug]||[]).forEach(l=>b.appendChild(makeDownloadBtn(l)));
   });
 }
 // Spin wheel: 8 segments, labels match backend prizes [1,2,4,5,7,8,10,20].
@@ -2841,26 +2962,52 @@ function ensureFFTimer(){
 const FF_PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.dts.freefiremax';
 let ffOpenBusyUntil = 0;
 function openFFPlayStore(){
-  if (tg && tg.openLink) tg.openLink(FF_PLAY_STORE); else window.open(FF_PLAY_STORE,'_blank');
+  toast('⬇️ Play Store khol raha hoon — wahan se Free Fire MAX install / Open karo');
+  try{
+    if (tg && tg.openLink){
+      // try_browser: naye Telegram clients mein external browser (Play Store app link
+      // wahan se seedha Play app mein khulta hai); purane client option ignore kar dete hain.
+      try{ tg.openLink(FF_PLAY_STORE, {try_browser:'chrome'}); }
+      catch(e){ tg.openLink(FF_PLAY_STORE); }
+      return;
+    }
+  }catch(e){}
+  const w = window.open(FF_PLAY_STORE, '_blank');
+  if (!w) window.location.href = FF_PLAY_STORE; // popup blocked = dead tap nahi
 }
 function openFreeFire(fromTask){
   const failMsg = fromTask
-    ? 'Free Fire nahi khula to game manually kholo, timer chal raha hai'
-    : 'Free Fire nahi khula to game manually kholo, ya Play Store se download karo';
+    ? 'Free Fire nahi khula — Play Store se Open karo, timer chal raha hai ⏳'
+    : 'Free Fire nahi khula — Play Store se install / Open karo ⬇️';
+  // Dobara tap dead nahi: busy ho to bhi toast se jawab do
+  if (Date.now() < ffOpenBusyUntil){ toast('⏳ Free Fire khul raha hai, thoda ruko...'); return; }
   toast('🎮 Free Fire khol raha hoon...');
   try{ if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); }catch(e){}
   if (!/Android/i.test(navigator.userAgent || '')){
+    // Desktop / iOS par Android intent kaam nahi karega — seedha Play Store MAX fallback
     toast(failMsg);
     openFFPlayStore();
     return;
   }
-  if (Date.now() < ffOpenBusyUntil) return;
-  ffOpenBusyUntil = Date.now() + 6000;
-  let opened = false;
+  ffOpenBusyUntil = Date.now() + 8000;
+  let opened = false, finished = false;
   const markOpened = ()=>{ if (document.hidden) opened = true; };
+  const markPageHide = ()=>{ opened = true; };
   document.addEventListener('visibilitychange', markOpened);
-  const intentUrl = (pkg)=> 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=' + pkg + ';end';
-  // Anchor click (user gesture) WebView mein location.href se zyada reliable hai
+  window.addEventListener('pagehide', markPageHide);
+  const cleanup = ()=>{
+    document.removeEventListener('visibilitychange', markOpened);
+    window.removeEventListener('pagehide', markPageHide);
+    ffOpenBusyUntil = 0;
+  };
+  // Launcher intent: package ka MAIN/LAUNCHER activity kholta hai.
+  // browser_fallback_url sirf LAST (MAX) intent par hai — pehle (freefireth) par
+  // lagaya to MAX installed hone par bhi seedha Play Store chala jayega.
+  const intentUrl = (pkg, withFallback)=> 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=' + pkg
+    + (withFallback ? ';S.browser_fallback_url=' + encodeURIComponent(FF_PLAY_STORE) : '') + ';end';
+  // Anchor click (user gesture ke andar) Telegram WebView mein location.href se
+  // zyada reliable hai; dono try karte hain. tg.openLink intent:// ke liye nahi hai
+  // (woh http/https links ke liye hai) — isliye woh step hata diya.
   const anchorGo = (url)=>{
     try{
       const a=document.createElement('a');
@@ -2869,34 +3016,24 @@ function openFreeFire(fromTask){
     }catch(e){}
   };
   const steps = [
-    ()=> anchorGo(intentUrl('com.dts.freefireth')),
-    ()=>{ try{ if (tg && tg.openLink) tg.openLink(intentUrl('com.dts.freefireth')); }catch(e){} },
-    ()=>{ try{ window.location.href = intentUrl('com.dts.freefireth'); }catch(e){} },
-    ()=> anchorGo(intentUrl('com.dts.freefiremax')),
-    ()=>{ try{ if (tg && tg.openLink) tg.openLink(intentUrl('com.dts.freefiremax')); }catch(e){} },
-    ()=> anchorGo('market://details?id=com.dts.freefiremax'),
+    ()=> anchorGo(intentUrl('com.dts.freefireth', false)),                 // 1. Free Fire (th)
+    ()=>{ try{ window.location.href = intentUrl('com.dts.freefireth', false); }catch(e){} },
+    ()=> anchorGo(intentUrl('com.dts.freefiremax', true)),                 // 2. Free Fire MAX
+    ()=>{ try{ window.location.href = intentUrl('com.dts.freefiremax', true); }catch(e){} },
+    ()=> anchorGo('market://details?id=com.dts.freefiremax'),              // 3. Play Store app
   ];
   let i = 0;
   const next = ()=>{
-    if (opened || document.hidden){
-      document.removeEventListener('visibilitychange', markOpened);
-      ffOpenBusyUntil = 0;
-      return;
-    }
+    if (finished) return;
+    if (opened || document.hidden){ finished = true; cleanup(); return; } // game khul gaya
     if (i >= steps.length){
-      document.removeEventListener('visibilitychange', markOpened);
-      ffOpenBusyUntil = 0;
+      finished = true; cleanup();
       toast(failMsg);
-      const b=document.getElementById('ffStoreBtn');
-      if (b){
-        b.scrollIntoView({behavior:'smooth', block:'center'});
-        b.style.boxShadow='0 0 0 3px var(--gold), 0 0 22px rgba(255,176,32,.8)';
-        setTimeout(()=>{ b.style.boxShadow=''; }, 3000);
-      }
+      openFFPlayStore(); // 4. Final fallback: Play Store MAX (https) — kabhi dead tap nahi
       return;
     }
     steps[i++]();
-    setTimeout(next, 900);
+    setTimeout(next, 1100);
   };
   next();
 }
@@ -3270,6 +3407,230 @@ function shareLudo(){
 
 
 // Init from Telegram user + backend (if configured)
+
+// ===== ACHIEVEMENTS / DAILY MISSIONS / HISTORY FILTER / REFERRAL TIERS =====
+// L(): Hindi/EN for dynamic text (reads saved language directly so it is
+// safe to call during first paint, before the i18n block runs).
+function L(hi, en){
+  let lang = 'hi';
+  try{ lang = localStorage.getItem('gh_lang') || 'hi'; }catch(e){}
+  return lang === 'en' ? en : hi;
+}
+const ACH_DEFS = [
+  {id:'first_claim', icon:'🎉', hi:'Pehla Claim', en:'First Claim',
+   dhi:'Pehla FC claim karo', den:'Claim FC for the first time'},
+  {id:'streak_3', icon:'🔥', hi:'3 Din Streak', en:'3-Day Streak',
+   dhi:'Lagatar 3 din check-in karo', den:'Check in 3 days in a row'},
+  {id:'streak_7', icon:'🏆', hi:'7 Din Streak', en:'7-Day Streak',
+   dhi:'Lagatar 7 din check-in karo', den:'Check in 7 days in a row'},
+  {id:'level_5', icon:'⭐', hi:'Level 5', en:'Level 5',
+   dhi:'Level 5 tak pahuncho', den:'Reach Level 5'},
+  {id:'level_10', icon:'🌟', hi:'Level 10', en:'Level 10',
+   dhi:'Level 10 tak pahuncho', den:'Reach Level 10'},
+  {id:'referral_1', icon:'👥', hi:'Pehla Dost', en:'First Friend',
+   dhi:'1 successful referral poora karo', den:'Complete 1 successful referral'},
+  {id:'referral_5', icon:'👑', hi:'5 Dost', en:'5 Friends',
+   dhi:'5 successful referral poore karo', den:'Complete 5 successful referrals'},
+  {id:'ludo_win', icon:'🎲', hi:'Ludo Jeet', en:'Ludo Win',
+   dhi:'Ek Ludo game jeeto', den:'Win a Ludo game'},
+  {id:'mining_claim', icon:'⛏️', hi:'Mining Claim', en:'Mining Claim',
+   dhi:'Pehla mining reward claim karo', den:'Claim your first mining reward'},
+];
+state.achievements = null; state.dailyMissions = null; state.achError = false;
+state.refInvitedCount = 0; state.refSuccessCount = 0;
+async function loadAchievements(){
+  if (DEMO){ renderAchievements(); return; }
+  try{
+    const r = await api('/api/achievements');
+    state.achievements = r.achievements || [];
+    state.dailyMissions = r.daily_missions || null;
+    state.achError = false;
+    renderAchievements(); renderDailyMissions();
+  }catch(e){
+    state.achError = true; renderAchievements();
+    throw e; // refreshLive counts real failures for backoff
+  }
+}
+function renderAchievements(){
+  const box = document.getElementById('achievementsBox');
+  const home = document.getElementById('achievementsHome');
+  const badge = document.getElementById('achBadge');
+  const list = state.achievements;
+  if (DEMO){
+    if (box) box.innerHTML = '<p class="muted small">'
+      + L('DEMO preview: asli badges backend live hone par tumhari asli activity se khulenge.',
+          'DEMO preview: real badges unlock from your real activity once the backend is live.')
+      + '</p><div class="achgrid">' + ACH_DEFS.map(d =>
+        '<div class="ach"><span class="aic">'+d.icon+'</span><b>'+L(d.hi,d.en)+'</b>'
+        + '<div class="muted small">'+L(d.dhi,d.den)+'</div></div>').join('') + '</div>';
+    if (home) home.innerHTML = '';
+    return;
+  }
+  if (!list){
+    if (box && state.achError) box.innerHTML = '<div class="emptystate"><span class="eic">🏅</span>'
+      + L('Achievements abhi load nahi hue.','Achievements could not load yet.')
+      + '<br><button class="btn smallbtn" style="margin-top:8px" onclick="loadAchievements().catch(()=>{})">'
+      + L('Phir try karo','Try again') + '</button></div>';
+    if (home) home.innerHTML = '';
+    return;
+  }
+  const claimed = list.filter(a=>a.claimed).length;
+  const claimable = list.filter(a=>a.unlocked && !a.claimed).length;
+  if (badge) badge.textContent = claimed + '/' + list.length + ' ' + L('CLAIMED','CLAIMED');
+  if (home){
+    home.innerHTML = '<button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:var(--text)" onclick="show(\'profile\')">'
+      + '<div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#451a03,#7c3aed)">🏅</div>'
+      + '<div class="grow"><span class="glowbadge">ACHIEVEMENTS</span>'
+      + '<h3 style="margin-top:4px">' + L('Mere Badges','My Badges') + ' — ' + claimed + '/' + list.length + '</h3>'
+      + '<div class="muted small">' + (claimable > 0
+          ? '🎉 ' + claimable + ' ' + L('badge claim ke liye taiyaar hai — tap karo!','badge(s) ready to claim — tap!')
+          : L('Milestone poora karo, badge khulega aur FC claim milega.','Complete milestones to unlock badges and claim FC.'))
+      + '</div></div><span style="color:var(--gold);font-weight:900">›</span></div></button>';
+  }
+  if (!box) return;
+  box.innerHTML = '<div class="achgrid">' + list.map(a=>{
+    const d = ACH_DEFS.find(x=>x.id===a.id) || {icon:'🏅',hi:a.id,en:a.id,dhi:'',den:''};
+    const pct = a.target ? Math.min(100, Math.round((a.progress||0)/a.target*100)) : 0;
+    const btn = a.claimed
+      ? '<button class="btn smallbtn claimed" disabled>✅ Claimed</button>'
+      : a.unlocked
+        ? '<button class="btn smallbtn" onclick="claimAchievement(\''+a.id+'\',this)">'
+          + L('Claim karo','Claim') + ' +'+a.reward+' FC</button>'
+        : '<button class="btn smallbtn claimed" disabled>🔒 ' + L('Locked','Locked') + '</button>';
+    return '<div class="ach'+(a.claimed?' claimed':a.unlocked?' unlocked':'')+'">'
+      + '<span class="aic">'+d.icon+'</span><b>'+L(d.hi,d.en)+'</b>'
+      + '<div class="muted small">'+L(d.dhi,d.den)+'</div>'
+      + '<div class="gatebar"><i style="width:'+pct+'%"></i></div>'
+      + '<div class="row between"><span class="muted small" data-no-i18n>'+(a.progress||0)+'/'+a.target+'</span>'
+      + '<span class="reward">+'+a.reward+' FC</span></div>' + btn + '</div>';
+  }).join('') + '</div>';
+}
+async function claimAchievement(id, btn){
+  if (DEMO){ toast(L('DEMO: asli FC backend live hone par milega','DEMO: real FC once the backend is live')); return; }
+  if (btn){ btn.disabled = true; btn.textContent = '…'; }
+  try{
+    const r = await api('/api/achievements/claim',{method:'POST',body:JSON.stringify({id})});
+    if (r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+    if (r.achievements) state.achievements = r.achievements;
+    if (r.daily_missions) state.dailyMissions = r.daily_missions;
+    render(); renderAchievements();
+    toast('🏅 ' + L('Badge claim ho gaya','Badge claimed') + ', +'+r.reward+' FC!');
+    refreshLive(true);
+  }catch(e){
+    renderAchievements();
+    if (e.message==='channel_join_required'){ toast(L('Pehle channel join + verify karo','Join + verify the channel first')); show('tasks'); }
+    else if (e.message==='already_claimed'){ toast('✅ ' + L('Ye badge pehle hi claim ho chuka hai','This badge is already claimed')); loadAchievements().catch(()=>{}); }
+    else if (e.message==='not_unlocked') toast('🔒 ' + L('Milestone abhi poora nahi hua','Milestone not complete yet'));
+    else if (e.message==='maintenance_mode') toast('🛠️ ' + L('Maintenance chal raha hai — thodi der baad try karo','Maintenance in progress — try again shortly'));
+    else toast(L('Claim nahi hua — dobara try karo','Claim failed — try again'));
+  }
+}
+function renderDailyMissions(){
+  const box = document.getElementById('dailyMissionsHome'); if(!box) return;
+  const server = {};
+  if (state.dailyMissions && Array.isArray(state.dailyMissions.items))
+    state.dailyMissions.items.forEach(i=>{ server[i.id] = !!i.done; });
+  const items = [
+    {id:'checkin', icon:'📅', hi:'Daily Check-in', en:'Daily Check-in',
+     done: !!server.checkin || isClaimed('daily_checkin'), act:"goHomeSection('checkinBtn')"},
+    {id:'quiz', icon:'❓', hi:'Daily Quiz', en:'Daily Quiz',
+     done: !!server.quiz || isClaimed('daily_quiz'), act:"show('tasks')"},
+    {id:'spin', icon:'🎡', hi:'Daily Spin', en:'Daily Spin',
+     done: !!server.spin || isClaimed('spin'), act:"goHomeSection('spinCard')"},
+    {id:'chest', icon:'🎁', hi:'Mystery Chest', en:'Mystery Chest',
+     done: !!server.chest || isClaimed('chest'), act:"goHomeSection('chestCard')"},
+    {id:'promo', icon:'🎟️', hi:'Promo Code', en:'Promo Code',
+     done: !!server.promo || todayAmountOf(['promo'])>0, act:'openPromo()'},
+  ];
+  const done = items.filter(i=>i.done).length;
+  const pct = Math.round(done/items.length*100);
+  box.innerHTML = '<div class="card"><div class="row between"><h3 style="margin:0">🎯 '
+    + L('Aaj ke Missions','Today\u2019s Missions') + '</h3>'
+    + '<span class="glowbadge" data-no-i18n>'+done+'/'+items.length+' DONE</span></div>'
+    + '<div class="gatebar" style="margin-top:8px"><i style="width:'+pct+'%"></i></div>'
+    + (done===items.length
+        ? '<div class="small">🎉 ' + L('Aaj ke saare missions poore! Kal naye missions milenge.','All of today\u2019s missions are done! New ones tomorrow.') + '</div>'
+        : '<div class="muted small">' + (items.length-done) + ' '
+          + L('mission baaki hai — tap karke poora karo.','mission(s) left — tap to complete.') + '</div>')
+    + items.map(i=>'<button class="missionrow'+(i.done?' done':'')+'" onclick="'+i.act+'">'
+        + '<span>'+i.icon+'</span><span class="grow">'+L(i.hi,i.en)+'</span>'
+        + '<span>'+(i.done?'✅':'›')+'</span></button>').join('')
+    + '</div>';
+}
+// Coin history filter (frontend only, real wallet rows)
+let txFilter = 'all';
+const TX_TASK_TYPES = ['daily_checkin','channel_join','daily_quiz','visit_games','open_ludo',
+  'join_codes_channel','share_referral','open_wallet','open_freefire','spin_quiz_combo',
+  'referral','promo','achievement','spin','mystery_chest','mining'];
+const TX_GAME_TYPES = ['ludo_win','game_activity','ff_uid_bonus','ff_daily_play','ff_booyah','ff_3matches'];
+function setTxFilter(f){
+  txFilter = ['all','earned','spent','tasks','games'].includes(f) ? f : 'all';
+  document.querySelectorAll('[data-tx-filter]').forEach(b=>
+    b.classList.toggle('active', b.dataset.txFilter===txFilter));
+  renderTxList();
+}
+function renderTxList(){
+  const box = document.getElementById('txList'); if(!box) return;
+  const esc = v => String(v??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const all = state.tx || [];
+  const rows = all.filter(t=>{
+    const amt = Number(t.amount)||0;
+    if (txFilter==='earned') return amt>0;
+    if (txFilter==='spent') return amt<0;
+    if (txFilter==='tasks') return TX_TASK_TYPES.includes(t.type);
+    if (txFilter==='games') return TX_GAME_TYPES.includes(t.type);
+    return true;
+  });
+  if (!rows.length){
+    box.innerHTML = '<div class="emptystate"><span class="eic">🪙</span>'
+      + (!all.length
+        ? L('Abhi koi transaction nahi hai. Pehla task claim karo!','No transactions yet. Claim your first task!')
+        : L('Is filter mein kuch nahi hai.','Nothing in this filter yet.'))
+      + '</div>';
+    return;
+  }
+  box.innerHTML = rows.map(t =>
+    `<div class="tx"><span>${esc(t.description||t.type)}</span><span class="${t.amount>=0?'plus':'minus'}">${t.amount>=0?'+':''}${Number(t.amount)||0} FC</span></div>`).join('');
+}
+function renderRefTiers(){
+  const box = document.getElementById('refTiers'); if(!box) return;
+  const success = Math.max(0, Number(state.refSuccessCount)||0);
+  const tiers = [
+    {n:1, icon:'🥉', hi:'Pehla Dost', en:'First Friend'},
+    {n:5, icon:'🥈', hi:'Dost Circle', en:'Friend Circle'},
+    {n:10, icon:'🥇', hi:'Super Referrer', en:'Super Referrer'},
+    {n:25, icon:'👑', hi:'Legend Referrer', en:'Legend Referrer'},
+  ];
+  const next = tiers.find(t=>success < t.n);
+  box.innerHTML = tiers.map(t=>{
+    const doneTier = success >= t.n;
+    const pct = Math.min(100, Math.round(success/t.n*100));
+    return '<div class="tierrow"><div class="row between"><b>'+t.icon+' '+L(t.hi,t.en)+'</b>'
+      + (doneTier ? '<span class="badge green">✅ '+L('Poora','Done')+'</span>'
+                  : '<span class="badge" data-no-i18n>'+success+'/'+t.n+'</span>') + '</div>'
+      + '<div class="gatebar"><i style="width:'+pct+'%"></i></div>'
+      + '<div class="muted small">' + t.n + ' ' + L('successful dost','successful friends') + '</div></div>';
+  }).join('')
+  + '<p class="muted small" style="margin:7px 0 0">'
+  + (next ? L('Agla tier: aur '+(next.n-success)+' successful dost chahiye.',
+              'Next tier: '+(next.n-success)+' more successful friend(s) needed.')
+          : '🎉 ' + L('Saare referral tiers poore ho gaye!','All referral tiers complete!'))
+  + '</p>';
+}
+function openSupport(){
+  const link = state.settings && state.settings.support;
+  if (link){
+    if (tg && tg.openLink) tg.openLink(link); else window.open(link,'_blank');
+  } else openBot();
+}
+function downloadInstallFile(){
+  const a = document.createElement('a');
+  a.href = 'GamingHub-Install.html';
+  a.download = 'GamingHub-Install.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast(L('⬇️ Install file download ho rahi hai','⬇️ Install file is downloading'));
+}
+
 (function init(){
   if (tgUser){
     const name=[tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ')||tgUser.username||'Player';
@@ -3279,7 +3640,7 @@ function shareLudo(){
     state.photo = (API_BASE ? API_BASE + '/api/avatar/tg-' + tgUser.id : '') || tgUser.photo_url || state.photo || '';
   }
   if (DEMO) state.uid = localStorage.getItem('ff_uid_demo') || '';
-  render(); renderTasks(); renderGames();
+  render(); renderTasks(); renderGames(); renderAchievements();
   if (DEMO) loadLeaderboard();
 })();
 
@@ -3360,11 +3721,15 @@ async function refreshLive(force){
     loadDownloads(),
     loadFFTasks(),
     loadMining(),
+    loadAchievements(),
     api('/api/referral').then(r=>{
       state.refHistory = r.history || []; renderRefList();
-      document.getElementById('refInvited').textContent=r.history.length;
-      document.getElementById('refSuccess').textContent=r.history.filter(x=>x.status==='rewarded').length;
+      state.refInvitedCount = r.history.length;
+      state.refSuccessCount = r.history.filter(x=>x.status==='rewarded').length;
+      document.getElementById('refInvited').textContent=state.refInvitedCount;
+      document.getElementById('refSuccess').textContent=state.refSuccessCount;
       document.getElementById('pRefs').textContent=r.history.length;
+      renderRefTiers();
     }),
   ];
   const results = await Promise.allSettled(jobs);
@@ -3397,6 +3762,51 @@ if (!DEMO) startRealtime();
 // ===== LANGUAGE (हिंदी / English) =====
 // Dictionary keyed by the original Hinglish string: [hinglish, hindi, english]
 const I18N = [
+["App mein sudhaar chal raha hai. Kuch der ke liye claims band hain, balance aur history dikh raha hai. Thodi der baad phir try karo.", "ऐप में सुधार चल रहा है। कुछ देर के लिए क्लेम बंद हैं, बैलेंस और हिस्ट्री दिख रही है। थोड़ी देर बाद फिर कोशिश करो।", "The app is being improved. Claims are paused for a while; your balance and history are still visible. Please try again shortly."],
+["⬇️ Install File Download Karo", "⬇️ इंस्टॉल फ़ाइल डाउनलोड करो", "⬇️ Download Install File"],
+["🤖 Android APK — Coming Soon. Abhi asli APK nahi hai, upar wala install hi sahi tareeka hai.", "🤖 Android APK — जल्द आ रहा है। अभी असली APK नहीं है, ऊपर वाला इंस्टॉल ही सही तरीका है।", "🤖 Android APK — Coming Soon. There is no real APK yet; the install above is the right way."],
+["Game dhundho…", "गेम ढूँढो…", "Search games…"],
+["Saare Games", "सभी गेम", "All Games"],
+["⭐ Favorites", "⭐ पसंदीदा", "⭐ Favorites"],
+["Points History", "पॉइंट्स हिस्ट्री", "Points History"],
+["All", "सभी", "All"],
+["Earned", "कमाए", "Earned"],
+["Spent", "खर्च", "Spent"],
+["Tasks", "टास्क", "Tasks"],
+["Games", "गेम", "Games"],
+["🏅 Referral Tiers", "🏅 रेफ़रल टियर", "🏅 Referral Tiers"],
+["Tier tumhare", "टियर तुम्हारे", "Your tier is based on your"],
+["successful", "सफल", "successful"],
+["doston par hai — dost qualifying task kare tabhi gintee badhti hai. Har successful dost par referral reward milta hai, aur 1 / 5 dost par Achievement badge bhi claim hoga.", "दोस्तों पर है — दोस्त क्वालिफ़ाइंग टास्क करे तभी गिनती बढ़ती है। हर सफल दोस्त पर रेफ़रल इनाम मिलता है, और 1 / 5 दोस्त पर अचीवमेंट बैज भी क्लेम होगा।", "friends — the count rises only when a friend completes a qualifying task. Every successful friend earns a referral reward, and at 1 / 5 friends you can also claim an Achievement badge."],
+["🏅 Achievements", "🏅 अचीवमेंट", "🏅 Achievements"],
+["Asli milestones poore karo, badge khulega — phir ek baar FC claim karo.", "असली माइलस्टोन पूरे करो, बैज खुलेगा — फिर एक बार FC क्लेम करो।", "Complete real milestones to unlock badges — then claim FC once."],
+["Achievements load ho rahe hain…", "अचीवमेंट लोड हो रहे हैं…", "Loading achievements…"],
+["❓ Help / FAQ", "❓ मदद / FAQ", "❓ Help / FAQ"],
+["Aam sawaal aur support", "आम सवाल और सपोर्ट", "Common questions and support"],
+["Aam sawaalon ke jawab — phir bhi dikkat ho to support se baat karo", "आम सवालों के जवाब — फिर भी दिक्कत हो तो सपोर्ट से बात करो", "Answers to common questions — still stuck? Talk to support"],
+["FC coins kya hain? Cash milega?", "FC कॉइन क्या हैं? कैश मिलेगा?", "What are FC coins? Will I get cash?"],
+["Tasks locked kyun dikh rahe hain?", "टास्क लॉक क्यों दिख रहे हैं?", "Why do tasks look locked?"],
+["Daily claim kab reset hota hai?", "रोज़ का क्लेम कब रीसेट होता है?", "When does the daily claim reset?"],
+["Promo code kahan milega?", "प्रोमो कोड कहाँ मिलेगा?", "Where do I get a promo code?"],
+["Mining ka reward kab milega?", "माइनिंग का इनाम कब मिलेगा?", "When do I get the mining reward?"],
+["Referral reward kab milta hai?", "रेफ़रल इनाम कब मिलता है?", "When is the referral reward paid?"],
+["Achievement badge kaise claim karoon?", "अचीवमेंट बैज कैसे क्लेम करूँ?", "How do I claim an achievement badge?"],
+["App download / install kaise karoon?", "ऐप डाउनलोड / इंस्टॉल कैसे करूँ?", "How do I download / install the app?"],
+["Free Fire UID galat save ho gaya?", "Free Fire UID ग़लत सेव हो गया?", "Saved the wrong Free Fire UID?"],
+["🆘 Support", "🆘 सपोर्ट", "🆘 Support"],
+["Support se baat karo", "सपोर्ट से बात करो", "Talk to support"],
+["Admin ka support link, warna bot khulega", "एडमिन का सपोर्ट लिंक, वरना बॉट खुलेगा", "Admin support link, otherwise the bot opens"],
+["⭐ Favorite mein add ho gaya", "⭐ पसंदीदा में जुड़ गया", "⭐ Added to favorites"],
+["⭐ Favorite se hat gaya", "⭐ पसंदीदा से हट गया", "⭐ Removed from favorites"],
+["FC sirf app ke non-cash promotional points hain. Cash, deposit, betting ya withdrawal nahi hai. 💎 Diamond Redeem Level 50 par aur 💵 Dollar Exchange Level 100 par khulega — dono abhi Coming Soon hain, koi rate ka vaada nahi hai.", "FC सिर्फ़ ऐप के नॉन-कैश प्रोमोशनल पॉइंट हैं। कैश, डिपॉज़िट, बेटिंग या विड्रॉल नहीं है। 💎 डायमंड रिडीम स्तर 50 पर और 💵 डॉलर एक्सचेंज स्तर 100 पर खुलेगा — दोनों अभी जल्द आ रहे हैं, किसी रेट का वादा नहीं है।", "FC are only non-cash promotional points in the app. There is no cash, deposit, betting or withdrawal. 💎 Diamond Redeem unlocks at Level 50 and 💵 Dollar Exchange at Level 100 — both are Coming Soon, with no rate promised."],
+["Pehle Telegram channel join karo, phir Tasks page par Verify Join dabao. Verify hote hi saare tasks active ho jayenge.", "पहले Telegram चैनल जॉइन करो, फिर टास्क पेज पर Verify Join दबाओ। वेरिफ़ाई होते ही सारे टास्क चालू हो जाएँगे।", "First join the Telegram channel, then tap Verify Join on the Tasks page. All tasks activate once verified."],
+["Roz raat 12 baje (IST) naya din shuru hota hai — check-in, quiz, spin aur chest phir se claim ho sakte hain. Ek din miss kiya to streak Day 1 se shuru hoga.", "रोज़ रात 12 बजे (IST) नया दिन शुरू होता है — चेक-इन, क्विज़, स्पिन और चेस्ट फिर से क्लेम हो सकते हैं। एक दिन छूटा तो स्ट्रीक Day 1 से शुरू होगा।", "A new day starts at midnight IST — check-in, quiz, spin and chest can be claimed again. Miss a day and the streak restarts at Day 1."],
+["Har ghante Free FC Codes channel par naya code aata hai. Code Tasks page ke Promo Code box mein daalo. Ek code ek user sirf ek baar use kar sakta hai.", "हर घंटे Free FC Codes चैनल पर नया कोड आता है। कोड टास्क पेज के प्रोमो कोड बॉक्स में डालो। एक कोड एक यूज़र सिर्फ़ एक बार इस्तेमाल कर सकता है।", "A new code arrives every hour on the Free FC Codes channel. Enter it in the Promo Code box on the Tasks page. One user can use a code only once."],
+["Mining shuru karne ke 3 ghante baad claim khulega, 200–300 FC milega. Timer server par chalta hai, app band karne se nahi rukta.", "माइनिंग शुरू करने के 3 घंटे बाद क्लेम खुलेगा, 200–300 FC मिलेगा। टाइमर सर्वर पर चलता है, ऐप बंद करने से नहीं रुकता।", "The claim opens 3 hours after starting mining, for 200–300 FC. The timer runs on the server and does not stop if you close the app."],
+["Dost tumhare link se join karke qualifying task complete kare, tab reward milta hai. Sirf join karne par nahi. Self-referral blocked hai.", "दोस्त तुम्हारे लिंक से जॉइन करके क्वालिफ़ाइंग टास्क पूरा करे, तब इनाम मिलता है। सिर्फ़ जॉइन करने पर नहीं। सेल्फ़-रेफ़रल बंद है।", "The reward is paid when your friend joins via your link and completes a qualifying task — not for joining alone. Self-referral is blocked."],
+["Profile page par Achievements dekho. Milestone poora hote hi badge khul jayega — Claim dabao, FC ek baar milega. Progress asli activity se banta hai.", "प्रोफ़ाइल पेज पर अचीवमेंट देखो। माइलस्टोन पूरा होते ही बैज खुलेगा — क्लेम दबाओ, FC एक बार मिलेगा। प्रगति असली गतिविधि से बनती है।", "See Achievements on the Profile page. The badge unlocks when the milestone completes — tap Claim to get FC once. Progress comes from real activity."],
+["Home ya Settings mein Download App dabao. Android APK abhi Coming Soon hai — abhi phone/laptop par install wala tareeka hi asli hai.", "होम या सेटिंग्स में Download App दबाओ। Android APK अभी जल्द आ रहा है — अभी फ़ोन/लैपटॉप पर इंस्टॉल वाला तरीका ही असली है।", "Tap Download App on Home or in Settings. The Android APK is Coming Soon — installing on your phone/laptop is the real way for now."],
+["Free Fire page par naya sahi UID daal kar phir se Save dabao, purana badal jayega.", "Free Fire पेज पर नया सही UID डालकर फिर से सेव दबाओ, पुराना बदल जाएगा।", "Enter the correct UID on the Free Fire page and tap Save again; the old one will be replaced."],
 ["🔒 Premium DP Logo Level 5 par unlock hoga","🔒 प्रीमियम DP लोगो स्तर 5 पर खुलेगा","🔒 Premium DP Logo unlocks at Level 5"],
 ["⛏️ MINING • 3 GHANTE","⛏️ माइनिंग • 3 घंटे","⛏️ MINING • 3 HOURS"],
 ["Mining — 200–300 FC","माइनिंग — 200–300 FC","Mining — 200–300 FC"],
@@ -4134,6 +4544,7 @@ function setLang(lang){
   document.querySelectorAll('[data-lang-btn]').forEach(b=>
     b.classList.toggle('active', b.dataset.langBtn===lang));
   applyI18n();
+  try{ renderDailyMissions(); renderAchievements(); renderGames(); renderTxList(); renderRefTiers(); }catch(e){}
 }
 // Translate toast messages too
 const _toastOrig = toast;

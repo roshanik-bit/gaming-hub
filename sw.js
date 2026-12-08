@@ -1,9 +1,10 @@
 // Gaming Hub service worker — app shell cache (mobile + desktop PWA)
-const CACHE = 'gaming-hub-v1';
+const CACHE = 'gaming-hub-v3';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './GamingHub-Install.html',
   './icon-192.png',
   './icon-512.png',
   './dp1.jpg', './dp2.jpg', './dp3.jpg', './dp4.jpg',
@@ -36,14 +37,20 @@ self.addEventListener('fetch', (e) => {
 
   // Page navigation: network-first taaki naya version turant mile, offline par cached shell
   if (req.mode === 'navigate') {
+    const isIndex = url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
     e.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('./index.html', copy));
+          // Sirf index/root navigation ko app shell cache karo — admin.html
+          // navigation pehle './index.html' cache ko overwrite kar deti thi,
+          // jisse offline par index ki jagah admin khul sakta tha.
+          if (isIndex && res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put('./index.html', copy));
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => isIndex ? caches.match('./index.html') : caches.match(req))
     );
     return;
   }
