@@ -15,8 +15,8 @@ aside nav button.active{background:linear-gradient(90deg,var(--purp),var(--pink)
 main{flex:1;padding:18px;min-width:0;max-width:1100px;margin:0 auto;width:100%}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .topbar .title{font-weight:800}.topbar .muted{font-size:12px}
-.lang{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px}
-.lang button{border:0;background:none;color:var(--mut);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:700}
+.lang{position:fixed;top:10px;right:10px;z-index:70;display:flex;gap:2px;background:rgba(13,13,36,.85);border:1px solid var(--line);border-radius:999px;padding:2px}
+.lang button{border:0;background:none;color:var(--mut);padding:4px 8px;border-radius:999px;cursor:pointer;font-size:11px;font-weight:800;line-height:1.2}
 .lang button.on{background:linear-gradient(90deg,var(--purp),var(--pink));color:#fff}
 h1{font-size:22px;margin:16px 0 4px}h3{margin:0 0 10px;font-size:15px}
 .muted{color:var(--mut);font-size:12.5px;line-height:1.55}
@@ -59,6 +59,10 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:rgba(124,58,237,.12
  main{padding:14px 12px 30px}h1{font-size:19px}
 }
 </style></head><body>
+<div class="lang" aria-label="Language">
+ <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
+ <button data-lang-btn="en" onclick="setLang('en')">EN</button>
+</div>
 <aside>
  <div class="logo">🎮 GAMING HUB</div><p class="sub" data-i="adminPanel">Admin Panel</p>
  <nav>
@@ -76,11 +80,6 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:rgba(124,58,237,.12
 <main>
  <div class="topbar">
   <div><div class="title" data-i="adminPanel">Admin Panel</div><div class="muted" id="sysStatus">● …</div></div>
-  <div class="lang">
-   <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
-   <button data-lang-btn="en" onclick="setLang('en')">English</button>
-   <button data-lang-btn="hinglish" onclick="setLang('hinglish')">Hinglish</button>
-  </div>
  </div>
  <div id="demoBanner" class="banner demo">⚠️ <b>DEMO MODE</b> — <span data-i="demoText">Backend connected nahi hai. Numbers demo hain, asli data nahi.</span></div>
  <div id="errBanner" class="banner err"></div>
@@ -215,7 +214,7 @@ const DEMO = !API_BASE;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// ---------- Language: Hindi | English | Hinglish (shared gh_lang with app) ----------
+// ---------- Language: Hindi | English (shared gh_lang with app) ----------
 const STR = {
  adminPanel:['Admin Panel','Admin Panel','Admin Panel'],
  dashboard:['डैशबोर्ड','Dashboard','Dashboard'], users:['यूज़र्स','Users','Users'],
@@ -295,12 +294,13 @@ const STR = {
  tasksDone:['पूरे हुए टास्क','Completed Tasks','Completed Tasks'], totalRefs:['कुल रेफ़रल','Total Referrals','Total Referrals'],
  pendingVer:['Pending सत्यापन','Pending Verifications','Pending Verifications'],
 };
-let curLang = 'hinglish';
-try { curLang = localStorage.getItem('gh_lang') || 'hinglish'; } catch(e) {}
-const LIDX = { hi:0, en:1, hinglish:2 };
-const t = k => (STR[k] ? STR[k][LIDX[curLang] ?? 2] : k);
+let curLang = 'hi';
+try { curLang = localStorage.getItem('gh_lang') || 'hi'; } catch(e) {}
+if (!['hi','en'].includes(curLang)) curLang = 'hi';
+const LIDX = { hi:0, en:1 };
+const t = k => (STR[k] ? STR[k][LIDX[curLang] ?? 0] : k);
 function setLang(lang){
-  curLang = STR && LIDX[lang] !== undefined ? lang : 'hinglish';
+  curLang = LIDX[lang] !== undefined ? lang : 'hi';
   try { localStorage.setItem('gh_lang', curLang); } catch(e) {}
   document.querySelectorAll('[data-lang-btn]').forEach(b => b.classList.toggle('on', b.dataset.langBtn === curLang));
   document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
