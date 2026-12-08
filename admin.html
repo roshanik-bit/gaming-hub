@@ -1,174 +1,478 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gaming Hub — Admin Portal</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gaming Hub — Admin Panel</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0a0a1f;color:#fff;display:flex;min-height:100vh}
-aside{width:220px;background:#0d0d24;border-right:1px solid #26264d;padding:18px 12px;flex:none}
-aside h2{margin:0 8px 2px;font-size:18px}aside .sub{color:#a5a3c7;font-size:12px;margin:0 8px 18px}
-aside button{display:block;width:100%;text-align:left;background:none;border:0;color:#c7c5e8;padding:11px 12px;border-radius:12px;cursor:pointer;font-size:14px}
-aside button.active{background:linear-gradient(90deg,#7c3aed,#a855f7);color:#fff;font-weight:700}
-main{flex:1;padding:20px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;color:#a5a3c7;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0}
-.card{background:#141432;border:1px solid #26264d;border-radius:18px;padding:16px}.card b{font-size:26px}
-.muted{color:#a5a3c7;font-size:13px}.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;color:#fff;background:linear-gradient(90deg,#7c3aed,#ec4899);cursor:pointer}
-.btn.secondary{background:#26264d}input,select{padding:10px;border-radius:10px;border:1px solid #33335f;background:#0b0b1e;color:#fff;margin:4px 4px 4px 0}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px;border-bottom:1px solid #26264d;text-align:left}
-.view{display:none}.view.active{display:block}.demo{background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:12px;padding:10px;margin:12px 0;font-size:13px}
-@media(max-width:760px){aside{width:64px}aside button{font-size:0}aside button::first-letter{font-size:18px}aside h2,aside .sub{display:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#070714;--bg2:#0d0d24;--card:#141432;--card2:#1b1b40;--line:#2a2a55;--purp:#7c3aed;--pink:#ec4899;--gold:#fbbf24;--txt:#fff;--mut:#a5a3c7;--ok:#34d399;--bad:#f87171}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a1454 0,var(--bg) 55%);color:var(--txt);display:flex;min-height:100vh;font-size:14px}
+aside{width:224px;background:rgba(13,13,36,.92);border-right:1px solid var(--line);padding:18px 12px;flex:none;position:sticky;top:0;height:100vh}
+.logo{font-size:19px;font-weight:900;margin:2px 8px;background:linear-gradient(90deg,#c4b5fd,#f9a8d4,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:12px;margin:2px 8px 16px}
+aside nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#c7c5e8;padding:11px 12px;border-radius:12px;cursor:pointer;font-size:14px;margin:2px 0}
+aside nav button.active{background:linear-gradient(90deg,var(--purp),var(--pink));color:#fff;font-weight:800;box-shadow:0 4px 18px rgba(168,85,247,.35)}
+.ownerbadge{margin:20px 8px 0;padding:10px;border:1px solid #4c3a12;background:#221a05;border-radius:12px;color:#fde68a;font-size:12px;line-height:1.5}
+main{flex:1;padding:18px;min-width:0;max-width:1100px;margin:0 auto;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar .title{font-weight:800}.topbar .muted{font-size:12px}
+.lang{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--mut);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:700}
+.lang button.on{background:linear-gradient(90deg,var(--purp),var(--pink));color:#fff}
+h1{font-size:22px;margin:16px 0 4px}h3{margin:0 0 10px;font-size:15px}
+.muted{color:var(--mut);font-size:12.5px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat .ic{font-size:20px}.stat b{font-size:25px;display:block;margin:4px 0 2px;color:#fff}
+.stat .lbl{color:var(--mut);font-size:12px}.stat.gold b{color:var(--gold)}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--purp),var(--pink));cursor:pointer;font-size:13.5px}
+.btn.secondary{background:#26264d}.btn.gold{background:linear-gradient(90deg,#d97706,var(--gold));color:#1a1205}
+.btn.danger{background:#3b1220;color:#fca5a5;border:1px solid #7f1d2d}.btn.sm{padding:7px 11px;font-size:12.5px}
+.btn:disabled{opacity:.5;cursor:default}
+label{display:block;color:var(--mut);font-size:12px;margin:10px 0 4px;font-weight:700}
+input,select,textarea{width:100%;padding:11px;border-radius:11px;border:1px solid #33335f;background:#0b0b1e;color:#fff;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+tr.clickable{cursor:pointer}tr.clickable:hover td{background:rgba(124,58,237,.12)}
+.tblwrap{overflow-x:auto}
+.view{display:none}.view.active{display:block;animation:fade .18s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.banner{border-radius:12px;padding:11px 13px;margin:12px 0;font-size:13px;line-height:1.55;display:none}
+.banner.demo{background:#451a03;border:1px solid #f59e0b;color:#fde68a}
+.banner.err{background:#3b1220;border:1px solid #7f1d2d;color:#fecaca}
+.banner.okb{background:#052e22;border:1px solid #065f46;color:#a7f3d0}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.pill.live{background:#052e22;color:var(--ok);border:1px solid #065f46}.pill.pend{background:#451a03;color:#fcd34d;border:1px solid #92400e}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#1e1e42;border:1px solid var(--purp);padding:11px 15px;border-radius:12px;font-size:13px;display:none;z-index:50;max-width:92%;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal .box{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:380px;width:100%}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:#c4b5fd;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.linkrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.linkrow a{color:#c4b5fd;word-break:break-all;font-size:12.5px}
+@media(max-width:760px){
+ body{flex-direction:column}
+ aside{width:100%;height:auto;position:sticky;top:0;z-index:40;padding:10px 10px 6px;border-right:0;border-bottom:1px solid var(--line)}
+ aside nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}
+ aside nav button{width:auto;flex:none;padding:8px 11px;font-size:12.5px}
+ .ownerbadge{display:none}.logo{font-size:16px}.sub{display:none}
+ main{padding:14px 12px 30px}h1{font-size:19px}
+}
 </style></head><body>
-<aside><h2>🎮 Gaming Hub</h2><p class="sub">Admin Portal</p>
-<button data-v="dashboard" class="active" onclick="show('dashboard')">📊 Dashboard</button>
-<button data-v="users" onclick="show('users')">👥 Users</button>
-<button data-v="coins" onclick="show('coins')">🪙 Coins</button>
-<button data-v="tasks" onclick="show('tasks')">✅ Tasks</button>
-<button data-v="games" onclick="show('games')">🎮 Games</button>
-<button data-v="referrals" onclick="show('referrals')">👥 Referrals</button>
-<button data-v="settings" onclick="show('settings')">⚙️ Settings</button>
-<p class="sub" style="margin-top:24px">👑 Owner only<br>Backend verified</p></aside>
+<aside>
+ <div class="logo">🎮 GAMING HUB</div><p class="sub" data-i="adminPanel">Admin Panel</p>
+ <nav>
+  <button data-v="dashboard" class="active" onclick="show('dashboard')">📊 <span data-i="dashboard">Dashboard</span></button>
+  <button data-v="users" onclick="show('users')">👥 <span data-i="users">Users</span></button>
+  <button data-v="coins" onclick="show('coins')">🪙 <span data-i="coins">Coins</span></button>
+  <button data-v="tasks" onclick="show('tasks')">✅ <span data-i="tasks">Tasks</span></button>
+  <button data-v="games" onclick="show('games')">⬇️ <span data-i="downloads">Downloads</span></button>
+  <button data-v="referrals" onclick="show('referrals')">🔗 <span data-i="referrals">Referrals</span></button>
+  <button data-v="settings" onclick="show('settings')">⚙️ <span data-i="settings">Settings</span></button>
+ </nav>
+ <div class="ownerbadge">👑 <b data-i="ownerOnly">Owner only</b><br><span data-i="backendVerified">Backend verified</span></div>
+</aside>
 
 <main>
-<div class="topbar"><span>Gaming Hub Admin Portal — apna game zone manage karo</span><span>● System Online</span></div>
-<div id="demoBanner" class="demo" style="display:none">⚠️ <b>DEMO MODE</b> — Backend connected nahi hai. Neeche ke numbers demo hain, asli data nahi. Asli Admin sirf owner ke Telegram numeric ID se, Worker backend verification ke baad khulega.</div>
+ <div class="topbar">
+  <div><div class="title" data-i="adminPanel">Admin Panel</div><div class="muted" id="sysStatus">● …</div></div>
+  <div class="lang">
+   <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
+   <button data-lang-btn="en" onclick="setLang('en')">English</button>
+   <button data-lang-btn="hinglish" onclick="setLang('hinglish')">Hinglish</button>
+  </div>
+ </div>
+ <div id="demoBanner" class="banner demo">⚠️ <b>DEMO MODE</b> — <span data-i="demoText">Backend connected nahi hai. Numbers demo hain, asli data nahi.</span></div>
+ <div id="errBanner" class="banner err"></div>
 
-<section id="view-dashboard" class="view active"><h1>Welcome Back! 👋</h1>
-<p class="muted">Aaj Gaming Hub mein kya ho raha hai, ye raha.</p>
-<div class="grid" id="statsGrid"></div>
-<div class="grid"><div class="card"><h3>👥 User Management</h3><p class="muted">Users dekho, credits manage karo, player statistics dekho.</p>
-<button class="btn" onclick="show('users')">Users dekho</button> <button class="btn secondary" onclick="show('coins')">Manage Credits</button></div>
-<div class="card"><h3>🎮 Game Operations</h3><p class="muted">Game library aur links manage karo. Unverified links disabled rahenge.</p>
-<button class="btn" onclick="show('games')">View Games</button></div></div>
-<div class="card"><h3>Recent Activity</h3><p class="muted" id="activity">System initialized successfully — activity yahan dikhegi jab system use hoga.</p></div></section>
+ <section id="view-dashboard" class="view active">
+  <h1 data-i="welcome">Welcome Back! 👋</h1>
+  <p class="muted" data-i="welcomeSub">Aaj Gaming Hub mein kya ho raha hai, ye raha.</p>
+  <div class="grid" id="statsGrid"></div>
+  <div class="row">
+   <div class="card"><h3>👥 <span data-i="userMgmt">User Management</span></h3>
+    <p class="muted" data-i="userMgmtSub">Users dekho, coins manage karo.</p>
+    <button class="btn sm" onclick="show('users')" data-i="viewUsers">Users dekho</button>
+    <button class="btn sm secondary" onclick="show('coins')" data-i="manageCoins">Coins manage karo</button></div>
+   <div class="card"><h3>⬇️ <span data-i="downloadMgmt">Download Links</span></h3>
+    <p class="muted" data-i="downloadMgmtSub">Link add karo, users ke liye Download button ban jayega.</p>
+    <button class="btn sm gold" onclick="show('games')" data-i="addDownload">Download add karo</button></div>
+  </div>
+  <div class="card"><h3 data-i="status">Status</h3><p class="muted" id="activity">…</p>
+   <button class="btn sm secondary" onclick="loadAll()" data-i="refresh">↻ Refresh</button></div>
+ </section>
 
-<section id="view-users" class="view"><h1>Users</h1>
-<input id="userSearch" placeholder="Telegram ID ya username search karo"><button class="btn" onclick="loadUsers()">Search</button>
-<div class="card"><table><thead><tr><th>Telegram ID</th><th>Username</th><th>Free Fire UID</th><th>Coins</th><th>Joined</th></tr></thead>
-<tbody id="usersBody"><tr><td colspan="5" class="muted">Demo: koi asli user data nahi</td></tr></tbody></table></div></section>
+ <section id="view-users" class="view"><h1 data-i="users">Users</h1>
+  <div class="row" style="align-items:flex-end">
+   <div style="flex:3"><label data-i="searchUser">User search karo</label>
+    <input id="userSearch" data-ph="searchPh" placeholder="Telegram ID ya username" onkeydown="if(event.key==='Enter')loadUsers()"></div>
+   <div style="flex:1"><button class="btn" style="width:100%" onclick="loadUsers()" data-i="search">Search</button></div>
+  </div>
+  <p class="muted" data-i="tapUserHint">User par tap karne se Coins page mein uski ID bhar jayegi.</p>
+  <div class="card tblwrap"><table><thead><tr>
+   <th>Telegram ID</th><th>Username</th><th>Free Fire UID</th><th data-i="coins">Coins</th><th data-i="joined">Joined</th>
+  </tr></thead><tbody id="usersBody"></tbody></table></div>
+ </section>
 
-<section id="view-coins" class="view"><h1>Coins Management</h1>
-<div class="card"><h3>User ko coins add / deduct karo</h3>
-<input id="coinTgId" placeholder="User Telegram ID" inputmode="numeric">
-<input id="coinAmount" placeholder="Amount (+50 ya -20)" inputmode="numeric">
-<input id="coinReason" placeholder="Reason (zaroori, audit log mein jayega)" style="width:min(420px,100%)">
-<button class="btn" onclick="adjustCoins()">Apply</button>
-<p class="muted">Har manual adjustment reason ke saath admin audit log mein save hoga. Coins non-cash points hain.</p></div></section>
+ <section id="view-coins" class="view"><h1 data-i="coinsMgmt">Coins Management</h1>
+  <div class="card"><h3 data-i="adjustCoins">User ko coins add / deduct karo</h3>
+   <div class="row">
+    <div><label>Telegram ID</label><input id="coinTgId" inputmode="numeric" placeholder="123456789"></div>
+    <div><label data-i="amount">Amount (+ add, − deduct)</label><input id="coinAmount" inputmode="numeric" placeholder="+50 / -20"></div>
+   </div>
+   <label data-i="reason">Reason (zaroori)</label>
+   <input id="coinReason" data-ph="reasonPh" placeholder="Reason — audit log mein jayega">
+   <p class="muted" data-i="coinsNote">Har adjustment reason ke saath audit log mein save hoga. Coins non-cash points hain, cash mein nahi badalte.</p>
+   <button class="btn" onclick="confirmCoins()" data-i="apply">Apply karo</button>
+  </div>
+ </section>
 
-<section id="view-tasks" class="view"><h1>Tasks Management</h1>
-<div class="card"><h3>Task banao / edit karo</h3>
-<input id="taskSlug" placeholder="slug (e.g. daily_checkin)"><input id="taskName" placeholder="Task name">
-<input id="taskDesc" placeholder="Description"><input id="taskReward" placeholder="Reward FC" inputmode="numeric">
-<input id="taskLimit" placeholder="Daily limit" value="1" inputmode="numeric">
-<select id="taskActive"><option value="1">Active</option><option value="0">Inactive</option></select>
-<button class="btn" onclick="saveTask()">Save Task</button></div></section>
+ <section id="view-tasks" class="view"><h1 data-i="tasksMgmt">Tasks Management</h1>
+  <div class="card"><h3 data-i="taskForm">Task banao / edit karo</h3>
+   <div class="row">
+    <div><label>Slug</label><input id="taskSlug" placeholder="daily_checkin"></div>
+    <div><label data-i="taskName">Task name</label><input id="taskName" placeholder="Daily Check-in"></div>
+   </div>
+   <label data-i="description">Description</label><input id="taskDesc">
+   <div class="row">
+    <div><label data-i="rewardFc">Reward (FC)</label><input id="taskReward" inputmode="numeric" placeholder="10"></div>
+    <div><label data-i="dailyLimit">Daily limit</label><input id="taskLimit" inputmode="numeric" value="1"></div>
+    <div><label>Status</label><select id="taskActive">
+     <option value="1" data-i="active">Active</option><option value="0" data-i="inactive">Inactive</option></select></div>
+   </div><br>
+   <button class="btn" onclick="saveTask()" data-i="saveTask">Task save karo</button>
+  </div>
+ </section>
 
-<section id="view-games" class="view"><h1>Games Management</h1>
-<div class="card"><h3>Game link add karo</h3>
-<select id="linkGame"><option value="teen_patti">Teen Patti</option><option value="yono">Yono Game</option><option value="free_fire">Free Fire</option></select>
-<input id="linkTitle" placeholder="Link title"><input id="linkUrl" placeholder="https://..." style="width:min(420px,100%)">
-<button class="btn" onclick="addLink()">Add Link</button>
-<p class="muted">Naya link hamesha <b>pending + disabled</b> rahega. Approve + enable karne ke baad hi users ko dikhega. Deposit/betting/withdrawal links kabhi approve mat karo.</p></div></section>
+ <section id="view-games" class="view"><h1>⬇️ <span data-i="downloads">Downloads</span></h1>
+  <div class="card"><h3 data-i="addDownloadTitle">Link add karo → Download button banao</h3>
+   <p class="muted" data-i="addDownloadSub">Yahan link paste karo. Approve + Enable karte hi app mein users ko is naam ka Download button dikhega.</p>
+   <div class="row">
+    <div><label data-i="section">Section / Game</label>
+     <select id="linkGame">
+      <option value="free_fire">🔥 Free Fire</option>
+      <option value="teen_patti">🃏 Teen Patti</option>
+      <option value="yono">🎲 Yono Game</option>
+     </select></div>
+    <div><label data-i="downloadName">Download ka naam</label>
+     <input id="linkTitle" data-ph="downloadNamePh" placeholder="e.g. Free Fire Download"></div>
+   </div>
+   <label data-i="pasteLink">Link paste karo (https://…)</label>
+   <input id="linkUrl" inputmode="url" placeholder="https://...">
+   <p class="muted">⚠️ <span data-i="linkWarn">Deposit, betting, withdrawal ya gambling wala link kabhi mat add karo — sirf safe download/info links.</span></p>
+   <button class="btn gold" id="addLinkBtn" onclick="addLink()" data-i="addAsDownload">⬇️ Download ke roop mein add karo</button>
+   <div id="pendingBox"></div>
+  </div>
 
-<section id="view-referrals" class="view"><h1>Referrals</h1>
-<div class="card"><table><thead><tr><th>Referrer</th><th>Referred</th><th>Status</th><th>Reward</th><th>Date</th></tr></thead>
-<tbody id="refBody"><tr><td colspan="5" class="muted">Demo: koi asli referral data nahi</td></tr></tbody></table></div></section>
+  <div class="card"><h3 data-i="approveById">Pending link ko live karo (Link ID se)</h3>
+   <p class="muted" data-i="approveByIdSub">Agar link pending hai to uski ID daal kar ek tap mein Approve + Enable karo.</p>
+   <div class="row" style="align-items:flex-end">
+    <div style="flex:2"><label>Link ID</label><input id="approveId" inputmode="numeric" placeholder="1"></div>
+    <div style="flex:2"><button class="btn" style="width:100%" onclick="approveLink()" data-i="approveEnable">✅ Approve + Enable</button></div>
+   </div>
+  </div>
 
-<section id="view-settings" class="view"><h1>Settings</h1>
-<div class="card">
-<label class="muted">App name</label><br><input id="setAppName" value="Gaming Hub"><br>
-<label class="muted">Welcome message</label><br><input id="setWelcome" value="Welcome to Gaming Hub" style="width:min(420px,100%)"><br>
-<label class="muted">Telegram channel username (bina @)</label><br><input id="setChannel" placeholder="PENDING — Muse login ke baad khud nikaalega"><br>
-<label class="muted">Support link</label><br><input id="setSupport" placeholder="https://t.me/..."><br>
-<label class="muted">Referral reward (FC)</label><br><input id="setRefReward" value="20" inputmode="numeric"><br>
-<label><input type="checkbox" id="setMaintenance"> Maintenance mode</label><br><br>
-<button class="btn" onclick="saveSettings()">Save Settings</button></div></section>
+  <div class="card"><h3 data-i="liveDownloads">Live Download buttons (app mein dikh rahe hain)</h3>
+   <div id="liveLinks"><p class="muted">…</p></div>
+   <button class="btn sm secondary" onclick="loadLiveLinks()" data-i="refresh">↻ Refresh</button>
+  </div>
+ </section>
+
+ <section id="view-referrals" class="view"><h1 data-i="referrals">Referrals</h1>
+  <div class="card tblwrap"><table><thead><tr>
+   <th data-i="referrer">Referrer</th><th data-i="referred">Referred</th><th>Status</th><th data-i="rewardFc">Reward (FC)</th><th data-i="date">Date</th>
+  </tr></thead><tbody id="refBody"></tbody></table></div>
+ </section>
+
+ <section id="view-settings" class="view"><h1 data-i="settings">Settings</h1>
+  <div class="card">
+   <label data-i="appName">App name</label><input id="setAppName" value="Gaming Hub">
+   <label data-i="welcomeMsg">Welcome message</label><input id="setWelcome" value="Welcome to Gaming Hub">
+   <label data-i="channelUser">Telegram channel username (bina @)</label><input id="setChannel" placeholder="GamingHubOfficialChannel">
+   <label data-i="supportLink">Support link</label><input id="setSupport" placeholder="https://t.me/...">
+   <label data-i="refReward">Referral reward (FC)</label><input id="setRefReward" value="20" inputmode="numeric">
+   <label style="display:flex;gap:8px;align-items:center;margin-top:14px">
+    <input type="checkbox" id="setMaintenance" style="width:auto"> <span data-i="maintenance">Maintenance mode</span></label>
+   <br><button class="btn" onclick="saveSettings()" data-i="saveSettings">Settings save karo</button>
+  </div>
+ </section>
 </main>
 
+<div class="toast" id="toast"></div>
+<div class="modal" id="confirmModal"><div class="box">
+ <h3 id="confirmTitle">Confirm</h3><p class="muted" id="confirmText"></p>
+ <div class="row"><button class="btn secondary" onclick="closeConfirm()" data-i="cancel">Cancel</button>
+ <button class="btn" id="confirmYes" data-i="yesApply">Haan, apply karo</button></div>
+</div></div>
+
 <script>
-// Backend deploy hone ke baad Worker URL yahan daalo. Khali = DEMO mode.
+// Backend Worker URL. Khali = DEMO mode.
 const API_BASE = "https://gaming-hub-api.roshanik-gaminghub.workers.dev";
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 const initData = tg ? tg.initData : "";
 const DEMO = !API_BASE;
-if (DEMO) document.getElementById('demoBanner').style.display='block';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- Language: Hindi | English | Hinglish (shared gh_lang with app) ----------
+const STR = {
+ adminPanel:['Admin Panel','Admin Panel','Admin Panel'],
+ dashboard:['डैशबोर्ड','Dashboard','Dashboard'], users:['यूज़र्स','Users','Users'],
+ coins:['कॉइन्स','Coins','Coins'], tasks:['टास्क','Tasks','Tasks'],
+ downloads:['डाउनलोड','Downloads','Downloads'], referrals:['रेफ़रल','Referrals','Referrals'],
+ settings:['सेटिंग्स','Settings','Settings'], ownerOnly:['सिर्फ़ मालिक के लिए','Owner only','Owner only'],
+ backendVerified:['बैकएंड से सत्यापित','Backend verified','Backend verified'],
+ demoText:['बैकएंड जुड़ा नहीं है। नंबर डेमो हैं, असली डेटा नहीं।','Backend is not connected. Numbers are demo, not real data.','Backend connected nahi hai. Numbers demo hain, asli data nahi.'],
+ welcome:['वापस स्वागत है! 👋','Welcome Back! 👋','Welcome Back! 👋'],
+ welcomeSub:['आज Gaming Hub में क्या हो रहा है, यह रहा।','Here is what is happening in Gaming Hub today.','Aaj Gaming Hub mein kya ho raha hai, ye raha.'],
+ userMgmt:['यूज़र प्रबंधन','User Management','User Management'],
+ userMgmtSub:['यूज़र्स देखें, कॉइन्स संभालें।','View users and manage coins.','Users dekho, coins manage karo.'],
+ viewUsers:['यूज़र्स देखें','View Users','Users dekho'], manageCoins:['कॉइन्स संभालें','Manage Coins','Coins manage karo'],
+ downloadMgmt:['डाउनलोड लिंक','Download Links','Download Links'],
+ downloadMgmtSub:['लिंक जोड़ें, यूज़र्स के लिए Download बटन बन जाएगा।','Add a link and it becomes a Download button for users.','Link add karo, users ke liye Download button ban jayega.'],
+ addDownload:['डाउनलोड जोड़ें','Add Download','Download add karo'],
+ status:['स्थिति','Status','Status'], refresh:['↻ रीफ़्रेश','↻ Refresh','↻ Refresh'],
+ searchUser:['यूज़र खोजें','Search user','User search karo'], searchPh:['Telegram ID या यूज़रनेम','Telegram ID or username','Telegram ID ya username'],
+ search:['खोजें','Search','Search'], joined:['जुड़े','Joined','Joined'],
+ tapUserHint:['यूज़र पर टैप करने से Coins पेज में उसकी ID भर जाएगी।','Tap a user to fill their ID on the Coins page.','User par tap karne se Coins page mein uski ID bhar jayegi.'],
+ coinsMgmt:['कॉइन्स प्रबंधन','Coins Management','Coins Management'],
+ adjustCoins:['यूज़र को कॉइन्स जोड़ें / घटाएँ','Add / deduct coins for a user','User ko coins add / deduct karo'],
+ amount:['रकम (+ जोड़ें, − घटाएँ)','Amount (+ add, − deduct)','Amount (+ add, − deduct)'],
+ reason:['कारण (ज़रूरी)','Reason (required)','Reason (zaroori)'],
+ reasonPh:['कारण — ऑडिट लॉग में जाएगा','Reason — saved in audit log','Reason — audit log mein jayega'],
+ coinsNote:['हर बदलाव कारण के साथ ऑडिट लॉग में सेव होगा। कॉइन्स नकद नहीं हैं, कैश में नहीं बदलते।','Every adjustment is saved with its reason in the audit log. Coins are non-cash points.','Har adjustment reason ke saath audit log mein save hoga. Coins non-cash points hain, cash mein nahi badalte.'],
+ apply:['लागू करें','Apply','Apply karo'],
+ tasksMgmt:['टास्क प्रबंधन','Tasks Management','Tasks Management'],
+ taskForm:['टास्क बनाएँ / बदलें','Create / edit task','Task banao / edit karo'],
+ taskName:['टास्क का नाम','Task name','Task name'], description:['विवरण','Description','Description'],
+ rewardFc:['इनाम (FC)','Reward (FC)','Reward (FC)'], dailyLimit:['रोज़ की सीमा','Daily limit','Daily limit'],
+ active:['चालू','Active','Active'], inactive:['बंद','Inactive','Inactive'],
+ saveTask:['टास्क सेव करें','Save Task','Task save karo'],
+ addDownloadTitle:['लिंक जोड़ें → Download बटन बनाएँ','Add a link → make a Download button','Link add karo → Download button banao'],
+ addDownloadSub:['यहाँ लिंक पेस्ट करें। Approve + Enable करते ही ऐप में यूज़र्स को इस नाम का Download बटन दिखेगा।','Paste a link here. Once approved and enabled, users see a Download button with this name in the app.','Yahan link paste karo. Approve + Enable karte hi app mein users ko is naam ka Download button dikhega.'],
+ section:['सेक्शन / गेम','Section / Game','Section / Game'],
+ downloadName:['Download का नाम','Download name','Download ka naam'],
+ downloadNamePh:['जैसे Free Fire Download','e.g. Free Fire Download','e.g. Free Fire Download'],
+ pasteLink:['लिंक पेस्ट करें (https://…)','Paste link (https://…)','Link paste karo (https://…)'],
+ linkWarn:['Deposit, betting, withdrawal या gambling वाला लिंक कभी मत जोड़ें — सिर्फ़ सुरक्षित download/info लिंक।','Never add deposit, betting, withdrawal or gambling links — only safe download/info links.','Deposit, betting, withdrawal ya gambling wala link kabhi mat add karo — sirf safe download/info links.'],
+ addAsDownload:['⬇️ Download के रूप में जोड़ें','⬇️ Add as Download','⬇️ Download ke roop mein add karo'],
+ approveById:['Pending लिंक को live करें (Link ID से)','Make a pending link live (by Link ID)','Pending link ko live karo (Link ID se)'],
+ approveByIdSub:['अगर लिंक pending है तो उसकी ID डालकर एक टैप में Approve + Enable करें।','If a link is pending, enter its ID to approve and enable it in one tap.','Agar link pending hai to uski ID daal kar ek tap mein Approve + Enable karo.'],
+ approveEnable:['✅ Approve + Enable','✅ Approve + Enable','✅ Approve + Enable'],
+ liveDownloads:['Live Download बटन (ऐप में दिख रहे हैं)','Live Download buttons (visible in the app)','Live Download buttons (app mein dikh rahe hain)'],
+ referrer:['रेफ़र करने वाला','Referrer','Referrer'], referred:['रेफ़र हुआ','Referred','Referred'], date:['तारीख़','Date','Date'],
+ appName:['ऐप का नाम','App name','App name'], welcomeMsg:['स्वागत संदेश','Welcome message','Welcome message'],
+ channelUser:['Telegram चैनल यूज़रनेम (बिना @)','Telegram channel username (without @)','Telegram channel username (bina @)'],
+ supportLink:['सपोर्ट लिंक','Support link','Support link'], refReward:['रेफ़रल इनाम (FC)','Referral reward (FC)','Referral reward (FC)'],
+ maintenance:['रखरखाव मोड','Maintenance mode','Maintenance mode'],
+ saveSettings:['सेटिंग्स सेव करें','Save Settings','Settings save karo'],
+ cancel:['रद्द करें','Cancel','Cancel'], yesApply:['हाँ, लागू करें','Yes, apply','Haan, apply karo'],
+ // dynamic
+ loading:['लोड हो रहा है…','Loading…','Load ho raha hai…'],
+ noUsers:['कोई यूज़र नहीं मिला','No users found','Koi user nahi mila'],
+ noRefs:['अभी कोई रेफ़रल नहीं','No referrals yet','Abhi koi referral nahi'],
+ noLiveLinks:['अभी कोई live Download बटन नहीं है। ऊपर से लिंक जोड़कर Approve + Enable करें।','No live Download buttons yet. Add a link above and approve + enable it.','Abhi koi live Download button nahi hai. Upar se link add karke Approve + Enable karo.'],
+ live:['● LIVE','● LIVE','● LIVE'], disable:['बंद करें','Disable','Disable karo'],
+ online:['● सिस्टम ऑनलाइन','● System Online','● System Online'],
+ demoMode:['● DEMO MODE','● DEMO MODE','● DEMO MODE'],
+ ownerErr:['⛔ यह पैनल सिर्फ़ मालिक के लिए है (बैकएंड ने मना कर दिया)। ऐप को Telegram में मालिक वाले अकाउंट से खोलें।','⛔ This panel is owner-only (backend refused). Open it in Telegram with the owner account.','⛔ Ye panel sirf owner ke liye hai (backend ne mana kar diya). App ko Telegram mein owner account se kholo.'],
+ backendErr:['बैकएंड से जुड़ नहीं पाया: ','Could not connect to backend: ','Backend se connect nahi ho paya: '],
+ statsOk:['सब ठीक चल रहा है। आँकड़े ऊपर live हैं।','Everything is running. Stats above are live.','Sab theek chal raha hai. Stats upar live hain.'],
+ fail:['असफल: ','Failed: ','Fail: '],
+ coinsDone:['✅ कॉइन्स बदल गए, ऑडिट लॉग में सेव है','✅ Coins adjusted and saved in audit log','✅ Coins adjust ho gaye, audit log mein save hai'],
+ taskDone:['✅ टास्क सेव हो गया','✅ Task saved','✅ Task save ho gaya'],
+ settingsDone:['✅ सेटिंग्स सेव हो गईं','✅ Settings saved','✅ Settings save ho gayi'],
+ linkAdded:['✅ लिंक जुड़ गया (pending + disabled)। Live करने के लिए Approve + Enable करें।','✅ Link added (pending + disabled). Approve + Enable to make it live.','✅ Link add ho gaya (pending + disabled). Live karne ke liye Approve + Enable karo.'],
+ linkLive:['✅ लिंक live हो गया — अब ऐप में Download बटन दिखेगा','✅ Link is live — Download button now shows in the app','✅ Link live ho gaya — ab app mein Download button dikhega'],
+ linkDisabled:['लिंक बंद कर दिया — Download बटन हट गया','Link disabled — Download button removed','Link disable kar diya — Download button hat gaya'],
+ fillAll:['सभी ख़ाने भरें','Fill all fields','Saare khane bharo'],
+ validUrl:['सही https:// लिंक डालें','Enter a valid https:// link','Sahi https:// link daalo'],
+ demoAction:['DEMO: असली काम बैकएंड जुड़ने पर होगा','DEMO: real action needs the backend','DEMO: asli kaam backend connect hone par hoga'],
+ confirmCoinsT:['कॉइन्स बदलें?','Adjust coins?','Coins adjust karein?'],
+ totalUsers:['कुल यूज़र्स','Total Users','Total Users'], activeToday:['आज सक्रिय','Active today','Active Users (aaj)'],
+ coinsGiven:['दिए गए कॉइन्स','Coins Distributed','Coins Distributed'], totalTasks:['कुल टास्क','Total Tasks','Total Tasks'],
+ tasksDone:['पूरे हुए टास्क','Completed Tasks','Completed Tasks'], totalRefs:['कुल रेफ़रल','Total Referrals','Total Referrals'],
+ pendingVer:['Pending सत्यापन','Pending Verifications','Pending Verifications'],
+};
+let curLang = 'hinglish';
+try { curLang = localStorage.getItem('gh_lang') || 'hinglish'; } catch(e) {}
+const LIDX = { hi:0, en:1, hinglish:2 };
+const t = k => (STR[k] ? STR[k][LIDX[curLang] ?? 2] : k);
+function setLang(lang){
+  curLang = STR && LIDX[lang] !== undefined ? lang : 'hinglish';
+  try { localStorage.setItem('gh_lang', curLang); } catch(e) {}
+  document.querySelectorAll('[data-lang-btn]').forEach(b => b.classList.toggle('on', b.dataset.langBtn === curLang));
+  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
+  document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph); });
+  $('sysStatus').textContent = DEMO ? t('demoMode') : t('online');
+  if (lastStats) renderStats(lastStats);
+  if (lastLinks) renderLiveLinks(lastLinks);
+}
+
+// ---------- API (unchanged endpoints/payloads) ----------
 async function api(path, opts={}){
   const r = await fetch(API_BASE+path,{...opts,headers:{'content-type':'application/json','x-telegram-init-data':initData}});
   const d = await r.json().catch(()=>({}));
   if(!r.ok) throw new Error(d.error||'api_error');
   return d;
 }
+function toast(msg){ const el=$('toast'); el.textContent=msg; el.style.display='block';
+  clearTimeout(el._h); el._h=setTimeout(()=>el.style.display='none',3400); }
+function showErr(e){
+  const b=$('errBanner'); b.style.display='block';
+  b.textContent = e && e.message==='admin_only' ? t('ownerErr') : t('backendErr') + (e ? e.message : '');
+}
 function show(name){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.getElementById('view-'+name).classList.add('active');
-  document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('active',b.dataset.v===name));
+  $('view-'+name).classList.add('active');
+  document.querySelectorAll('aside nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===name));
+  if (name==='users' && !usersLoaded) loadUsers();
+  if (name==='games') loadLiveLinks();
+  window.scrollTo(0,0);
 }
+
+// ---------- Dashboard ----------
+let lastStats=null, lastLinks=null, usersLoaded=false;
 function renderStats(s){
-  const items=[['Total Users',s.total_users],['Active Users (aaj)',s.active_users],
-   ['Coins Distributed',s.coins_distributed],['Total Tasks',s.total_tasks],
-   ['Completed Tasks',s.completed_tasks],['Total Referrals',s.total_referrals],
-   ['Pending Verifications',s.pending_verifications]];
-  document.getElementById('statsGrid').innerHTML=items.map(i=>
-   `<div class="card"><div class="muted">${i[0]}</div><b>${i[1]}</b></div>`).join('');
+  lastStats=s;
+  const items=[['👥','totalUsers',s.total_users],['🔥','activeToday',s.active_users],
+   ['🪙','coinsGiven',s.coins_distributed,'gold'],['✅','totalTasks',s.total_tasks],
+   ['🏆','tasksDone',s.completed_tasks],['🔗','totalRefs',s.total_referrals],
+   ['⏳','pendingVer',s.pending_verifications]];
+  $('statsGrid').innerHTML=items.map(i=>
+   `<div class="stat ${i[3]||''}"><span class="ic">${i[0]}</span><b>${esc(i[2] ?? 0)}</b><span class="lbl">${t(i[1])}</span></div>`).join('');
 }
 renderStats({total_users:0,active_users:0,coins_distributed:0,total_tasks:5,completed_tasks:0,total_referrals:0,pending_verifications:0});
+$('activity').textContent = '…';
+
+// ---------- Users ----------
 async function loadUsers(){
-  if(DEMO){ alert('DEMO: asli users backend connect hone par dikhenge'); return; }
-  try{ const q=document.getElementById('userSearch').value;
+  if(DEMO){ toast(t('demoAction')); return; }
+  $('usersBody').innerHTML=`<tr><td colspan="5" class="muted"><span class="spin"></span> ${t('loading')}</td></tr>`;
+  try{ const q=$('userSearch').value;
     const r=await api('/api/admin/users?q='+encodeURIComponent(q));
-    document.getElementById('usersBody').innerHTML=r.users.map(u=>
-     `<tr><td>${u.telegram_id}</td><td>@${u.username||'-'}</td><td>${u.free_fire_uid||'-'}</td><td>${u.available_balance??0}</td><td>${(u.created_at||'').slice(0,10)}</td></tr>`).join('')
-     || '<tr><td colspan="5" class="muted">Koi user nahi mila</td></tr>';
-  }catch(e){ alert('Fail: '+e.message); }
+    usersLoaded=true;
+    $('usersBody').innerHTML=r.users.map(u=>
+     `<tr class="clickable" onclick="pickUser('${esc(u.telegram_id)}')"><td>${esc(u.telegram_id)}</td><td>@${esc(u.username||'-')}</td><td>${esc(u.free_fire_uid||'-')}</td><td>🪙 ${esc(u.available_balance??0)}</td><td>${esc((u.created_at||'').slice(0,10))}</td></tr>`).join('')
+     || `<tr><td colspan="5" class="muted">${t('noUsers')}</td></tr>`;
+  }catch(e){ $('usersBody').innerHTML=`<tr><td colspan="5" class="muted">${t('fail')}${esc(e.message)}</td></tr>`; showErr(e); }
 }
+function pickUser(id){ $('coinTgId').value=id; show('coins'); toast('Telegram ID: '+id); }
+
+// ---------- Coins (with confirmation) ----------
+function confirmCoins(){
+  const id=$('coinTgId').value.trim(), amt=Number($('coinAmount').value), reason=$('coinReason').value.trim();
+  if(!id || !amt || !reason){ toast(t('fillAll')); return; }
+  $('confirmTitle').textContent=t('confirmCoinsT');
+  $('confirmText').textContent=`${amt>0?'+':''}${amt} FC → Telegram ID ${id} • ${reason}`;
+  $('confirmModal').style.display='flex';
+  $('confirmYes').onclick=()=>{ closeConfirm(); adjustCoins(); };
+}
+function closeConfirm(){ $('confirmModal').style.display='none'; }
 async function adjustCoins(){
-  if(DEMO){ alert('DEMO: coins backend se adjust honge'); return; }
+  if(DEMO){ toast(t('demoAction')); return; }
   try{ await api('/api/admin/coins',{method:'POST',body:JSON.stringify({
-    telegram_id:document.getElementById('coinTgId').value,
-    amount:Number(document.getElementById('coinAmount').value),
-    reason:document.getElementById('coinReason').value})});
-    alert('✅ Coins adjust ho gaye, audit log mein save hai');
-  }catch(e){ alert('Fail: '+e.message); }
+    telegram_id:$('coinTgId').value,
+    amount:Number($('coinAmount').value),
+    reason:$('coinReason').value})});
+    toast(t('coinsDone')); loadAll();
+  }catch(e){ toast(t('fail')+e.message); }
 }
+
+// ---------- Tasks ----------
 async function saveTask(){
-  if(DEMO){ alert('DEMO: task backend mein save hoga'); return; }
+  if(DEMO){ toast(t('demoAction')); return; }
+  if(!$('taskSlug').value.trim() || !$('taskName').value.trim()){ toast(t('fillAll')); return; }
   try{ await api('/api/admin/tasks',{method:'POST',body:JSON.stringify({
-    slug:document.getElementById('taskSlug').value,name:document.getElementById('taskName').value,
-    description:document.getElementById('taskDesc').value,reward:Number(document.getElementById('taskReward').value),
-    daily_limit:Number(document.getElementById('taskLimit').value),
-    is_active:document.getElementById('taskActive').value==='1'})});
-    alert('✅ Task save ho gaya');
-  }catch(e){ alert('Fail: '+e.message); }
+    slug:$('taskSlug').value,name:$('taskName').value,
+    description:$('taskDesc').value,reward:Number($('taskReward').value),
+    daily_limit:Number($('taskLimit').value),
+    is_active:$('taskActive').value==='1'})});
+    toast(t('taskDone'));
+  }catch(e){ toast(t('fail')+e.message); }
 }
+
+// ---------- Download links ----------
 async function addLink(){
-  if(DEMO){ alert('DEMO: link pending + disabled bankar backend mein jayega'); return; }
+  const title=$('linkTitle').value.trim(), url=$('linkUrl').value.trim();
+  if(!title || !url){ toast(t('fillAll')); return; }
+  if(!/^https:\/\//i.test(url)){ toast(t('validUrl')); return; }
+  if(DEMO){ toast(t('demoAction')); return; }
+  const btn=$('addLinkBtn'); btn.disabled=true;
+  try{ const r=await api('/api/admin/games/links',{method:'POST',body:JSON.stringify({
+    game_slug:$('linkGame').value, title, url})});
+    toast(t('linkAdded'));
+    // If backend ever returns the new link id, offer one-tap live right here.
+    const newId = r.id || (r.link && r.link.id);
+    $('pendingBox').innerHTML = newId
+      ? `<p class="muted">⏳ ${esc(title)} <span class="pill pend">PENDING</span></p>
+         <button class="btn sm" onclick="approveLink(${Number(newId)})">${t('approveEnable')}</button>`
+      : `<p class="muted">⏳ ${esc(title)} <span class="pill pend">PENDING</span></p>`;
+    $('linkTitle').value=''; $('linkUrl').value='';
+  }catch(e){ toast(t('fail')+e.message); }
+  btn.disabled=false;
+}
+async function approveLink(idArg){
+  const id = Number(idArg || $('approveId').value);
+  if(!id){ toast(t('fillAll')); return; }
+  if(DEMO){ toast(t('demoAction')); return; }
   try{ await api('/api/admin/games/links',{method:'POST',body:JSON.stringify({
-    game_slug:document.getElementById('linkGame').value,
-    title:document.getElementById('linkTitle').value,url:document.getElementById('linkUrl').value})});
-    alert('✅ Link add ho gaya (pending + disabled)');
-  }catch(e){ alert('Fail: '+e.message); }
+    id, approval_status:'approved', is_enabled:true})});
+    toast(t('linkLive')); $('pendingBox').innerHTML=''; loadLiveLinks();
+  }catch(e){ toast(t('fail')+e.message); }
+}
+async function disableLink(id){
+  try{ await api('/api/admin/games/links',{method:'POST',body:JSON.stringify({
+    id, approval_status:'approved', is_enabled:false})});
+    toast(t('linkDisabled')); loadLiveLinks();
+  }catch(e){ toast(t('fail')+e.message); }
+}
+function renderLiveLinks(links){
+  lastLinks=links;
+  $('liveLinks').innerHTML = links.length ? links.map(l=>
+   `<div class="linkrow"><div><b>⬇️ ${esc(l.title)}</b> <span class="pill live">${t('live')}</span><br>
+    <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.url)}</a>
+    <span class="muted">• ID ${esc(l.id)}</span></div>
+    <button class="btn sm danger" onclick="disableLink(${Number(l.id)})">${t('disable')}</button></div>`).join('')
+   : `<p class="muted">${t('noLiveLinks')}</p>`;
+}
+async function loadLiveLinks(){
+  if(DEMO){ renderLiveLinks([]); return; }
+  try{ const r=await api('/api/games'); renderLiveLinks(r.links||[]); }
+  catch(e){ $('liveLinks').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
+}
+
+// ---------- Referrals / Settings ----------
+async function loadReferrals(){
+  try{ const r=await api('/api/admin/referrals');
+    $('refBody').innerHTML=r.referrals.map(x=>
+     `<tr><td>${esc(x.referrer_id)}</td><td>${esc(x.referred_id)}</td><td>${esc(x.status)}</td><td>${esc(x.reward)}</td><td>${esc((x.created_at||'').slice(0,10))}</td></tr>`).join('')
+     || `<tr><td colspan="5" class="muted">${t('noRefs')}</td></tr>`;
+  }catch(e){ $('refBody').innerHTML=`<tr><td colspan="5" class="muted">${t('fail')}${esc(e.message)}</td></tr>`; }
 }
 async function saveSettings(){
-  if(DEMO){ alert('DEMO: settings backend mein save hongi'); return; }
+  if(DEMO){ toast(t('demoAction')); return; }
   try{ await api('/api/admin/settings',{method:'POST',body:JSON.stringify({settings:{
-    app_name:document.getElementById('setAppName').value,
-    welcome_message:document.getElementById('setWelcome').value,
-    channel_username:document.getElementById('setChannel').value,
-    support_link:document.getElementById('setSupport').value,
-    referral_reward:document.getElementById('setRefReward').value,
-    maintenance_mode:document.getElementById('setMaintenance').checked?'1':'0'}})});
-    alert('✅ Settings save ho gayi');
-  }catch(e){ alert('Fail: '+e.message); }
+    app_name:$('setAppName').value,
+    welcome_message:$('setWelcome').value,
+    channel_username:$('setChannel').value,
+    support_link:$('setSupport').value,
+    referral_reward:$('setRefReward').value,
+    maintenance_mode:$('setMaintenance').checked?'1':'0'}})});
+    toast(t('settingsDone'));
+  }catch(e){ toast(t('fail')+e.message); }
 }
-if(!DEMO){
-  api('/api/admin/stats').then(r=>renderStats(r.stats)).catch(e=>{
-    document.getElementById('activity').textContent =
-      e.message==='admin_only' ? '⛔ Ye panel sirf owner ke liye hai (backend ne mana kar diya).'
-                               : 'Backend se connect nahi ho paya: '+e.message;
-  });
-  api('/api/admin/referrals').then(r=>{
-    document.getElementById('refBody').innerHTML=r.referrals.map(x=>
-     `<tr><td>${x.referrer_id}</td><td>${x.referred_id}</td><td>${x.status}</td><td>${x.reward}</td><td>${(x.created_at||'').slice(0,10)}</td></tr>`).join('')
-     || '<tr><td colspan="5" class="muted">Abhi koi referral nahi</td></tr>';
-  }).catch(()=>{});
+
+// ---------- Boot ----------
+async function loadAll(){
+  if(DEMO) return;
+  try{ const r=await api('/api/admin/stats'); renderStats(r.stats);
+    $('activity').textContent=t('statsOk'); $('errBanner').style.display='none';
+  }catch(e){ $('activity').textContent = e.message==='admin_only' ? t('ownerErr') : t('backendErr')+e.message; showErr(e); }
+  loadReferrals();
 }
+if (DEMO) $('demoBanner').style.display='block';
+setLang(curLang);
+loadAll();
 </script></body></html>
