@@ -40,12 +40,14 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .demo{background:#451a03;border:1px solid #f59e0b;color:#fde68a;border-radius:12px;padding:8px 10px;font-size:12px;margin-top:8px}
 .tx{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #26264d}.plus{color:var(--green);font-weight:800}.minus{color:#f87171;font-weight:800}
 .profilepic{width:64px;height:64px;border-radius:50%;margin:8px auto;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:28px;border:3px solid var(--purple2);overflow:hidden}.profilepic img{width:100%;height:100%;object-fit:cover}
-.dppresets{display:flex;gap:10px;margin-top:8px}
-.dppreset{flex:1;aspect-ratio:1;border-radius:50%;padding:0;border:2px solid var(--border);background:var(--surface);overflow:hidden;cursor:pointer;position:relative;transition:transform .12s,border-color .12s,box-shadow .12s}
+.dppresets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.dppreset{width:100%;aspect-ratio:1;border-radius:50%;padding:0;border:2px solid var(--border);background:var(--surface);overflow:hidden;cursor:pointer;position:relative;transition:transform .12s,border-color .12s,box-shadow .12s}
 .dppreset img{width:100%;height:100%;object-fit:cover;display:block}
 .dppreset:active{transform:scale(.94)}
 .dppreset.selected{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 6px 16px #f59e0b55}
 .dppreset:disabled{opacity:.55;cursor:default}
+.dppreset.locked img{filter:grayscale(1) blur(2px);opacity:.6}
+.dppreset.locked::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:20px;text-shadow:0 2px 8px #000}
 .center{text-align:center}.linkrow{display:flex;gap:8px}.linkrow input{flex:1}
 
 /* Mystery / lalach elements */
@@ -445,6 +447,14 @@ html[data-theme="light"] .seg{background:#eceaf7}
 @media(max-width:430px){.top .grow .muted{display:block}.setstrip{gap:4px;padding:4px}.setstrip .setbtn{padding:5px 6px;font-size:11px}}
 .footstrip{margin:14px 0 4px}
 @media(max-width:340px){#avatar .avwrap{width:40px;height:40px}.setstrip .setbtn .setlabel{display:none}}
+
+/* ⛏️ Mining card */
+.miningcard{background:linear-gradient(135deg,var(--surface),transparent);border:1px solid var(--border)}
+.miningicon{width:52px;height:52px;flex:0 0 52px;border-radius:14px;display:grid;place-items:center;font-size:27px;background:linear-gradient(135deg,#92400e,#f59e0b);box-shadow:0 8px 20px #f59e0b55}
+.miningbar{height:10px;background:#ffffff1f;border-radius:999px;overflow:hidden;margin:9px 0 5px}
+.miningbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,var(--gold));box-shadow:0 0 10px #fbbf2488;transition:width 1s linear}
+.miningtime{font-variant-numeric:tabular-nums;font-weight:900;color:var(--gold)}
+html[data-theme="light"] .miningbar{background:#00000014}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -497,6 +507,7 @@ html[data-theme="light"] .seg{background:#eceaf7}
   <div class="muted small" id="promoHomeSub">Har ghante channel par naya code aata hai — 20/30/50/100 FC tak mil sakta hai ›</div></button>
  <button class="btn secondary" style="width:100%;margin:-4px 0 10px" onclick="openPromoChannel()">📣 Channel par Code Dhundho</button>
 
+ <div id="miningHome"></div>
  <div id="dailyTargetHome"></div>
 
  <div class="card mystery">
@@ -640,6 +651,7 @@ html[data-theme="light"] .seg{background:#eceaf7}
   <div id="promoTimer" data-no-i18n style="display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px"></div>
   <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off"><button class="btn smallbtn" id="promoBtn" onclick="redeemPromo()">Redeem</button></div>
   <button class="btn" style="width:100%;margin:10px 0 2px;padding:13px 12px;font-size:14px;background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899);box-shadow:0 10px 24px #f9731666" onclick="openPromoChannel()">🎟️ Get Promo Code — Channel se lao</button></div>
+ <div id="miningTasks"></div>
  <div id="dailyTargetTasks"></div>
  <div id="taskList"></div>
  <div class="lockedwrap" id="quizWrap"><div class="card" id="quizCard"><h3>❓ Daily Quiz</h3><p id="quizQ" class="muted">Quiz load karne ke liye button dabao.</p><div id="quizOpts"></div>
@@ -859,12 +871,16 @@ html[data-theme="light"] .seg{background:#eceaf7}
   <input type="file" id="dpFile" accept="image/*" style="display:none" onchange="onDpPicked(this)">
   <button class="btn" id="dpUploadBtn" style="margin-top:10px" onclick="document.getElementById('dpFile').click()">📸 Apni DP Lagao</button>
   <h3 style="margin-top:14px">👑 Premium DP Logo</h3>
-  <p class="muted small">Ek logo chuno — tap karte hi DP lag jayega, level frame ke saath.</p>
+  <p class="muted small" id="dpPresetHint">Ek logo chuno — tap karte hi DP lag jayega, level frame ke saath.</p>
   <div class="dppresets">
    <button class="dppreset" data-preset="1" aria-label="Premium DP Logo 1" onclick="applyPresetDp(1)"><img src="dp1.jpg" alt="Premium DP Logo 1" loading="lazy"></button>
    <button class="dppreset" data-preset="2" aria-label="Premium DP Logo 2" onclick="applyPresetDp(2)"><img src="dp2.jpg" alt="Premium DP Logo 2" loading="lazy"></button>
    <button class="dppreset" data-preset="3" aria-label="Premium DP Logo 3" onclick="applyPresetDp(3)"><img src="dp3.jpg" alt="Premium DP Logo 3" loading="lazy"></button>
    <button class="dppreset" data-preset="4" aria-label="Premium DP Logo 4" onclick="applyPresetDp(4)"><img src="dp4.jpg" alt="Premium DP Logo 4" loading="lazy"></button>
+   <button class="dppreset" data-preset="5" aria-label="Premium DP Logo 5" onclick="applyPresetDp(5)"><img src="dp5.jpg" alt="Premium DP Logo 5" loading="lazy"></button>
+   <button class="dppreset" data-preset="6" aria-label="Premium DP Logo 6" onclick="applyPresetDp(6)"><img src="dp6.jpg" alt="Premium DP Logo 6" loading="lazy"></button>
+   <button class="dppreset" data-preset="7" aria-label="Premium DP Logo 7" onclick="applyPresetDp(7)"><img src="dp7.jpg" alt="Premium DP Logo 7" loading="lazy"></button>
+   <button class="dppreset" data-preset="8" aria-label="Premium DP Logo 8" onclick="applyPresetDp(8)"><img src="dp8.jpg" alt="Premium DP Logo 8" loading="lazy"></button>
   </div>
   <button class="btn secondary" id="dpRemoveBtn" style="margin-top:8px;display:none" onclick="removeManualDp()">↩️ Telegram DP wapas</button>
   <p class="muted small" id="dpStatus" style="margin-top:8px"></p></div>
@@ -1228,9 +1244,16 @@ function renderDpCard(){
   if(st) st.textContent = trText(state.hasManualAvatar
     ? '✅ Tumhari apni DP lagi hai' : 'Abhi Telegram DP dikh rahi hai');
   let sel=0; try{ sel=+localStorage.getItem('gh_dp_preset')||0; }catch(e){}
+  const presetLocked = (Number(state.level)||1) < 5;
+  const hint=document.getElementById('dpPresetHint');
+  if(hint) hint.textContent = trText(presetLocked
+    ? '🔒 Premium DP Logo Level 5 par unlock hoga — tumhara level ' + (Number(state.level)||1) + '/5. Apni photo abhi bhi laga sakte ho.'
+    : 'Ek logo chuno — tap karte hi DP lag jayega, level frame ke saath.');
   document.querySelectorAll('.dppreset').forEach(b=>{
-    b.classList.toggle('selected', state.hasManualAvatar && +b.dataset.preset===sel);
-    b.disabled = dpBusy;
+    b.classList.toggle('selected', !presetLocked && state.hasManualAvatar && +b.dataset.preset===sel);
+    b.classList.toggle('locked', presetLocked);
+    b.disabled = dpBusy || presetLocked;
+    b.setAttribute('aria-disabled', presetLocked ? 'true' : 'false');
   });
 }
 function onDpPicked(input){
@@ -1273,7 +1296,10 @@ function onDpPicked(input){
   img.src=url;
 }
 async function applyPresetDp(n){
-  if(dpBusy) return; dpBusy=true; renderDpCard();
+  if(dpBusy) return;
+  if((Number(state.level)||1) < 5){
+    toast('🔒 Premium DP Logo Level 5 par unlock hoga'); renderDpCard(); return; }
+  dpBusy=true; renderDpCard();
   try{
     const res=await fetch('dp'+n+'.jpg');
     if(!res.ok) throw new Error('logo_load_failed');
@@ -1287,14 +1313,16 @@ async function applyPresetDp(n){
     if(DEMO){ try{ localStorage.setItem('gh_dp_preset',String(n)); }catch(e){}
       state.hasManualAvatar=true; renderDpCard();
       toast('DEMO: Premium DP preview lag gaya, asli save backend par hoga'); return; }
-    const r=await api('/api/profile/avatar',{method:'POST',body:JSON.stringify({image:dataUrl})});
+    const r=await api('/api/profile/avatar',{method:'POST',body:JSON.stringify({image:dataUrl,preset:n})});
     state.hasManualAvatar=true;
     try{ localStorage.setItem('gh_dp_preset',String(n)); }catch(e){}
     if(r.photo_url) state.photo=r.photo_url;
     renderMyAvatar();
     toast('👑 Premium DP lag gaya!');
   }catch(e){
-    toast('Premium DP nahi laga — dobara try karo');
+    toast(e.message==='preset_locked'
+      ? '🔒 Premium DP Logo Level 5 par unlock hoga'
+      : 'Premium DP nahi laga — dobara try karo');
     refreshLive(true);
   }finally{ dpBusy=false; renderDpCard(); }
 }
@@ -1404,6 +1432,105 @@ async function redeemPromo(){
     if (e.message==='already_redeemed') startPromoTimer(nextPromoPostTs());
   } finally { promoBusy=false; if(!promoTimerInt){ btn.disabled=false; btn.textContent=old; } }
 }
+
+// ===== ⛏️ MINING: 3 ghante timer, phir 100-300 FC claim =====
+let miningState = null, miningTimerInt = null, miningBusy = false;
+function miningCardHtml(){
+  const m = miningState;
+  let sub, btn;
+  if (DEMO){
+    sub = 'DEMO preview: asli mining backend live hone ke baad chalegi — 3 ghante mein 100–300 FC.';
+    btn = '<button class="btn" style="margin-top:9px" disabled>⛏️ Mining Shuru Karo</button>';
+  } else if (!state.channelJoined){
+    sub = 'Channel join + verify karne ke baad mining khulegi 🔒';
+    btn = '<button class="btn" style="margin-top:9px" onclick="show(\'tasks\')">🔒 Pehle Channel Join Karo</button>';
+  } else if (!m){
+    sub = 'Mining load ho rahi hai…';
+    btn = '<button class="btn" style="margin-top:9px" disabled>⛏️ Mining Shuru Karo</button>';
+  } else if (m.status === 'idle'){
+    sub = 'Mining shuru karo — 3 ghante baad 100–300 FC claim milega.';
+    btn = '<button class="btn" style="margin-top:9px" onclick="startMining()">⛏️ Mining Shuru Karo</button>';
+  } else if (m.status === 'mining'){
+    sub = '<span data-mining-count data-no-i18n></span>';
+    btn = '<button class="btn" style="margin-top:9px" disabled data-mining-btn>⏳ Mining chal rahi hai…</button>';
+  } else {
+    sub = '🎉 Mining poori ho gayi — apna reward claim karo!';
+    btn = '<button class="btn" style="margin-top:9px;background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899)" onclick="claimMining()">🎁 Claim Karo (100–300 FC)</button>';
+  }
+  const pct = m ? (m.progress_percent || 0) : 0;
+  return '<div class="card miningcard"><div class="row">'
+    + '<div class="miningicon">⛏️</div>'
+    + '<div class="grow"><span class="glowbadge">⛏️ MINING • 3 GHANTE</span>'
+    + '<h3 style="margin-top:4px">Mining — 100–300 FC</h3>'
+    + '<div class="muted small">' + sub + '</div></div></div>'
+    + '<div class="miningbar"><i data-mining-bar style="width:' + pct + '%"></i></div>'
+    + '<div class="muted small" data-mining-pct data-no-i18n>' + pct + '%</div>'
+    + btn + '</div>';
+}
+function paintMiningTimes(){
+  const m = miningState; if (!m || m.status !== 'mining') return;
+  const left = Math.max(0, (m.ready_at || 0) - Date.now());
+  const dur = (m.duration_seconds || 10800) * 1000;
+  const pct = Math.min(100, Math.floor((dur - left) / dur * 100));
+  if (left <= 0){ m.status = 'ready'; m.progress_percent = 100; renderMining(); return; }
+  document.querySelectorAll('[data-mining-count]').forEach(el=>{
+    el.innerHTML = '⛏️ Mining chal rahi hai — claim <span class="miningtime">'
+      + fmtCountdown(left) + '</span> mein khulega'; });
+  document.querySelectorAll('[data-mining-bar]').forEach(el=>{ el.style.width = pct + '%'; });
+  document.querySelectorAll('[data-mining-pct]').forEach(el=>{ el.textContent = pct + '%'; });
+  document.querySelectorAll('[data-mining-btn]').forEach(el=>{
+    el.textContent = '⏳ ' + fmtCountdown(left) + ' baaki'; });
+}
+function renderMining(){
+  ['miningHome','miningTasks'].forEach(id=>{
+    const el = document.getElementById(id); if (el) el.innerHTML = miningCardHtml(); });
+  try{ applyI18n(document.getElementById('view-home')); applyI18n(document.getElementById('view-tasks')); }catch(e){}
+  paintMiningTimes();
+  clearInterval(miningTimerInt); miningTimerInt = null;
+  if (miningState && miningState.status === 'mining')
+    miningTimerInt = setInterval(paintMiningTimes, 1000);
+}
+async function loadMining(){
+  if (DEMO){ renderMining(); return; }
+  try{ const r = await api('/api/mining/status'); miningState = r.mining; }
+  catch(e){ /* purani state rakho, polling dobara try karega */ }
+  renderMining();
+}
+async function startMining(){
+  if (miningBusy) return;
+  if (!requireChannel()) return;
+  miningBusy = true;
+  try{
+    const r = await api('/api/mining/start',{method:'POST',body:'{}'});
+    miningState = r.mining; renderMining(); buzz(20);
+    toast('⛏️ Mining shuru ho gayi — 3 ghante baad claim khulega');
+  }catch(e){
+    toast(e.message==='channel_join_required'
+      ? '🔒 Pehle Telegram channel join + verify karo, phir mining chalegi'
+      : 'Mining start nahi hui — dobara try karo');
+    loadMining();
+  } finally { miningBusy = false; }
+}
+async function claimMining(){
+  if (miningBusy) return;
+  if (!requireChannel()) return;
+  miningBusy = true;
+  try{
+    const r = await api('/api/mining/claim',{method:'POST',body:'{}'});
+    miningState = r.mining;
+    if (r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+    render(); renderMining(); buzz(40);
+    toast('🎉 Mining reward mila, +' + r.reward + ' FC!');
+    refreshLive(true);
+  }catch(e){
+    if (e.message === 'mining_not_ready') toast('⏳ Mining abhi poori nahi hui — timer khatm hone do');
+    else if (e.message === 'already_claimed') toast('✅ Mining reward pehle hi claim ho chuka hai');
+    else if (e.message === 'channel_join_required') toast('🔒 Pehle Telegram channel join + verify karo');
+    else toast('Claim nahi hua — dobara try karo');
+    loadMining();
+  } finally { miningBusy = false; }
+}
+setTimeout(()=>{ renderMining(); loadMining(); }, 80);
 function show(name){
   const view=document.getElementById('view-'+name); if(!view) return;
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
@@ -1675,7 +1802,7 @@ function renderDailyTarget(){
     if (box && box._html !== html){ box._html = html; box.innerHTML = html; }
   });
 }
-function render(){
+function render(){ try{ renderDpCard(); }catch(e){}
   renderBalance();
   updateLevelUI();
   renderMyAvatar();
@@ -1921,7 +2048,15 @@ const ACTIVITY_TEXT = {
   ff_uid_bonus: ['🔥', 'ne Free Fire UID Bonus liya'],
   ff_daily_play: ['🔥', 'ne Free Fire Daily Play task kiya'],
   ff_booyah: ['🏆', 'ne Booyah Challenge complete kiya'],
-  ff_3matches: ['🔥', 'ne 3 Matches Challenge complete kiya']
+  ff_3matches: ['🔥', 'ne 3 Matches Challenge complete kiya'],
+  mining: ['⛏️', 'ne Mining reward claim kiya'],
+  visit_games: ['🎮', 'ne Games Dekho task kiya'],
+  open_ludo: ['🎲', 'ne Ludo Kholo task kiya'],
+  join_codes_channel: ['🎟️', 'Free FC Codes channel join kiya'],
+  share_referral: ['🔗', 'ne Referral Link share kiya'],
+  open_wallet: ['👛', 'ne Wallet Dekho task kiya'],
+  open_freefire: ['🔥', 'ne Free Fire Page Kholo task kiya'],
+  spin_quiz_combo: ['🏆', 'ne Spin + Quiz Combo complete kiya']
 };
 const ACTIVITY_TEXT_ME = {
   daily_checkin: 'Tumne Daily Check-in claim kiya',
@@ -1936,7 +2071,15 @@ const ACTIVITY_TEXT_ME = {
   ff_uid_bonus: 'Tumne Free Fire UID Bonus liya',
   ff_daily_play: 'Tumne Free Fire Daily Play task kiya',
   ff_booyah: 'Tumne Booyah Challenge complete kiya',
-  ff_3matches: 'Tumne 3 Matches Challenge complete kiya'
+  ff_3matches: 'Tumne 3 Matches Challenge complete kiya',
+  mining: 'Tumne Mining reward claim kiya',
+  visit_games: 'Tumne Games Dekho task kiya',
+  open_ludo: 'Tumne Ludo Kholo task kiya',
+  join_codes_channel: 'Tum Free FC Codes channel join kiye',
+  share_referral: 'Tumne Referral Link share kiya',
+  open_wallet: 'Tumne Wallet Dekho task kiya',
+  open_freefire: 'Tumne Free Fire Page Kholo task kiya',
+  spin_quiz_combo: 'Tumne Spin + Quiz Combo complete kiya'
 };
 const activitySeen = new Set();
 let activityQueue = [], activityFirstLoad = true, activityLastShown = 0, activityHideTimer = null;
@@ -2928,6 +3071,7 @@ async function refreshLive(force){
     loadActivity(),
     loadDownloads(),
     loadFFTasks(),
+    loadMining(),
     api('/api/referral').then(r=>{
       state.refHistory = r.history || []; renderRefList();
       document.getElementById('refInvited').textContent=r.history.length;
@@ -2965,6 +3109,24 @@ if (!DEMO) startRealtime();
 // ===== LANGUAGE (हिंदी / English) =====
 // Dictionary keyed by the original Hinglish string: [hinglish, hindi, english]
 const I18N = [
+["🔒 Premium DP Logo Level 5 par unlock hoga","🔒 प्रीमियम DP लोगो स्तर 5 पर खुलेगा","🔒 Premium DP Logo unlocks at Level 5"],
+["⛏️ MINING • 3 GHANTE","⛏️ माइनिंग • 3 घंटे","⛏️ MINING • 3 HOURS"],
+["Mining — 100–300 FC","माइनिंग — 100–300 FC","Mining — 100–300 FC"],
+["Mining shuru karo — 3 ghante baad 100–300 FC claim milega.","माइनिंग शुरू करो — 3 घंटे बाद 100–300 FC क्लेम मिलेगा।","Start mining — claim 100–300 FC after 3 hours."],
+["⛏️ Mining Shuru Karo","⛏️ माइनिंग शुरू करो","⛏️ Start Mining"],
+["🎉 Mining poori ho gayi — apna reward claim karo!","🎉 माइनिंग पूरी हो गई — अपना इनाम क्लेम करो!","🎉 Mining complete — claim your reward!"],
+["🎁 Claim Karo (100–300 FC)","🎁 क्लेम करो (100–300 FC)","🎁 Claim (100–300 FC)"],
+["Mining load ho rahi hai…","माइनिंग लोड हो रही है…","Loading mining…"],
+["Channel join + verify karne ke baad mining khulegi 🔒","चैनल जॉइन + वेरिफ़ाई करने के बाद माइनिंग खुलेगी 🔒","Mining unlocks after joining + verifying the channel 🔒"],
+["DEMO preview: asli mining backend live hone ke baad chalegi — 3 ghante mein 100–300 FC.","DEMO प्रीव्यू: असली माइनिंग बैकएंड लाइव होने के बाद चलेगी — 3 घंटे में 100–300 FC।","DEMO preview: real mining runs once the backend is live — 100–300 FC in 3 hours."],
+["⛏️ Mining shuru ho gayi — 3 ghante baad claim khulega","⛏️ माइनिंग शुरू हो गई — 3 घंटे बाद क्लेम खुलेगा","⛏️ Mining started — claim unlocks after 3 hours"],
+["⏳ Mining abhi poori nahi hui — timer khatm hone do","⏳ माइनिंग अभी पूरी नहीं हुई — टाइमर खत्म होने दो","⏳ Mining is not finished yet — let the timer end"],
+["✅ Mining reward pehle hi claim ho chuka hai","✅ माइनिंग इनाम पहले ही क्लेम हो चुका है","✅ Mining reward already claimed"],
+["Mining start nahi hui — dobara try karo","माइनिंग शुरू नहीं हुई — दोबारा ट्राई करो","Mining could not start — try again"],
+["Claim nahi hua — dobara try karo","क्लेम नहीं हुआ — दोबारा ट्राई करो","Claim failed — try again"],
+["🔒 Pehle Telegram channel join + verify karo, phir mining chalegi","🔒 पहले Telegram चैनल जॉइन + वेरिफ़ाई करो, फिर माइनिंग चलेगी","🔒 Join + verify the Telegram channel first, then mining will work"],
+["ne Mining reward claim kiya","ने माइनिंग इनाम क्लेम किया","claimed the Mining reward"],
+["Tumne Mining reward claim kiya","तुमने माइनिंग इनाम क्लेम किया","You claimed the Mining reward"],
 ["Games Dekho","गेम्स देखो","Visit Games"],["Aaj Games tab kholo","आज Games टैब खोलो","Open the Games tab today"],
 ["Ludo Kholo","लूडो खोलो","Open Ludo"],["Aaj Ludo game kholo","आज लूडो गेम खोलो","Open the Ludo game today"],
 ["Free FC Codes Join Karo","Free FC Codes जॉइन करो","Join Free FC Codes"],["Codes channel join karke verify karo","कोड्स चैनल जॉइन करके वेरिफ़ाई करो","Join the codes channel and verify"],
@@ -3434,6 +3596,9 @@ const I18N = [
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, hindi, english]
 const I18N_PATTERNS = [
+ [/^🔒 Premium DP Logo Level 5 par unlock hoga — tumhara level (\d+)\/5\. Apni photo abhi bhi laga sakte ho\.$/,"🔒 Premium DP Logo Level 5 par unlock hoga — tumhara level $1/5. Apni photo abhi bhi laga sakte ho.","🔒 प्रीमियम DP लोगो स्तर 5 पर खुलेगा — तुम्हारा स्तर $1/5। अपनी फ़ोटो अभी भी लगा सकते हो।","🔒 Premium DP Logo unlocks at Level 5 — your level is $1/5. You can still set your own photo."],
+ [/^⏳ ([0-9]{2}:[0-9]{2}:[0-9]{2}) baaki$/,"⏳ $1 baaki","⏳ $1 बाकी","⏳ $1 left"],
+ [/^🎉 Mining reward mila, \+(\d+) FC!$/,"🎉 Mining reward mila, +$1 FC!","🎉 माइनिंग इनाम मिला, +$1 FC!","🎉 Mining reward received, +$1 FC!"],
  [/^🔒 Level (\d+)$/,"🔒 Level $1","🔒 स्तर $1","🔒 Level $1"],
  [/^🔒 स्तर (\d+)$/,"🔒 Level $1","🔒 स्तर $1","🔒 Level $1"],
  [/^(.+) lag gaya!$/,"$1 lag gaya!","$1 लग गया!","$1 applied!"],
