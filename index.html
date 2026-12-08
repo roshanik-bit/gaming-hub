@@ -425,6 +425,7 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
  <button class="card" style="width:100%;text-align:left;cursor:pointer" onclick="openPromo()"><span class="glowbadge">🎟️ PROMO CODE</span>
   <h3 style="margin-top:5px">Channel wala promo code redeem karo</h3>
   <div class="muted small" id="promoHomeSub">Har ghante channel par naya code aata hai — 20/30/50/100 FC tak mil sakta hai ›</div></button>
+ <button class="btn secondary" style="width:100%;margin:-4px 0 10px" onclick="openPromoChannel()">📣 Channel par Code Dhundho</button>
 
  <div id="dailyTargetHome"></div>
 
@@ -567,6 +568,7 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
  <div class="card mystery"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE FC</span></div>
   <p class="muted small" style="margin:4px 0 8px">Channel par mile promo code yahan daalo — 20/30/50/100 FC tak mil sakta hai. Har ghante channel par naya code post hota hai, jaldi redeem karo!</p>
   <div id="promoTimer" data-no-i18n style="display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px"></div>
+  <button class="btn" style="width:100%;margin:0 0 8px" onclick="openPromoChannel()">📣 Channel par Code Dhundho</button>
   <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off"><button class="btn smallbtn" id="promoBtn" onclick="redeemPromo()">Redeem</button></div></div>
  <div id="dailyTargetTasks"></div>
  <div id="taskList"></div>
@@ -872,6 +874,7 @@ async function api(path, opts = {}) {
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block';
   setTimeout(()=>t.style.display='none',3200); }
 
+function openPromoChannel(){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(CHANNEL_LINK); else if(tg&&tg.openLink) tg.openLink(CHANNEL_LINK); else window.open(CHANNEL_LINK,'_blank'); }
 function openPromo(){ show('tasks'); setTimeout(()=>{ const i=document.getElementById('promoCode'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); i.focus(); } },80); }
 
 let promoTimerInt = null;
@@ -2802,6 +2805,7 @@ const I18N = [
 ["Channel par mile promo code yahan daalo aur FC points pao. Code sirf kuch samay ke liye hota hai, jaldi redeem karo!","चैनल पर मिला प्रोमो कोड यहाँ डालो और FC पॉइंट पाओ। कोड सिर्फ़ कुछ समय के लिए होता है, जल्दी रिडीम करो!","Enter the promo code from the channel here and get FC points. Codes are valid for a short time, redeem quickly!"],
 ["Promo code daalo (jaise GH-XXXXXX)","प्रोमो कोड डालो (जैसे GH-XXXXXX)","Enter promo code (like GH-XXXXXX)"],
 ["Redeem","रिडीम करो","Redeem"],
+["📣 Channel par Code Dhundho","📣 चैनल पर कोड ढूँढो","📣 Find the Code on the Channel"],
 ["Channel wala promo code redeem karo","चैनल वाला प्रोमो कोड रिडीम करो","Redeem the channel promo code"],
 ["Har ghante channel par naya code aata hai — code daalo, free FC pao ›","हर घंटे चैनल पर नया कोड आता है — कोड डालो, मुफ़्त FC पाओ ›","A new code drops on the channel every hour — enter it and get free FC ›"],
 ["Pehle promo code daalo","पहले प्रोमो कोड डालो","Enter a promo code first"],
