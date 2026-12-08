@@ -347,6 +347,14 @@ html[data-theme="light"] .bellbadge{border-color:#fff}
 .hero .progress{height:7px;margin-top:6px;background:#ffffff33}
 .hero .progress i{transition:width .5s var(--ease,ease)}
 .heronote{margin:5px 0 0;color:#ede9fe;opacity:.92}
+/* ===== Daily 100 FC claim target ===== */
+.srcrow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border-soft,#26264d);color:var(--text);padding:7px 2px;cursor:pointer;font:inherit;font-size:12.5px}
+.srcrow:last-of-type{border-bottom:0}
+.srcrow .sic2{width:30px;height:30px;border-radius:10px;background:#26264d;border:1px solid var(--border,#33335f);display:grid;place-items:center;font-size:15px;flex:none}
+.srcrow.done{opacity:.6}
+.srcrow .samt{color:var(--gold);font-weight:900;white-space:nowrap;font-size:12px}
+.srcrow.done .samt{color:var(--green)}
+html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -399,6 +407,8 @@ html[data-theme="light"] .bellbadge{border-color:#fff}
  <button class="card" style="width:100%;text-align:left;cursor:pointer" onclick="openPromo()"><span class="glowbadge">🎟️ PROMO CODE</span>
   <h3 style="margin-top:5px">Channel wala promo code redeem karo</h3>
   <div class="muted small">Har ghante channel par naya code aata hai — code daalo, free FC pao ›</div></button>
+
+ <div id="dailyTargetHome"></div>
 
  <div class="card mystery">
   <div class="row between"><h3 style="margin:0">🏆 Top Players</h3><span class="glowbadge">LEADERBOARD</span></div>
@@ -484,9 +494,29 @@ html[data-theme="light"] .bellbadge{border-color:#fff}
  <div class="card" id="diamondGateCard"><div class="row between"><b id="diamondGateTitle">🔒 Diamond Redeem locked hai</b><span class="badge" id="diamondGateBadge">Level 1/50</span></div>
  <div class="gatebar"><i id="diamondGateBar" style="width:2%"></i></div>
  <div class="gatelock" id="diamondGateText">Level 50 par Diamond Redeem khulega — roz tasks karke XP kamao, level dheere-dheere badhega.</div></div>
- <div class="card center"><div style="font-size:40px;animation:floaty 2.6s ease-in-out infinite">💎</div><h3>Coming Soon</h3>
- <p class="muted">Abhi redeem band hai. Asli diamonds ka koi vaada nahi hai — jab legitimate process ready hoga, Admin ise enable karega.</p>
- <div class="pill">🪙 <span class="coinBal">0</span> FC available</div></div>
+ <div class="card mystery"><span class="glowbadge" id="diamondBadge">🔒 LEVEL 50</span>
+  <div class="row between" style="margin-top:8px"><span class="muted">Tumhara balance</span><b class="coin" data-no-i18n>🪙 <span class="coinBal">0 FC</span></b></div>
+  <div class="exbox">
+   <div class="muted small">Redeem karne ke liye FC amount</div>
+   <div class="row"><input id="diaAmount" type="number" inputmode="numeric" min="0" step="1" placeholder="FC amount daalo" oninput="validateDiamond()"><b class="coin">FC</b></div>
+   <div class="exchips" data-no-i18n>
+    <button class="exchip" data-dia-chip="100" onclick="setDiamondAmount(100)">100 FC</button>
+    <button class="exchip" data-dia-chip="500" onclick="setDiamondAmount(500)">500 FC</button>
+    <button class="exchip" data-dia-chip="1000" onclick="setDiamondAmount(1000)">1,000 FC</button>
+    <button class="exchip" data-dia-chip="5000" onclick="setDiamondAmount(5000)">5,000 FC</button>
+   </div>
+  </div>
+  <div class="exarrow">⬇️</div>
+  <div class="exbox">
+   <div class="muted small">Tumhe milega</div>
+   <div class="row between"><span class="exreceive" data-no-i18n>💎 ????</span><span class="badge">🔒 Coming Soon</span></div>
+   <div class="muted small" style="margin-top:5px">Rate launch par announce hoga</div>
+  </div>
+  <div class="exhint" id="diaHint"><span>Balance kam hai, aur FC kamao</span>
+   <button class="btn smallbtn" style="margin-top:7px" onclick="show('tasks')">Tasks se FC kamao ›</button></div>
+  <button class="btn" style="margin-top:12px" disabled>Redeem — Coming Soon</button>
+  <p class="muted small" style="margin:9px 0 0">Abhi redeem band hai. Asli diamonds ka koi vaada nahi hai — jab legitimate process ready hoga, Admin ise enable karega.</p>
+ </div>
  <div class="card secretcard"><h3>🔒 Andar kya chhupa hai?</h3>
   <div class="blurred">
    <div class="diateaser"><span>💎</span><div class="grow"><b>???? Diamonds</b><div class="muted small">??? FC mein</div></div><span class="reward">?</span></div>
@@ -495,8 +525,7 @@ html[data-theme="light"] .bellbadge{border-color:#fff}
   </div>
   <div class="lockoverlay"><div><div class="lock">🔒</div><span class="glowbadge">COMING SOON</span>
   <div class="muted small" style="margin-top:5px">Redeem options abhi locked hain — launch par khulenge. Tab tak coins jama karte raho!</div></div></div>
-  <h3 style="margin-top:10px">Future redemption options</h3><p class="muted">Options launch ke time dikhenge.</p>
- <button class="btn" disabled>Redeem — Coming Soon</button></div>
+</div>
  <div class="card"><h3>Redeem History</h3><p class="muted">Abhi koi redeem history nahi hai.</p></div></section>
 
 <!-- TASKS -->
@@ -515,6 +544,7 @@ html[data-theme="light"] .bellbadge{border-color:#fff}
  <div class="card mystery"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE FC</span></div>
   <p class="muted small" style="margin:4px 0 8px">Channel par mile promo code yahan daalo aur FC points pao. Code sirf kuch samay ke liye hota hai, jaldi redeem karo!</p>
   <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off"><button class="btn smallbtn" id="promoBtn" onclick="redeemPromo()">Redeem</button></div></div>
+ <div id="dailyTargetTasks"></div>
  <div id="taskList"></div>
  <div class="lockedwrap" id="quizWrap"><div class="card" id="quizCard"><h3>❓ Daily Quiz</h3><p id="quizQ" class="muted">Quiz load karne ke liye button dabao.</p><div id="quizOpts"></div>
  <button class="btn secondary" id="quizBtn" onclick="loadQuiz()">Quiz shuru karo (+10 FC)</button></div>
@@ -576,10 +606,10 @@ html[data-theme="light"] .bellbadge{border-color:#fff}
    <div class="muted small">Exchange karne ke liye FC amount</div>
    <div class="row"><input id="exAmount" type="number" inputmode="numeric" min="0" step="1" placeholder="FC amount daalo" oninput="validateExchange()"><b class="coin">FC</b></div>
    <div class="exchips" data-no-i18n>
-    <button class="exchip" data-ex-chip="100" onclick="setExchangeAmount(100)">100 FC</button>
-    <button class="exchip" data-ex-chip="500" onclick="setExchangeAmount(500)">500 FC</button>
-    <button class="exchip" data-ex-chip="1000" onclick="setExchangeAmount(1000)">1000 FC</button>
-    <button class="exchip" data-ex-chip="5000" onclick="setExchangeAmount(5000)">5000 FC</button>
+    <button class="exchip" data-ex-chip="10000" onclick="setExchangeAmount(10000)">10,000 FC</button>
+    <button class="exchip" data-ex-chip="15000" onclick="setExchangeAmount(15000)">15,000 FC</button>
+    <button class="exchip" data-ex-chip="25000" onclick="setExchangeAmount(25000)">25,000 FC</button>
+    <button class="exchip" data-ex-chip="50000" onclick="setExchangeAmount(50000)">50,000 FC</button>
    </div>
   </div>
   <div class="exarrow">⬇️</div>
@@ -843,8 +873,21 @@ function validateExchange(){
     b.classList.toggle('active', Number(b.dataset.exChip)===amount));
   if(hint) hint.style.display = amount > (Number(state.balance)||0) ? 'block' : 'none';
 }
+function setDiamondAmount(amount){
+  const inp=document.getElementById('diaAmount'); if(!inp) return;
+  inp.value=amount; validateDiamond();
+}
+function validateDiamond(){
+  const inp=document.getElementById('diaAmount'), hint=document.getElementById('diaHint');
+  if(!inp) return;
+  const amount=Number(inp.value)||0;
+  document.querySelectorAll('[data-dia-chip]').forEach(b=>
+    b.classList.toggle('active', Number(b.dataset.diaChip)===amount));
+  if(hint) hint.style.display = amount > (Number(state.balance)||0) ? 'block' : 'none';
+}
 function updateExchangeUI(){
   validateExchange();
+  validateDiamond();
   const btn=document.getElementById('exNotifyBtn'); if(!btn) return;
   let on=false; try{ on=localStorage.getItem('gh_dollar_notify')==='1'; }catch(e){}
   btn.textContent = on ? '🔔 Notify On hai' : '🔔 Notify Me';
@@ -906,6 +949,7 @@ function updateLevelUI(){
     ? 'Level 50 poora ho gaya — redeem options neeche hain. Asli diamonds ka vaada nahi hai, launch par Admin enable karega.'
     : 'Level 50 par Diamond Redeem khulega — tumhara level '+lvl+'/50. Roz tasks karke XP kamao, level dheere-dheere badhega.');
   bar('diamondGateBar',50);
+  set('diamondBadge', diaOpen ? '💎 COMING SOON' : '🔒 LEVEL 50');
   // Dollar gate (Level 100)
   const dolOpen = lvl>=100;
   set('dollarBannerIcon', dolOpen ? '📣' : '🔒');
@@ -989,6 +1033,86 @@ function renderStreak(){
   const hero = document.getElementById('streak');
   if (hero) hero.textContent = '🔥 ' + (info.streak_count||0) + ' din';
 }
+// ===== Daily 100 FC claim target =====
+// Aaj ki asal earning wallet transactions se (IST din, backend today()
+// jaisa). Admin ke diye coins claim nahi hain, isliye gintee mein nahi.
+// "100 FC tak" hai, guarantee nahi — chest/spin luck par hai.
+const DAILY_TARGET = 100;
+function txIstDay(t){
+  if (!t || !t.created_at) return DEMO ? claimDayKey() : null;
+  const raw = String(t.created_at);
+  const ms = Date.parse(raw.replace(' ','T') + (raw.includes('Z') ? '' : 'Z'));
+  if (!Number.isFinite(ms)) return null;
+  return new Date(ms + 19800000).toISOString().slice(0,10);
+}
+function todayTx(){
+  const d = claimDayKey();
+  return (state.tx||[]).filter(t=>txIstDay(t)===d);
+}
+function todayEarned(){
+  return todayTx().reduce((sum,t)=>{
+    const a = Number(t.amount)||0;
+    return (a>0 && t.type!=='admin_add') ? sum+a : sum;
+  },0);
+}
+function todayAmountOf(types){
+  return todayTx().filter(t=>types.includes(t.type))
+    .reduce((sum,t)=>sum+(Number(t.amount)||0),0);
+}
+function renderDailyTarget(){
+  const earned = todayEarned();
+  const pct = Math.min(100, Math.round(earned/DAILY_TARGET*100));
+  const left = Math.max(0, DAILY_TARGET-earned);
+  const si = streakInfoLocal();
+  const checkinAmt = todayAmountOf(['daily_checkin']);
+  const chestAmt = todayAmountOf(['mystery_chest']);
+  const spinAmt = todayAmountOf(['spin']);
+  const quizAmt = todayAmountOf(['daily_quiz']);
+  const promoAmt = todayAmountOf(['promo']);
+  const gameAmt = todayAmountOf(['game_activity']);
+  const rows = [
+    {icon:'📅', name:'Daily Check-in',
+     amt: checkinAmt>0 ? '+'+checkinAmt+' FC'
+       : si.today_day===7 ? '🎁 50–100 FC tak'
+       : '+'+(si.reward_today ?? STREAK_REWARDS[si.today_day-1])+' FC',
+     done:isClaimed('daily_checkin'), act:"goHomeSection('checkinBtn')"},
+    {icon:'🎁', name:'Mystery Chest',
+     amt: chestAmt>0 ? '+'+chestAmt+' FC' : '5–50 FC tak',
+     done:isClaimed('chest'), act:"goHomeSection('chestCard')"},
+    {icon:'🎡', name:'Daily Spin',
+     amt: spinAmt>0 ? '+'+spinAmt+' FC' : '1–20 FC tak',
+     done:isClaimed('spin'), act:"goHomeSection('spinCard')"},
+    {icon:'❓', name:'Daily Quiz (sahi jawab par)',
+     amt: quizAmt>0 ? '+'+quizAmt+' FC' : isClaimed('daily_quiz') ? '0 FC' : '+10 FC',
+     done:isClaimed('daily_quiz'), act:"show('tasks')"},
+    {icon:'🎟️', name:'Promo Code (har ghante naya)',
+     amt: promoAmt>0 ? '+'+promoAmt+' FC' : '+25 FC',
+     done:promoAmt>0, act:'openPromo()'},
+    {icon:'🎮', name:'Game Activity Task',
+     amt: gameAmt>0 ? '+'+gameAmt+' FC' : '+15 FC',
+     done:isClaimed('game_activity'), act:"show('tasks')"}
+  ];
+  const html = '<div class="card mystery">'
+    + '<div class="row between"><h3 style="margin:0">🎯 Aaj 100 FC tak claim karo</h3>'
+    + '<span class="glowbadge" data-no-i18n>DAILY TARGET</span></div>'
+    + '<div class="row between" style="margin-top:7px"><span class="muted small">Aaj claim ho gaya</span>'
+    + '<b class="coin" data-no-i18n>'+earned+' / '+DAILY_TARGET+' FC</b></div>'
+    + '<div class="gatebar"><i style="width:'+pct+'%"></i></div>'
+    + '<div class="small">'+(left>0
+        ? 'Target tak aur '+left+' FC baaki hai'
+        : '🎉 Aaj ka 100 FC target poora ho gaya!')+'</div>'
+    + '<div style="margin-top:5px">'
+    + rows.map(r=>'<button class="srcrow'+(r.done?' done':'')+'" onclick="'+r.act+'">'
+        + '<span class="sic2">'+r.icon+'</span><span class="grow">'+r.name+'</span>'
+        + '<span class="samt">'+r.amt+'</span><span>'+(r.done?'✅':'›')+'</span></button>').join('')
+    + '</div>'
+    + '<p class="muted small" style="margin:7px 0 0">Sab claim karne par 100 FC tak (ya zyada) ho sakta hai — chest aur spin ka reward luck par hai, pakka vaada nahi.</p>'
+    + '</div>';
+  ['dailyTargetHome','dailyTargetTasks'].forEach(id=>{
+    const box = document.getElementById(id);
+    if (box && box._html !== html){ box._html = html; box.innerHTML = html; }
+  });
+}
 function render(){
   renderBalance();
   updateLevelUI();
@@ -1018,6 +1142,9 @@ function render(){
     ? 'Sirf <b style="color:var(--gold)">' + vaultLeft + ' FC</b> aur, phir Vault khulega! (' + state.balance + '/' + vaultTarget + ' FC)'
     : '🎉 Vault khulne ke liye coins poore hain — andar ka reward backend/Admin activate karega.';
   applyClaimedUI();
+  renderDailyTarget();
+  validateExchange();
+  validateDiamond();
 }
 const TASKS = [
  {slug:'daily_checkin',icon:'📅',name:'Daily Check-in',desc:'Roz check-in karo',reward:10,action:'checkin()',btn:'Claim'},
@@ -2323,6 +2450,16 @@ const I18N = [
 ["😔 Is code ke saare uses khatam ho gaye — agla code channel par aayega","😔 इस कोड के सारे उपयोग खत्म हो गए — अगला कोड चैनल पर आएगा","😔 All uses of this code are finished — the next code will come on the channel"],
 ["✅ Ye code tum pehle hi redeem kar chuke ho","✅ यह कोड तुम पहले ही रिडीम कर चुके हो","✅ You have already redeemed this code"],
 ["Bahut zyada try ho gaya — thodi der baad phir try karo","बहुत ज़्यादा कोशिश हो गई — थोड़ी देर बाद फिर कोशिश करो","Too many tries — try again after a while"],
+["🎯 Aaj 100 FC tak claim karo","🎯 आज 100 FC तक क्लेम करो","🎯 Claim up to 100 FC today"],
+["Aaj claim ho gaya","आज क्लेम हो गया","Claimed today"],
+["🎉 Aaj ka 100 FC target poora ho gaya!","🎉 आज का 100 FC लक्ष्य पूरा हो गया!","🎉 Today's 100 FC target is complete!"],
+["Sab claim karne par 100 FC tak (ya zyada) ho sakta hai — chest aur spin ka reward luck par hai, pakka vaada nahi.","सब क्लेम करने पर 100 FC तक (या ज़्यादा) हो सकता है — चेस्ट और स्पिन का इनाम किस्मत पर है, पक्का वादा नहीं।","Claiming everything can get you up to 100 FC (or more) — chest and spin rewards depend on luck, no guarantee."],
+["Mystery Chest","मिस्ट्री चेस्ट","Mystery Chest"],
+["Daily Spin","रोज़ का स्पिन","Daily Spin"],
+["Daily Quiz (sahi jawab par)","रोज़ का क्विज़ (सही जवाब पर)","Daily Quiz (on correct answer)"],
+["Promo Code (har ghante naya)","प्रोमो कोड (हर घंटे नया)","Promo Code (new every hour)"],
+["Game Activity Task","गेम गतिविधि टास्क","Game Activity Task"],
+["Redeem karne ke liye FC amount","रिडीम करने के लिए FC राशि","FC amount to redeem"]
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, hindi, english]
 const I18N_PATTERNS = [
@@ -2425,7 +2562,16 @@ const I18N_PATTERNS = [
  [/^Level 50 par Diamond Redeem khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level 50 par Diamond Redeem khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Diamond Redeem unlocks at Level 50 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
  [/^स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।$/,"Level 50 par Diamond Redeem khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Diamond Redeem unlocks at Level 50 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
  [/^Level 100 par Dollar Exchange khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
- [/^स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."]
+ [/^स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
+ [/^Target tak aur (\d+) FC baaki hai$/,"Target tak aur $1 FC baaki hai","लक्ष्य तक और $1 FC बाकी है","$1 FC more to reach the target"],
+ [/^लक्ष्य तक और (\d+) FC बाकी है$/,"Target tak aur $1 FC baaki hai","लक्ष्य तक और $1 FC बाकी है","$1 FC more to reach the target"],
+ [/^(\d+) FC more to reach the target$/,"Target tak aur $1 FC baaki hai","लक्ष्य तक और $1 FC बाकी है","$1 FC more to reach the target"],
+ [/^(\d+)–(\d+) FC tak$/,"$1–$2 FC tak","$1–$2 FC तक","up to $1–$2 FC"],
+ [/^(\d+)–(\d+) FC तक$/,"$1–$2 FC tak","$1–$2 FC तक","up to $1–$2 FC"],
+ [/^up to (\d+)–(\d+) FC$/,"$1–$2 FC tak","$1–$2 FC तक","up to $1–$2 FC"],
+ [/^🎁 (\d+)–(\d+) FC tak$/,"🎁 $1–$2 FC tak","🎁 $1–$2 FC तक","🎁 up to $1–$2 FC"],
+ [/^🎁 (\d+)–(\d+) FC तक$/,"🎁 $1–$2 FC tak","🎁 $1–$2 FC तक","🎁 up to $1–$2 FC"],
+ [/^🎁 up to (\d+)–(\d+) FC$/,"🎁 $1–$2 FC tak","🎁 $1–$2 FC तक","🎁 up to $1–$2 FC"]
 ];const I18N_MAP = {}, I18N_REV = {};
 I18N.forEach(([h,hi,en])=>{ I18N_MAP[h]={hinglish:h,hi:hi,en:en};
   if(hi && hi!==h && !I18N_REV[hi]) I18N_REV[hi]=h;
