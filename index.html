@@ -145,10 +145,10 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
   <div class="card secretcard">
    <div class="blurred"><h3>🕵️ Secret Drop</h3><div class="reward">+??? 🪙</div>
    <div class="muted small">Chhupa hua bonus task yahan hai…</div></div>
-   <div class="lockoverlay"><div><div class="lock">🔒</div>
+   <div class="lockoverlay" id="secretOverlay"><div><div class="lock" id="secretLock">🔒</div>
    <b class="small">Aaj ka Secret Task</b>
-   <div class="muted small">Telegram channel join karne ke baad khulega</div>
-   <button class="btn smallbtn" style="margin-top:6px" onclick="show('tasks')">Pehle Channel Join Karo</button></div></div>
+   <div class="muted small" id="secretText">Telegram channel join karne ke baad khulega</div>
+   <button class="btn smallbtn" id="secretBtn" style="margin-top:6px" onclick="show('tasks')">Pehle Channel Join Karo</button></div></div>
   </div>
   <div class="card mystery">
    <span class="glowbadge">🔐 REWARD VAULT</span>
@@ -293,8 +293,8 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
   <div class="tx"><span>Free Fire UID</span><b id="pUid">—</b></div>
   <div class="tx"><span>Referral Code</span><b id="pRefCode">—</b></div>
   <div class="tx"><span>Registration Date</span><b id="pReg">—</b></div>
-  <div class="tx"><span>Settings</span><span>›</span></div>
-  <div class="tx"><span>Support</span><span>›</span></div></div>
+  <div class="tx" style="cursor:pointer" onclick="toast('Settings: language upar corner se badlo')"><span>Settings</span><span>›</span></div>
+  <div class="tx" style="cursor:pointer" onclick="joinChannel()"><span>Support</span><span>›</span></div></div>
  <button class="btn" onclick="show('referral')">👥 Refer &amp; Earn</button>
  <button class="btn secondary" style="margin-top:10px" onclick="shareApp()">Share App</button></section>
 </div>
@@ -393,8 +393,9 @@ async function api(path, opts = {}) {
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block';
   setTimeout(()=>t.style.display='none',3200); }
 function show(name){
+  const view=document.getElementById('view-'+name); if(!view) return;
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.getElementById('view-'+name).classList.add('active');
+  view.classList.add('active');
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===name));
   window.scrollTo(0,0);
 }
@@ -434,8 +435,9 @@ function render(){
   document.getElementById('refCode').textContent = state.refCode;
   document.getElementById('pRefCode').textContent = state.refCode;
   document.getElementById('refLink').value = 'https://t.me/' + BOT_USERNAME + '?start=' + state.refCode;
+  const esc = v => String(v??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('txList').innerHTML = state.tx.length ? state.tx.map(t =>
-    `<div class="tx"><span>${t.description||t.type}</span><span class="${t.amount>=0?'plus':'minus'}">${t.amount>=0?'+':''}${t.amount} FC</span></div>`).join('')
+    `<div class="tx"><span>${esc(t.description||t.type)}</span><span class="${t.amount>=0?'plus':'minus'}">${t.amount>=0?'+':''}${Number(t.amount)||0} FC</span></div>`).join('')
     : '<p class="muted">Abhi koi transaction nahi hai.</p>';
   document.getElementById('streakCards').innerHTML = [1,2,3,4,5,6,7].map(d =>
     `<div class="${d===7?'day7':''}">Day ${d}<div style="font-size:16px">${d<=state.streak?'🔥':(d===7?'🎁':'🪙')}</div><div>${d===7?'<b style="color:var(--gold)">? Mystery</b>':(d<=state.streak?'done':'locked')}</div></div>`).join('');
@@ -484,6 +486,12 @@ function updateJoinCard(){
         vb=document.getElementById('verifyBtn'), dn=document.getElementById('joinDemoNote');
   if (!st) return;
   if (dn) dn.style.display = DEMO ? 'block' : 'none';
+  const so=document.getElementById('secretOverlay');
+  if (so && state.channelJoined){
+    document.getElementById('secretLock').textContent='🔓';
+    document.getElementById('secretText').textContent='Secret Task khul gaya hai — Tasks mein jaakar complete karo!';
+    document.getElementById('secretBtn').textContent='Secret Task Dekho';
+  }
   if (state.channelJoined){
     st.innerHTML='✅ <b>Verified User!</b> Saare tasks active ho gaye hain — ab coins kamao 🎉';
     claimBtn(jb, '✅ Verified User'); claimBtn(vb, '✅ Verified User');
@@ -615,23 +623,56 @@ function renderGames(){
     if (box) (dl[slug]||[]).forEach(l=>box.appendChild(makeDownloadBtn(l)));
   });
 }
-// Spin wheel labels
-(function(){ const w=document.getElementById('wheel'); [20,2,'?',8,4,10,7,1].forEach((n,i)=>{
-  const s=document.createElement('span'); s.textContent=n;
-  const a=i*45+22; if(n==='?'){s.style.color='var(--gold)';s.style.fontSize='17px';} s.style.transform=`rotate(${a}deg) translate(66px,-8px)`; w.appendChild(s); }); })();
-let wheelDeg=0;
+// Spin wheel: 8 segments, labels match backend prizes [1,2,4,5,7,8,10,20].
+// '?' segment is the 20 FC mystery jackpot. Segment i center is at
+// theta = i*45+22.5 degrees clockwise from the top pointer.
+const SPIN_SEGMENTS = [1, 2, 4, 5, 7, 8, 10, 20];
+(function(){ const w=document.getElementById('wheel');
+  SPIN_SEGMENTS.forEach((n,i)=>{
+    const s=document.createElement('span');
+    s.textContent = n===20 ? '?' : n;
+    if(n===20){s.style.color='var(--gold)';s.style.fontSize='17px';}
+    const theta=i*45+22.5;
+    s.style.transform=`rotate(${theta-90}deg) translate(64px,-8px) rotate(${90-theta}deg)`;
+    w.appendChild(s); }); })();
+let wheelDeg=0, spinning=false;
+function spinToPrize(prize){
+  let idx = SPIN_SEGMENTS.indexOf(Number(prize));
+  if (idx<0) idx = 0;
+  const theta = idx*45+22.5;                 // segment center, deg clockwise from pointer
+  const targetMod = ((360 - theta) % 360 + 360) % 360; // wheel rotation that puts it under pointer
+  const currentMod = ((wheelDeg % 360) + 360) % 360;
+  let delta = targetMod - currentMod; if (delta < 0) delta += 360;
+  wheelDeg += 1440 + delta;                  // 4 full turns + landing offset
+  document.getElementById('wheel').style.transform=`rotate(${wheelDeg}deg)`;
+}
 async function spin(){
+  if (spinning) return;
   if (isClaimed('spin')){ toast('Aaj ka spin ho chuka hai'); return; }
   if(!requireChannel()) return;
-  if (DEMO){ wheelDeg+=720+Math.floor(Math.random()*360);
-    document.getElementById('wheel').style.transform=`rotate(${wheelDeg}deg)`;
-    setTimeout(()=>toast('DEMO spin — asli coins backend se milenge'),4100); return; }
+  const btn=document.getElementById('spinBtn'), wheel=document.getElementById('wheel');
+  const startSpin = prize => {
+    spinning=true; btn.disabled=true; btn.textContent='Ghoom raha hai… 🎡';
+    wheel.classList.remove('claimed');
+    spinToPrize(prize);
+  };
+  const endSpin = (prize, wallet) => setTimeout(()=>{
+    spinning=false;
+    if (wallet){ state.balance=wallet.available_balance; state.earned=wallet.total_earned; }
+    markClaimed('spin'); render();
+    toast('🎉 Tumhe '+prize+' Coins mile!');
+    if (!DEMO) refreshLive(true);
+  }, 4200);
+  if (DEMO){
+    const prize = SPIN_SEGMENTS[Math.floor(Math.random()*SPIN_SEGMENTS.length)];
+    startSpin(prize);
+    setTimeout(()=>{ spinning=false; markClaimed('spin'); render();
+      toast('DEMO spin: '+prize+' par ruka — asli coins backend se milenge'); },4200);
+    return;
+  }
   try{ const r=await api('/api/spin',{method:'POST',body:'{}'});
-    markClaimed('spin');
-    document.getElementById('wheel').classList.remove('claimed'); // spin animation ke dauraan wheel chamke, baad mein render() phir muted kar dega
-    wheelDeg+=1440; document.getElementById('wheel').style.transform=`rotate(${wheelDeg}deg)`;
-    setTimeout(()=>{ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; render();
-      toast('🎉 Tumhe '+r.prize+' Coins mile!'); refreshLive(true); },4100);
+    startSpin(r.prize);
+    endSpin(r.prize, r.wallet);
   }catch(e){ if(e.message==='already_spun_today') markClaimed('spin');
     toast(e.message==='already_spun_today'?'Aaj ka spin ho chuka hai':'Spin fail: '+e.message); }
 }
@@ -670,7 +711,7 @@ async function openChest(){
 async function checkin(){
   if (isClaimed('daily_checkin')){ toast('Aaj ka check-in ho chuka hai'); return; }
   if(!requireChannel()) return;
-  if (DEMO){ toast('DEMO: Daily Check-in +10 FC (asli backend se milega)'); return; }
+  if (DEMO){ markClaimed('daily_checkin'); renderTasks(); toast('DEMO: Daily Check-in +10 FC (asli backend se milega)'); return; }
   try{ const r=await api('/api/tasks/checkin',{method:'POST',body:'{}'});
     markClaimed('daily_checkin');
     if(!state.doneSlugs.includes('daily_checkin')) state.doneSlugs.push('daily_checkin');
@@ -679,28 +720,62 @@ async function checkin(){
     toast(e.message==='already_completed'?'Aaj ka check-in ho chuka hai':'Fail: '+e.message); }
 }
 async function channelTask(){ verifyChannel(); }
-let quizId=null;
+let quizId=null, quizBusy=false, quizLoaded=false;
+function renderQuizOptions(options, onPick){
+  const box=document.getElementById('quizOpts'); box.innerHTML='';
+  options.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='btn secondary'; b.style.margin='6px 0'; b.textContent=String(o);
+    b.setAttribute('data-no-i18n','');
+    b.addEventListener('click',()=>onPick(i,b));
+    box.appendChild(b);
+  });
+}
 async function loadQuiz(){
   if (isClaimed('daily_quiz')){ toast('Aaj ka quiz ho chuka hai'); return; }
+  if (quizLoaded) return; // sawal pehle se khula hai, naya sawal nahi milega
   if(!requireChannel()) return;
-  if (DEMO){ document.getElementById('quizQ').textContent='DEMO Quiz: Free Fire Battle Royale mein kitne players hote hain?';
-    document.getElementById('quizOpts').innerHTML=['20','50','100','200'].map((o,i)=>
-      `<button class="btn secondary" style="margin:6px 0" onclick="toast('DEMO jawab — asli quiz backend se chalega')">${o}</button>`).join(''); return; }
-  try{ const r=await api('/api/quiz'); quizId=r.question.id;
+  const btn=document.getElementById('quizBtn');
+  if (DEMO){ quizLoaded=true;
+    document.getElementById('quizQ').textContent='DEMO Quiz: Free Fire Battle Royale mein kitne players hote hain?';
+    renderQuizOptions(['20','50','100','200'],(i,b)=>{
+      document.querySelectorAll('#quizOpts button').forEach(x=>x.disabled=true);
+      const ok = i===1;
+      b.style.background = ok ? '#14532d' : '#7f1d1d';
+      markClaimed('daily_quiz'); renderTasks();
+      toast(ok?'✅ Sahi jawab! (DEMO — asli coins backend se milenge)':'❌ Galat jawab — koi coin nahi mila');
+    });
+    btn.disabled=true; return; }
+  btn.disabled=true;
+  try{ const r=await api('/api/quiz'); quizId=r.question.id; quizLoaded=true;
     document.getElementById('quizQ').textContent=r.question.question;
-    document.getElementById('quizOpts').innerHTML=r.question.options.map((o,i)=>
-      `<button class="btn secondary" style="margin:6px 0" onclick="answerQuiz(${i})">${o}</button>`).join('');
-  }catch(e){ toast('Quiz load fail: '+e.message); }
+    renderQuizOptions(r.question.options,(i,b)=>answerQuiz(i,b));
+    btn.textContent='Jawab chuno 👇';
+  }catch(e){ btn.disabled=false;
+    if(e.message==='already_attempted_today'){ markClaimed('daily_quiz'); renderTasks();
+      toast('Aaj ka quiz ho chuka hai'); }
+    else toast('Quiz load fail: '+e.message); }
 }
-async function answerQuiz(i){
+async function answerQuiz(i, btnEl){
+  if (quizBusy || quizId==null) return;
+  quizBusy=true;
+  const optBtns=[...document.querySelectorAll('#quizOpts button')];
+  optBtns.forEach(b=>b.disabled=true);
   try{ const r=await api('/api/quiz/answer',{method:'POST',body:JSON.stringify({question_id:quizId,answer_index:i})});
+    // Galat jawab par backend reward 0 deta hai — yahan koi coin add nahi hota.
+    if (btnEl) btnEl.style.background = r.correct ? '#14532d' : '#7f1d1d';
+    if (!r.correct && r.correct_index!=null && optBtns[r.correct_index])
+      optBtns[r.correct_index].style.background='#14532d';
     markClaimed('daily_quiz');
     if(r.correct && !state.doneSlugs.includes('daily_quiz')) state.doneSlugs.push('daily_quiz');
     if(r.wallet){state.balance=r.wallet.available_balance;state.earned=r.wallet.total_earned;render();}
     renderTasks();
-    toast(r.correct?'✅ Sahi jawab, +'+r.reward+' FC':'❌ Galat jawab, kal phir try karo'); refreshLive(true);
+    toast(r.correct?'✅ Sahi jawab, +'+r.reward+' FC':'❌ Galat jawab — koi coin nahi mila, kal phir try karo');
+    refreshLive(true);
   }catch(e){ if(e.message==='already_attempted_today'){ markClaimed('daily_quiz'); renderTasks(); }
-    toast(e.message==='already_attempted_today'?'Aaj ka quiz ho chuka hai':'Fail: '+e.message); }
+    else optBtns.forEach(b=>b.disabled=false);
+    toast(e.message==='already_attempted_today'?'Aaj ka quiz ho chuka hai':'Fail: '+e.message);
+  }finally{ quizBusy=false; }
 }
 async function saveUid(){
   const uid=document.getElementById('uidInput').value.trim();
@@ -743,6 +818,10 @@ function applyProfile(r){
   state.redeemed=r.wallet.total_redeemed; state.streak=r.user.streak_count;
   state.uid=r.user.free_fire_uid||''; state.refCode=r.user.referral_code;
   document.getElementById('pReg').textContent=(r.user.created_at||'').slice(0,10)||'—';
+  const lvl=r.user.level??1, xp=r.user.xp??0;
+  document.getElementById('levelText').textContent='Level '+lvl;
+  document.getElementById('xpText').textContent=xp+'/500 XP • LV-'+lvl;
+  document.getElementById('xpBar').style.width=Math.min(100,Math.round(xp/500*100))+'%';
   if (r.channel_joined || r.user.channel_joined) state.channelJoined=true;
   applyClaimedFromApi(r.claimed_today);
   render(); renderTasks();
@@ -872,6 +951,11 @@ const I18N = [
 ["? Mystery","? मिस्ट्री","? Mystery"],
 ["hai — wahan ruka to surprise! Result backend decide karega.","है — वहाँ रुका तो सरप्राइज़! परिणाम बैकएंड तय करेगा।","— land there for a surprise! The backend decides the result."],
 ["Spin now","अभी घुमाओ","Spin now"],
+["Ghoom raha hai… 🎡","घूम रहा है… 🎡","Spinning… 🎡"],
+["❌ Galat jawab — koi coin nahi mila, kal phir try karo","❌ गलत जवाब — कोई कॉइन नहीं मिला, कल फिर कोशिश करो","❌ Wrong answer — no coins given, try again tomorrow"],
+["Jawab chuno 👇","जवाब चुनो 👇","Choose your answer 👇"],
+["Secret Task khul gaya hai — Tasks mein jaakar complete karo!","गुप्त टास्क खुल गया है — टास्क में जाकर पूरा करो!","The Secret Task is unlocked — go to Tasks and complete it!"],
+["Secret Task Dekho","गुप्त टास्क देखो","See Secret Task"],
 ["Game information aur tumhara UID","गेम की जानकारी और तुम्हारा UID","Game information and your UID"],
 ["Free Fire tasks complete karke FC coins kamao. Diamond Redeem abhi","Free Fire टास्क पूरे करके FC कॉइन कमाओ। Diamond Redeem अभी","Complete Free Fire tasks to earn FC coins. Diamond Redeem is currently"],
 ["hai.","है।","."],
