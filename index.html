@@ -443,6 +443,7 @@ html[data-theme="light"] .seg{background:#eceaf7}
 #profileName,#psName{white-space:normal;word-break:break-word}
 .profilepic .avwrap{width:84px;height:84px;font-size:32px}
 @media(max-width:430px){.top .grow .muted{display:block}.setstrip{gap:4px;padding:4px}.setstrip .setbtn{padding:5px 6px;font-size:11px}}
+.footstrip{margin:14px 0 4px}
 @media(max-width:340px){#avatar .avwrap{width:40px;height:40px}.setstrip .setbtn .setlabel{display:none}}
 </style></head><body>
 <div class="wrap">
@@ -453,19 +454,6 @@ html[data-theme="light"] .seg{background:#eceaf7}
   <div class="topactions">
    <div class="pill" id="coinPillWrap"><span class="coin">🪙</span><span id="coinPill">0</span></div>
    <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
-  </div>
- </div>
- <div class="setstrip">
-  <button class="setbtn" onclick="openAppSettings()" aria-label="App Settings">⚙️<span class="setlabel">Settings</span></button>
-  <button class="setbtn" onclick="show('profilesettings')" aria-label="Profile Settings">👤<span class="setlabel">Profile</span></button>
-  <span class="spacer"></span>
-  <div class="langcorner" data-no-i18n aria-label="Language">
-   <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
-   <button data-lang-btn="en" onclick="setLang('en')">EN</button>
-  </div>
-  <div class="themecorner" data-no-i18n aria-label="Theme">
-   <button data-theme-btn="dark" onclick="setTheme('dark')" aria-label="Dark theme">🌙</button>
-   <button data-theme-btn="light" onclick="setTheme('light')" aria-label="Light theme">☀️</button>
   </div>
  </div>
 </header>
@@ -898,6 +886,20 @@ html[data-theme="light"] .seg{background:#eceaf7}
 <section id="view-notifications" class="view"><h2>🔔 Notifications</h2><p class="muted">Tumhare apne claims — sirf tumhari activity</p>
  <div class="card" id="notifCard"><div id="notifList"><p class="muted small">Notifications load ho rahe hain…</p></div></div>
  <button class="btn secondary" style="margin-top:10px" onclick="show('home')">‹ Wapas</button></section>
+
+ <div class="setstrip footstrip" aria-label="Settings">
+  <button class="setbtn" onclick="openAppSettings()" aria-label="App Settings">⚙️<span class="setlabel">Settings</span></button>
+  <button class="setbtn" onclick="show('profilesettings')" aria-label="Profile Settings">👤<span class="setlabel">Profile</span></button>
+  <span class="spacer"></span>
+  <div class="langcorner" data-no-i18n aria-label="Language">
+   <button data-lang-btn="hi" onclick="setLang('hi')">हिंदी</button>
+   <button data-lang-btn="en" onclick="setLang('en')">EN</button>
+  </div>
+  <div class="themecorner" data-no-i18n aria-label="Theme">
+   <button data-theme-btn="dark" onclick="setTheme('dark')" aria-label="Dark theme">🌙</button>
+   <button data-theme-btn="light" onclick="setTheme('light')" aria-label="Light theme">☀️</button>
+  </div>
+ </div>
 </div>
 
 <nav class="bottomnav">
@@ -1109,7 +1111,7 @@ function renderRefList(){
 
 // Claimed state: backend is source of truth; localStorage same-day fallback
 // so the UI is correct immediately after a claim and across reloads.
-const CLAIM_KEYS = ['daily_checkin','channel_join','daily_quiz','spin','chest','game_activity','referral'];
+const CLAIM_KEYS = ['daily_checkin','channel_join','daily_quiz','spin','chest','game_activity','referral','visit_games','open_ludo','join_codes_channel','share_referral','open_wallet','open_freefire','spin_quiz_combo'];
 function claimDayKey(){ return new Date(Date.now()+19800000).toISOString().slice(0,10); } // IST (UTC+5:30), backend today()
 function loadClaimedLocal(){
   try{
@@ -1717,7 +1719,32 @@ const TASKS = [
  {slug:'daily_quiz',icon:'❓',name:'Daily Quiz',desc:'Aaj ka quiz sahi jawab do',reward:10,action:"show('tasks');loadQuiz()",btn:'Start'},
  {slug:'game_activity',icon:'🎮',name:'Verified Game Activity',desc:'Verified activity complete karo',reward:15,action:"toast('Ye task backend verification se complete hoga')",btn:'Start'},
  {slug:'referral',icon:'👥',name:'Referral Completed',desc:'Dost qualifying task kare',reward:20,action:"show('referral')",btn:'Invite'},
+ {slug:'visit_games',icon:'🎮',name:'Games Dekho',desc:'Aaj Games tab kholo',reward:5,action:"actionTask('visit_games',()=>show('games'))",btn:'Karo'},
+ {slug:'open_ludo',icon:'🎲',name:'Ludo Kholo',desc:'Aaj Ludo game kholo',reward:5,action:"actionTask('open_ludo',()=>show('ludo'))",btn:'Karo'},
+ {slug:'join_codes_channel',icon:'🎟️',name:'Free FC Codes Join Karo',desc:'Codes channel join karke verify karo',reward:10,action:"codesChannelTask()",btn:'Verify'},
+ {slug:'share_referral',icon:'🔗',name:'Referral Link Share Karo',desc:'Aaj apna referral link share/copy karo',reward:10,action:"shareReferralTask()",btn:'Share'},
+ {slug:'open_wallet',icon:'👛',name:'Wallet Dekho',desc:'Aaj apna Wallet kholo',reward:5,action:"actionTask('open_wallet',()=>show('wallet'))",btn:'Karo'},
+ {slug:'open_freefire',icon:'🔥',name:'Free Fire Page Kholo',desc:'Aaj Free Fire page kholo',reward:5,action:"actionTask('open_freefire',()=>show('freefire'))",btn:'Karo'},
+ {slug:'spin_quiz_combo',icon:'🏆',name:'Spin + Quiz Combo',desc:'Aaj spin aur quiz dono karo, phir claim',reward:15,action:"actionTask('spin_quiz_combo')",btn:'Claim'},
 ];
+async function actionTask(slug, fn){
+  if(!requireChannel()) return;
+  if(fn) fn();
+  if(DEMO){ toast('DEMO: Asli FC backend live hone par milega'); return; }
+  try{
+    const r=await api('/api/tasks/action',{method:'POST',body:JSON.stringify({slug})});
+    if(r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+    markClaimed(slug); if(!state.doneSlugs.includes(slug)) state.doneSlugs.push(slug);
+    render(); renderTasks(); toast('🎉 Task complete, +'+r.reward+' FC mil gaye!'); refreshLive(true);
+  }catch(e){
+    if(e.message==='already_completed'){ markClaimed(slug); renderTasks(); toast('✅ Ye task aaj ho gaya hai'); }
+    else if(e.message==='combo_incomplete') toast('Pehle aaj ka Spin aur Quiz dono karo, phir claim karo');
+    else if(e.message==='not_member') toast('Pehle Free FC Codes channel join karo, phir verify karo');
+    else toast('Task fail: '+e.message);
+  }
+}
+function codesChannelTask(){ openPromoChannel(); toast('Channel join karke wapas aao, phir dobara Verify dabao'); setTimeout(()=>actionTask('join_codes_channel'),1200); }
+function shareReferralTask(){ try{ copyRefCode(); }catch(e){} actionTask('share_referral'); }
 function renderTasks(doneSlugs){
   if (doneSlugs) state.doneSlugs = doneSlugs;
   const done = state.doneSlugs || [];
@@ -2938,6 +2965,18 @@ if (!DEMO) startRealtime();
 // ===== LANGUAGE (हिंदी / English) =====
 // Dictionary keyed by the original Hinglish string: [hinglish, hindi, english]
 const I18N = [
+["Games Dekho","गेम्स देखो","Visit Games"],["Aaj Games tab kholo","आज Games टैब खोलो","Open the Games tab today"],
+["Ludo Kholo","लूडो खोलो","Open Ludo"],["Aaj Ludo game kholo","आज लूडो गेम खोलो","Open the Ludo game today"],
+["Free FC Codes Join Karo","Free FC Codes जॉइन करो","Join Free FC Codes"],["Codes channel join karke verify karo","कोड्स चैनल जॉइन करके वेरिफ़ाई करो","Join the codes channel and verify"],
+["Referral Link Share Karo","रेफ़रल लिंक शेयर करो","Share Referral Link"],["Aaj apna referral link share/copy karo","आज अपना रेफ़रल लिंक शेयर/कॉपी करो","Share/copy your referral link today"],
+["Wallet Dekho","वॉलेट देखो","Open Wallet"],["Aaj apna Wallet kholo","आज अपना वॉलेट खोलो","Open your Wallet today"],
+["Free Fire Page Kholo","Free Fire पेज खोलो","Open Free Fire Page"],["Aaj Free Fire page kholo","आज Free Fire पेज खोलो","Open the Free Fire page today"],
+["Spin + Quiz Combo","स्पिन + क्विज़ कॉम्बो","Spin + Quiz Combo"],["Aaj spin aur quiz dono karo, phir claim","आज स्पिन और क्विज़ दोनों करो, फिर क्लेम","Do both spin and quiz today, then claim"],
+["Karo","करो","Do it"],["Verify","वेरिफ़ाई","Verify"],["Share","शेयर","Share"],
+["Pehle aaj ka Spin aur Quiz dono karo, phir claim karo","पहले आज का स्पिन और क्विज़ दोनों करो, फिर क्लेम करो","First do today's Spin and Quiz, then claim"],
+["Pehle Free FC Codes channel join karo, phir verify karo","पहले Free FC Codes चैनल जॉइन करो, फिर वेरिफ़ाई करो","First join the Free FC Codes channel, then verify"],
+["Channel join karke wapas aao, phir dobara Verify dabao","चैनल जॉइन करके वापस आओ, फिर दोबारा Verify दबाओ","Join the channel, come back, then tap Verify again"],
+["Settings","सेटिंग्स","Settings"],["Profile","प्रोफ़ाइल","Profile"],
 ["⚙️ App Settings","⚙️ ऐप सेटिंग्स","⚙️ App Settings"],
 ["👤 Profile Settings","👤 प्रोफ़ाइल सेटिंग्स","👤 Profile Settings"],
 ["📸 Meri DP","📸 मेरी DP","📸 My DP"],
