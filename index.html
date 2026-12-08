@@ -242,6 +242,17 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
 .statuschip.free{background:#0b2a4de6;color:#7dd3fc;border-color:#38bdf888}
 .statuschip.soon{background:#2a1a4de6;color:#d8b4fe;border-color:#a855f788}
 .statuschip.locked{background:#1a1a30e6;color:var(--muted);border-color:var(--border)}
+/* Free Fire logo badge (original CSS/SVG art) */
+.fflogo{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#1a0505,#3b0a06 55%,#571407);border:1px solid #ff7a1a99;border-radius:9px;padding:3px 8px 3px 5px;box-shadow:0 4px 14px #dc262655,inset 0 1px 0 #ffffff2e;transform:skewX(-6deg);white-space:nowrap;vertical-align:middle}
+.fflogo svg{width:17px;height:20px;flex:none;filter:drop-shadow(0 2px 4px #ff572288)}
+.fflogo .fftext{font-weight:900;font-style:italic;font-size:12px;letter-spacing:.5px;color:#fff;line-height:1;text-shadow:0 2px 0 #7f1d1d,0 3px 6px #00000088}
+.fflogo .fftext em{font-style:italic;color:#ffb020}
+.fflogo.sm{padding:2px 5px 2px 3px;border-radius:8px;gap:3px}.fflogo.sm svg{width:12px;height:15px}.fflogo.sm .fftext{font-size:9px;letter-spacing:.3px}
+.fflogo.lg{gap:8px;padding:7px 14px 7px 9px;border-radius:13px}.fflogo.lg svg{width:30px;height:35px}.fflogo.lg .fftext{font-size:23px;letter-spacing:1px}
+.gamecard .thumb .fflogo{position:relative;z-index:1}
+.ffhead{display:flex;align-items:center;gap:8px;margin:11px 0 2px}
+html[data-theme="light"] .fflogo{box-shadow:0 4px 14px #dc262644,inset 0 1px 0 #ffffff55}
+
 .moregame{transition:transform .14s var(--ease)}.moregame:active{transform:scale(.97)}
 .moregame .thumb{box-shadow:inset 0 1px 0 #ffffff1f}
 /* Badges consistent */
@@ -398,7 +409,7 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
 
  <h2>Games</h2><p class="muted">Apna game chuno</p>
  <div class="grid3">
-  <button class="card gamecard" onclick="show('freefire')"><div class="thumb ff">🔥<span class="statuschip" data-no-i18n>LIVE</span></div><b>Free Fire</b><div class="muted small">UID save karo, tasks karo</div></button>
+  <button class="card gamecard" onclick="show('freefire')"><div class="thumb ff"><span class="fflogo sm" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span><span class="statuschip" data-no-i18n>LIVE</span></div><b>Free Fire</b><div class="muted small">UID save karo, tasks karo</div></button>
   <button class="card gamecard" onclick="show('teenpatti')"><div class="thumb tp">🃏<span class="statuschip free" data-no-i18n>FREE</span></div><b>Teen Patti</b><div class="muted small">Free practice only</div></button>
   <button class="card gamecard" onclick="show('yono')"><div class="thumb yono">🎲<span class="statuschip soon" data-no-i18n>SOON</span></div><b>Yono Game</b><div class="muted small">Game details</div></button>
  </div>
@@ -468,8 +479,8 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
 </section>
 
 <!-- FREE FIRE -->
-<section id="view-freefire" class="view"><h2>🔥 Free Fire</h2><p class="muted">Game information aur tumhara UID</p>
- <div class="card"><div class="thumb ff" style="height:64px;border-radius:12px;display:grid;place-items:center;font-size:34px">🔥</div>
+<section id="view-freefire" class="view"><div class="ffhead"><span class="fflogo lg" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span></div><p class="muted">Game information aur tumhara UID</p>
+ <div class="card"><div class="thumb ff" style="height:72px;border-radius:12px;display:grid;place-items:center"><span class="fflogo lg" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span></div>
  <p>Free Fire tasks complete karke FC coins kamao.</p>
  <button class="btn" style="margin-top:10px;font-size:16px;padding:14px" onclick="openFreeFire()">🎮 Free Fire Kholo</button>
  <p class="muted small" style="margin-top:6px">Mobile mein installed Free Fire / Free Fire MAX khul jayega</p>
@@ -1634,13 +1645,14 @@ function moreGameTap(id){
   if(g && g.status==='live' && g.action){ show(g.action); return; }
   toast('Jald aa raha hai 🔒');
 }
+const FF_LOGO_SM = '<span class="fflogo sm" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span>';
 function renderGames(){
   const dl = state.downloads || {};
-  const games=[['🔥','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
+  const games=[['FFLOGO','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
    ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],
    ['🎲','Ludo Multiplayer','2-4 players, jeet par +50 FC','ludo',null],['❓','More Games','6 naye mystery games — Coming Soon','moregames',null,'Dekho']];
   document.getElementById('gamesList').innerHTML = games.map(g=>`
-   <div class="card"><div class="task"><div class="ic" style="font-size:26px">${g[0]}</div>
+   <div class="card"><div class="task"><div class="ic" style="${g[0]==='FFLOGO'?'width:auto;height:auto;background:transparent;font-size:26px':'font-size:26px'}">${g[0]==='FFLOGO'?FF_LOGO_SM:g[0]}</div>
    <div class="grow"><b>${g[1]}</b><div class="muted small">${g[2]}</div></div>
    <button class="btn smallbtn" onclick="show('${g[3]}')">${g[5]||'Play'}</button></div>
    ${g[4]?`<div class="dlwrap" id="dl-games-${g[4]}"></div>`:''}</div>`).join('');
