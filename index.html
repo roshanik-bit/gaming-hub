@@ -532,7 +532,7 @@ html[data-theme="light"] .seg{background:#eceaf7}
  <p>Free Fire tasks complete karke FC coins kamao.</p>
  <button class="btn" style="margin-top:10px;font-size:16px;padding:14px" onclick="openFreeFire()">🎮 Free Fire Kholo</button>
  <p class="muted small" style="margin-top:6px">Mobile mein installed Free Fire / Free Fire MAX khul jayega</p>
- <button class="btn secondary" style="margin-top:6px" onclick="openFFPlayStore()">⬇️ Game nahi hai? Play Store se download karo</button>
+ <button class="btn secondary" id="ffStoreBtn" style="margin-top:6px" onclick="openFFPlayStore()">⬇️ Game nahi hai? Play Store se download karo</button>
  <div class="dlwrap" id="dl-free_fire"></div></div>
  <div class="card"><h3>Mera Free Fire UID</h3><p class="muted small">Saved UID: <b id="savedUid">set nahi hai</b></p>
  <input id="uidInput" inputmode="numeric" placeholder="Free Fire UID daalo (sirf numbers)">
@@ -923,7 +923,8 @@ const FRAMES = [
   {id:'royal',   level:50,  icon:'👑', name:'Royal Frame'},
   {id:'legend',  level:100, icon:'🌈', name:'Legend Frame'},
 ];
-state.photo = (tgUser && tgUser.photo_url) || '';
+state.photo = (tgUser && tgUser.photo_url) ||
+  (tgUser && API_BASE ? API_BASE + '/api/avatar/tg-' + tgUser.id : '');
 state.myName = tgUser ? ([tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || 'Player') : 'Guest Player';
 state.frame = null; state.refHistory = [];
 try{ state.frame = localStorage.getItem('gh_frame') || null; }catch(e){}
@@ -936,7 +937,9 @@ function effectiveFrame(frame, level){
 function myFrame(){ return effectiveFrame(state.frame, state.level); }
 function escAttr(v){ return String(v??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function safePhotoUrl(u){
-  try{ const x=new URL(String(u||'')); return x.protocol==='https:' ? x.href : ''; }catch(e){ return ''; }
+  const v=String(u||'');
+  if (v.startsWith('/api/avatar/') && API_BASE) return API_BASE + v;
+  try{ const x=new URL(v); return x.protocol==='https:' ? x.href : ''; }catch(e){ return ''; }
 }
 // Avatar with premium frame ring + badge. Photo na ho / load fail ho to
 // naam ka pehla akshar (initial-letter) fallback.
@@ -2208,27 +2211,58 @@ function openFreeFire(fromTask){
   const failMsg = fromTask
     ? 'Free Fire nahi khula to game manually kholo, timer chal raha hai'
     : 'Free Fire nahi khula to game manually kholo, ya Play Store se download karo';
+  toast('🎮 Free Fire khol raha hoon...');
+  try{ if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); }catch(e){}
   if (!/Android/i.test(navigator.userAgent || '')){
     toast(failMsg);
     openFFPlayStore();
     return;
   }
   if (Date.now() < ffOpenBusyUntil) return;
-  ffOpenBusyUntil = Date.now() + 3500;
+  ffOpenBusyUntil = Date.now() + 6000;
   let opened = false;
   const markOpened = ()=>{ if (document.hidden) opened = true; };
   document.addEventListener('visibilitychange', markOpened);
-  const cleanup = ()=> document.removeEventListener('visibilitychange', markOpened);
-  const tryPkg = (pkg)=>{ try{ window.location.href = 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=' + pkg + ';end'; }catch(e){} };
-  tryPkg('com.dts.freefireth');
-  setTimeout(()=>{
-    if (opened || document.hidden){ cleanup(); return; }
-    tryPkg('com.dts.freefiremax');
-    setTimeout(()=>{
-      cleanup();
-      if (!opened && !document.hidden) toast(failMsg);
-    }, 1400);
-  }, 1400);
+  const intentUrl = (pkg)=> 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=' + pkg + ';end';
+  // Anchor click (user gesture) WebView mein location.href se zyada reliable hai
+  const anchorGo = (url)=>{
+    try{
+      const a=document.createElement('a');
+      a.href=url; a.style.display='none';
+      document.body.appendChild(a); a.click(); a.remove();
+    }catch(e){}
+  };
+  const steps = [
+    ()=> anchorGo(intentUrl('com.dts.freefireth')),
+    ()=>{ try{ if (tg && tg.openLink) tg.openLink(intentUrl('com.dts.freefireth')); }catch(e){} },
+    ()=>{ try{ window.location.href = intentUrl('com.dts.freefireth'); }catch(e){} },
+    ()=> anchorGo(intentUrl('com.dts.freefiremax')),
+    ()=>{ try{ if (tg && tg.openLink) tg.openLink(intentUrl('com.dts.freefiremax')); }catch(e){} },
+    ()=> anchorGo('market://details?id=com.dts.freefireth'),
+  ];
+  let i = 0;
+  const next = ()=>{
+    if (opened || document.hidden){
+      document.removeEventListener('visibilitychange', markOpened);
+      ffOpenBusyUntil = 0;
+      return;
+    }
+    if (i >= steps.length){
+      document.removeEventListener('visibilitychange', markOpened);
+      ffOpenBusyUntil = 0;
+      toast(failMsg);
+      const b=document.getElementById('ffStoreBtn');
+      if (b){
+        b.scrollIntoView({behavior:'smooth', block:'center'});
+        b.style.boxShadow='0 0 0 3px var(--gold), 0 0 22px rgba(255,176,32,.8)';
+        setTimeout(()=>{ b.style.boxShadow=''; }, 3000);
+      }
+      return;
+    }
+    steps[i++]();
+    setTimeout(next, 900);
+  };
+  next();
 }
 async function startFFTask(slug){
   if (ffBusy) return;
@@ -2606,7 +2640,7 @@ function shareLudo(){
     document.getElementById('tgName').textContent=name;
     document.getElementById('profileName').textContent=name;
     document.getElementById('profileMeta').textContent='Telegram ID: '+tgUser.id+(tgUser.username?' • @'+tgUser.username:'');
-    state.photo = tgUser.photo_url || state.photo;
+    state.photo = tgUser.photo_url || state.photo || (API_BASE ? API_BASE + '/api/avatar/tg-' + tgUser.id : '');
   }
   if (DEMO) state.uid = localStorage.getItem('ff_uid_demo') || '';
   render(); renderTasks(); renderGames();
@@ -2920,6 +2954,7 @@ const I18N = [
 ["ne 3 Matches Challenge complete kiya","ने 3 मैच चैलेंज पूरा किया","completed the 3 Matches Challenge"],
 ["▶ Khelo","▶ खेलो","▶ Play"],
 ["🎮 Free Fire Kholo","🎮 Free Fire खोलो","🎮 Open Free Fire"],
+["🎮 Free Fire khol raha hoon...","🎮 Free Fire खोल रहा हूँ...","🎮 Opening Free Fire..."],
 ["Mobile mein installed Free Fire / Free Fire MAX khul jayega","मोबाइल में इंस्टॉल Free Fire / Free Fire MAX खुल जाएगा","The Free Fire / Free Fire MAX installed on your mobile will open"],
 ["⬇️ Game nahi hai? Play Store se download karo","⬇️ गेम नहीं है? Play Store से डाउनलोड करो","⬇️ Don't have the game? Download from Play Store"],
 ["Free Fire nahi khula to game manually kholo, timer chal raha hai","Free Fire नहीं खुला तो गेम मैन्युअली खोलो, टाइमर चल रहा है","If Free Fire didn't open, open the game manually — the timer is running"],
