@@ -182,7 +182,7 @@ h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
 .lbme{margin-top:6px;padding:5px 8px;font-size:11px;border-radius:8px}
 .membercount{margin:1px 0 2px;font-size:10.5px}
 /* Dollar notification banner: slim, neat, ek line */
-.notifbanner{gap:7px;border-radius:11px;padding:6px 9px;margin:0 0 8px;min-height:40px;box-shadow:0 0 8px #fbbf2433}
+.notifbanner{gap:7px;border-radius:11px;padding:6px 9px;margin:8px 0 0;min-height:38px;box-shadow:0 0 8px #fbbf2433;font-family:inherit}
 .notifbanner .nicon{font-size:15px}
 .notifbanner b{font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .notifbanner .nsub{font-size:10.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -210,7 +210,6 @@ h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
 
 <!-- HOME -->
 <section id="view-home" class="view active">
- <button class="notifbanner" onclick="show('exchange')" aria-label="Dollar Exchange"><span class="nicon" id="dollarBannerIcon">🔒</span><span class="grow"><b id="dollarBannerTitle">💵 Dollar Exchange — Level 100 par khulega</b><span class="nsub" id="dollarBannerSub">Tumhara level 1/100 — level badhao, dollar exchange khulega</span><span class="nbar"><i id="dollarBannerBar" style="width:1%"></i></span></span><span class="nchev">›</span></button>
  <div class="hero"><div class="small">🎮 GAMING HUB</div><h1>Play games. Earn coins. 🎁</h1>
  <p class="small">Coins non-cash promotional points hain. Cash, deposit, betting ya withdrawal nahi hai.</p>
  <div class="row between small"><span>Daily Streak: <b id="streak">0 din</b></span><span id="levelText">Level 1</span></div>
@@ -221,6 +220,16 @@ h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
   <div class="card stat"><div class="muted">Total Earned</div><b id="totalEarned">0 FC</b></div>
  </div>
 
+
+ <h2>Games</h2><p class="muted">Apna game chuno</p>
+ <div class="grid4">
+  <button class="card gamecard" onclick="show('freefire')"><div class="thumb ff">🔥</div><b>Free Fire</b><div class="muted small">UID save karo, tasks karo</div></button>
+  <button class="card gamecard" onclick="show('teenpatti')"><div class="thumb tp">🃏</div><b>Teen Patti</b><div class="muted small">Free practice only</div></button>
+  <button class="card gamecard" onclick="show('yono')"><div class="thumb yono">🎲</div><b>Yono Game</b><div class="muted small">Game details</div></button>
+  <button class="card gamecard" onclick="show('diamond')"><div class="thumb dia">💎</div><b>Diamond Redeem</b><div><span class="badge" id="diamondCardBadge">🔒 Level 50 par khulega</span></div></button>
+ </div>
+
+ <button class="notifbanner" onclick="show('exchange')" aria-label="Dollar Exchange"><span class="nicon" id="dollarBannerIcon">🔒</span><span class="grow"><b id="dollarBannerTitle">💵 Dollar Exchange — Level 100 par khulega</b><span class="nsub" id="dollarBannerSub">Tumhara level 1/100 — level badhao, dollar exchange khulega</span><span class="nbar"><i id="dollarBannerBar" style="width:1%"></i></span></span><span class="nchev">›</span></button>
 
  <button class="card" style="width:100%;text-align:left;cursor:pointer" onclick="openPromo()"><span class="glowbadge">🎟️ PROMO CODE</span>
   <h3 style="margin-top:5px">Channel wala promo code redeem karo</h3>
@@ -259,14 +268,6 @@ h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
    <div class="small" id="vaultText">Vault tak pahuchne ke liye coins jama karo</div>
    <div class="muted small">500 FC par Vault khulega — andar kya milega, woh Admin/backend decide karega.</div>
   </div>
- </div>
-
- <h2>Games</h2><p class="muted">Apna game chuno</p>
- <div class="grid4">
-  <button class="card gamecard" onclick="show('freefire')"><div class="thumb ff">🔥</div><b>Free Fire</b><div class="muted small">UID save karo, tasks karo</div></button>
-  <button class="card gamecard" onclick="show('teenpatti')"><div class="thumb tp">🃏</div><b>Teen Patti</b><div class="muted small">Free practice only</div></button>
-  <button class="card gamecard" onclick="show('yono')"><div class="thumb yono">🎲</div><b>Yono Game</b><div class="muted small">Game details</div></button>
-  <button class="card gamecard" onclick="show('diamond')"><div class="thumb dia">💎</div><b>Diamond Redeem</b><div><span class="badge" id="diamondCardBadge">🔒 Level 50 par khulega</span></div></button>
  </div>
 
  <div class="card"><h3>🔥 Daily Streak</h3><div class="muted small" style="margin-bottom:7px">Roz aao, aag jalti rahegi — <b style="color:var(--gold)">Day 7 par bada Mystery ? box</b> tumhara intezaar kar raha hai. Kal ka reward bhi surprise hai!</div><div class="streak" id="streakCards"></div>
