@@ -1043,6 +1043,7 @@ function safePhotoUrl(u){
     return v;
   }
   if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) return v; // manual DP preview
+  if (/^dp[1-8]\.jpg$/.test(v)) return v; // premium DP logo presets (repo root)
   try{ const x=new URL(v); return x.protocol==='https:' ? x.href : ''; }catch(e){ return ''; }
 }
 // DP load fail ho to turant initial mat dikhao: pehle cache-bust retry,
@@ -1117,7 +1118,9 @@ function renderFrameGrid(){
     const unlocked = lvl>=f.level;
     const cell=document.createElement('button');
     cell.className='framecell'+(unlocked?'':' locked')+(cur===f.id?' selected':'');
-    cell.innerHTML = avatarHTML(state.myName, state.photo, lvl, unlocked?f.id:null, 'av-sm')
+    // Har frame tile mein alag premium DP logo preview (dp1..dp8),
+    // frame ring ke saath — locked tile par bhi usi frame ka ring dikhe.
+    cell.innerHTML = avatarHTML(f.name, 'dp'+(i+1)+'.jpg', f.level, f.id, 'av-sm')
       + '<div class="fname">'+f.icon+' '+(i+1)+'. '+f.name.replace(' Frame','')+'</div>'
       + '<div class="muted">'+(unlocked ? (cur===f.id?'✅ Laga hai':'Tap karke lagao') : '🔒 Level '+f.level)+'</div>';
     if(unlocked) cell.onclick=()=>selectFrame(f.id);
