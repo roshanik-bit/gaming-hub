@@ -194,11 +194,14 @@ h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
 .gatebar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--purple2),var(--gold));transition:width .6s}
 .gatelock{font-size:11px;color:var(--muted)}
 .gateopen{color:#86efac;font-weight:800}
+.namerow{display:flex;align-items:center;gap:5px;min-width:0}
+.namerow #tgName{min-width:0}
+.lvlbadge{flex:none;background:linear-gradient(90deg,var(--gold),#f59e0b);color:#231a00;font-size:10px;font-weight:900;border-radius:999px;padding:2px 7px;line-height:1.25;box-shadow:0 0 8px #fbbf2455;white-space:nowrap}
 </style></head><body>
 <div class="wrap">
 <header class="top">
  <div class="avatar" id="avatar">🎮</div>
- <div class="grow"><div class="muted">Welcome to Gaming Hub</div><b id="tgName">Guest Player</b></div>
+ <div class="grow"><div class="muted">Welcome to Gaming Hub</div><div class="namerow"><b id="tgName">Guest Player</b><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
  <div class="pill" id="coinPillWrap"><span class="coin">🪙</span><span id="coinPill">0</span></div>
  <div class="iconbtn" onclick="toast('Notifications: abhi koi naya notification nahi')">🔔</div>
  <div class="langcorner" data-no-i18n aria-label="Language">
@@ -229,6 +232,12 @@ h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
   <button class="card gamecard" onclick="show('diamond')"><div class="thumb dia">💎</div><b>Diamond Redeem</b><div><span class="badge" id="diamondCardBadge">🔒 Level 50 par khulega</span></div></button>
  </div>
 
+ <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('ludo')">
+  <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#14532d,#7c3aed);border-color:var(--gold)">🎲</div>
+  <div class="grow"><span class="glowbadge">MULTIPLAYER</span>
+  <h3 style="margin-top:4px">🎲 Ludo — 2-4 Players</h3>
+  <div class="muted small">Doston ke saath khelo, jeet par +50 FC</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
+ </button>
  <button class="notifbanner" onclick="show('exchange')" aria-label="Dollar Exchange"><span class="nicon" id="dollarBannerIcon">🔒</span><span class="grow"><b id="dollarBannerTitle">💵 Dollar Exchange — Level 100 par khulega</b><span class="nsub" id="dollarBannerSub">Tumhara level 1/100 — level badhao, dollar exchange khulega</span><span class="nbar"><i id="dollarBannerBar" style="width:1%"></i></span></span><span class="nchev">›</span></button>
 
  <button class="card" style="width:100%;text-align:left;cursor:pointer" onclick="openPromo()"><span class="glowbadge">🎟️ PROMO CODE</span>
@@ -276,12 +285,6 @@ h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
  <div class="card wheelwrap" id="spinCard"><h3>🎡 Spin it to win it</h3><div class="pointer">▼</div>
  <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Ek segment <b style="color:var(--gold)">? Mystery</b> hai — wahan ruka to surprise! Result backend decide karega.</p>
  <button class="btn" id="spinBtn" onclick="spin()">Spin now</button></div>
- <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('ludo')">
-  <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#14532d,#7c3aed);border-color:var(--gold)">🎲</div>
-  <div class="grow"><span class="glowbadge">MULTIPLAYER</span>
-  <h3 style="margin-top:4px">🎲 Ludo — 2-4 Players</h3>
-  <div class="muted small">Doston ke saath khelo, jeet par +50 FC</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
- </button>
  <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('moregames')">
   <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#26264d,#3b0764);border:1px dashed var(--gold)">❓</div>
   <div class="grow"><span class="glowbadge">COMING SOON</span>
@@ -684,6 +687,7 @@ function renderBalance(){
 function updateLevelUI(){
   const lvl = Math.max(1, Number(state.level)||1);
   const lt=document.getElementById('levelText'); if(lt) lt.textContent='Level '+lvl;
+  const hl=document.getElementById('headerLevel'); if(hl) hl.textContent='⭐ LV '+lvl;
   const xt=document.getElementById('xpText');
   if(xt) xt.textContent='Level '+lvl+' • '+(Number(state.xp)||0)+' XP • agla level '+(Number(state.xpToNext)||0)+' XP baad';
   const pct=Math.max(0,Math.min(100,Number(state.xpPct)||0));
