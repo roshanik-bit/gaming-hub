@@ -110,6 +110,31 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .activitypop b{color:var(--gold)}
 .membercount{margin:2px 0 4px;font-size:11.5px;color:var(--muted)}
 .membercount b{color:#fff}
+.ludo{background:linear-gradient(135deg,#14532d,#7c3aed)}
+.ludoboard{position:relative;width:min(100%,420px);aspect-ratio:1;margin:8px auto;background:#f8f7ff;border:3px solid #2e1065;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px #0008}
+.ludogrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr)}
+.ludocell{border:.5px solid #c9c6e8;background:#fff;position:relative;display:grid;place-items:center;font-size:9px;color:#555}
+.ludocell.base-red{background:#fecaca}.ludocell.base-green{background:#bbf7d0}.ludocell.base-yellow{background:#fef08a}.ludocell.base-blue{background:#bfdbfe}
+.ludocell.baseinner{background:#fff}
+.ludocell.home-red{background:#ef4444}.ludocell.home-green{background:#22c55e}.ludocell.home-yellow{background:#eab308}.ludocell.home-blue{background:#3b82f6}
+.ludocell.start-red{background:#fca5a5}.ludocell.start-green{background:#86efac}.ludocell.start-yellow{background:#fde047}.ludocell.start-blue{background:#93c5fd}
+.ludocell.center{background:linear-gradient(135deg,#ef4444 0 25%,#22c55e 25% 50%,#eab308 50% 75%,#3b82f6 75%);border:0}
+.ludotoken{position:absolute;width:5.6%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;font-size:10px;font-weight:900;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px #0009;z-index:3;transition:left .45s ease,top .45s ease;padding:0}
+.ludotoken.red{background:radial-gradient(circle at 35% 30%,#fca5a5,#dc2626)}
+.ludotoken.green{background:radial-gradient(circle at 35% 30%,#86efac,#16a34a)}
+.ludotoken.yellow{background:radial-gradient(circle at 35% 30%,#fef08a,#ca8a04)}
+.ludotoken.blue{background:radial-gradient(circle at 35% 30%,#93c5fd,#2563eb)}
+.ludotoken.legal{cursor:pointer;animation:ludoPulse .8s infinite;z-index:5}
+@keyframes ludoPulse{0%,100%{box-shadow:0 0 0 2px #fbbf24,0 2px 6px #0009}50%{box-shadow:0 0 0 6px #fbbf2488,0 2px 6px #0009}}
+.ludoplayers{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.ludoplayer{display:flex;align-items:center;gap:7px;background:#26264d;border:1px solid #33335f;border-radius:11px;padding:7px 9px;font-size:12px;min-width:0}
+.ludoplayer.turn{border-color:var(--gold);box-shadow:0 0 12px #fbbf2455}
+.ludodot{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff}
+.ludodot.red{background:#dc2626}.ludodot.green{background:#16a34a}.ludodot.yellow{background:#ca8a04}.ludodot.blue{background:#2563eb}
+.ludodice{font-size:54px;line-height:1;text-align:center;min-height:58px}
+.ludodice.rolling{animation:shakeBox .18s infinite}
+.ludocode{font-size:24px;font-weight:900;letter-spacing:4px;color:var(--gold);text-align:center}
+.ludochips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -181,6 +206,12 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
   <button class="card gamecard" onclick="show('diamond')"><div class="thumb dia">💎</div><b>Diamond Redeem</b><div><span class="badge">Coming Soon</span></div></button>
  </div>
 
+ <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('ludo')">
+  <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#14532d,#7c3aed);border-color:var(--gold)">🎲</div>
+  <div class="grow"><span class="glowbadge">MULTIPLAYER</span>
+  <h3 style="margin-top:4px">🎲 Ludo — 2-4 Players</h3>
+  <div class="muted small">Doston ke saath khelo, jeet par +50 FC</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
+ </button>
  <div class="card"><h3>🔥 Daily Streak</h3><div class="muted small" style="margin-bottom:7px">Roz aao, aag jalti rahegi — <b style="color:var(--gold)">Day 7 par bada Mystery ? box</b> tumhara intezaar kar raha hai. Kal ka reward bhi surprise hai!</div><div class="streak" id="streakCards"></div>
  <button class="btn" style="margin-top:12px" id="checkinBtn" onclick="checkin()">Daily Check-in Claim (+10 FC)</button></div>
 
@@ -297,6 +328,48 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
   <button class="btn secondary" id="exNotifyBtn" style="margin-top:9px" onclick="notifyDollar()">🔔 Notify Me</button>
   <p class="muted small" style="margin:9px 0 0">Abhi FC sirf app ke points hain, exchange launch par details milengi.</p>
  </div>
+</section>
+
+<!-- LUDO -->
+<section id="view-ludo" class="view"><h2>🎲 Ludo Multiplayer</h2>
+ <p class="muted">2-4 players ek saath khelo. Jeetne par FC points milenge — koi entry fee nahi, haarne par kuch nahi katega.</p>
+ <div class="card" id="ludoLobby">
+  <h3>Kitne players?</h3>
+  <div class="ludochips" data-no-i18n>
+   <button class="exchip" data-ludo-max="2" onclick="setLudoMax(2)">2 Players</button>
+   <button class="exchip" data-ludo-max="3" onclick="setLudoMax(3)">3 Players</button>
+   <button class="exchip active" data-ludo-max="4" onclick="setLudoMax(4)">4 Players</button>
+  </div>
+  <button class="btn" onclick="createLudo(false)">🏠 Room Banao (Doston ke saath)</button>
+  <button class="btn secondary" style="margin-top:9px" onclick="createLudo(true)">🤖 Computer ke saath Khelo</button>
+  <div class="row" style="margin-top:12px"><input id="ludoJoinCode" maxlength="6" placeholder="Room code daalo" style="text-transform:uppercase">
+  <button class="btn smallbtn" style="flex:none" onclick="joinLudo()">Join Karo</button></div>
+  <p class="muted small" style="margin:9px 0 0">Multiplayer jeet: <b style="color:var(--gold)">+50 FC</b> • Computer se jeet: <b style="color:var(--gold)">+20 FC</b> • Roz zyada se zyada 3 jeet par reward</p>
+ </div>
+ <div id="ludoRoom" style="display:none">
+  <div class="card">
+   <div class="muted small center">Room Code — doston ko bhejo</div>
+   <div class="ludocode" id="ludoCode" data-no-i18n>------</div>
+   <div class="stepbtns">
+    <button class="btn secondary" onclick="copyLudoCode()">📋 Code Copy</button>
+    <button class="btn secondary" onclick="shareLudo()">📤 Doston ko Bhejo</button>
+   </div>
+   <div class="ludoplayers" id="ludoPlayers"></div>
+   <div class="muted small center" id="ludoStatus" style="margin-top:9px"></div>
+   <button class="btn" id="ludoStartBtn" style="margin-top:9px;display:none" onclick="startLudo(false)">▶️ Game Shuru Karo</button>
+   <button class="btn secondary" id="ludoStartBotsBtn" style="margin-top:9px;display:none" onclick="startLudo(true)">🤖 Khaali jagah Computer se bhar kar Shuru Karo</button>
+  </div>
+  <div class="card" id="ludoBoardCard" style="display:none">
+   <div class="ludoboard" id="ludoBoard"></div>
+   <div class="muted small center" id="ludoLastAction"></div>
+   <div class="ludodice" id="ludoDice" data-no-i18n>🎲</div>
+   <button class="btn" id="ludoRollBtn" onclick="rollLudo()">🎲 Dice Ghumao</button>
+   <div class="muted small center" id="ludoHint" style="margin-top:7px"></div>
+  </div>
+  <button class="btn secondary" style="margin-top:10px" onclick="leaveLudo()">🚪 Room Chhodo</button>
+ </div>
+ <div class="card"><h3>📜 Rules</h3>
+  <p class="muted small" style="margin:0">6 aane par goti bahar aayegi. Dusre ki goti par pahunche to woh kat kar ghar jayegi (⭐ safe jagah par nahi kategi). 6, goti kaatne ya goti ghar pahunchne par ek aur turn milega. Chaaron gotiyan sabse pehle ghar pahunchane wala jeetega.</p></div>
 </section>
 
 <!-- GAMES -->
@@ -444,6 +517,7 @@ function show(name){
   view.classList.add('active');
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===name));
   window.scrollTo(0,0);
+  if (name==='ludo') openLudo(); else stopLudoPoll();
 }
 function setExchangeAmount(amount){
   const inp=document.getElementById('exAmount'); if(!inp) return;
@@ -753,7 +827,7 @@ async function loadActivity(){
 }
 function renderGames(){
   const dl = state.downloads || {};
-  const games=[['🔥','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
+  const games=[['🎲','Ludo Multiplayer','2-4 players, jeet par +50 FC','ludo',null],['🔥','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
    ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],['💎','Diamond Redeem','Coming Soon','diamond',null]];
   document.getElementById('gamesList').innerHTML = games.map(g=>`
    <div class="card"><div class="task"><div class="ic" style="font-size:26px">${g[0]}</div>
@@ -932,6 +1006,286 @@ function invite(){ const link=document.getElementById('refLink').value;
   const share='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Gaming Hub join karo aur coins kamao!');
   if(tg&&tg.openTelegramLink) tg.openTelegramLink(share); else window.open(share,'_blank'); }
 function shareApp(){ invite(); }
+
+
+// ===== LUDO MULTIPLAYER =====
+// Board coordinates mirror the server rules in worker.js.
+const LUDO_TRACK = [[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0]];
+const LUDO_STARTS_F = [1,14,27,40];
+const LUDO_HOME = [
+  [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],
+  [[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],
+  [[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]],
+  [[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]
+];
+const LUDO_BASE = [
+  [[2,2],[2,3],[3,2],[3,3]],
+  [[2,11],[2,12],[3,11],[3,12]],
+  [[11,11],[11,12],[12,11],[12,12]],
+  [[11,2],[11,3],[12,2],[12,3]]
+];
+const LUDO_COLOR_NAMES = ['red','green','yellow','blue'];
+const LUDO_SAFE_F = new Set([1,9,14,22,27,35,40,48]);
+let ludo = { code:'', data:null, poll:null, busy:false, max:4, winnerToasted:'' };
+function ludoTokenCoord(seat, tokenIdx, pos){
+  if (pos === -1) return LUDO_BASE[seat][tokenIdx];
+  if (pos >= 0 && pos <= 50) return LUDO_TRACK[(LUDO_STARTS_F[seat] + pos) % 52];
+  if (pos >= 51 && pos <= 56) return LUDO_HOME[seat][pos - 51];
+  return [7,7]; // 57 finished, centre
+}
+function buildLudoBoard(){
+  const board = document.getElementById('ludoBoard');
+  if (!board || board.dataset.built) return;
+  board.dataset.built = '1';
+  const grid = document.createElement('div'); grid.className = 'ludogrid';
+  const trackIdx = {};
+  LUDO_TRACK.forEach((c,i)=>{ trackIdx[c[0]+','+c[1]] = i; });
+  const homeIdx = {};
+  LUDO_HOME.forEach((cells,seat)=>cells.forEach(c=>{ homeIdx[c[0]+','+c[1]] = seat; }));
+  for (let r=0;r<15;r++) for (let c=0;c<15;c++){
+    const cell = document.createElement('div'); cell.className = 'ludocell';
+    const key = r+','+c;
+    if (r>=6 && r<=8 && c>=6 && c<=8) cell.classList.add('center');
+    else if (homeIdx[key] != null) cell.classList.add('home-'+LUDO_COLOR_NAMES[homeIdx[key]]);
+    else if (trackIdx[key] != null){
+      const gi = trackIdx[key];
+      const startSeat = LUDO_STARTS_F.indexOf(gi);
+      if (startSeat >= 0) cell.classList.add('start-'+LUDO_COLOR_NAMES[startSeat]);
+      if (LUDO_SAFE_F.has(gi)) cell.textContent = '⭐';
+    } else {
+      const seat = r<6 ? (c<6?0:1) : (c<6?3:2);
+      const inner = r>=1 && r<=4 && c>=1 && c<=4 || r>=1 && r<=4 && c>=10 && c<=13 ||
+                    r>=10 && r<=13 && c>=1 && c<=4 || r>=10 && r<=13 && c>=10 && c<=13;
+      cell.classList.add(inner ? 'baseinner' : 'base-'+LUDO_COLOR_NAMES[seat]);
+    }
+    grid.appendChild(cell);
+  }
+  board.appendChild(grid);
+  const layer = document.createElement('div');
+  layer.id = 'ludoTokens'; layer.style.cssText = 'position:absolute;inset:0';
+  board.appendChild(layer);
+}
+function setLudoMax(n){
+  ludo.max = n;
+  document.querySelectorAll('[data-ludo-max]').forEach(b=>
+    b.classList.toggle('active', Number(b.dataset.ludoMax)===n));
+}
+function openLudo(){
+  buildLudoBoard();
+  if (DEMO){ toast('Ludo ke liye backend chahiye — DEMO mein nahi chalega'); return; }
+  if (!ludo.code){ try{ ludo.code = localStorage.getItem('gh_ludo_code') || ''; }catch(e){} }
+  if (ludo.code && !ludo.data) fetchLudoState(true);
+  startLudoPoll();
+}
+function startLudoPoll(){
+  stopLudoPoll();
+  if (DEMO || !ludo.code) return;
+  ludo.poll = setInterval(()=>{
+    if (document.hidden) return;
+    if (!document.getElementById('view-ludo').classList.contains('active')) return;
+    fetchLudoState(false);
+  }, 2000);
+}
+function stopLudoPoll(){ if (ludo.poll){ clearInterval(ludo.poll); ludo.poll = null; } }
+async function fetchLudoState(manual){
+  if (!ludo.code || ludo.busy) return;
+  try{
+    const r = await api('/api/ludo/state?code=' + encodeURIComponent(ludo.code));
+    applyLudoState(r);
+  }catch(e){
+    if (manual || e.message==='room_not_found' || e.message==='not_in_room'){
+      ludo.code=''; ludo.data=null;
+      try{ localStorage.removeItem('gh_ludo_code'); }catch(err){}
+      renderLudo();
+      if (manual) toast('Room nahi mila — naya room banao ya code check karo');
+    }
+  }
+}
+function applyLudoState(r){
+  ludo.data = r;
+  ludo.code = r.room.code;
+  try{ localStorage.setItem('gh_ludo_code', ludo.code); }catch(e){}
+  if (r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; render(); }
+  renderLudo();
+  if (r.room.status === 'finished'){
+    stopLudoPoll();
+    const key = r.room.code + ':' + r.room.winner_seat;
+    if (ludo.winnerToasted !== key){
+      ludo.winnerToasted = key;
+      const winner = r.players.find(p=>p.seat===r.room.winner_seat);
+      if (winner && winner.is_me)
+        toast('🏆 Tum jeet gaye!' + (r.room.reward_amount ? ' +'+r.room.reward_amount+' FC mile!' : ''));
+      else if (winner) toast('🏆 ' + winner.name + ' jeet gaya!');
+      refreshLive(true);
+    }
+  } else startLudoPoll();
+}
+function renderLudo(){
+  const lobby = document.getElementById('ludoLobby'), roomBox = document.getElementById('ludoRoom');
+  if (!lobby) return;
+  const d = ludo.data;
+  lobby.style.display = d ? 'none' : 'block';
+  roomBox.style.display = d ? 'block' : 'none';
+  if (!d) return;
+  buildLudoBoard();
+  const room = d.room;
+  document.getElementById('ludoCode').textContent = room.code;
+  const playersBox = document.getElementById('ludoPlayers');
+  playersBox.innerHTML = '';
+  d.players.forEach(p=>{
+    const div = document.createElement('div');
+    div.className = 'ludoplayer' + (room.status==='playing' && room.current_turn===p.seat ? ' turn' : '');
+    const dot = document.createElement('span'); dot.className = 'ludodot ' + p.color;
+    const name = document.createElement('span'); name.className = 'grow';
+    name.setAttribute('data-no-i18n','');
+    const done = p.tokens.filter(t=>t===57).length;
+    name.textContent = p.name + (p.is_me ? ' (Tum)' : '') + (p.is_bot ? ' 🤖' : '') +
+      (room.status==='playing' || room.status==='finished' ? ' • 🏠' + done + '/4' : '');
+    div.appendChild(dot); div.appendChild(name);
+    playersBox.appendChild(div);
+  });
+  const status = document.getElementById('ludoStatus');
+  const isHost = d.my_seat === room.host_seat;
+  const humans = d.players.filter(p=>!p.is_bot).length;
+  if (room.status === 'waiting')
+    status.textContent = 'Doston ka intezaar hai… (' + d.players.length + '/' + room.max_players + ' players)';
+  else if (room.status === 'finished'){
+    const winner = d.players.find(p=>p.seat===room.winner_seat);
+    status.textContent = '🏆 ' + (winner ? winner.name : '') + ' jeet gaya!' +
+      (room.reward_amount ? ' +' + room.reward_amount + ' FC' : '');
+  } else {
+    const cur = d.players.find(p=>p.seat===room.current_turn);
+    status.textContent = room.current_turn === d.my_seat
+      ? '🎯 Tumhari turn hai!' : '⏳ ' + (cur ? cur.name : '') + ' ki turn hai…';
+  }
+  document.getElementById('ludoStartBtn').style.display =
+    (room.status==='waiting' && isHost && humans>=2) ? 'block' : 'none';
+  document.getElementById('ludoStartBotsBtn').style.display =
+    (room.status==='waiting' && isHost && d.players.length<room.max_players) ? 'block' : 'none';
+  document.getElementById('ludoBoardCard').style.display =
+    room.status === 'waiting' ? 'none' : 'block';
+  document.getElementById('ludoLastAction').textContent = room.last_action || '';
+  const faces = ['🎲','⚀','⚁','⚂','⚃','⚄','⚅'];
+  const diceEl = document.getElementById('ludoDice');
+  if (!diceEl.classList.contains('rolling'))
+    diceEl.textContent = room.dice_value ? faces[room.dice_value] : '🎲';
+  const rollBtn = document.getElementById('ludoRollBtn');
+  const myTurn = room.status==='playing' && room.current_turn===d.my_seat;
+  rollBtn.disabled = !(myTurn && room.dice_value==null) || ludo.busy;
+  rollBtn.textContent = room.status==='finished' ? '🏆 Game Khatam'
+    : (myTurn && room.dice_value!=null) ? '👆 Chamkti goti chuno'
+    : myTurn ? '🎲 Dice Ghumao' : '⏳ Dusre ki turn…';
+  document.getElementById('ludoHint').textContent =
+    (myTurn && room.dice_value!=null && d.legal_moves.length)
+      ? 'Chamkti hui goti par tap karo' : '';
+  // Tokens
+  const layer = document.getElementById('ludoTokens');
+  if (!layer) return;
+  layer.innerHTML = '';
+  const groups = {};
+  d.players.forEach(p=>p.tokens.forEach((pos,idx)=>{
+    const coord = ludoTokenCoord(p.seat, idx, pos);
+    const key = coord[0]+','+coord[1];
+    groups[key] = groups[key] || [];
+    groups[key].push({p, idx, coord});
+  }));
+  Object.values(groups).forEach(group=>{
+    group.forEach((item, gi)=>{
+      const {p, idx, coord} = item;
+      const el = document.createElement('button');
+      el.className = 'ludotoken ' + p.color;
+      const off = group.length > 1 ? (gi - (group.length-1)/2) * 2.2 : 0;
+      el.style.left = ((coord[1]+0.5)/15*100 + off) + '%';
+      el.style.top = ((coord[0]+0.5)/15*100 + (group.length>2 ? (gi%2?1.4:-1.4) : 0)) + '%';
+      if (group.length > 1) el.style.width = '4.2%';
+      el.textContent = (p.name || '?').trim().charAt(0).toUpperCase();
+      el.setAttribute('data-no-i18n','');
+      const legal = p.is_me && d.legal_moves.includes(idx) && !ludo.busy;
+      if (legal){
+        el.classList.add('legal');
+        el.addEventListener('click', ()=>moveLudo(idx));
+      } else el.disabled = true;
+      layer.appendChild(el);
+    });
+  });
+}
+async function ludoCall(path, bodyObj){
+  if (ludo.busy) return null;
+  ludo.busy = true; renderLudo();
+  try{
+    const r = await api(path, {method:'POST', body:JSON.stringify(bodyObj || {})});
+    if (r.room) applyLudoState(r);
+    return r;
+  }catch(e){
+    const msgs = {
+      channel_join_required:'🔒 Pehle Telegram channel join + verify karo',
+      room_not_found:'Room nahi mila — code check karo',
+      room_full:'Room bhar gaya hai',
+      game_already_started:'Game shuru ho chuka hai',
+      need_more_players:'Kam se kam 2 players chahiye, ya Computer bhar kar shuru karo',
+      not_your_turn:'Abhi tumhari turn nahi hai',
+      illegal_move:'Ye goti nahi chal sakti',
+      host_only:'Sirf room banane wala shuru kar sakta hai'
+    };
+    toast(msgs[e.message] || ('Ludo fail: ' + e.message));
+    if (ludo.code) fetchLudoState(false);
+    return null;
+  }finally{ ludo.busy = false; renderLudo(); }
+}
+async function createLudo(vsBot){
+  if (DEMO){ toast('Ludo ke liye backend chahiye — DEMO mein nahi chalega'); return; }
+  if (!requireChannel()) return;
+  ludo.winnerToasted = '';
+  await ludoCall('/api/ludo/create', {max_players:ludo.max, vs_bot:!!vsBot});
+}
+async function joinLudo(){
+  if (DEMO){ toast('Ludo ke liye backend chahiye — DEMO mein nahi chalega'); return; }
+  if (!requireChannel()) return;
+  const code = document.getElementById('ludoJoinCode').value.trim().toUpperCase();
+  if (code.length !== 6){ toast('6 akshar ka room code daalo'); return; }
+  ludo.winnerToasted = '';
+  await ludoCall('/api/ludo/join', {code});
+}
+async function startLudo(fillBots){
+  await ludoCall('/api/ludo/start', {code:ludo.code, fill_bots:!!fillBots});
+}
+async function rollLudo(){
+  const diceEl = document.getElementById('ludoDice');
+  const faces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+  diceEl.classList.add('rolling');
+  const anim = setInterval(()=>{ diceEl.textContent = faces[Math.floor(Math.random()*6)]; }, 90);
+  const r = await ludoCall('/api/ludo/roll', {code:ludo.code});
+  clearInterval(anim); diceEl.classList.remove('rolling');
+  renderLudo();
+  return r;
+}
+async function moveLudo(tokenIndex){
+  await ludoCall('/api/ludo/move', {code:ludo.code, token_index:tokenIndex});
+}
+async function leaveLudo(){
+  const code = ludo.code;
+  stopLudoPoll();
+  ludo.code=''; ludo.data=null; ludo.winnerToasted='';
+  try{ localStorage.removeItem('gh_ludo_code'); }catch(e){}
+  renderLudo();
+  if (code && !DEMO){
+    try{ await api('/api/ludo/leave', {method:'POST', body:JSON.stringify({code})}); }catch(e){}
+  }
+  toast('Room chhod diya');
+}
+function copyLudoCode(){
+  if (navigator.clipboard) navigator.clipboard.writeText(ludo.code);
+  toast('Room code copy ho gaya: ' + ludo.code);
+}
+function shareLudo(){
+  const link = 'https://t.me/' + BOT_USERNAME;
+  const text = '🎲 Mere saath Ludo khelo! Gaming Hub kholo, Ludo mein jaakar room code daalo: ' + ludo.code;
+  const share = 'https://t.me/share/url?url=' + encodeURIComponent(link) +
+    '&text=' + encodeURIComponent(text);
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(share);
+  else window.open(share, '_blank');
+}
+
 
 // Init from Telegram user + backend (if configured)
 (function init(){
@@ -1267,10 +1621,59 @@ const I18N = [
 ["DEMO: UID phone mein save hua, asli backend DB mein hoga","डेमो: UID फ़ोन में सेव हुआ, असली बैकएंड डेटाबेस में होगा","DEMO: UID saved on the phone; the real one will be in the backend DB"],
 ["✅ UID save ho gaya","✅ UID सेव हो गया","✅ UID saved"],
 ["Referral link copy ho gaya","रेफ़रल लिंक कॉपी हो गया","Referral link copied"],
-["Backend se connect nahi ho paya","बैकएंड से जुड़ नहीं पाया","Could not connect to the backend"]
+["Backend se connect nahi ho paya","बैकएंड से जुड़ नहीं पाया","Could not connect to the backend"],
+["🎲 Ludo Multiplayer","🎲 लूडो मल्टीप्लेयर","🎲 Ludo Multiplayer"],
+["2-4 players ek saath khelo. Jeetne par FC points milenge — koi entry fee nahi, haarne par kuch nahi katega.","2-4 खिलाड़ी एक साथ खेलो। जीतने पर FC पॉइंट मिलेंगे — कोई एंट्री फ़ीस नहीं, हारने पर कुछ नहीं कटेगा।","2-4 players play together. The winner gets FC points — no entry fee, and losers lose nothing."],
+["Kitne players?","कितने खिलाड़ी?","How many players?"],
+["🏠 Room Banao (Doston ke saath)","🏠 रूम बनाओ (दोस्तों के साथ)","🏠 Create Room (with friends)"],
+["🤖 Computer ke saath Khelo","🤖 कंप्यूटर के साथ खेलो","🤖 Play vs Computer"],
+["Room code daalo","रूम कोड डालो","Enter room code"],
+["Join Karo","जॉइन करो","Join"],
+["Multiplayer jeet:","मल्टीप्लेयर जीत:","Multiplayer win:"],
+["Computer se jeet:","कंप्यूटर से जीत:","Win vs Computer:"],
+["Roz zyada se zyada 3 jeet par reward","रोज़ ज़्यादा से ज़्यादा 3 जीत पर इनाम","Rewards on up to 3 wins per day"],
+["Room Code — doston ko bhejo","रूम कोड — दोस्तों को भेजो","Room Code — send it to friends"],
+["📋 Code Copy","📋 कोड कॉपी करो","📋 Copy Code"],
+["📤 Doston ko Bhejo","📤 दोस्तों को भेजो","📤 Send to Friends"],
+["▶️ Game Shuru Karo","▶️ गेम शुरू करो","▶️ Start Game"],
+["🤖 Khaali jagah Computer se bhar kar Shuru Karo","🤖 खाली जगह कंप्यूटर से भरकर शुरू करो","🤖 Fill empty seats with Computer and Start"],
+["🎲 Dice Ghumao","🎲 पासा घुमाओ","🎲 Roll Dice"],
+["🚪 Room Chhodo","🚪 रूम छोड़ो","🚪 Leave Room"],
+["📜 Rules","📜 नियम","📜 Rules"],
+["6 aane par goti bahar aayegi. Dusre ki goti par pahunche to woh kat kar ghar jayegi (⭐ safe jagah par nahi kategi). 6, goti kaatne ya goti ghar pahunchne par ek aur turn milega. Chaaron gotiyan sabse pehle ghar pahunchane wala jeetega.","6 आने पर गोटी बाहर आएगी। दूसरे की गोटी पर पहुँचे तो वह कटकर घर जाएगी (⭐ सुरक्षित जगह पर नहीं कटेगी)। 6, गोटी काटने या गोटी घर पहुँचने पर एक और बारी मिलेगी। चारों गोटियाँ सबसे पहले घर पहुँचाने वाला जीतेगा।","Roll a 6 to bring a token out. Land on an opponent's token to capture it back home (not on ⭐ safe cells). Rolling a 6, capturing, or reaching home gives an extra turn. First to bring all 4 tokens home wins."],
+["🎲 Ludo — 2-4 Players","🎲 लूडो — 2-4 खिलाड़ी","🎲 Ludo — 2-4 Players"],
+["Doston ke saath khelo, jeet par +50 FC","दोस्तों के साथ खेलो, जीत पर +50 FC","Play with friends, +50 FC for a win"],
+["Ludo ke liye backend chahiye — DEMO mein nahi chalega","लूडो के लिए बैकएंड चाहिए — डेमो में नहीं चलेगा","Ludo needs the backend — it will not run in DEMO"],
+["Room nahi mila — naya room banao ya code check karo","रूम नहीं मिला — नया रूम बनाओ या कोड जाँचो","Room not found — create a new room or check the code"],
+["Doston ka intezaar hai…","दोस्तों का इंतज़ार है…","Waiting for friends…"],
+["players)","खिलाड़ी)","players)"],
+["🎯 Tumhari turn hai!","🎯 तुम्हारी बारी है!","🎯 Your turn!"],
+["ki turn hai…","की बारी है…","'s turn…"],
+["🏆 Game Khatam","🏆 गेम ख़त्म","🏆 Game Over"],
+["👆 Chamkti goti chuno","👆 चमकती गोटी चुनो","👆 Pick a glowing token"],
+["⏳ Dusre ki turn…","⏳ दूसरे की बारी…","⏳ Waiting for turn…"],
+["Chamkti hui goti par tap karo","चमकती हुई गोटी पर टैप करो","Tap a glowing token to move it"],
+["Room nahi mila — code check karo","रूम नहीं मिला — कोड जाँचो","Room not found — check the code"],
+["Room bhar gaya hai","रूम भर गया है","The room is full"],
+["Game shuru ho chuka hai","गेम शुरू हो चुका है","The game has already started"],
+["Kam se kam 2 players chahiye, ya Computer bhar kar shuru karo","कम से कम 2 खिलाड़ी चाहिए, या कंप्यूटर भरकर शुरू करो","At least 2 players are needed, or fill with Computer and start"],
+["Abhi tumhari turn nahi hai","अभी तुम्हारी बारी नहीं है","It is not your turn yet"],
+["Ye goti nahi chal sakti","यह गोटी नहीं चल सकती","That token cannot move"],
+["Sirf room banane wala shuru kar sakta hai","सिर्फ़ रूम बनाने वाला शुरू कर सकता है","Only the room creator can start"],
+["6 akshar ka room code daalo","6 अक्षर का रूम कोड डालो","Enter the 6-letter room code"],
+["Room chhod diya","रूम छोड़ दिया","You left the room"],
+["jeet gaya!","जीत गया!","won!"]
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, hindi, english]
 const I18N_PATTERNS = [
+ [/^Doston ka intezaar hai… \((\d+)\/(\d+) players\)$/,"Doston ka intezaar hai… ($1/$2 players)","दोस्तों का इंतज़ार है… ($1/$2 खिलाड़ी)","Waiting for friends… ($1/$2 players)"],
+ [/^दोस्तों का इंतज़ार है… \((\d+)\/(\d+) खिलाड़ी\)$/,"Doston ka intezaar hai… ($1/$2 players)","दोस्तों का इंतज़ार है… ($1/$2 खिलाड़ी)","Waiting for friends… ($1/$2 players)"],
+ [/^⏳ (.+) ki turn hai…$/,"⏳ $1 ki turn hai…","⏳ $1 की बारी है…","⏳ $1's turn…"],
+ [/^⏳ (.+) की बारी है…$/,"⏳ $1 ki turn hai…","⏳ $1 की बारी है…","⏳ $1's turn…"],
+ [/^🏆 (.+) jeet gaya!( \+\d+ FC)?$/,"🏆 $1 jeet gaya!$2","🏆 $1 जीत गया!$2","🏆 $1 won!$2"],
+ [/^🏆 (.+) जीत गया!( \+\d+ FC)?$/,"🏆 $1 jeet gaya!$2","🏆 $1 जीत गया!$2","🏆 $1 won!$2"],
+ [/^🏆 Tum jeet gaye!( \+\d+ FC mile!)?$/,"🏆 Tum jeet gaye!$1","🏆 तुम जीत गए!$1","🏆 You won!$1"],
+ [/^Room code copy ho gaya: (.+)$/,"Room code copy ho gaya: $1","रूम कोड कॉपी हो गया: $1","Room code copied: $1"],
  [/^(\d+) din$/,"$1 din","$1 दिन","$1 days"],
  [/^(\d+) दिन$/,"$1 din","$1 दिन","$1 days"],
  [/^(\d+) days$/,"$1 din","$1 दिन","$1 days"],
