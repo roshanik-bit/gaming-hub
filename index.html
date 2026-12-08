@@ -73,6 +73,8 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .joincard{background:radial-gradient(220px 120px at 85% 0,#38bdf855,transparent 65%),linear-gradient(135deg,#0b1e3a,#1d4ed8 60%,#2e1065);border:1px solid var(--blue);position:relative;overflow:hidden}
 .stepbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
 .stepnum{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--gold);color:#451a03;font-size:11px;font-weight:900;margin-right:4px;vertical-align:-3px}
+.btn.download{background:linear-gradient(90deg,#92400e,var(--gold) 55%,var(--purple2));color:#2a1503;box-shadow:0 10px 24px #fbbf2455;margin-top:8px}
+.dlwrap{margin-top:2px}.dlwrap:empty{display:none}
 .langbar{display:flex;gap:6px;margin-top:9px}.langbar button{flex:1;background:#0b0b1e;border:1px solid #33335f;color:var(--muted);border-radius:999px;padding:5px 4px;font-size:11.5px;font-weight:800;cursor:pointer}.langbar button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;border-color:transparent;box-shadow:0 6px 16px #7c3aed66}
 </style></head><body>
 <div class="wrap">
@@ -148,7 +150,8 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 <!-- FREE FIRE -->
 <section id="view-freefire" class="view"><h2>🔥 Free Fire</h2><p class="muted">Game information aur tumhara UID</p>
  <div class="card"><div class="thumb ff" style="height:64px;border-radius:12px;display:grid;place-items:center;font-size:34px">🔥</div>
- <p>Free Fire tasks complete karke FC coins kamao. Diamond Redeem abhi <b>Coming Soon</b> hai.</p></div>
+ <p>Free Fire tasks complete karke FC coins kamao. Diamond Redeem abhi <b>Coming Soon</b> hai.</p>
+ <div class="dlwrap" id="dl-free_fire"></div></div>
  <div class="card"><h3>Mera Free Fire UID</h3><p class="muted small">Saved UID: <b id="savedUid">set nahi hai</b></p>
  <input id="uidInput" inputmode="numeric" placeholder="Free Fire UID daalo (sirf numbers)">
  <button class="btn" style="margin-top:10px" onclick="saveUid()">UID Save / Update karo</button>
@@ -157,17 +160,19 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 
 <!-- TEEN PATTI -->
 <section id="view-teenpatti" class="view"><h2>🃏 Teen Patti</h2><p class="muted">Sirf free practice</p>
- <div class="card"><p>Yahan sirf <b>free practice</b> games ke approved links aayenge.</p>
+ <div class="card"><p class="pending-teen_patti">Yahan sirf <b>free practice</b> games ke approved links aayenge.</p>
  <p class="muted">Deposit, betting, cash withdrawal ya real-money gambling wale links yahan kabhi activate nahi honge.</p>
- <button class="btn" disabled>Open Game — Link verification pending</button>
- <p class="small muted">Abhi diya gaya link unverified hai, isliye disabled rakha hai.</p></div></section>
+ <div class="dlwrap" id="dl-teen_patti"></div>
+ <button class="btn pending-teen_patti" disabled>Open Game — Link verification pending</button>
+ <p class="small muted pending-teen_patti">Abhi diya gaya link unverified hai, isliye disabled rakha hai.</p></div></section>
 
 <!-- YONO -->
 <section id="view-yono" class="view"><h2>🎲 Yono Game</h2><p class="muted">Game details aur approved links</p>
- <div class="card"><p>Admin yahan multiple game links add/remove kar sakega, lekin har link pehle review aur approve hoga.</p>
+ <div class="card"><p class="pending-yono">Admin yahan multiple game links add/remove kar sakega, lekin har link pehle review aur approve hoga.</p>
  <p class="muted">Deposit, betting, withdrawal ya commission-promotion links publish nahi honge.</p>
- <button class="btn" disabled>Open Game — Link verification pending</button>
- <p class="small muted">Abhi submitted link verification pending hai, isliye disabled hai.</p></div></section>
+ <div class="dlwrap" id="dl-yono"></div>
+ <button class="btn pending-yono" disabled>Open Game — Link verification pending</button>
+ <p class="small muted pending-yono">Abhi submitted link verification pending hai, isliye disabled hai.</p></div></section>
 
 <!-- DIAMOND -->
 <section id="view-diamond" class="view"><h2>💎 Diamond Redeem</h2><p class="muted">Coming Soon</p>
@@ -283,7 +288,7 @@ const DEMO = !API_BASE;
 if (DEMO) document.getElementById('demoBanner').style.display = 'block';
 
 // Demo state — clearly labelled, kabhi asli transaction nahi dikhayenge
-let state = { channelJoined:false, doneSlugs:[], balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
+let state = { channelJoined:false, doneSlugs:[], downloads:{}, balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
   streak: DEMO ? 2 : 0, uid: '', refCode: 'DEMO123', tx: DEMO ? [
     {description:'Daily Check-in (DEMO)', amount:10}, {description:'Channel Join (DEMO)', amount:20},
     {description:'Quiz Reward (DEMO)', amount:10}] : [] };
