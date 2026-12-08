@@ -111,6 +111,10 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .membercount{margin:2px 0 4px;font-size:11.5px;color:var(--muted)}
 .membercount b{color:#fff}
 .ludo{background:linear-gradient(135deg,#14532d,#7c3aed)}
+.moregame{cursor:pointer;text-align:left;color:#fff;width:100%}
+.moregame .thumb{height:38px;border-radius:10px;display:grid;place-items:center;font-size:21px;margin-bottom:4px;background:linear-gradient(135deg,#26264d,#3b0764);border:1px dashed #7c3aed}
+.moregame.locked{opacity:.85}
+.moregame .qname{filter:blur(3px);opacity:.6;user-select:none}
 .ludoboard{position:relative;width:min(100%,420px);aspect-ratio:1;margin:8px auto;background:#f8f7ff;border:3px solid #2e1065;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px #0008}
 .ludogrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr)}
 .ludocell{border:.5px solid #c9c6e8;background:#fff;position:relative;display:grid;place-items:center;font-size:9px;color:#555}
@@ -261,18 +265,24 @@ h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
   <button class="card gamecard" onclick="show('diamond')"><div class="thumb dia">💎</div><b>Diamond Redeem</b><div><span class="badge" id="diamondCardBadge">🔒 Level 50 par khulega</span></div></button>
  </div>
 
- <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('ludo')">
-  <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#14532d,#7c3aed);border-color:var(--gold)">🎲</div>
-  <div class="grow"><span class="glowbadge">MULTIPLAYER</span>
-  <h3 style="margin-top:4px">🎲 Ludo — 2-4 Players</h3>
-  <div class="muted small">Doston ke saath khelo, jeet par +50 FC</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
- </button>
  <div class="card"><h3>🔥 Daily Streak</h3><div class="muted small" style="margin-bottom:7px">Roz aao, aag jalti rahegi — <b style="color:var(--gold)">Day 7 par bada Mystery ? box</b> tumhara intezaar kar raha hai. Kal ka reward bhi surprise hai!</div><div class="streak" id="streakCards"></div>
  <button class="btn" style="margin-top:12px" id="checkinBtn" onclick="checkin()">Daily Check-in Claim (+10 FC)</button></div>
 
  <div class="card wheelwrap" id="spinCard"><h3>🎡 Spin it to win it</h3><div class="pointer">▼</div>
  <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Ek segment <b style="color:var(--gold)">? Mystery</b> hai — wahan ruka to surprise! Result backend decide karega.</p>
  <button class="btn" id="spinBtn" onclick="spin()">Spin now</button></div>
+ <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('ludo')">
+  <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#14532d,#7c3aed);border-color:var(--gold)">🎲</div>
+  <div class="grow"><span class="glowbadge">MULTIPLAYER</span>
+  <h3 style="margin-top:4px">🎲 Ludo — 2-4 Players</h3>
+  <div class="muted small">Doston ke saath khelo, jeet par +50 FC</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
+ </button>
+ <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('moregames')">
+  <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#26264d,#3b0764);border:1px dashed var(--gold)">❓</div>
+  <div class="grow"><span class="glowbadge">COMING SOON</span>
+  <h3 style="margin-top:4px">🎮 More Games</h3>
+  <div class="muted small">6 naye mystery games jald aa rahe hain</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
+ </button>
 </section>
 
 <!-- FREE FIRE -->
@@ -438,6 +448,11 @@ h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
 <!-- GAMES -->
 <section id="view-games" class="view"><h2>🎮 All Games</h2><p class="muted">Top games aur saare sections</p><div id="gamesList"></div></section>
 
+<!-- MORE GAMES (mystery / coming soon; naye games MORE_GAMES array se aate hain) -->
+<section id="view-moregames" class="view"><h2>🎮 More Games</h2><p class="muted">Naye games jald aa rahe hain — naam abhi mystery hai ❓</p>
+ <div class="grid4" id="moreGamesList"></div>
+ <button class="btn secondary" style="margin-top:10px" onclick="show('games')">‹ Wapas</button></section>
+
 <!-- REFERRAL (inside profile flow, also reachable) -->
 <section id="view-referral" class="view"><h2>👥 Refer &amp; Earn</h2><p class="muted">Dost ko invite karo, woh qualifying task kare to coins milenge.</p>
  <div class="card"><h3>Invite Friends</h3><p class="muted small">Tumhara referral code: <b id="refCode">—</b></p>
@@ -582,6 +597,7 @@ function show(name){
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===name));
   window.scrollTo(0,0);
   if (name==='ludo') openLudo(); else stopLudoPoll();
+  if (name==='moregames') renderMoreGames();
 }
 function setExchangeAmount(amount){
   const inp=document.getElementById('exAmount'); if(!inp) return;
@@ -932,14 +948,43 @@ async function loadActivity(){
     pumpActivityQueue();
   }catch(e){ /* silent: popup/count na aaye to app waise hi chalega */ }
 }
+// ===== MORE GAMES =====
+// Naya game yahan add karo: entry ka status 'coming_soon' rakho to woh
+// interface mein ❓ mystery tile + Coming Soon badge ke saath dikhega.
+// Jab game ban jaye, name/icon set karke status:'live' aur action:'<view>'
+// kar do — wohi tile interface mein naam + Play button ke saath khul jayegi.
+const MORE_GAMES = [
+  {id:'mystery1', name:null, status:'coming_soon', icon:'❓'},
+  {id:'mystery2', name:null, status:'coming_soon', icon:'❓'},
+  {id:'mystery3', name:null, status:'coming_soon', icon:'❓'},
+  {id:'mystery4', name:null, status:'coming_soon', icon:'❓'},
+  {id:'mystery5', name:null, status:'coming_soon', icon:'❓'},
+  {id:'mystery6', name:null, status:'coming_soon', icon:'❓'}
+];
+function renderMoreGames(){
+  const box = document.getElementById('moreGamesList'); if(!box) return;
+  box.innerHTML = MORE_GAMES.map(g=>{
+    const live = g.status==='live' && g.name;
+    return `<button class="card moregame${live?'':' locked'}" onclick="moreGameTap('${g.id}')">
+     <div class="thumb">${live?g.icon:'❓'}</div>
+     <b${live?'':' class="qname"'}>${live?g.name:'???? Game'}</b>
+     <div>${live?'<span class="badge green">Play</span>':'<span class="badge">🔒 Coming Soon</span>'}</div></button>`;
+  }).join('');
+}
+function moreGameTap(id){
+  const g = MORE_GAMES.find(x=>x.id===id);
+  if(g && g.status==='live' && g.action){ show(g.action); return; }
+  toast('Jald aa raha hai 🔒');
+}
 function renderGames(){
   const dl = state.downloads || {};
-  const games=[['🎲','Ludo Multiplayer','2-4 players, jeet par +50 FC','ludo',null],['🔥','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
-   ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],['💎','Diamond Redeem',(Number(state.level)||1)>=50?'🔓 Level 50 poora — khula hai':'🔒 Level 50 par khulega','diamond',null]];
+  const games=[['🔥','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
+   ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],['💎','Diamond Redeem',(Number(state.level)||1)>=50?'🔓 Level 50 poora — khula hai':'🔒 Level 50 par khulega','diamond',null],
+   ['🎲','Ludo Multiplayer','2-4 players, jeet par +50 FC','ludo',null],['❓','More Games','6 naye mystery games — Coming Soon','moregames',null,'Dekho']];
   document.getElementById('gamesList').innerHTML = games.map(g=>`
    <div class="card"><div class="task"><div class="ic" style="font-size:26px">${g[0]}</div>
    <div class="grow"><b>${g[1]}</b><div class="muted small">${g[2]}</div></div>
-   <button class="btn smallbtn" onclick="show('${g[3]}')">Play</button></div>
+   <button class="btn smallbtn" onclick="show('${g[3]}')">${g[5]||'Play'}</button></div>
    ${g[4]?`<div class="dlwrap" id="dl-games-${g[4]}"></div>`:''}</div>`).join('');
   ['free_fire','teen_patti','yono'].forEach(slug=>{
     const box = document.getElementById('dl-games-'+slug);
@@ -1656,6 +1701,15 @@ const I18N = [
 ["Points History","पॉइंट इतिहास","Points History"],
 ["Abhi koi transaction nahi hai.","अभी कोई ट्रांज़ैक्शन नहीं है।","No transactions yet."],
 ["🎮 All Games","🎮 सभी गेम्स","🎮 All Games"],
+["🎮 More Games","🎮 और गेम्स","🎮 More Games"],
+["More Games","और गेम्स","More Games"],
+["6 naye mystery games jald aa rahe hain","6 नए मिस्ट्री गेम्स जल्द आ रहे हैं","6 new mystery games coming soon"],
+["6 naye mystery games — Coming Soon","6 नए मिस्ट्री गेम्स — जल्द आ रहे हैं","6 new mystery games — Coming Soon"],
+["Naye games jald aa rahe hain — naam abhi mystery hai ❓","नए गेम्स जल्द आ रहे हैं — नाम अभी मिस्ट्री है ❓","New games coming soon — names are still a mystery ❓"],
+["???? Game","???? गेम","???? Game"],
+["🔒 Coming Soon","🔒 जल्द आ रहा है","🔒 Coming Soon"],
+["Jald aa raha hai 🔒","जल्द आ रहा है 🔒","Coming soon 🔒"],
+["Dekho","देखो","View"],
 ["Top games aur saare sections","टॉप गेम्स और सभी सेक्शन","Top games and all sections"],
 ["Play tasks and earn FC","टास्क खेलो और FC कमाओ","Play tasks and earn FC"],
 ["Links verification pending","लिंक सत्यापन बाकी है","Links verification pending"],
