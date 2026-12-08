@@ -119,10 +119,17 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
 
 <main>
  <div class="topbar">
-  <div><div class="title" data-i="adminPanel">Admin Panel</div><div class="muted" id="sysStatus">● …</div></div>
+  <div><button class="btn sm secondary" onclick="location.href='index.html'" data-i="backToApp">‹ App par wapas</button> <span class="title" data-i="adminPanel">Admin Panel</span><div class="muted" id="sysStatus">● …</div></div>
  </div>
  <div id="demoBanner" class="banner demo">⚠️ <b>DEMO MODE</b> — <span data-i="demoText">Backend connected nahi hai. Numbers demo hain, asli data nahi.</span></div>
  <div id="errBanner" class="banner err"></div>
+ <div id="noAuthCard" class="card" style="display:none;text-align:center;padding:26px 18px">
+  <div style="font-size:40px">👑</div>
+  <h1 data-i="openFromBotT">Admin panel bot ke andar se kholo</h1>
+  <p class="muted" data-i="openFromBot">Admin panel bot ke andar se kholo — Gaming Hub app → Profile → 👑 Admin Panel. Browser mein seedha kholne se Telegram pehchan nahi milti, isliye data nahi dikhta.</p>
+  <p><a class="btn" style="display:inline-block;text-decoration:none" href="https://t.me/GamingHubOfficialBot" data-i="openBot">🤖 Bot Kholo</a></p>
+  <p><button class="btn secondary" onclick="location.href='index.html'" data-i="backToApp">‹ App par wapas</button></p>
+ </div>
 
  <section id="view-dashboard" class="view active">
   <h1 data-i="welcome">Welcome Back! 👋</h1>
@@ -298,7 +305,8 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
 const API_BASE = "https://gaming-hub-api.roshanik-gaminghub.workers.dev";
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
-const initData = tg ? tg.initData : "";
+let initData = (tg && tg.initData) ? tg.initData : "";
+if (!initData) { try { initData = sessionStorage.getItem('gh_initdata') || ""; } catch(e) {} }
 const DEMO = !API_BASE;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -416,6 +424,10 @@ const STR = {
  noData:['अभी कोई डेटा नहीं','No data yet','Abhi koi data nahi'],
  promoDisabled:['प्रोमो कोड बंद कर दिया','Promo code disabled','Promo code band kar diya'],
  saved:['✅ सेव हो गया','✅ Saved','✅ Save ho gaya'],
+ openFromBotT:['एडमिन पैनल बॉट के अंदर से खोलो','Open the admin panel from inside the bot','Admin panel bot ke andar se kholo'],
+ openFromBot:['एडमिन पैनल बॉट के अंदर से खोलो — Gaming Hub ऐप → प्रोफ़ाइल → 👑 एडमिन पैनल। ब्राउज़र में सीधा खोलने से Telegram पहचान नहीं मिलती, इसलिए डेटा नहीं दिखता।','Open the admin panel from inside the bot — Gaming Hub app → Profile → 👑 Admin Panel. Opening it directly in a browser gives no Telegram identity, so no data loads.','Admin panel bot ke andar se kholo — Gaming Hub app → Profile → 👑 Admin Panel. Browser mein seedha kholne se Telegram pehchan nahi milti, isliye data nahi dikhta.'],
+ openBot:['🤖 बॉट खोलो','🤖 Open Bot','🤖 Bot Kholo'],
+ backToApp:['‹ ऐप पर वापस','‹ Back to App','‹ App par wapas'],
 };
 let curLang = 'hi';
 try { curLang = localStorage.getItem('gh_lang') || 'hi'; } catch(e) {}
@@ -444,8 +456,15 @@ async function api(path, opts={}){
 function toast(msg){ const el=$('toast'); el.textContent=msg; el.style.display='block';
   clearTimeout(el._h); el._h=setTimeout(()=>el.style.display='none',3400); }
 function showErr(e){
+  if (e && (e.message==='unauthorized' || e.message==='admin_only' || !initData)) { showNoAuth(); return; }
   const b=$('errBanner'); b.style.display='block';
-  b.textContent = e && e.message==='admin_only' ? t('ownerErr') : t('backendErr') + (e ? e.message : '');
+  b.textContent = t('backendErr') + (e ? e.message : '');
+}
+function showNoAuth(){
+  $('noAuthCard').style.display='block';
+  $('errBanner').style.display='none';
+  const d=$('view-dashboard'); if(d) d.style.display='none';
+  document.querySelectorAll('aside nav button').forEach(b=>b.disabled=true);
 }
 function show(name){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
@@ -473,7 +492,7 @@ function renderStats(s){
   $('statsGrid').innerHTML=items.map(i=>
    `<div class="stat ${i[3]||''}"><span class="ic">${i[0]}</span><b>${esc(i[2] ?? 0)}</b><span class="lbl">${t(i[1])}</span></div>`).join('');
 }
-renderStats({total_users:0,active_users:0,coins_distributed:0,total_tasks:5,completed_tasks:0,total_referrals:0,pending_verifications:0});
+if (initData) renderStats({total_users:0,active_users:0,coins_distributed:0,total_tasks:0,completed_tasks:0,total_referrals:0,pending_verifications:0});
 $('activity').textContent = '…';
 
 // ---------- Users ----------
@@ -753,5 +772,5 @@ function setTheme(theme){
   });
 }
 setTheme(curTheme);
-loadAll();
+if (!initData && !DEMO) showNoAuth(); else loadAll();
 </script></body></html>

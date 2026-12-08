@@ -725,6 +725,7 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
   <div><b id="pRedeem">0</b><div class="muted small">Redeem</div></div>
   <div><b id="pEarn">0</b><div class="muted small">Earn</div></div></div>
   <button class="btn" style="margin-top:12px" onclick="show('tasks')">Earn More ›</button></div>
+ <button class="btn" id="adminPanelBtn" style="display:none;margin-bottom:12px;background:linear-gradient(90deg,#d97706,#fbbf24);color:#1a1205" onclick="openAdmin()">👑 Admin Panel</button>
  <div class="card"><h3>My Level</h3><p class="muted small" id="xpText">Level 1 • 0 XP</p>
  <div class="progress"><i id="profileXpBar" style="width:0%"></i></div>
  <p class="muted small" id="profileGateText" style="margin:6px 0 0">💎 Diamond Redeem: Level 50 par khulega • 💵 Dollar Exchange: Level 100 par khulega</p></div>
@@ -774,7 +775,7 @@ const DEMO = !API_BASE;
 if (DEMO) document.getElementById('demoBanner').style.display = 'block';
 
 // Demo state — clearly labelled, kabhi asli transaction nahi dikhayenge
-let state = { level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
+let state = { isAdmin:false, level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
   streak: DEMO ? 2 : 0, streakInfo: null, uid: '', ffTasks: null, refCode: 'DEMO123', tx: DEMO ? [
     {description:'Daily Check-in (DEMO)', amount:10}, {description:'Channel Join (DEMO)', amount:20},
     {description:'Quiz Reward (DEMO)', amount:10}] : [] };
@@ -2340,6 +2341,10 @@ function shareLudo(){
 // failure with backoff, so admin changes (coins, download links) and
 // rewards from elsewhere appear without reload.
 let rtInFlight = false, rtQueued = false, rtFails = 0, rtTimer = null, rtLast = 0, rtDay = claimDayKey();
+function openAdmin(){
+  try { if (initData) sessionStorage.setItem('gh_initdata', initData); } catch(e) {}
+  location.href = 'admin.html';
+}
 function applyProfile(r){
   state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned;
   state.redeemed=r.wallet.total_redeemed;
@@ -2355,6 +2360,8 @@ function applyProfile(r){
   state.xpCur = (r.xp_progress && r.xp_progress.current) ?? 0;
   state.xpNeed = (r.xp_progress && r.xp_progress.needed) ?? 0;
   if (r.channel_joined || r.user.channel_joined) state.channelJoined=true;
+  state.isAdmin = !!r.is_admin;
+  const ab=document.getElementById('adminPanelBtn'); if(ab) ab.style.display = state.isAdmin ? 'block' : 'none';
   applyAppSettings(r.app_settings);
   applyClaimedFromApi(r.claimed_today);
   render(); renderTasks();
@@ -2682,6 +2689,7 @@ const I18N = [
 ["Invite 50 friends","50 दोस्तों को आमंत्रित करो","Invite 50 friends"],
 ["Mission rewards FC mein hain aur Admin badal sakta hai. Self-referral aur duplicate rewards blocked hain.","मिशन इनाम FC में हैं और एडमिन बदल सकता है। खुद को रेफ़र करना और दोहरे इनाम बंद हैं।","Mission rewards are in FC and the Admin can change them. Self-referral and duplicate rewards are blocked."],
 ["Profile","प्रोफ़ाइल","Profile"],
+["👑 Admin Panel","👑 एडमिन पैनल","👑 Admin Panel"],
 ["Coins","कॉइन","Coins"],
 ["Referrals","रेफ़रल","Referrals"],
 ["Redeem","रिडीम","Redeem"],
