@@ -283,6 +283,11 @@ html[data-theme="light"] .mystery{background:radial-gradient(220px 120px at 85% 
 html[data-theme="light"] .joincard{background:radial-gradient(220px 120px at 85% 0,#38bdf844,transparent 65%),linear-gradient(135deg,#eff6ff,#dbeafe 60%,#ede9fe)}
 html[data-theme="light"] .notifbanner{background:linear-gradient(90deg,#fffbeb,#fef3c7);color:var(--text)}
 html[data-theme="light"] .notifbanner .nbar{background:#00000014}
+.annbanner{display:flex;align-items:flex-start;gap:9px;width:100%;background:linear-gradient(90deg,#2a1a4d,#171733);border:1px solid var(--gold);border-radius:13px;padding:9px 11px;margin:0 0 10px;box-shadow:0 0 12px #fbbf2433;color:var(--text,#fff)}
+.annbanner .annicon{font-size:17px;flex:none;line-height:1.3}
+.annbanner b{font-size:12px;display:block;letter-spacing:.4px;color:var(--gold)}
+.annbanner .anntext{font-size:12.5px;line-height:1.4;display:block;white-space:pre-wrap;word-break:break-word}
+html[data-theme="light"] .annbanner{background:linear-gradient(90deg,#fffbeb,#fef3c7);color:var(--text)}
 html[data-theme="light"] .btn.secondary{background:#eceaf7;color:var(--text)}
 html[data-theme="light"] .btn.claimed{background:#e7e5f6!important}
 html[data-theme="light"] .card.claimed-card{background:linear-gradient(180deg,#f1f0fa,#eceaf7)!important;border-color:var(--border)!important}
@@ -382,6 +387,8 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
   <div class="hm"><div class="hmlabel">⭐ <span id="levelText">Level 1</span></div><div class="hmvalue"><span id="heroXp">0 / 7 XP</span></div>
   <div class="progress"><i id="xpBar" style="width:0%"></i></div></div>
  </div></div>
+
+ <div class="annbanner" id="announcementBanner" style="display:none" role="status"><span class="annicon">📣</span><span class="grow"><b>Announcement</b><span class="anntext" id="announcementText" data-no-i18n></span></span></div>
 
  <div class="grid2">
   <div class="card stat gold"><div class="muted">Available Coins</div><b id="availCoins">0 FC</b></div>
@@ -709,7 +716,7 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
   <button class="btn" style="margin-top:12px" onclick="show('tasks')">Earn More ›</button></div>
  <div class="card"><h3>My Level</h3><p class="muted small" id="xpText">Level 1 • 0 XP</p>
  <div class="progress"><i id="profileXpBar" style="width:0%"></i></div>
- <p class="muted small" style="margin:6px 0 0">💎 Diamond Redeem: Level 50 par khulega • 💵 Dollar Exchange: Level 100 par khulega</p></div>
+ <p class="muted small" id="profileGateText" style="margin:6px 0 0">💎 Diamond Redeem: Level 50 par khulega • 💵 Dollar Exchange: Level 100 par khulega</p></div>
  <div class="card"><h3>🏆 Level Tiers</h3><div class="tiers">
   <div class="tier open"><div class="tic">🥉</div><b>Bronze</b><div class="badge green">Khula hai</div></div>
   <div class="tier locked"><div class="tic">🔒</div><b>Silver</b><div class="muted">? reward</div></div>
@@ -760,6 +767,33 @@ let state = { level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, channelJoined:false,
   streak: DEMO ? 2 : 0, streakInfo: null, uid: '', ffTasks: null, refCode: 'DEMO123', tx: DEMO ? [
     {description:'Daily Check-in (DEMO)', amount:10}, {description:'Channel Join (DEMO)', amount:20},
     {description:'Quiz Reward (DEMO)', amount:10}] : [] };
+// Admin-managed app settings from /api/profile app_settings
+// {diamond_unlock_level, dollar_unlock_level, daily_target_fc, announcement}.
+// Defaults match backend seeds; admin panel changes apply on next profile load.
+state.settings = { diamond:50, dollar:100, target:100, announcement:'' };
+function posInt(v, dflt){ const n = Math.floor(Number(v)); return (Number.isFinite(n) && n>0) ? n : dflt; }
+function gateDiamond(){ return posInt(state.settings && state.settings.diamond, 50); }
+function gateDollar(){ return posInt(state.settings && state.settings.dollar, 100); }
+function dailyTarget(){ return posInt(state.settings && state.settings.target, 100); }
+function applyAppSettings(a){
+  if (!a || typeof a !== 'object') return;
+  state.settings = {
+    diamond: posInt(a.diamond_unlock_level, 50),
+    dollar: posInt(a.dollar_unlock_level, 100),
+    target: posInt(a.daily_target_fc, 100),
+    announcement: typeof a.announcement === 'string' ? a.announcement.trim() : ''
+  };
+  renderAnnouncement();
+}
+function renderAnnouncement(){
+  const box = document.getElementById('announcementBanner');
+  if (!box) return;
+  const txt = (state.settings && state.settings.announcement) || '';
+  if (!txt){ box.style.display='none'; box.textContent=''; return; }
+  box.style.display='';
+  const el = document.getElementById('announcementText');
+  if (el && el.textContent !== txt) el.textContent = txt; // textContent = XSS-safe
+}
 
 // Claimed state: backend is source of truth; localStorage same-day fallback
 // so the UI is correct immediately after a claim and across reloads.
@@ -997,39 +1031,41 @@ function updateLevelUI(){
   const set=(id,txt)=>{const e=document.getElementById(id); if(e) e.textContent=txt;};
   const bar=(id,target)=>{const e=document.getElementById(id);
     if(e) e.style.width=Math.max(1,Math.min(100,Math.round(lvl/target*100)))+'%';};
-  // Diamond gate (Level 50)
-  const diaOpen = lvl>=50;
-  set('walletDiamondBadge', diaOpen ? '💎 COMING SOON' : '🔒 LEVEL 50');
-  set('walletDiamondText', diaOpen ? '🔓 Level 50 poora — redeem launch jald aa raha hai'
-    : '🔒 Level 50 par khulega — tumhara level '+lvl+'/50');
-  bar('walletDiamondBar',50);
-  set('diamondGateSub', diaOpen ? '🔓 Level 50 poora — Diamond Redeem khul gaya' : '🔒 Level 50 par khulega');
+  // Diamond/Dollar gates — levels from admin app_settings (default 50/100)
+  const DIA = gateDiamond(), DOL = gateDollar();
+  const diaOpen = lvl>=DIA;
+  set('walletDiamondBadge', diaOpen ? '💎 COMING SOON' : '🔒 LEVEL '+DIA);
+  set('walletDiamondText', diaOpen ? '🔓 Level '+DIA+' poora — redeem launch jald aa raha hai'
+    : '🔒 Level '+DIA+' par khulega — tumhara level '+lvl+'/'+DIA);
+  bar('walletDiamondBar',DIA);
+  set('diamondGateSub', diaOpen ? '🔓 Level '+DIA+' poora — Diamond Redeem khul gaya' : '🔒 Level '+DIA+' par khulega');
   set('diamondGateTitle', diaOpen ? '🔓 Diamond Redeem khul gaya' : '🔒 Diamond Redeem locked hai');
-  set('diamondGateBadge', 'Level '+Math.min(lvl,50)+'/50');
+  set('diamondGateBadge', 'Level '+Math.min(lvl,DIA)+'/'+DIA);
   set('diamondGateText', diaOpen
-    ? 'Level 50 poora ho gaya — redeem options neeche hain. Asli diamonds ka vaada nahi hai, launch par Admin enable karega.'
-    : 'Level 50 par Diamond Redeem khulega — tumhara level '+lvl+'/50. Roz tasks karke XP kamao, level dheere-dheere badhega.');
-  bar('diamondGateBar',50);
-  set('diamondBadge', diaOpen ? '💎 COMING SOON' : '🔒 LEVEL 50');
-  // Dollar gate (Level 100)
-  const dolOpen = lvl>=100;
+    ? 'Level '+DIA+' poora ho gaya — redeem options neeche hain. Asli diamonds ka vaada nahi hai, launch par Admin enable karega.'
+    : 'Level '+DIA+' par Diamond Redeem khulega — tumhara level '+lvl+'/'+DIA+'. Roz tasks karke XP kamao, level dheere-dheere badhega.');
+  bar('diamondGateBar',DIA);
+  set('diamondBadge', diaOpen ? '💎 COMING SOON' : '🔒 LEVEL '+DIA);
+  const dolOpen = lvl>=DOL;
   set('dollarBannerIcon', dolOpen ? '📣' : '🔒');
-  set('dollarBannerTitle', dolOpen ? '💵 Dollar Exchange — Coming Soon!' : '💵 Dollar Exchange — Level 100 par khulega');
+  set('dollarBannerTitle', dolOpen ? '💵 Dollar Exchange — Coming Soon!' : '💵 Dollar Exchange — Level '+DOL+' par khulega');
   set('dollarBannerSub', dolOpen ? 'FC points ko dollars mein exchange karna jald aa raha hai'
-    : 'Tumhara level '+lvl+'/100 — level badhao, dollar exchange khulega');
-  bar('dollarBannerBar',100);
-  set('walletDollarBadge', dolOpen ? '💵 COMING SOON' : '🔒 LEVEL 100');
-  set('walletDollarText', dolOpen ? '🔓 Level 100 poora — exchange launch jald aa raha hai'
-    : '🔒 Level 100 par khulega — tumhara level '+lvl+'/100');
-  bar('walletDollarBar',100);
-  set('exchangeGateSub', dolOpen ? '🔓 Level 100 poora — exchange launch jald aa raha hai' : '🔒 Level 100 par khulega');
+    : 'Tumhara level '+lvl+'/'+DOL+' — level badhao, dollar exchange khulega');
+  bar('dollarBannerBar',DOL);
+  set('walletDollarBadge', dolOpen ? '💵 COMING SOON' : '🔒 LEVEL '+DOL);
+  set('walletDollarText', dolOpen ? '🔓 Level '+DOL+' poora — exchange launch jald aa raha hai'
+    : '🔒 Level '+DOL+' par khulega — tumhara level '+lvl+'/'+DOL);
+  bar('walletDollarBar',DOL);
+  set('exchangeGateSub', dolOpen ? '🔓 Level '+DOL+' poora — exchange launch jald aa raha hai' : '🔒 Level '+DOL+' par khulega');
   set('exchangeGateTitle', dolOpen ? '🔓 Dollar Exchange khul gaya' : '🔒 Dollar Exchange locked hai');
-  set('exchangeGateBadge', 'Level '+Math.min(lvl,100)+'/100');
+  set('exchangeGateBadge', 'Level '+Math.min(lvl,DOL)+'/'+DOL);
   set('exchangeGateText', dolOpen
-    ? 'Level 100 poora ho gaya — exchange launch par rate announce hoga, abhi koi rate ka vaada nahi hai.'
-    : 'Level 100 par Dollar Exchange khulega — tumhara level '+lvl+'/100. Roz tasks karke XP kamao, level dheere-dheere badhega.');
-  set('exchangeBadge', dolOpen ? '💵 COMING SOON' : '🔒 LEVEL 100');
-  bar('exchangeGateBar',100);
+    ? 'Level '+DOL+' poora ho gaya — exchange launch par rate announce hoga, abhi koi rate ka vaada nahi hai.'
+    : 'Level '+DOL+' par Dollar Exchange khulega — tumhara level '+lvl+'/'+DOL+'. Roz tasks karke XP kamao, level dheere-dheere badhega.');
+  set('exchangeBadge', dolOpen ? '💵 COMING SOON' : '🔒 LEVEL '+DOL);
+  bar('exchangeGateBar',DOL);
+  set('profileGateText', '💎 Diamond Redeem: Level '+DIA+' par khulega • 💵 Dollar Exchange: Level '+DOL+' par khulega');
+  renderAnnouncement();
   if (updateLevelUI._lvl !== lvl){ updateLevelUI._lvl = lvl; try{ renderGames(); }catch(e){} }
 }
 // Daily streak: backend streak_info is the source of truth for which cycle
@@ -1098,7 +1134,7 @@ function renderStreak(){
 // Aaj ki asal earning wallet transactions se (IST din, backend today()
 // jaisa). Admin ke diye coins claim nahi hain, isliye gintee mein nahi.
 // "100 FC tak" hai, guarantee nahi — chest/spin luck par hai.
-const DAILY_TARGET = 100;
+// Target from admin app_settings daily_target_fc (default 100)
 function txIstDay(t){
   if (!t || !t.created_at) return DEMO ? claimDayKey() : null;
   const raw = String(t.created_at);
@@ -1121,6 +1157,7 @@ function todayAmountOf(types){
     .reduce((sum,t)=>sum+(Number(t.amount)||0),0);
 }
 function renderDailyTarget(){
+  const DAILY_TARGET = dailyTarget();
   const earned = todayEarned();
   const pct = Math.min(100, Math.round(earned/DAILY_TARGET*100));
   const left = Math.max(0, DAILY_TARGET-earned);
@@ -1154,20 +1191,20 @@ function renderDailyTarget(){
      done:isClaimed('game_activity'), act:"show('tasks')"}
   ];
   const html = '<div class="card mystery">'
-    + '<div class="row between"><h3 style="margin:0">🎯 Aaj 100 FC tak claim karo</h3>'
+    + '<div class="row between"><h3 style="margin:0">🎯 Aaj '+DAILY_TARGET+' FC tak claim karo</h3>'
     + '<span class="glowbadge" data-no-i18n>DAILY TARGET</span></div>'
     + '<div class="row between" style="margin-top:7px"><span class="muted small">Aaj claim ho gaya</span>'
     + '<b class="coin" data-no-i18n>'+earned+' / '+DAILY_TARGET+' FC</b></div>'
     + '<div class="gatebar"><i style="width:'+pct+'%"></i></div>'
     + '<div class="small">'+(left>0
         ? 'Target tak aur '+left+' FC baaki hai'
-        : '🎉 Aaj ka 100 FC target poora ho gaya!')+'</div>'
+        : '🎉 Aaj ka '+DAILY_TARGET+' FC target poora ho gaya!')+'</div>'
     + '<div style="margin-top:5px">'
     + rows.map(r=>'<button class="srcrow'+(r.done?' done':'')+'" onclick="'+r.act+'">'
         + '<span class="sic2">'+r.icon+'</span><span class="grow">'+r.name+'</span>'
         + '<span class="samt">'+r.amt+'</span><span>'+(r.done?'✅':'›')+'</span></button>').join('')
     + '</div>'
-    + '<p class="muted small" style="margin:7px 0 0">Sab claim karne par 100 FC tak (ya zyada) ho sakta hai — chest aur spin ka reward luck par hai, pakka vaada nahi.</p>'
+    + '<p class="muted small" style="margin:7px 0 0">Sab claim karne par '+DAILY_TARGET+' FC tak (ya zyada) ho sakta hai — chest aur spin ka reward luck par hai, pakka vaada nahi.</p>'
     + '</div>';
   ['dailyTargetHome','dailyTargetTasks'].forEach(id=>{
     const box = document.getElementById(id);
@@ -2306,6 +2343,7 @@ function applyProfile(r){
   state.xpCur = (r.xp_progress && r.xp_progress.current) ?? 0;
   state.xpNeed = (r.xp_progress && r.xp_progress.needed) ?? 0;
   if (r.channel_joined || r.user.channel_joined) state.channelJoined=true;
+  applyAppSettings(r.app_settings);
   applyClaimedFromApi(r.claimed_today);
   render(); renderTasks();
 }
@@ -2754,6 +2792,7 @@ const I18N = [
 ["😔 Is code ke saare uses khatam ho gaye — agla code channel par aayega","😔 इस कोड के सारे उपयोग खत्म हो गए — अगला कोड चैनल पर आएगा","😔 All uses of this code are finished — the next code will come on the channel"],
 ["✅ Ye code tum pehle hi redeem kar chuke ho","✅ यह कोड तुम पहले ही रिडीम कर चुके हो","✅ You have already redeemed this code"],
 ["Bahut zyada try ho gaya — thodi der baad phir try karo","बहुत ज़्यादा कोशिश हो गई — थोड़ी देर बाद फिर कोशिश करो","Too many tries — try again after a while"],
+["Announcement","घोषणा","Announcement"],
 ["🎯 Aaj 100 FC tak claim karo","🎯 आज 100 FC तक क्लेम करो","🎯 Claim up to 100 FC today"],
 ["Aaj claim ho gaya","आज क्लेम हो गया","Claimed today"],
 ["🎉 Aaj ka 100 FC target poora ho gaya!","🎉 आज का 100 FC लक्ष्य पूरा हो गया!","🎉 Today's 100 FC target is complete!"],
@@ -2887,7 +2926,24 @@ const I18N_PATTERNS = [
  [/^up to (\d+)–(\d+) FC$/,"$1–$2 FC tak","$1–$2 FC तक","up to $1–$2 FC"],
  [/^🎁 (\d+)–(\d+) FC tak$/,"🎁 $1–$2 FC tak","🎁 $1–$2 FC तक","🎁 up to $1–$2 FC"],
  [/^🎁 (\d+)–(\d+) FC तक$/,"🎁 $1–$2 FC tak","🎁 $1–$2 FC तक","🎁 up to $1–$2 FC"],
- [/^🎁 up to (\d+)–(\d+) FC$/,"🎁 $1–$2 FC tak","🎁 $1–$2 FC तक","🎁 up to $1–$2 FC"]
+ [/^🎁 up to (\d+)–(\d+) FC$/,"🎁 $1–$2 FC tak","🎁 $1–$2 FC तक","🎁 up to $1–$2 FC"],
+ [/^🔒 Level (\d+) par khulega$/,"🔒 Level $1 par khulega","🔒 स्तर $1 पर खुलेगा","🔒 Unlocks at Level $1"],
+ [/^🔒 स्तर (\d+) पर खुलेगा$/,"🔒 Level $1 par khulega","🔒 स्तर $1 पर खुलेगा","🔒 Unlocks at Level $1"],
+ [/^🔒 Unlocks at Level (\d+)$/,"🔒 Level $1 par khulega","🔒 स्तर $1 पर खुलेगा","🔒 Unlocks at Level $1"],
+ [/^🔒 Level (\d+) par khulega — tumhara level (\d+)\/(\d+)$/,"🔒 Level $1 par khulega — tumhara level $2/$3","🔒 स्तर $1 पर खुलेगा — तुम्हारा स्तर $2/$3","🔒 Unlocks at Level $1 — your level $2/$3"],
+ [/^🔒 स्तर (\d+) पर खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)$/,"🔒 Level $1 par khulega — tumhara level $2/$3","🔒 स्तर $1 पर खुलेगा — तुम्हारा स्तर $2/$3","🔒 Unlocks at Level $1 — your level $2/$3"],
+ [/^🔓 Level (\d+) poora — redeem launch jald aa raha hai$/,"🔓 Level $1 poora — redeem launch jald aa raha hai","🔓 स्तर $1 पूरा — रिडीम लॉन्च जल्द आ रहा है","🔓 Level $1 reached — redemption launch coming soon"],
+ [/^🔓 Level (\d+) poora — Diamond Redeem khul gaya$/,"🔓 Level $1 poora — Diamond Redeem khul gaya","🔓 स्तर $1 पूरा — Diamond Redeem खुल गया","🔓 Level $1 reached — Diamond Redeem unlocked"],
+ [/^🔓 Level (\d+) poora — exchange launch jald aa raha hai$/,"🔓 Level $1 poora — exchange launch jald aa raha hai","🔓 स्तर $1 पूरा — एक्सचेंज लॉन्च जल्द आ रहा है","🔓 Level $1 reached — exchange launch coming soon"],
+ [/^Level (\d+) poora ho gaya — redeem options neeche hain\. Asli diamonds ka vaada nahi hai, launch par Admin enable karega\.$/,"Level $1 poora ho gaya — redeem options neeche hain. Asli diamonds ka vaada nahi hai, launch par Admin enable karega.","स्तर $1 पूरा हो गया — रिडीम विकल्प नीचे हैं। असली डायमंड का वादा नहीं है, लॉन्च पर एडमिन चालू करेगा।","Level $1 reached — redeem options are below. No promise of real diamonds; Admin will enable it at launch."],
+ [/^Level (\d+) poora ho gaya — exchange launch par rate announce hoga, abhi koi rate ka vaada nahi hai\.$/,"Level $1 poora ho gaya — exchange launch par rate announce hoga, abhi koi rate ka vaada nahi hai.","स्तर $1 पूरा हो गया — एक्सचेंज लॉन्च पर रेट घोषित होगा, अभी कोई रेट का वादा नहीं है।","Level $1 reached — the rate will be announced at exchange launch, no rate is promised yet."],
+ [/^Level (\d+) par Diamond Redeem khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level $1 par Diamond Redeem khulega — tumhara level $2/$3. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर $1 पर Diamond Redeem खुलेगा — तुम्हारा स्तर $2/$3। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Diamond Redeem unlocks at Level $1 — your level $2/$3. Earn XP from daily tasks; your level rises slowly."],
+ [/^Level (\d+) par Dollar Exchange khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level $1 par Dollar Exchange khulega — tumhara level $2/$3. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर $1 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर $2/$3। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Dollar Exchange unlocks at Level $1 — your level $2/$3. Earn XP from daily tasks; your level rises slowly."],
+ [/^💵 Dollar Exchange — Level (\d+) par khulega$/,"💵 Dollar Exchange — Level $1 par khulega","💵 डॉलर एक्सचेंज — स्तर $1 पर खुलेगा","💵 Dollar Exchange — Unlocks at Level $1"],
+ [/^💎 Diamond Redeem: Level (\d+) par khulega • 💵 Dollar Exchange: Level (\d+) par khulega$/,"💎 Diamond Redeem: Level $1 par khulega • 💵 Dollar Exchange: Level $2 par khulega","💎 Diamond Redeem: स्तर $1 पर खुलेगा • 💵 डॉलर एक्सचेंज: स्तर $2 पर खुलेगा","💎 Diamond Redeem: unlocks at Level $1 • 💵 Dollar Exchange: unlocks at Level $2"],
+ [/^🎯 Aaj (\d+) FC tak claim karo$/,"🎯 Aaj $1 FC tak claim karo","🎯 आज $1 FC तक क्लेम करो","🎯 Claim up to $1 FC today"],
+ [/^🎉 Aaj ka (\d+) FC target poora ho gaya!$/,"🎉 Aaj ka $1 FC target poora ho gaya!","🎉 आज का $1 FC लक्ष्य पूरा हो गया!","🎉 Today's $1 FC target is complete!"],
+ [/^Sab claim karne par (\d+) FC tak \(ya zyada\) ho sakta hai — chest aur spin ka reward luck par hai, pakka vaada nahi\.$/,"Sab claim karne par $1 FC tak (ya zyada) ho sakta hai — chest aur spin ka reward luck par hai, pakka vaada nahi.","सब क्लेम करने पर $1 FC तक (या ज़्यादा) हो सकता है — चेस्ट और स्पिन का इनाम किस्मत पर है, पक्का वादा नहीं।","Claiming everything can get you up to $1 FC (or more) — chest and spin rewards depend on luck, no guarantee."]
 ];const I18N_MAP = {}, I18N_REV = {};
 I18N.forEach(([h,hi,en])=>{ I18N_MAP[h]={hinglish:h,hi:hi,en:en};
   if(hi && hi!==h && !I18N_REV[hi]) I18N_REV[hi]=h;
