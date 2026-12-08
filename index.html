@@ -15,7 +15,7 @@ a{color:inherit}.wrap{max-width:480px;margin:0 auto;padding:10px 10px 78px}
 .hero{margin-top:10px;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,#2e1065,#7c3aed 55%,#db2777);box-shadow:0 18px 40px #7c3aed55;position:relative;overflow:hidden}
 .hero h1{margin:3px 0;font-size:19px;line-height:1.1}.progress{height:8px;background:#ffffff2b;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:999px}
 .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #33335f;border-radius:var(--radius);padding:11px;margin-top:10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .stat b{font-size:17px;color:var(--blue)}.stat.gold b{color:var(--gold)}
 .gamecard{cursor:pointer;text-align:left;color:#fff;width:100%}.gamecard .thumb{height:48px;border-radius:12px;display:grid;place-items:center;font-size:26px;margin-bottom:6px}
 .ff{background:linear-gradient(135deg,#f97316,#dc2626)}.tp{background:linear-gradient(135deg,#065f46,#16a34a)}.yono{background:linear-gradient(135deg,#1d4ed8,#7c3aed)}.dia{background:linear-gradient(135deg,#0ea5e9,#6366f1)}
@@ -151,7 +151,7 @@ body{font-size:12.5px;line-height:1.3}
 .hero h1{font-size:16px;margin:2px 0}
 .progress{height:6px}
 .card{border-radius:14px;padding:9px;margin-top:8px}
-.grid2,.grid4{gap:6px}
+.grid2,.grid4,.grid3{gap:6px}
 .stat b{font-size:15px}
 .gamecard .thumb{height:38px;border-radius:10px;font-size:21px;margin-bottom:4px}
 .btn{border-radius:11px;padding:9px 10px;font-size:12.5px;min-height:37px}
@@ -284,11 +284,10 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
 
 
  <h2>Games</h2><p class="muted">Apna game chuno</p>
- <div class="grid4">
+ <div class="grid3">
   <button class="card gamecard" onclick="show('freefire')"><div class="thumb ff">🔥<span class="statuschip" data-no-i18n>LIVE</span></div><b>Free Fire</b><div class="muted small">UID save karo, tasks karo</div></button>
   <button class="card gamecard" onclick="show('teenpatti')"><div class="thumb tp">🃏<span class="statuschip free" data-no-i18n>FREE</span></div><b>Teen Patti</b><div class="muted small">Free practice only</div></button>
   <button class="card gamecard" onclick="show('yono')"><div class="thumb yono">🎲<span class="statuschip soon" data-no-i18n>SOON</span></div><b>Yono Game</b><div class="muted small">Game details</div></button>
-  <button class="card gamecard" onclick="show('diamond')"><div class="thumb dia">💎<span class="statuschip locked" id="diamondChip" data-no-i18n>LOCKED</span></div><b>Diamond Redeem</b><div><span class="badge" id="diamondCardBadge">🔒 Level 50 par khulega</span></div></button>
  </div>
 
  <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('ludo')">
@@ -355,7 +354,7 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
 <!-- FREE FIRE -->
 <section id="view-freefire" class="view"><h2>🔥 Free Fire</h2><p class="muted">Game information aur tumhara UID</p>
  <div class="card"><div class="thumb ff" style="height:64px;border-radius:12px;display:grid;place-items:center;font-size:34px">🔥</div>
- <p>Free Fire tasks complete karke FC coins kamao. Diamond Redeem abhi <b>Coming Soon</b> hai.</p>
+ <p>Free Fire tasks complete karke FC coins kamao.</p>
  <div class="dlwrap" id="dl-free_fire"></div></div>
  <div class="card"><h3>Mera Free Fire UID</h3><p class="muted small">Saved UID: <b id="savedUid">set nahi hai</b></p>
  <input id="uidInput" inputmode="numeric" placeholder="Free Fire UID daalo (sirf numbers)">
@@ -380,7 +379,9 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
  <p class="small muted pending-yono">Abhi submitted link verification pending hai, isliye disabled hai.</p></div></section>
 
 <!-- DIAMOND -->
-<section id="view-diamond" class="view"><h2>💎 Diamond Redeem</h2><p class="muted" id="diamondGateSub">🔒 Level 50 par khulega</p>
+<section id="view-diamond" class="view">
+ <button class="btn secondary smallbtn" onclick="show('wallet')">‹ Wapas</button>
+ <h2>💎 Diamond Redeem</h2><p class="muted" id="diamondGateSub">🔒 Level 50 par khulega</p>
  <div class="card" id="diamondGateCard"><div class="row between"><b id="diamondGateTitle">🔒 Diamond Redeem locked hai</b><span class="badge" id="diamondGateBadge">Level 1/50</span></div>
  <div class="gatebar"><i id="diamondGateBar" style="width:2%"></i></div>
  <div class="gatelock" id="diamondGateText">Level 50 par Diamond Redeem khulega — roz tasks karke XP kamao, level dheere-dheere badhega.</div></div>
@@ -412,10 +413,27 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
   <div class="muted small" style="margin-top:7px">🤖 Bot ko <b>/start</b> karne par bhi naye tasks aur updates milenge — @GamingHubOfficialBot</div>
   <div class="muted small" id="joinDemoNote" style="display:none;margin-top:4px">👀 DEMO preview: design dekhne ke liye hai — asli channel verification backend live hone ke baad hogi, abhi koi fake verified ya reward nahi milega.</div>
  </div>
+ <div class="card mystery"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE FC</span></div>
+  <p class="muted small" style="margin:4px 0 8px">Channel par mile promo code yahan daalo aur FC points pao. Code sirf kuch samay ke liye hota hai, jaldi redeem karo!</p>
+  <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off"><button class="btn smallbtn" id="promoBtn" onclick="redeemPromo()">Redeem</button></div></div>
  <div id="taskList"></div>
  <div class="lockedwrap" id="quizWrap"><div class="card" id="quizCard"><h3>❓ Daily Quiz</h3><p id="quizQ" class="muted">Quiz load karne ke liye button dabao.</p><div id="quizOpts"></div>
  <button class="btn secondary" id="quizBtn" onclick="loadQuiz()">Quiz shuru karo (+10 FC)</button></div>
- <div class="tasklock" id="quizLock"><div><div class="lock">🔒</div><b class="small">Channel join karne ke baad active hoga</b></div></div></div></section>
+ <div class="tasklock" id="quizLock"><div><div class="lock">🔒</div><b class="small">Channel join karne ke baad active hoga</b></div></div></div>
+ <div class="card"><h3>🎁 Daily Rewards</h3>
+  <p class="muted small" style="margin:4px 0 8px">Roz ke free rewards Home par milenge — check-in, mystery chest aur spin.</p>
+  <div class="stepbtns">
+   <button class="btn secondary" onclick="goHomeSection('checkinBtn')">✅ Check-in</button>
+   <button class="btn secondary" onclick="goHomeSection('chestCard')">🎁 Chest</button>
+   <button class="btn secondary" onclick="goHomeSection('spinCard')">🎡 Spin</button>
+  </div></div>
+ <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('referral')">
+  <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#14532d,#7c3aed)">👥</div>
+  <div class="grow"><span class="glowbadge">REFER &amp; EARN</span>
+  <h3 style="margin-top:4px">Dost ko invite karo, FC kamao</h3>
+  <div class="muted small">Referral missions aur invite link yahan hai ›</div></div></div>
+ </button>
+</section>
 
 <!-- WALLET -->
 <section id="view-wallet" class="view"><h2>👛 Wallet</h2><p class="muted">Coins non-cash promotional points hain — cash/deposit/withdrawal/transfer nahi.</p>
@@ -425,6 +443,15 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
   <div class="card stat"><div class="muted">Total Redeemed</div><b id="wRedeemed">0 FC</b></div>
   <div class="card stat"><div class="muted">Transactions</div><b id="wTxCount">0</b></div>
  </div>
+ <div class="card secretcard" style="cursor:pointer" onclick="show('diamond')"><span class="glowbadge" id="walletDiamondBadge">🔒 LEVEL 50</span>
+  <h3 style="margin-top:5px">💎 Diamond Redeem</h3>
+  <div class="gatebar"><i id="walletDiamondBar" style="width:2%"></i></div>
+  <div class="gatelock" id="walletDiamondText">🔒 Level 50 par khulega — tumhara level 1/50</div>
+  <div class="blurred">
+   <div class="diateaser"><span>💎</span><div class="grow"><b>???? Diamonds</b><div class="muted small">??? FC mein</div></div><span class="reward">?</span></div>
+  </div>
+  <p class="muted small" style="margin-top:8px">FC points se diamond redeem ka option jald aa raha hai. Rate launch par announce hoga.</p>
+  <button class="btn" style="margin-top:8px">Redeem Kholo ›</button></div>
  <div class="card secretcard" style="cursor:pointer" onclick="show('exchange')"><span class="glowbadge" id="walletDollarBadge">🔒 LEVEL 100</span>
   <h3 style="margin-top:5px">💵 Dollar Exchange</h3>
   <div class="gatebar"><i id="walletDollarBar" style="width:1%"></i></div>
@@ -435,9 +462,6 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
   <p class="muted small" style="margin-top:8px">Apne FC points ko exchange karne ka option jald aa raha hai.</p>
   <p class="muted small">Abhi FC sirf app ke points hain, exchange launch par details milengi.</p>
   <button class="btn" style="margin-top:8px">Exchange Kholo ›</button></div>
- <div class="card mystery"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE FC</span></div>
-  <p class="muted small" style="margin:4px 0 8px">Channel par mile promo code yahan daalo aur FC points pao. Code sirf kuch samay ke liye hota hai, jaldi redeem karo!</p>
-  <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off"><button class="btn smallbtn" id="promoBtn" onclick="redeemPromo()">Redeem</button></div></div>
  <div class="card"><h3>Points History</h3><div id="txList"><p class="muted">Abhi koi transaction nahi hai.</p></div></div></section>
 
 <!-- DOLLAR EXCHANGE -->
@@ -516,7 +540,7 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
 </section>
 
 <!-- GAMES -->
-<section id="view-games" class="view"><h2>🎮 All Games</h2><p class="muted">Top games aur saare sections</p><div id="gamesList"></div></section>
+<section id="view-games" class="view"><h2>🎮 All Games</h2><p class="muted">Sirf games — khelo aur FC kamao</p><div id="gamesList"></div></section>
 
 <!-- MORE GAMES (mystery / coming soon; naye games MORE_GAMES array se aate hain) -->
 <section id="view-moregames" class="view"><h2>🎮 More Games</h2><p class="muted">Naye games jald aa rahe hain — naam abhi mystery hai ❓</p>
@@ -524,7 +548,9 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
  <button class="btn secondary" style="margin-top:10px" onclick="show('games')">‹ Wapas</button></section>
 
 <!-- REFERRAL (inside profile flow, also reachable) -->
-<section id="view-referral" class="view"><h2>👥 Refer &amp; Earn</h2><p class="muted">Dost ko invite karo, woh qualifying task kare to coins milenge.</p>
+<section id="view-referral" class="view">
+ <button class="btn secondary smallbtn" onclick="show('tasks')">‹ Wapas</button>
+ <h2>👥 Refer &amp; Earn</h2><p class="muted">Dost ko invite karo, woh qualifying task kare to coins milenge.</p>
  <div class="card"><h3>Invite Friends</h3><p class="muted small">Tumhara referral code: <b id="refCode">—</b></p>
  <div class="linkrow"><input id="refLink" readonly value=""><button class="btn smallbtn" onclick="copyRef()">Copy</button></div>
  <button class="btn" style="margin-top:10px" onclick="invite()">Invite Friend</button>
@@ -661,7 +687,7 @@ async function api(path, opts = {}) {
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block';
   setTimeout(()=>t.style.display='none',3200); }
 
-function openPromo(){ show('wallet'); setTimeout(()=>{ const i=document.getElementById('promoCode'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); i.focus(); } },80); }
+function openPromo(){ show('tasks'); setTimeout(()=>{ const i=document.getElementById('promoCode'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); i.focus(); } },80); }
 let promoBusy = false;
 async function redeemPromo(){
   if (promoBusy) return;
@@ -693,11 +719,14 @@ function show(name){
   const view=document.getElementById('view-'+name); if(!view) return;
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   view.classList.add('active');
-  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===name));
+  const NAVMAP={diamond:'wallet',exchange:'wallet',freefire:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',referral:'tasks'};
+  const navName=NAVMAP[name]||name;
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===navName));
   window.scrollTo(0,0);
   if (name==='ludo') openLudo(); else stopLudoPoll();
   if (name==='moregames') renderMoreGames();
 }
+function goHomeSection(id){ show('home'); setTimeout(()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
 function setExchangeAmount(amount){
   const inp=document.getElementById('exAmount'); if(!inp) return;
   inp.value=amount; validateExchange();
@@ -757,8 +786,10 @@ function updateLevelUI(){
     if(e) e.style.width=Math.max(1,Math.min(100,Math.round(lvl/target*100)))+'%';};
   // Diamond gate (Level 50)
   const diaOpen = lvl>=50;
-  set('diamondCardBadge', diaOpen ? '🔓 Level 50 poora — khula hai' : '🔒 Level 50 par khulega');
-  const dchip=document.getElementById('diamondChip'); if(dchip){dchip.textContent=diaOpen?'OPEN':'LOCKED'; dchip.className='statuschip '+(diaOpen?'':'locked');}
+  set('walletDiamondBadge', diaOpen ? '💎 COMING SOON' : '🔒 LEVEL 50');
+  set('walletDiamondText', diaOpen ? '🔓 Level 50 poora — redeem launch jald aa raha hai'
+    : '🔒 Level 50 par khulega — tumhara level '+lvl+'/50');
+  bar('walletDiamondBar',50);
   set('diamondGateSub', diaOpen ? '🔓 Level 50 poora — Diamond Redeem khul gaya' : '🔒 Level 50 par khulega');
   set('diamondGateTitle', diaOpen ? '🔓 Diamond Redeem khul gaya' : '🔒 Diamond Redeem locked hai');
   set('diamondGateBadge', 'Level '+Math.min(lvl,50)+'/50');
@@ -1080,7 +1111,7 @@ function moreGameTap(id){
 function renderGames(){
   const dl = state.downloads || {};
   const games=[['🔥','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
-   ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],['💎','Diamond Redeem',(Number(state.level)||1)>=50?'🔓 Level 50 poora — khula hai':'🔒 Level 50 par khulega','diamond',null],
+   ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],
    ['🎲','Ludo Multiplayer','2-4 players, jeet par +50 FC','ludo',null],['❓','More Games','6 naye mystery games — Coming Soon','moregames',null,'Dekho']];
   document.getElementById('gamesList').innerHTML = games.map(g=>`
    <div class="card"><div class="task"><div class="ic" style="font-size:26px">${g[0]}</div>
@@ -1700,6 +1731,13 @@ const I18N = [
 ["Abhi FC sirf app ke points hain, exchange launch par details milengi.","अभी FC सिर्फ़ ऐप के पॉइंट्स हैं, एक्सचेंज लॉन्च पर जानकारी मिलेगी।","FC are only in-app points right now; details will be shared when exchange launches."],
 ["Exchange — Coming Soon","एक्सचेंज — जल्द आ रहा है","Exchange — Coming Soon"],
 ["Exchange Kholo ›","एक्सचेंज खोलो ›","Open Exchange ›"],
+["Redeem Kholo ›","रिडीम खोलो ›","Open Redeem ›"],
+["🔓 Level 50 poora — redeem launch jald aa raha hai","🔓 स्तर 50 पूरा — रिडीम लॉन्च जल्द आ रहा है","🔓 Level 50 reached — redemption launch coming soon"],
+["FC points se diamond redeem ka option jald aa raha hai. Rate launch par announce hoga.","FC पॉइंट से डायमंड रिडीम का विकल्प जल्द आ रहा है। रेट लॉन्च पर बताया जाएगा।","Diamond redemption with FC points is coming soon. The rate will be announced at launch."],
+["🎁 Daily Rewards","🎁 रोज़ के रिवॉर्ड","🎁 Daily Rewards"],
+["Roz ke free rewards Home par milenge — check-in, mystery chest aur spin.","रोज़ के मुफ़्त रिवॉर्ड Home पर मिलेंगे — चेक-इन, मिस्ट्री चेस्ट और स्पिन।","Daily free rewards are on Home — check-in, mystery chest and spin."],
+["Dost ko invite karo, FC kamao","दोस्त को इनवाइट करो, FC कमाओ","Invite friends, earn FC"],
+["Referral missions aur invite link yahan hai ›","रेफ़रल मिशन और इनवाइट लिंक यहाँ है ›","Referral missions and your invite link are here ›"],
 ["‹ Wapas","‹ वापस","‹ Back"],
 ["Tumhara balance","तुम्हारा बैलेंस","Your balance"],
 ["Exchange karne ke liye FC amount","एक्सचेंज करने के लिए FC राशि","FC amount to exchange"],
@@ -1727,7 +1765,7 @@ const I18N = [
 ["Secret Task khul gaya hai — Tasks mein jaakar complete karo!","गुप्त टास्क खुल गया है — टास्क में जाकर पूरा करो!","The Secret Task is unlocked — go to Tasks and complete it!"],
 ["Secret Task Dekho","गुप्त टास्क देखो","See Secret Task"],
 ["Game information aur tumhara UID","गेम की जानकारी और तुम्हारा UID","Game information and your UID"],
-["Free Fire tasks complete karke FC coins kamao. Diamond Redeem abhi","Free Fire टास्क पूरे करके FC कॉइन कमाओ। Diamond Redeem अभी","Complete Free Fire tasks to earn FC coins. Diamond Redeem is currently"],
+["Free Fire tasks complete karke FC coins kamao.","Free Fire टास्क पूरे करके FC कॉइन कमाओ।","Complete Free Fire tasks to earn FC coins."],
 ["hai.","है।","."],
 ["Mera Free Fire UID","मेरा Free Fire UID","My Free Fire UID"],
 ["Saved UID:","सेव किया UID:","Saved UID:"],
@@ -1811,7 +1849,7 @@ const I18N = [
 ["🔒 Coming Soon","🔒 जल्द आ रहा है","🔒 Coming Soon"],
 ["Jald aa raha hai 🔒","जल्द आ रहा है 🔒","Coming soon 🔒"],
 ["Dekho","देखो","View"],
-["Top games aur saare sections","टॉप गेम्स और सभी सेक्शन","Top games and all sections"],
+["Sirf games — khelo aur FC kamao","सिर्फ़ गेम्स — खेलो और FC कमाओ","Games only — play and earn FC"],
 ["Play tasks and earn FC","टास्क खेलो और FC कमाओ","Play tasks and earn FC"],
 ["Links verification pending","लिंक सत्यापन बाकी है","Links verification pending"],
 ["Download karo","डाउनलोड करो","Download"],
@@ -1991,6 +2029,8 @@ const I18N_PATTERNS = [
  [/^स्तर (\d+)\/(\d+)$/,"Level $1/$2","स्तर $1/$2","Level $1/$2"],
  [/^Tumhara level (\d+)\/(\d+) — level badhao, dollar exchange khulega$/,"Tumhara level $1/$2 — level badhao, dollar exchange khulega","तुम्हारा स्तर $1/$2 — स्तर बढ़ाओ, डॉलर एक्सचेंज खुलेगा","Your level $1/$2 — level up to unlock dollar exchange"],
  [/^तुम्हारा स्तर (\d+)\/(\d+) — स्तर बढ़ाओ, डॉलर एक्सचेंज खुलेगा$/,"Tumhara level $1/$2 — level badhao, dollar exchange khulega","तुम्हारा स्तर $1/$2 — स्तर बढ़ाओ, डॉलर एक्सचेंज खुलेगा","Your level $1/$2 — level up to unlock dollar exchange"],
+ [/^🔒 Level 50 par khulega — tumhara level (\d+)\/(\d+)$/,"🔒 Level 50 par khulega — tumhara level $1/$2","🔒 स्तर 50 पर खुलेगा — तुम्हारा स्तर $1/$2","🔒 Unlocks at Level 50 — your level $1/$2"],
+ [/^🔒 स्तर 50 पर खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)$/,"🔒 Level 50 par khulega — tumhara level $1/$2","🔒 स्तर 50 पर खुलेगा — तुम्हारा स्तर $1/$2","🔒 Unlocks at Level 50 — your level $1/$2"],
  [/^🔒 Level 100 par khulega — tumhara level (\d+)\/(\d+)$/,"🔒 Level 100 par khulega — tumhara level $1/$2","🔒 स्तर 100 पर खुलेगा — तुम्हारा स्तर $1/$2","🔒 Unlocks at Level 100 — your level $1/$2"],
  [/^🔒 स्तर 100 पर खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)$/,"🔒 Level 100 par khulega — tumhara level $1/$2","🔒 स्तर 100 पर खुलेगा — तुम्हारा स्तर $1/$2","🔒 Unlocks at Level 100 — your level $1/$2"],
  [/^Level 50 par Diamond Redeem khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level 50 par Diamond Redeem khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Diamond Redeem unlocks at Level 50 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
