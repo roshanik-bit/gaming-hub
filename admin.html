@@ -108,6 +108,9 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
   <button data-v="tasks" onclick="show('tasks')">✅ <span data-i="tasks">Tasks</span></button>
   <button data-v="games" onclick="show('games')">⬇️ <span data-i="downloads">Downloads</span></button>
   <button data-v="promo" onclick="show('promo')">🎟️ <span data-i="promoCodes">Promo Codes</span></button>
+  <button data-v="freefire" onclick="show('freefire')">🔥 <span>Free Fire</span></button>
+  <button data-v="ludo" onclick="show('ludo')">🎲 <span>Ludo</span></button>
+  <button data-v="activity" onclick="show('activity')">🔔 <span data-i="activityLog">Activity</span></button>
   <button data-v="referrals" onclick="show('referrals')">🔗 <span data-i="referrals">Referrals</span></button>
   <button data-v="settings" onclick="show('settings')">⚙️ <span data-i="settings">Settings</span></button>
  </nav>
@@ -146,7 +149,7 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
   </div>
   <p class="muted" data-i="tapUserHint">User par tap karne se Coins page mein uski ID bhar jayegi.</p>
   <div class="card tblwrap"><table><thead><tr>
-   <th>Telegram ID</th><th>Username</th><th>Free Fire UID</th><th data-i="coins">Coins</th><th data-i="joined">Joined</th>
+   <th>Telegram ID</th><th>Username</th><th>Free Fire UID</th><th>Level / XP</th><th>🔥 Streak</th><th data-i="channelCol">Channel</th><th data-i="coins">Coins</th><th data-i="joined">Joined</th>
   </tr></thead><tbody id="usersBody"></tbody></table></div>
  </section>
 
@@ -178,6 +181,8 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
    </div><br>
    <button class="btn" onclick="saveTask()" data-i="saveTask">Task save karo</button>
   </div>
+  <div class="card"><h3 data-i="allTasks">Saare tasks</h3><div id="taskList"><p class="muted">…</p></div>
+   <button class="btn sm secondary" onclick="loadTasks()" data-i="refresh">↻ Refresh</button></div>
  </section>
 
  <section id="view-games" class="view"><h1>⬇️ <span data-i="downloads">Downloads</span></h1>
@@ -216,9 +221,12 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
 
  <section id="view-promo" class="view"><h1>🎟️ <span data-i="promoCodes">Promo Codes</span></h1>
   <div class="card"><h3 data-i="promoCreate">Naya promo code banao</h3>
-   <p class="muted" data-i="promoSub">Code banao aur channel par post karo. Users app ke Wallet mein code daal kar FC points paayenge. Har ghante ke post ke liye 25 FC, 50 uses, 2 ghante sahi rahega.</p>
+   <p class="muted" data-i="promoSub">Code banao aur channel par post karo. Users app ke Tasks mein code daal kar FC points paayenge. Reward: 20/30/50/100 FC.</p>
    <div class="row">
-    <div><label data-i="rewardFc">Reward (FC)</label><input id="promoReward" value="25" inputmode="numeric"></div>
+    <div><label data-i="rewardFc">Reward (FC)</label><select id="promoReward">
+      <option value="20">20 FC</option><option value="30">30 FC</option>
+      <option value="50">50 FC</option><option value="100">100 FC</option>
+     </select></div>
     <div><label data-i="promoMaxUses">Kitne users use kar sakte hain</label><input id="promoMaxUses" value="50" inputmode="numeric"></div>
     <div><label data-i="promoHours">Kitne ghante valid</label><input id="promoHours" value="2" inputmode="numeric"></div>
    </div>
@@ -226,6 +234,29 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
    <div id="promoNew"></div>
   </div>
   <div class="card"><h3 data-i="promoRecent">Haal ke codes</h3><div id="promoList"><p class="muted">…</p></div></div>
+ </section>
+
+ <section id="view-freefire" class="view"><h1>🔥 Free Fire</h1>
+  <div class="card"><h3 data-i="ffTasks">Free Fire tasks</h3>
+   <p class="muted" data-i="ffTasksSub">UID save karne ke baad khulte hain. Reward badlo ya task band/chalu karo.</p>
+   <div id="ffTaskList"><p class="muted">…</p></div></div>
+  <div class="card"><h3 data-i="ffClaims">Haal ke claims</h3><div id="ffClaims" class="tblwrap"><p class="muted">…</p></div></div>
+  <div class="card"><h3 data-i="ffSessions">Play sessions (Khelo dabane ka time)</h3><div id="ffSessions" class="tblwrap"><p class="muted">…</p></div>
+   <button class="btn sm secondary" onclick="loadFreeFire()" data-i="refresh">↻ Refresh</button></div>
+ </section>
+
+ <section id="view-ludo" class="view"><h1>🎲 Ludo</h1>
+  <div class="card"><h3 data-i="ludoWinners">Haal ke winners</h3><div id="ludoWinners"><p class="muted">…</p></div></div>
+  <div class="card"><h3 data-i="ludoRooms">Rooms</h3><div id="ludoRooms" class="tblwrap"><p class="muted">…</p></div>
+   <button class="btn sm secondary" onclick="loadLudo()" data-i="refresh">↻ Refresh</button></div>
+ </section>
+
+ <section id="view-activity" class="view"><h1>🔔 <span data-i="activityLog">Activity Log</span></h1>
+  <p class="muted" data-i="activitySub">Sab users ke haal ke claims aur coin changes (sirf admin ko dikhta hai).</p>
+  <div class="card tblwrap"><table><thead><tr>
+   <th data-i="userCol">User</th><th>Type</th><th>FC</th><th data-i="description">Description</th><th data-i="date">Date</th>
+  </tr></thead><tbody id="activityBody"></tbody></table></div>
+  <button class="btn sm secondary" onclick="loadActivity()" data-i="refresh">↻ Refresh</button>
  </section>
 
  <section id="view-referrals" class="view"><h1 data-i="referrals">Referrals</h1>
@@ -241,6 +272,13 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
    <label data-i="channelUser">Telegram channel username (bina @)</label><input id="setChannel" placeholder="GamingHubOfficialChannel">
    <label data-i="supportLink">Support link</label><input id="setSupport" placeholder="https://t.me/...">
    <label data-i="refReward">Referral reward (FC)</label><input id="setRefReward" value="20" inputmode="numeric">
+   <div class="row">
+    <div><label>💎 <span data-i="diamondGate">Diamond unlock level</span></label><input id="setDiamondGate" value="50" inputmode="numeric"></div>
+    <div><label>💵 <span data-i="dollarGate">Dollar unlock level</span></label><input id="setDollarGate" value="100" inputmode="numeric"></div>
+    <div><label>🎯 <span data-i="dailyTarget">Daily target (FC)</span></label><input id="setDailyTarget" value="100" inputmode="numeric"></div>
+   </div>
+   <label>📣 <span data-i="announcement">Announcement (app mein dikhega)</span></label>
+   <textarea id="setAnnouncement" rows="2" data-ph="announcementPh" placeholder="Announcement likho — khaali chhodo to kuch nahi dikhega"></textarea>
    <label style="display:flex;gap:8px;align-items:center;margin-top:14px">
     <input type="checkbox" id="setMaintenance" style="width:auto"> <span data-i="maintenance">Maintenance mode</span></label>
    <br><button class="btn" onclick="saveSettings()" data-i="saveSettings">Settings save karo</button>
@@ -346,7 +384,7 @@ const STR = {
  pendingVer:['Pending सत्यापन','Pending Verifications','Pending Verifications'],
  promoCodes:['प्रोमो कोड','Promo Codes','Promo Codes'],
  promoCreate:['नया प्रोमो कोड बनाएँ','Create a new promo code','Naya promo code banao'],
- promoSub:['कोड बनाएँ और चैनल पर पोस्ट करें। यूज़र्स ऐप के Wallet में कोड डालकर FC पॉइंट पाएँगे। हर घंटे के पोस्ट के लिए 25 FC, 50 uses, 2 घंटे सही रहेगा।','Create a code and post it on the channel. Users enter it in the app Wallet to get FC points. For hourly posts, 25 FC, 50 uses, 2 hours works well.','Code banao aur channel par post karo. Users app ke Wallet mein code daal kar FC points paayenge. Har ghante ke post ke liye 25 FC, 50 uses, 2 ghante sahi rahega.'],
+ promoSub:['कोड बनाएँ और चैनल पर पोस्ट करें। यूज़र्स ऐप के Tasks में कोड डालकर FC पॉइंट पाएँगे। इनाम: 20/30/50/100 FC।','Create a code and post it on the channel. Users enter it in the app Tasks to get FC points. Rewards: 20/30/50/100 FC.','Code banao aur channel par post karo. Users app ke Tasks mein code daal kar FC points paayenge. Reward: 20/30/50/100 FC.'],
  promoMaxUses:['कितने यूज़र्स उपयोग कर सकते हैं','How many users can use it','Kitne users use kar sakte hain'],
  promoHours:['कितने घंटे मान्य','Valid for how many hours','Kitne ghante valid'],
  promoMake:['🎟️ कोड बनाएँ','🎟️ Create code','🎟️ Code banao'],
@@ -358,6 +396,26 @@ const STR = {
  promoUsed:['उपयोग हुए','used','used'],
  promoExpires:['समाप्त','expires','expires'],
  promoExpired:['समाप्त हो गया','Expired','Expire ho gaya'],
+ activityLog:['एक्टिविटी लॉग','Activity Log','Activity Log'],
+ activitySub:['सभी यूज़र्स के हाल के claims और कॉइन बदलाव (सिर्फ़ admin को दिखता है)।','Recent claims and coin changes of all users (admin only).','Sab users ke haal ke claims aur coin changes (sirf admin ko dikhta hai).'],
+ userCol:['यूज़र','User','User'], channelCol:['चैनल','Channel','Channel'],
+ allTasks:['सभी टास्क','All tasks','Saare tasks'],
+ ffTasks:['Free Fire टास्क','Free Fire tasks','Free Fire tasks'],
+ ffTasksSub:['UID सेव करने के बाद खुलते हैं। इनाम बदलें या टास्क बंद/चालू करें।','Unlock after UID is saved. Change reward or enable/disable.','UID save karne ke baad khulte hain. Reward badlo ya task band/chalu karo.'],
+ ffClaims:['हाल के claims','Recent claims','Haal ke claims'],
+ ffSessions:['Play sessions (Khelo दबाने का समय)','Play sessions (Khelo press time)','Play sessions (Khelo dabane ka time)'],
+ ludoWinners:['हाल के winners','Recent winners','Haal ke winners'],
+ ludoRooms:['Rooms','Rooms','Rooms'],
+ diamondGate:['Diamond unlock level','Diamond unlock level','Diamond unlock level'],
+ dollarGate:['Dollar unlock level','Dollar unlock level','Dollar unlock level'],
+ dailyTarget:['रोज़ का target (FC)','Daily target (FC)','Daily target (FC)'],
+ announcement:['Announcement (ऐप में दिखेगा)','Announcement (shown in app)','Announcement (app mein dikhega)'],
+ announcementPh:['Announcement लिखें — खाली छोड़ें तो कुछ नहीं दिखेगा','Write an announcement — leave empty to hide','Announcement likho — khaali chhodo to kuch nahi dikhega'],
+ enable:['चालू करें','Enable','Chalu karo'],
+ claimsToday:['आज claims','claims today','aaj claims'],
+ noData:['अभी कोई डेटा नहीं','No data yet','Abhi koi data nahi'],
+ promoDisabled:['प्रोमो कोड बंद कर दिया','Promo code disabled','Promo code band kar diya'],
+ saved:['✅ सेव हो गया','✅ Saved','✅ Save ho gaya'],
 };
 let curLang = 'hi';
 try { curLang = localStorage.getItem('gh_lang') || 'hi'; } catch(e) {}
@@ -396,6 +454,11 @@ function show(name){
   if (name==='users' && !usersLoaded) loadUsers();
   if (name==='games') loadLiveLinks();
   if (name==='promo') loadPromos();
+  if (name==='tasks') loadTasks();
+  if (name==='freefire') loadFreeFire();
+  if (name==='ludo') loadLudo();
+  if (name==='activity') loadActivity();
+  if (name==='settings') loadSettings();
   window.scrollTo(0,0);
 }
 
@@ -416,14 +479,14 @@ $('activity').textContent = '…';
 // ---------- Users ----------
 async function loadUsers(){
   if(DEMO){ toast(t('demoAction')); return; }
-  $('usersBody').innerHTML=`<tr><td colspan="5" class="muted"><span class="spin"></span> ${t('loading')}</td></tr>`;
+  $('usersBody').innerHTML=`<tr><td colspan="8" class="muted"><span class="spin"></span> ${t('loading')}</td></tr>`;
   try{ const q=$('userSearch').value;
     const r=await api('/api/admin/users?q='+encodeURIComponent(q));
     usersLoaded=true;
     $('usersBody').innerHTML=r.users.map(u=>
-     `<tr class="clickable" onclick="pickUser('${esc(u.telegram_id)}')"><td>${esc(u.telegram_id)}</td><td>@${esc(u.username||'-')}</td><td>${esc(u.free_fire_uid||'-')}</td><td>🪙 ${esc(u.available_balance??0)}</td><td>${esc((u.created_at||'').slice(0,10))}</td></tr>`).join('')
-     || `<tr><td colspan="5" class="muted">${t('noUsers')}</td></tr>`;
-  }catch(e){ $('usersBody').innerHTML=`<tr><td colspan="5" class="muted">${t('fail')}${esc(e.message)}</td></tr>`; showErr(e); }
+     `<tr class="clickable" onclick="pickUser('${esc(u.telegram_id)}')"><td>${esc(u.telegram_id)}</td><td>${esc(u.first_name||'')}<br><span class="muted">@${esc(u.username||'-')}</span></td><td>${esc(u.free_fire_uid||'-')}</td><td>⭐ LV ${esc(u.level??1)}<br><span class="muted">${esc(u.xp??0)} XP</span></td><td>🔥 ${esc(u.streak_count??0)}</td><td>${u.channel_joined?'✅':'—'}</td><td>🪙 ${esc(u.available_balance??0)}<br><span class="muted">Σ ${esc(u.total_earned??0)}</span></td><td>${esc((u.created_at||'').slice(0,10))}</td></tr>`).join('')
+     || `<tr><td colspan="8" class="muted">${t('noUsers')}</td></tr>`;
+  }catch(e){ $('usersBody').innerHTML=`<tr><td colspan="8" class="muted">${t('fail')}${esc(e.message)}</td></tr>`; showErr(e); }
 }
 function pickUser(id){ $('coinTgId').value=id; show('coins'); toast('Telegram ID: '+id); }
 
@@ -451,12 +514,14 @@ async function adjustCoins(){
 async function saveTask(){
   if(DEMO){ toast(t('demoAction')); return; }
   if(!$('taskSlug').value.trim() || !$('taskName').value.trim()){ toast(t('fillAll')); return; }
+  const editId=Number($('taskSlug').dataset.editId||0);
   try{ await api('/api/admin/tasks',{method:'POST',body:JSON.stringify({
+    ...(editId?{id:editId}:{}),
     slug:$('taskSlug').value,name:$('taskName').value,
     description:$('taskDesc').value,reward:Number($('taskReward').value),
     daily_limit:Number($('taskLimit').value),
     is_active:$('taskActive').value==='1'})});
-    toast(t('taskDone'));
+    toast(t('taskDone')); delete $('taskSlug').dataset.editId; loadTasks();
   }catch(e){ toast(t('fail')+e.message); }
 }
 
@@ -540,7 +605,8 @@ function renderPromos(promos){
     const dead = !x.is_active || x.expires_at<=now || x.used_count>=x.max_uses;
     return `<div class="linkrow"><div><b>${esc(x.code)}</b> <span class="pill ${dead?'pend':'live'}">${dead?t('promoExpired'):t('live')}</span><br>
      <span class="muted">+${esc(x.reward_fc)} FC • ${esc(x.used_count)}/${esc(x.max_uses)} ${t('promoUsed')} • ${t('promoExpires')} ${esc(x.expires_at)} UTC</span></div>
-     <button class="btn sm secondary" onclick="copyPromo('${esc(x.code)}')">${t('promoCopy')}</button></div>`;}).join('')
+     <div style="display:flex;gap:6px"><button class="btn sm secondary" onclick="copyPromo('${esc(x.code)}')">${t('promoCopy')}</button>
+     ${x.is_active?`<button class="btn sm danger" onclick="disablePromo('${esc(x.code)}')">${t('disable')}</button>`:''}</div></div>`;}).join('')
    : `<p class="muted">${t('promoNone')}</p>`;
 }
 async function loadPromos(){
@@ -565,9 +631,101 @@ async function saveSettings(){
     channel_username:$('setChannel').value,
     support_link:$('setSupport').value,
     referral_reward:$('setRefReward').value,
+    diamond_unlock_level:$('setDiamondGate').value,
+    dollar_unlock_level:$('setDollarGate').value,
+    daily_target_fc:$('setDailyTarget').value,
+    announcement:$('setAnnouncement').value,
     maintenance_mode:$('setMaintenance').checked?'1':'0'}})});
     toast(t('settingsDone'));
   }catch(e){ toast(t('fail')+e.message); }
+}
+
+// ---------- Tasks list / Free Fire / Ludo / Activity / Settings load ----------
+async function loadTasks(){
+  if(DEMO){ $('taskList').innerHTML=`<p class="muted">${t('noData')}</p>`; return; }
+  try{ const r=await api('/api/admin/tasks');
+    $('taskList').innerHTML=(r.tasks||[]).map(x=>
+     `<div class="linkrow"><div><b>${esc(x.name)}</b> <span class="pill ${x.is_active?'live':'pend'}">${x.is_active?t('active'):t('inactive')}</span><br>
+      <span class="muted">${esc(x.slug)} • +${esc(x.reward)} FC • ${esc(x.completions_today)} ${t('claimsToday')} • Σ ${esc(x.completions_total)}</span></div>
+      <button class="btn sm secondary" onclick="editTask(${Number(x.id)},'${esc(x.slug)}','${esc(x.name)}',${Number(x.reward)},${Number(x.daily_limit)},${x.is_active?1:0})">✏️</button></div>`).join('')
+     || `<p class="muted">${t('noData')}</p>`;
+  }catch(e){ $('taskList').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
+}
+function editTask(id,slug,name,reward,limit,active){
+  $('taskSlug').value=slug; $('taskName').value=name; $('taskReward').value=reward;
+  $('taskLimit').value=limit; $('taskActive').value=String(active);
+  $('taskSlug').dataset.editId=id; window.scrollTo(0,0);
+}
+async function toggleTask(id,slug,name,reward,limit,active){
+  try{ await api('/api/admin/tasks',{method:'POST',body:JSON.stringify({
+    id,slug,name,reward,daily_limit:limit,is_active:!!active})});
+    toast(t('saved')); loadFreeFire(); loadTasks();
+  }catch(e){ toast(t('fail')+e.message); }
+}
+async function saveFfReward(id,slug,name,limit,active){
+  const v=Number($('ffReward'+id).value);
+  if(!(v>=0)){ toast(t('fillAll')); return; }
+  toggleTask(id,slug,name,v,limit,active);
+}
+async function loadFreeFire(){
+  if(DEMO) return;
+  try{ const r=await api('/api/admin/freefire');
+    $('ffTaskList').innerHTML=(r.tasks||[]).map(x=>
+     `<div class="linkrow"><div style="flex:2;min-width:180px"><b>${esc(x.name)}</b> <span class="pill ${x.is_active?'live':'pend'}">${x.is_active?t('active'):t('inactive')}</span><br>
+      <span class="muted">${esc(x.slug)} • ${esc(x.claims_today)} ${t('claimsToday')} • Σ ${esc(x.claims_total)}</span></div>
+      <div style="display:flex;gap:6px;align-items:center">
+       <input id="ffReward${Number(x.id)}" value="${esc(x.reward)}" inputmode="numeric" style="width:76px;padding:8px">
+       <button class="btn sm" onclick="saveFfReward(${Number(x.id)},'${esc(x.slug)}','${esc(x.name)}',${Number(x.daily_limit)},${x.is_active?1:0})">FC</button>
+       <button class="btn sm ${x.is_active?'danger':'secondary'}" onclick="toggleTask(${Number(x.id)},'${esc(x.slug)}','${esc(x.name)}',${Number(x.reward)},${Number(x.daily_limit)},${x.is_active?0:1})">${x.is_active?t('disable'):t('enable')}</button>
+      </div></div>`).join('') || `<p class="muted">${t('noData')}</p>`;
+    const tbl=(rows,cols)=>rows.length?`<table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`:`<p class="muted">${t('noData')}</p>`;
+    $('ffClaims').innerHTML=tbl((r.claims||[]).map(c=>
+     `<tr><td>${esc(c.first_name||'')} <span class="muted">@${esc(c.username||'-')}</span></td><td>${esc(c.name)}</td><td>+${esc(c.reward)} FC</td><td>${esc(c.free_fire_uid||'-')}</td><td>${esc(c.created_at)}</td></tr>`),
+     [t('userCol'),'Task','FC','UID',t('date')]);
+    $('ffSessions').innerHTML=tbl((r.play_sessions||[]).map(c=>
+     `<tr><td>${esc(c.first_name||'')} <span class="muted">@${esc(c.username||'-')}</span></td><td>${esc(c.slug)}</td><td>${esc(c.free_fire_uid||'-')}</td><td>${esc(c.started_at)} UTC</td></tr>`),
+     [t('userCol'),'Task','UID',t('date')]);
+  }catch(e){ $('ffTaskList').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; showErr(e); }
+}
+async function loadLudo(){
+  if(DEMO) return;
+  try{ const r=await api('/api/admin/ludo');
+    $('ludoWinners').innerHTML=(r.winners||[]).length?(r.winners).map(w=>
+     `<div class="linkrow"><div>🏆 <b>${esc(w.winner_name)}</b> <span class="muted">room ${esc(w.code)} • +${esc(w.reward_amount)} FC • ${esc((w.updated_at||'').slice(0,16))}</span></div></div>`).join('')
+     : `<p class="muted">${t('noData')}</p>`;
+    $('ludoRooms').innerHTML=(r.rooms||[]).length?
+     `<table><thead><tr><th>Code</th><th>Status</th><th>Host</th><th>Players</th><th>Winner</th><th>${t('date')}</th></tr></thead><tbody>`+
+     r.rooms.map(x=>`<tr><td><b>${esc(x.code)}</b>${x.vs_bot?' 🤖':''}</td><td>${esc(x.status)}</td><td>${esc(x.host_name||'-')}</td><td>${esc(x.human_players)}/${esc(x.max_players)}</td><td>${esc(x.winner_name||'-')}</td><td>${esc((x.created_at||'').slice(0,16))}</td></tr>`).join('')+'</tbody></table>'
+     : `<p class="muted">${t('noData')}</p>`;
+  }catch(e){ $('ludoRooms').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; showErr(e); }
+}
+async function loadActivity(){
+  if(DEMO) return;
+  try{ const r=await api('/api/admin/activity');
+    $('activityBody').innerHTML=(r.activity||[]).map(a=>
+     `<tr><td>${esc(a.first_name||'')} <span class="muted">@${esc(a.username||'-')} • ${esc(a.telegram_id)}</span></td><td>${esc(a.type)}</td><td>${a.amount>0?'+':''}${esc(a.amount)}</td><td>${esc(a.description||'')}</td><td>${esc(a.created_at)}</td></tr>`).join('')
+     || `<tr><td colspan="5" class="muted">${t('noData')}</td></tr>`;
+  }catch(e){ $('activityBody').innerHTML=`<tr><td colspan="5" class="muted">${t('fail')}${esc(e.message)}</td></tr>`; showErr(e); }
+}
+async function disablePromo(code){
+  try{ await api('/api/admin/promo/disable',{method:'POST',body:JSON.stringify({code})});
+    toast(t('promoDisabled')); loadPromos();
+  }catch(e){ toast(t('fail')+e.message); }
+}
+async function loadSettings(){
+  if(DEMO) return;
+  try{ const r=await api('/api/admin/settings'); const st=r.settings||{};
+    if(st.app_name) $('setAppName').value=st.app_name;
+    if(st.welcome_message) $('setWelcome').value=st.welcome_message;
+    if(st.channel_username!==undefined) $('setChannel').value=st.channel_username;
+    if(st.support_link!==undefined) $('setSupport').value=st.support_link;
+    if(st.referral_reward) $('setRefReward').value=st.referral_reward;
+    if(st.diamond_unlock_level) $('setDiamondGate').value=st.diamond_unlock_level;
+    if(st.dollar_unlock_level) $('setDollarGate').value=st.dollar_unlock_level;
+    if(st.daily_target_fc) $('setDailyTarget').value=st.daily_target_fc;
+    if(st.announcement!==undefined) $('setAnnouncement').value=st.announcement;
+    $('setMaintenance').checked = st.maintenance_mode==='1';
+  }catch(e){ showErr(e); }
 }
 
 // ---------- Boot ----------
