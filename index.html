@@ -396,13 +396,67 @@ async function verifyChannel(){
     toast('🎉 Channel verified'+(r.reward?', +'+r.reward+' FC':'')+' — saare tasks active ho gaye!');
   }catch(e){ toast(e.message==='not_member'?'Pehle channel join karo, phir verify karo':'Verify fail: '+e.message); }
 }
+// ===== Admin-added Download links (GET /api/games) =====
+function safeHttpsUrl(u){
+  try{ const url = new URL(String(u||'')); return url.protocol==='https:' ? url.href : null; }
+  catch(e){ return null; }
+}
+function openDownload(url){
+  const safe = safeHttpsUrl(url); if(!safe) return;
+  if (tg && tg.openLink) tg.openLink(safe); else window.open(safe,'_blank');
+}
+function makeDownloadBtn(link){
+  const btn = document.createElement('button');
+  btn.className = 'btn download';
+  const icon = document.createElement('span'); icon.textContent = '⬇️ ';
+  const label = document.createElement('span'); label.textContent = 'Download karo';
+  const title = document.createElement('span'); title.setAttribute('data-no-i18n','');
+  title.textContent = ': ' + String(link.title || 'Download');
+  btn.append(icon, label, title);
+  btn.addEventListener('click', ()=>openDownload(link.url));
+  return btn;
+}
+function renderDownloads(){
+  ['free_fire','teen_patti','yono'].forEach(slug=>{
+    const links = state.downloads[slug] || [];
+    const box = document.getElementById('dl-'+slug);
+    if (box){ box.innerHTML=''; links.forEach(l=>box.appendChild(makeDownloadBtn(l))); }
+    if (links.length)
+      document.querySelectorAll('.pending-'+slug).forEach(el=>el.style.display='none');
+  });
+}
+async function loadDownloads(){
+  if (DEMO) return;
+  try{
+    const r = await api('/api/games');
+    const slugById = {};
+    (r.games||[]).forEach(g=>{ if(g && g.id!=null && g.slug) slugById[g.id]=g.slug; });
+    const bySlug = {};
+    (r.links||[]).forEach(l=>{
+      const slug = slugById[l.game_id];
+      if (!['free_fire','teen_patti','yono'].includes(slug)) return;
+      if (l.approval_status && l.approval_status!=='approved') return;
+      if (l.is_enabled!=null && !Number(l.is_enabled)) return;
+      if (!safeHttpsUrl(l.url)) return;
+      (bySlug[slug] = bySlug[slug] || []).push(l);
+    });
+    state.downloads = bySlug;
+    renderDownloads(); renderGames();
+  }catch(e){ /* fetch fail: existing pending copy rehti hai, koi toast nahi */ }
+}
 function renderGames(){
-  const games=[['🔥','Free Fire','Play tasks and earn FC','freefire'],['🃏','Teen Patti','Free practice only','teenpatti'],
-   ['🎲','Yono Game','Links verification pending','yono'],['💎','Diamond Redeem','Coming Soon','diamond']];
+  const dl = state.downloads || {};
+  const games=[['🔥','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
+   ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],['💎','Diamond Redeem','Coming Soon','diamond',null]];
   document.getElementById('gamesList').innerHTML = games.map(g=>`
-   <div class="card task"><div class="ic" style="font-size:26px">${g[0]}</div>
+   <div class="card"><div class="task"><div class="ic" style="font-size:26px">${g[0]}</div>
    <div class="grow"><b>${g[1]}</b><div class="muted small">${g[2]}</div></div>
-   <button class="btn smallbtn" onclick="show('${g[3]}')">Play</button></div>`).join('');
+   <button class="btn smallbtn" onclick="show('${g[3]}')">Play</button></div>
+   ${g[4]?`<div class="dlwrap" id="dl-games-${g[4]}"></div>`:''}</div>`).join('');
+  ['free_fire','teen_patti','yono'].forEach(slug=>{
+    const box = document.getElementById('dl-games-'+slug);
+    if (box) (dl[slug]||[]).forEach(l=>box.appendChild(makeDownloadBtn(l)));
+  });
 }
 // Spin wheel labels
 (function(){ const w=document.getElementById('wheel'); [20,2,'?',8,4,10,7,1].forEach((n,i)=>{
@@ -504,6 +558,7 @@ function shareApp(){ invite(); }
   if (DEMO) state.uid = localStorage.getItem('ff_uid_demo') || '';
   render(); renderTasks(); renderGames();
   if (!DEMO){
+    loadDownloads();
     api('/api/profile').then(r=>{
       state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned;
       state.redeemed=r.wallet.total_redeemed; state.streak=r.user.streak_count;
@@ -650,6 +705,8 @@ const I18N = [
 ["Top games aur saare sections","टॉप गेम्स और सभी सेक्शन","Top games and all sections"],
 ["Play tasks and earn FC","टास्क खेलो और FC कमाओ","Play tasks and earn FC"],
 ["Links verification pending","लिंक सत्यापन बाकी है","Links verification pending"],
+["Download karo","डाउनलोड करो","Download"],
+["Download available hai","डाउनलोड उपलब्ध है","Download available"],
 ["Play","खेलो","Play"],
 ["👥 Refer & Earn","👥 रेफ़र करो और कमाओ","👥 Refer & Earn"],
 ["Dost ko invite karo, woh qualifying task kare to coins milenge.","दोस्त को आमंत्रित करो, वह योग्य टास्क करे तो कॉइन मिलेंगे।","Invite a friend; when they complete a qualifying task, you get coins."],
