@@ -371,10 +371,41 @@ html[data-theme="light"] .bellbadge{border-color:#fff}
 .srcrow .samt{color:var(--gold);font-weight:900;white-space:nowrap;font-size:12px}
 .srcrow.done .samt{color:var(--green)}
 html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
+
+/* ===== Profile pictures + premium avatar frames ===== */
+.avwrap{position:relative;display:inline-grid;place-items:center;border-radius:50%;flex:none;padding:2px;background:linear-gradient(135deg,var(--purple),var(--pink));vertical-align:middle}
+.avwrap .avcore{border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;font-weight:800;width:100%;height:100%}
+.avwrap .avcore img{width:100%;height:100%;object-fit:cover;display:block}
+.av-xs{width:26px;height:26px;font-size:11px}.av-sm{width:32px;height:32px;font-size:13px}
+.av-md{width:38px;height:38px;font-size:15px}.av-lg{width:72px;height:72px;font-size:28px;padding:3px}
+.avwrap .avbadge{position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-size:9px;background:#1b1b38;border:1px solid #ffffff55;z-index:2}
+.av-lg .avbadge{width:22px;height:22px;font-size:12px;right:-2px;bottom:-2px}
+.frame-none{background:linear-gradient(135deg,var(--purple),var(--pink))}
+.frame-silver{background:conic-gradient(from 210deg,#f8fafc,#94a3b8,#e2e8f0,#64748b,#f8fafc);box-shadow:0 0 8px #cbd5e188}
+.frame-gold{background:conic-gradient(from 210deg,#fef3c7,#f59e0b,#fde68a,#b45309,#fef3c7);box-shadow:0 0 10px #fbbf2488}
+.frame-emerald{background:conic-gradient(from 210deg,#a7f3d0,#059669,#6ee7b7,#065f46,#a7f3d0);box-shadow:0 0 10px #10b98188}
+.frame-sapphire{background:conic-gradient(from 210deg,#bfdbfe,#2563eb,#93c5fd,#1e3a8a,#bfdbfe);box-shadow:0 0 10px #3b82f688}
+.frame-ruby{background:conic-gradient(from 210deg,#fecdd3,#e11d48,#fda4af,#881337,#fecdd3);box-shadow:0 0 12px #f43f5e88}
+.frame-diamond{background:conic-gradient(from 210deg,#ffffff,#67e8f9,#e0f2fe,#38bdf8,#ffffff);box-shadow:0 0 14px #67e8f9aa}
+.frame-royal{background:conic-gradient(from 210deg,#fde68a,#7c3aed,#f59e0b,#4c1d95,#fde68a);box-shadow:0 0 16px #a855f7aa}
+.frame-legend{background:conic-gradient(from 0deg,#f59e0b,#ec4899,#8b5cf6,#06b6d4,#22c55e,#f59e0b);background-size:200% 200%;box-shadow:0 0 18px #ec4899bb;animation:frameGlow 2.2s linear infinite}
+@keyframes frameGlow{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.frame-legend{animation:none}}
+.profilepic{display:grid;place-items:center;background:none;border:0;overflow:visible;width:auto;height:auto}
+.framegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;text-align:center}
+.framecell{background:#26264d;border:1px solid #33335f;border-radius:12px;padding:8px 3px;font-size:10.5px;cursor:pointer;color:var(--text);font:inherit}
+.framecell.locked{opacity:.65;border-style:dashed;cursor:default}
+.framecell.selected{border-color:var(--gold);box-shadow:0 0 10px #fbbf2455}
+.framecell .fname{font-weight:800;margin-top:4px}
+html[data-theme="light"] .framecell{background:#eceaf7;border-color:var(--border-soft)}
+html[data-theme="light"] .avwrap .avbadge{background:#fff;border-color:#0002}
+.refrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border-soft,#26264d);font-size:12.5px}
+.refrow:last-of-type{border-bottom:0}
+.activitypop .avwrap{margin-right:2px}
 </style></head><body>
 <div class="wrap">
 <header class="top">
- <div class="avatar" id="avatar">🎮</div>
+ <span id="avatar"></span>
  <div class="grow"><div class="muted">Welcome to Gaming Hub</div><div class="namerow"><b id="tgName">Guest Player</b><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
  <div class="pill" id="coinPillWrap"><span class="coin">🪙</span><span id="coinPill">0</span></div>
  <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
@@ -568,8 +599,8 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
  <div class="card mystery"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE FC</span></div>
   <p class="muted small" style="margin:4px 0 8px">Channel par mile promo code yahan daalo — 20/30/50/100 FC tak mil sakta hai. Har ghante channel par naya code post hota hai, jaldi redeem karo!</p>
   <div id="promoTimer" data-no-i18n style="display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px"></div>
-  <button class="btn" style="width:100%;margin:0 0 8px" onclick="openPromoChannel()">📣 Channel par Code Dhundho</button>
-  <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off"><button class="btn smallbtn" id="promoBtn" onclick="redeemPromo()">Redeem</button></div></div>
+  <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off"><button class="btn smallbtn" id="promoBtn" onclick="redeemPromo()">Redeem</button></div>
+  <button class="btn" style="width:100%;margin:10px 0 2px;padding:13px 12px;font-size:14px;background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899);box-shadow:0 10px 24px #f9731666" onclick="openPromoChannel()">🎟️ Get Promo Code — Channel se lao</button></div>
  <div id="dailyTargetTasks"></div>
  <div id="taskList"></div>
  <div class="lockedwrap" id="quizWrap"><div class="card" id="quizCard"><h3>❓ Daily Quiz</h3><p id="quizQ" class="muted">Quiz load karne ke liye button dabao.</p><div id="quizOpts"></div>
@@ -715,11 +746,12 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
   <div class="tx"><span>Invite 1 friend</span><span class="reward">+500 🪙</span></div>
   <div class="tx"><span>Invite 20 friends</span><span class="reward">+2000 🪙</span></div>
   <div class="tx"><span>Invite 50 friends</span><span class="reward">+5000 🪙</span></div>
-  <p class="muted small">Mission rewards FC mein hain aur Admin badal sakta hai. Self-referral aur duplicate rewards blocked hain.</p></div></section>
+  <p class="muted small">Mission rewards FC mein hain aur Admin badal sakta hai. Self-referral aur duplicate rewards blocked hain.</p></div>
+ <div class="card"><h3>👥 Mere Invited Dost</h3><div id="refList"><p class="muted small">Abhi koi dost invite nahi hua hai.</p></div></div></section>
 
 <!-- PROFILE -->
 <section id="view-profile" class="view"><h2 class="center">Profile</h2>
- <div class="profilepic" id="profilePic">🎮</div><h3 class="center" id="profileName">Guest Player</h3>
+ <div class="profilepic" id="profilePic"></div><p class="center muted small" id="frameLabel" style="margin:2px 0 0"></p><h3 class="center" id="profileName">Guest Player</h3>
  <p class="center muted small" id="profileMeta">Telegram ID: —</p>
  <div class="card"><div class="grid4 center">
   <div><b class="coinBal">0</b><div class="muted small">Coins</div></div>
@@ -737,6 +769,9 @@ html[data-theme="light"] .srcrow .sic2{background:#eceaf7}
   <div class="tier locked"><div class="tic">🔒</div><b>Gold</b><div class="muted">? reward</div></div>
   <div class="tier locked"><div class="tic">💎</div><b>Diamond</b><div class="muted">? mystery</div></div>
  </div><p class="muted small" style="margin:7px 0 0">Upar wale tiers locked hain — level badhao, ek-ek karke khulenge. Har tier ka reward surprise rahega.</p></div>
+ <div class="card"><h3>👑 Premium Avatar Frames</h3>
+  <p class="muted small">Level 5 par Frame 1 (Silver), Level 6 par Frame 2 (Gold) — phir har premium frame level se khulta hai. Khula frame tap karke lagao.</p>
+  <div class="framegrid" id="frameGrid"></div></div>
  <div class="card">
   <div class="tx"><span>Free Fire UID</span><b id="pUid">—</b></div>
   <div class="tx"><span>Referral Code</span><b id="pRefCode">—</b></div>
@@ -807,6 +842,112 @@ function renderAnnouncement(){
   box.style.display='';
   const el = document.getElementById('announcementText');
   if (el && el.textContent !== txt) el.textContent = txt; // textContent = XSS-safe
+}
+
+
+// ===== PROFILE PICTURES + PREMIUM AVATAR FRAMES =====
+// Level 5 = Frame 1 Silver, Level 6 = Frame 2 Gold, phir premium frames.
+const FRAMES = [
+  {id:'silver',  level:5,   icon:'🥈', name:'Silver Frame'},
+  {id:'gold',    level:6,   icon:'🥇', name:'Gold Frame'},
+  {id:'emerald', level:10,  icon:'💚', name:'Emerald Frame'},
+  {id:'sapphire',level:15,  icon:'💙', name:'Sapphire Frame'},
+  {id:'ruby',    level:20,  icon:'❤️', name:'Ruby Frame'},
+  {id:'diamond', level:30,  icon:'💎', name:'Diamond Frame'},
+  {id:'royal',   level:50,  icon:'👑', name:'Royal Frame'},
+  {id:'legend',  level:100, icon:'🌈', name:'Legend Frame'},
+];
+state.photo = (tgUser && tgUser.photo_url) || '';
+state.myName = tgUser ? ([tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || 'Player') : 'Guest Player';
+state.frame = null; state.refHistory = [];
+try{ state.frame = localStorage.getItem('gh_frame') || null; }catch(e){}
+function frameDef(id){ return FRAMES.find(f=>f.id===id) || null; }
+function frameUnlocked(id, level){ const f=frameDef(id); return !!f && (Number(level)||1) >= f.level; }
+function highestFrame(level){ let b=null; FRAMES.forEach(f=>{ if((Number(level)||1)>=f.level) b=f.id; }); return b; }
+function effectiveFrame(frame, level){
+  return frameUnlocked(frame, level) ? frame : highestFrame(level);
+}
+function myFrame(){ return effectiveFrame(state.frame, state.level); }
+function escAttr(v){ return String(v??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function safePhotoUrl(u){
+  try{ const x=new URL(String(u||'')); return x.protocol==='https:' ? x.href : ''; }catch(e){ return ''; }
+}
+// Avatar with premium frame ring + badge. Photo na ho / load fail ho to
+// naam ka pehla akshar (initial-letter) fallback.
+function avatarHTML(name, photo, level, frame, size){
+  const f = effectiveFrame(frame, level);
+  const def = f ? frameDef(f) : null;
+  const initial = escAttr(String(name||'P').trim().charAt(0).toUpperCase() || 'P');
+  const url = safePhotoUrl(photo);
+  const core = url
+    ? '<img src="'+escAttr(url)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span>'+initial+'</span>\'">'
+    : '<span>'+initial+'</span>';
+  const title = def ? def.name+' • Level '+def.level : '';
+  return '<span class="avwrap '+(size||'av-sm')+' frame-'+(f||'none')+'" data-no-i18n'
+    + (title ? ' title="'+escAttr(title)+'"' : '') + '>'
+    + '<span class="avcore">'+core+'</span>'
+    + (def ? '<span class="avbadge">'+def.icon+'</span>' : '') + '</span>';
+}
+function avatarEl(name, photo, level, frame, size){
+  const t=document.createElement('template');
+  t.innerHTML=avatarHTML(name, photo, level, frame, size).trim();
+  return t.content.firstElementChild;
+}
+function renderMyAvatar(){
+  const f = myFrame();
+  const h=document.getElementById('avatar');
+  if(h) h.innerHTML = avatarHTML(state.myName, state.photo, state.level, f, 'av-md');
+  const pp=document.getElementById('profilePic');
+  if(pp) pp.innerHTML = avatarHTML(state.myName, state.photo, state.level, f, 'av-lg');
+  const fl=document.getElementById('frameLabel');
+  if(fl){
+    const def=f?frameDef(f):null;
+    fl.textContent = def ? def.icon+' '+def.name : 'Level 5 par pehla premium frame khulega';
+  }
+  renderFrameGrid();
+}
+function renderFrameGrid(){
+  const grid=document.getElementById('frameGrid'); if(!grid) return;
+  const lvl=Number(state.level)||1, cur=myFrame();
+  grid.innerHTML='';
+  FRAMES.forEach((f,i)=>{
+    const unlocked = lvl>=f.level;
+    const cell=document.createElement('button');
+    cell.className='framecell'+(unlocked?'':' locked')+(cur===f.id?' selected':'');
+    cell.innerHTML = avatarHTML(state.myName, state.photo, lvl, unlocked?f.id:null, 'av-sm')
+      + '<div class="fname">'+f.icon+' '+(i+1)+'. '+f.name.replace(' Frame','')+'</div>'
+      + '<div class="muted">'+(unlocked ? (cur===f.id?'✅ Laga hai':'Tap karke lagao') : '🔒 Level '+f.level)+'</div>';
+    if(unlocked) cell.onclick=()=>selectFrame(f.id);
+    else cell.onclick=()=>toast('🔒 '+f.name+' Level '+f.level+' par khulega — tumhara level '+lvl);
+    grid.appendChild(cell);
+  });
+  try{ applyI18n(grid); }catch(e){}
+}
+async function selectFrame(id){
+  if(!frameUnlocked(id, state.level)){ toast('🔒 Ye frame abhi locked hai'); return; }
+  state.frame=id;
+  try{ localStorage.setItem('gh_frame', id); }catch(e){}
+  renderMyAvatar();
+  const def=frameDef(id);
+  toast((def?def.icon+' ':'')+(def?def.name:'Frame')+' lag gaya!');
+  if(!DEMO){ try{ await api('/api/profile/frame',{method:'POST',body:JSON.stringify({frame:id})}); }catch(e){} }
+}
+function renderRefList(){
+  const box=document.getElementById('refList'); if(!box) return;
+  const hist=state.refHistory||[];
+  if(!hist.length){ box.innerHTML='<p class="muted small">Abhi koi dost invite nahi hua hai.</p>'; try{applyI18n(box);}catch(e){} return; }
+  box.innerHTML='';
+  hist.slice(0,20).forEach(r=>{
+    const row=document.createElement('div'); row.className='refrow';
+    row.appendChild(avatarEl(r.first_name||'Player', r.photo_url, r.level, r.frame, 'av-sm'));
+    const name=document.createElement('span'); name.className='grow';
+    name.setAttribute('data-no-i18n','');
+    name.textContent=(r.first_name||'Player')+(r.username?' @'+r.username:'');
+    const st=document.createElement('span'); st.className='badge '+(r.status==='rewarded'?'green':'grey');
+    st.textContent = r.status==='rewarded' ? '✅ Reward mila' : '⏳ Pending';
+    row.append(name, st); box.appendChild(row);
+  });
+  try{ applyI18n(box); }catch(e){}
 }
 
 // Claimed state: backend is source of truth; localStorage same-day fallback
@@ -1229,6 +1370,7 @@ function renderDailyTarget(){
 function render(){
   renderBalance();
   updateLevelUI();
+  renderMyAvatar();
   document.getElementById('availCoins').textContent = state.balance + ' FC';
   document.getElementById('totalEarned').textContent = state.earned + ' FC';
   document.querySelectorAll('.coinBal').forEach(e=>e.textContent = state.balance + ' FC');
@@ -1407,6 +1549,7 @@ async function loadLeaderboard(silent){
       const medal = document.createElement('div');
       medal.className = 'lbmedal' + (p.rank === 1 ? ' gold' : '');
       medal.textContent = medals[p.rank - 1] || ('#' + p.rank);
+      const av = avatarEl(p.first_name, p.photo_url, p.level, p.frame, 'av-sm');
       const name = document.createElement('div'); name.className = 'lbname';
       name.setAttribute('data-no-i18n','');
       name.textContent = p.first_name || 'Player';
@@ -1414,7 +1557,7 @@ async function loadLeaderboard(silent){
       lvl.textContent = 'LV ' + (p.level ?? 1);
       const fc = document.createElement('span'); fc.className = 'reward';
       fc.textContent = (p.total_earned ?? 0) + ' FC';
-      row.append(medal, name, lvl, fc);
+      row.append(medal, av, name, lvl, fc);
       box.appendChild(row);
     });
     if (r.me && meBox){
@@ -1468,13 +1611,14 @@ function showActivityPop(ev){
   const meta = ACTIVITY_TEXT[ev.type];
   if (!meta) return false;
   pop.innerHTML = '';
+  const av = avatarEl(ev.first_name, ev.photo_url, ev.level, ev.frame, 'av-xs');
   const icon = document.createElement('span'); icon.textContent = meta[0] + ' ';
   const name = document.createElement('b'); name.setAttribute('data-no-i18n','');
   name.textContent = ev.first_name || 'Player';
   const action = document.createElement('span'); action.textContent = ' ' + meta[1] + ' ';
   const amt = document.createElement('b'); amt.setAttribute('data-no-i18n','');
   amt.textContent = '+' + ev.amount + ' FC';
-  pop.append(icon, name, action, amt);
+  pop.append(av, icon, name, action, amt);
   pop.classList.add('show');
   activityLastShown = Date.now();
   clearTimeout(activityHideTimer);
@@ -1539,10 +1683,11 @@ function renderNotifications(){
     const meta = ACTIVITY_TEXT[ev.type]; if(!meta) return;
     const row = document.createElement('div');
     row.className = 'notifrow' + (Number(ev.id||0) > seen ? ' unread' : '');
-    const ic = document.createElement('div'); ic.className='nic'; ic.textContent = meta[0];
+    const ic = avatarEl(ev.first_name || state.myName, ev.photo_url || state.photo,
+      ev.level ?? state.level, ev.frame ?? myFrame(), 'av-sm');
     const main = document.createElement('div'); main.className='nmain';
     const act = document.createElement('span');
-    act.textContent = ACTIVITY_TEXT_ME[ev.type] || 'Tumne claim kiya';
+    act.textContent = meta[0] + ' ' + (ACTIVITY_TEXT_ME[ev.type] || 'Tumne claim kiya');
     main.appendChild(act);
     const time = document.createElement('div'); time.className='ntime';
     time.textContent = timeAgo(ev.created_at);
@@ -2176,7 +2321,9 @@ function renderLudo(){
     const done = p.tokens.filter(t=>t===57).length;
     name.textContent = p.name + (p.is_me ? ' (Tum)' : '') + (p.is_bot ? ' 🤖' : '') +
       (room.status==='playing' || room.status==='finished' ? ' • 🏠' + done + '/4' : '');
-    div.appendChild(dot); div.appendChild(name);
+    div.appendChild(dot);
+    div.appendChild(avatarEl(p.name, p.photo_url, p.level, p.frame, 'av-xs'));
+    div.appendChild(name);
     playersBox.appendChild(div);
   });
   const status = document.getElementById('ludoStatus');
@@ -2329,8 +2476,7 @@ function shareLudo(){
     document.getElementById('tgName').textContent=name;
     document.getElementById('profileName').textContent=name;
     document.getElementById('profileMeta').textContent='Telegram ID: '+tgUser.id+(tgUser.username?' • @'+tgUser.username:'');
-    if(tgUser.photo_url){ document.getElementById('avatar').innerHTML=`<img src="${tgUser.photo_url}">`;
-      document.getElementById('profilePic').innerHTML=`<img src="${tgUser.photo_url}">`; }
+    state.photo = tgUser.photo_url || state.photo;
   }
   if (DEMO) state.uid = localStorage.getItem('ff_uid_demo') || '';
   render(); renderTasks(); renderGames();
@@ -2364,6 +2510,13 @@ function applyProfile(r){
   state.xpNeed = (r.xp_progress && r.xp_progress.needed) ?? 0;
   if (r.channel_joined || r.user.channel_joined) state.channelJoined=true;
   state.isAdmin = !!r.is_admin;
+  if (r.user){
+    state.photo = r.user.photo_url || state.photo || '';
+    const nm=[r.user.first_name,r.user.last_name].filter(Boolean).join(' ') || r.user.username;
+    if (nm) state.myName = nm;
+  }
+  if (r.selected_frame !== undefined) state.frame = r.selected_frame;
+  try{ if(state.frame) localStorage.setItem('gh_frame', state.frame); }catch(e){}
   const ab=document.getElementById('adminPanelBtn'); if(ab) ab.style.display = state.isAdmin ? 'block' : 'none';
   applyAppSettings(r.app_settings);
   applyClaimedFromApi(r.claimed_today);
@@ -2406,6 +2559,7 @@ async function refreshLive(force){
     loadDownloads(),
     loadFFTasks(),
     api('/api/referral').then(r=>{
+      state.refHistory = r.history || []; renderRefList();
       document.getElementById('refInvited').textContent=r.history.length;
       document.getElementById('refSuccess').textContent=r.history.filter(x=>x.status==='rewarded').length;
       document.getElementById('pRefs').textContent=r.history.length;
@@ -2441,6 +2595,16 @@ if (!DEMO) startRealtime();
 // ===== LANGUAGE (हिंदी / English) =====
 // Dictionary keyed by the original Hinglish string: [hinglish, hindi, english]
 const I18N = [
+["👑 Premium Avatar Frames","👑 प्रीमियम अवतार फ़्रेम","👑 Premium Avatar Frames"],
+["Level 5 par Frame 1 (Silver), Level 6 par Frame 2 (Gold) — phir har premium frame level se khulta hai. Khula frame tap karke lagao.","स्तर 5 पर फ़्रेम 1 (Silver), स्तर 6 पर फ़्रेम 2 (Gold) — फिर हर प्रीमियम फ़्रेम स्तर से खुलता है। खुला फ़्रेम टैप करके लगाओ।","Frame 1 (Silver) at Level 5, Frame 2 (Gold) at Level 6 — then each premium frame unlocks by level. Tap an unlocked frame to wear it."],
+["Level 5 par pehla premium frame khulega","स्तर 5 पर पहला प्रीमियम फ़्रेम खुलेगा","First premium frame unlocks at Level 5"],
+["✅ Laga hai","✅ लगा है","✅ Wearing"],
+["Tap karke lagao","टैप करके लगाओ","Tap to wear"],
+["👥 Mere Invited Dost","👥 मेरे आमंत्रित दोस्त","👥 My Invited Friends"],
+["Abhi koi dost invite nahi hua hai.","अभी कोई दोस्त आमंत्रित नहीं हुआ है।","No friends invited yet."],
+["✅ Reward mila","✅ इनाम मिला","✅ Reward earned"],
+["⏳ Pending","⏳ लंबित","⏳ Pending"],
+["🔒 Ye frame abhi locked hai","🔒 यह फ़्रेम अभी बंद है","🔒 This frame is still locked"],
 ["Welcome to Gaming Hub","Gaming Hub में स्वागत है","Welcome to Gaming Hub"],
 ["Guest Player","गेस्ट खिलाड़ी","Guest Player"],
 ["Notifications: abhi koi naya notification nahi","सूचनाएँ: अभी कोई नई सूचना नहीं है","Notifications: no new notifications yet"],
@@ -2806,6 +2970,7 @@ const I18N = [
 ["Promo code daalo (jaise GH-XXXXXX)","प्रोमो कोड डालो (जैसे GH-XXXXXX)","Enter promo code (like GH-XXXXXX)"],
 ["Redeem","रिडीम करो","Redeem"],
 ["📣 Channel par Code Dhundho","📣 चैनल पर कोड ढूँढो","📣 Find the Code on the Channel"],
+["🎟️ Get Promo Code — Channel se lao","🎟️ Get Promo Code — चैनल से लाओ","🎟️ Get Promo Code from Channel"],
 ["Channel wala promo code redeem karo","चैनल वाला प्रोमो कोड रिडीम करो","Redeem the channel promo code"],
 ["Har ghante channel par naya code aata hai — code daalo, free FC pao ›","हर घंटे चैनल पर नया कोड आता है — कोड डालो, मुफ़्त FC पाओ ›","A new code drops on the channel every hour — enter it and get free FC ›"],
 ["Pehle promo code daalo","पहले प्रोमो कोड डालो","Enter a promo code first"],
@@ -2834,6 +2999,11 @@ const I18N = [
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, hindi, english]
 const I18N_PATTERNS = [
+ [/^🔒 Level (\d+)$/,"🔒 Level $1","🔒 स्तर $1","🔒 Level $1"],
+ [/^🔒 स्तर (\d+)$/,"🔒 Level $1","🔒 स्तर $1","🔒 Level $1"],
+ [/^(.+) lag gaya!$/,"$1 lag gaya!","$1 लग गया!","$1 applied!"],
+ [/^(.+) लग गया!$/,"$1 lag gaya!","$1 लग गया!","$1 applied!"],
+ [/^🔒 (.+) Level (\d+) par khulega — tumhara level (\d+)$/,"🔒 $1 Level $2 par khulega — tumhara level $3","🔒 $1 स्तर $2 पर खुलेगा — तुम्हारा स्तर $3","🔒 $1 unlocks at Level $2 — your level is $3"],
  [/^✅ Claimed — agla promo code channel par ([0-9:]+) mein post hoga$/,"✅ Claimed — agla promo code channel par $1 mein post hoga","✅ क्लेम हो गया — अगला प्रोमो कोड चैनल पर $1 में पोस्ट होगा","✅ Claimed — next promo code will be posted on the channel in $1"],
  [/^(\d+) min pehle$/,"$1 min pehle","$1 मिनट पहले","$1 min ago"],
  [/^(\d+) मिनट पहले$/,"$1 min pehle","$1 मिनट पहले","$1 min ago"],
