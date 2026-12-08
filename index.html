@@ -135,6 +135,61 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .ludodice.rolling{animation:shakeBox .18s infinite}
 .ludocode{font-size:24px;font-weight:900;letter-spacing:4px;color:var(--gold);text-align:center}
 .ludochips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+
+/* ===== Compact UI (sab kuch chhota, tap target >=36px) ===== */
+body{font-size:12.5px;line-height:1.3}
+.wrap{max-width:480px;padding:8px 8px 66px}
+.top{gap:6px}.avatar{width:32px;height:32px;font-size:15px}
+.muted{font-size:11px}.small{font-size:10.5px}
+.pill{padding:4px 8px;font-size:11px;gap:4px}
+.iconbtn{width:30px;height:30px;font-size:13px}
+.hero{margin-top:8px;border-radius:15px;padding:9px 11px}
+.hero h1{font-size:16px;margin:2px 0}
+.progress{height:6px}
+.card{border-radius:14px;padding:9px;margin-top:8px}
+.grid2,.grid4{gap:6px}
+.stat b{font-size:15px}
+.gamecard .thumb{height:38px;border-radius:10px;font-size:21px;margin-bottom:4px}
+.btn{border-radius:11px;padding:9px 10px;font-size:12.5px;min-height:37px}
+.btn.smallbtn{padding:6px 10px;font-size:11.5px;min-height:36px}
+.task{gap:7px}.task .ic{width:32px;height:32px;border-radius:10px;font-size:16px}
+input{padding:9px;font-size:12.5px}
+h2{margin:11px 0 2px;font-size:15px}h3{margin:0 0 5px;font-size:13px}
+.bottomnav{padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+.bottomnav button{font-size:9.5px;padding:2px 0;min-height:38px}
+.bottomnav button span{font-size:15px}
+.bottomnav .center span{width:38px;height:38px;margin:-15px auto 1px;font-size:17px}
+.streak{gap:4px}.streak div{border-radius:8px;padding:5px 1px;font-size:9.5px}
+.wheel{width:168px;height:168px;margin:6px auto;border-width:5px}
+.chestbox{width:54px;height:54px;border-radius:14px;font-size:29px}
+.chestbox b{width:19px;height:19px;font-size:12px}
+.tx{padding:6px 0}
+.profilepic{width:54px;height:54px;font-size:24px;margin:6px auto}
+.tiers{gap:5px}.tier{border-radius:10px;padding:6px 2px;font-size:10.5px}.tier .tic{font-size:17px}
+.diateaser{gap:7px;padding:6px 0}
+.toast{bottom:66px;padding:8px 11px;font-size:12px}
+.activitypop{bottom:calc(64px + env(safe-area-inset-bottom));padding:7px 10px;font-size:11.5px;border-radius:11px}
+.ludoplayers{gap:5px;margin-top:6px}.ludoplayer{padding:5px 7px;font-size:11px;border-radius:9px}
+.ludodice{font-size:46px;min-height:50px}
+/* Leaderboard patla/slim */
+.lbrow{gap:6px;padding:3.5px 0;font-size:12px}
+.lbmedal{width:22px;height:22px;font-size:11.5px}
+.lbname{font-weight:700}
+.lbme{margin-top:6px;padding:5px 8px;font-size:11px;border-radius:8px}
+.membercount{margin:1px 0 2px;font-size:10.5px}
+/* Dollar notification banner: slim, neat, ek line */
+.notifbanner{gap:7px;border-radius:11px;padding:6px 9px;margin:0 0 8px;min-height:40px;box-shadow:0 0 8px #fbbf2433}
+.notifbanner .nicon{font-size:15px}
+.notifbanner b{font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notifbanner .nsub{font-size:10.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notifbanner .nchev{font-size:15px}
+.notifbanner .nbar{height:4px;background:#ffffff26;border-radius:999px;overflow:hidden;margin-top:4px}
+.notifbanner .nbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));border-radius:999px;transition:width .6s}
+/* Level unlock gates */
+.gatebar{height:7px;background:#ffffff1f;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.gatebar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--purple2),var(--gold));transition:width .6s}
+.gatelock{font-size:11px;color:var(--muted)}
+.gateopen{color:#86efac;font-weight:800}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -151,7 +206,7 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 
 <!-- HOME -->
 <section id="view-home" class="view active">
- <button class="notifbanner" onclick="show('exchange')" aria-label="Dollar Exchange Coming Soon"><span class="nicon">📣</span><span class="grow"><b>💵 Dollar Exchange — Coming Soon!</b><span class="nsub">FC points ko dollars mein exchange karna jald aa raha hai</span></span><span class="nchev">›</span></button>
+ <button class="notifbanner" onclick="show('exchange')" aria-label="Dollar Exchange"><span class="nicon" id="dollarBannerIcon">🔒</span><span class="grow"><b id="dollarBannerTitle">💵 Dollar Exchange — Level 100 par khulega</b><span class="nsub" id="dollarBannerSub">Tumhara level 1/100 — level badhao, dollar exchange khulega</span><span class="nbar"><i id="dollarBannerBar" style="width:1%"></i></span></span><span class="nchev">›</span></button>
  <div class="hero"><div class="small">🎮 GAMING HUB</div><h1>Play games. Earn coins. 🎁</h1>
  <p class="small">Coins non-cash promotional points hain. Cash, deposit, betting ya withdrawal nahi hai.</p>
  <div class="row between small"><span>Daily Streak: <b id="streak">0 din</b></span><span id="levelText">Level 1</span></div>
@@ -203,7 +258,7 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
   <button class="card gamecard" onclick="show('freefire')"><div class="thumb ff">🔥</div><b>Free Fire</b><div class="muted small">UID save karo, tasks karo</div></button>
   <button class="card gamecard" onclick="show('teenpatti')"><div class="thumb tp">🃏</div><b>Teen Patti</b><div class="muted small">Free practice only</div></button>
   <button class="card gamecard" onclick="show('yono')"><div class="thumb yono">🎲</div><b>Yono Game</b><div class="muted small">Game details</div></button>
-  <button class="card gamecard" onclick="show('diamond')"><div class="thumb dia">💎</div><b>Diamond Redeem</b><div><span class="badge">Coming Soon</span></div></button>
+  <button class="card gamecard" onclick="show('diamond')"><div class="thumb dia">💎</div><b>Diamond Redeem</b><div><span class="badge" id="diamondCardBadge">🔒 Level 50 par khulega</span></div></button>
  </div>
 
  <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('ludo')">
@@ -248,7 +303,10 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
  <p class="small muted pending-yono">Abhi submitted link verification pending hai, isliye disabled hai.</p></div></section>
 
 <!-- DIAMOND -->
-<section id="view-diamond" class="view"><h2>💎 Diamond Redeem</h2><p class="muted">Coming Soon</p>
+<section id="view-diamond" class="view"><h2>💎 Diamond Redeem</h2><p class="muted" id="diamondGateSub">🔒 Level 50 par khulega</p>
+ <div class="card" id="diamondGateCard"><div class="row between"><b id="diamondGateTitle">🔒 Diamond Redeem locked hai</b><span class="badge" id="diamondGateBadge">Level 1/50</span></div>
+ <div class="gatebar"><i id="diamondGateBar" style="width:2%"></i></div>
+ <div class="gatelock" id="diamondGateText">Level 50 par Diamond Redeem khulega — roz tasks karke XP kamao, level dheere-dheere badhega.</div></div>
  <div class="card center"><div style="font-size:40px;animation:floaty 2.6s ease-in-out infinite">💎</div><h3>Coming Soon</h3>
  <p class="muted">Abhi redeem band hai. Asli diamonds ka koi vaada nahi hai — jab legitimate process ready hoga, Admin ise enable karega.</p>
  <div class="pill">🪙 <span class="coinBal">0</span> FC available</div></div>
@@ -290,8 +348,10 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
   <div class="card stat"><div class="muted">Total Redeemed</div><b id="wRedeemed">0 FC</b></div>
   <div class="card stat"><div class="muted">Transactions</div><b id="wTxCount">0</b></div>
  </div>
- <div class="card secretcard" style="cursor:pointer" onclick="show('exchange')"><span class="glowbadge">💵 COMING SOON</span>
+ <div class="card secretcard" style="cursor:pointer" onclick="show('exchange')"><span class="glowbadge" id="walletDollarBadge">🔒 LEVEL 100</span>
   <h3 style="margin-top:5px">💵 Dollar Exchange</h3>
+  <div class="gatebar"><i id="walletDollarBar" style="width:1%"></i></div>
+  <div class="gatelock" id="walletDollarText">🔒 Level 100 par khulega — tumhara level 1/100</div>
   <div class="blurred">
    <div class="diateaser"><span>$</span><div class="grow"><b>???? Dollars</b><div class="muted small">??? FC mein</div></div><span class="reward">?</span></div>
   </div>
@@ -303,8 +363,11 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 <!-- DOLLAR EXCHANGE -->
 <section id="view-exchange" class="view">
  <button class="btn secondary smallbtn" onclick="show('wallet')">‹ Wapas</button>
- <h2>💵 Dollar Exchange</h2><p class="muted">FC points ko dollars mein exchange karna jald aa raha hai</p>
- <div class="card mystery"><span class="glowbadge">💵 COMING SOON</span>
+ <h2>💵 Dollar Exchange</h2><p class="muted" id="exchangeGateSub">🔒 Level 100 par khulega</p>
+ <div class="card" id="exchangeGateCard"><div class="row between"><b id="exchangeGateTitle">🔒 Dollar Exchange locked hai</b><span class="badge" id="exchangeGateBadge">Level 1/100</span></div>
+ <div class="gatebar"><i id="exchangeGateBar" style="width:1%"></i></div>
+ <div class="gatelock" id="exchangeGateText">Level 100 par Dollar Exchange khulega — roz tasks karke XP kamao, level dheere-dheere badhega.</div></div>
+ <div class="card mystery"><span class="glowbadge" id="exchangeBadge">🔒 LEVEL 100</span>
   <div class="row between" style="margin-top:8px"><span class="muted">Tumhara balance</span><b class="coin" data-no-i18n>🪙 <span class="coinBal">0 FC</span></b></div>
   <div class="exbox">
    <div class="muted small">Exchange karne ke liye FC amount</div>
@@ -398,8 +461,9 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
   <div><b id="pRedeem">0</b><div class="muted small">Redeem</div></div>
   <div><b id="pEarn">0</b><div class="muted small">Earn</div></div></div>
   <button class="btn" style="margin-top:12px" onclick="show('tasks')">Earn More ›</button></div>
- <div class="card"><h3>My Level</h3><p class="muted small" id="xpText">140/500 XP • LV-1 (demo)</p>
- <div class="progress"><i style="width:28%"></i></div></div>
+ <div class="card"><h3>My Level</h3><p class="muted small" id="xpText">Level 1 • 0 XP</p>
+ <div class="progress"><i id="profileXpBar" style="width:0%"></i></div>
+ <p class="muted small" style="margin:6px 0 0">💎 Diamond Redeem: Level 50 par khulega • 💵 Dollar Exchange: Level 100 par khulega</p></div>
  <div class="card"><h3>🏆 Level Tiers</h3><div class="tiers">
   <div class="tier open"><div class="tic">🥉</div><b>Bronze</b><div class="badge green">Khula hai</div></div>
   <div class="tier locked"><div class="tic">🔒</div><b>Silver</b><div class="muted">? reward</div></div>
@@ -442,7 +506,7 @@ const DEMO = !API_BASE;
 if (DEMO) document.getElementById('demoBanner').style.display = 'block';
 
 // Demo state — clearly labelled, kabhi asli transaction nahi dikhayenge
-let state = { channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
+let state = { level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
   streak: DEMO ? 2 : 0, uid: '', refCode: 'DEMO123', tx: DEMO ? [
     {description:'Daily Check-in (DEMO)', amount:10}, {description:'Channel Join (DEMO)', amount:20},
     {description:'Quiz Reward (DEMO)', amount:10}] : [] };
@@ -564,8 +628,51 @@ function renderBalance(){
   };
   balanceAnim = requestAnimationFrame(step);
 }
+function updateLevelUI(){
+  const lvl = Math.max(1, Number(state.level)||1);
+  const lt=document.getElementById('levelText'); if(lt) lt.textContent='Level '+lvl;
+  const xt=document.getElementById('xpText');
+  if(xt) xt.textContent='Level '+lvl+' • '+(Number(state.xp)||0)+' XP • agla level '+(Number(state.xpToNext)||0)+' XP baad';
+  const pct=Math.max(0,Math.min(100,Number(state.xpPct)||0));
+  const xb=document.getElementById('xpBar'); if(xb) xb.style.width=pct+'%';
+  const pb=document.getElementById('profileXpBar'); if(pb) pb.style.width=pct+'%';
+  const set=(id,txt)=>{const e=document.getElementById(id); if(e) e.textContent=txt;};
+  const bar=(id,target)=>{const e=document.getElementById(id);
+    if(e) e.style.width=Math.max(1,Math.min(100,Math.round(lvl/target*100)))+'%';};
+  // Diamond gate (Level 50)
+  const diaOpen = lvl>=50;
+  set('diamondCardBadge', diaOpen ? '🔓 Level 50 poora — khula hai' : '🔒 Level 50 par khulega');
+  set('diamondGateSub', diaOpen ? '🔓 Level 50 poora — Diamond Redeem khul gaya' : '🔒 Level 50 par khulega');
+  set('diamondGateTitle', diaOpen ? '🔓 Diamond Redeem khul gaya' : '🔒 Diamond Redeem locked hai');
+  set('diamondGateBadge', 'Level '+Math.min(lvl,50)+'/50');
+  set('diamondGateText', diaOpen
+    ? 'Level 50 poora ho gaya — redeem options neeche hain. Asli diamonds ka vaada nahi hai, launch par Admin enable karega.'
+    : 'Level 50 par Diamond Redeem khulega — tumhara level '+lvl+'/50. Roz tasks karke XP kamao, level dheere-dheere badhega.');
+  bar('diamondGateBar',50);
+  // Dollar gate (Level 100)
+  const dolOpen = lvl>=100;
+  set('dollarBannerIcon', dolOpen ? '📣' : '🔒');
+  set('dollarBannerTitle', dolOpen ? '💵 Dollar Exchange — Coming Soon!' : '💵 Dollar Exchange — Level 100 par khulega');
+  set('dollarBannerSub', dolOpen ? 'FC points ko dollars mein exchange karna jald aa raha hai'
+    : 'Tumhara level '+lvl+'/100 — level badhao, dollar exchange khulega');
+  bar('dollarBannerBar',100);
+  set('walletDollarBadge', dolOpen ? '💵 COMING SOON' : '🔒 LEVEL 100');
+  set('walletDollarText', dolOpen ? '🔓 Level 100 poora — exchange launch jald aa raha hai'
+    : '🔒 Level 100 par khulega — tumhara level '+lvl+'/100');
+  bar('walletDollarBar',100);
+  set('exchangeGateSub', dolOpen ? '🔓 Level 100 poora — exchange launch jald aa raha hai' : '🔒 Level 100 par khulega');
+  set('exchangeGateTitle', dolOpen ? '🔓 Dollar Exchange khul gaya' : '🔒 Dollar Exchange locked hai');
+  set('exchangeGateBadge', 'Level '+Math.min(lvl,100)+'/100');
+  set('exchangeGateText', dolOpen
+    ? 'Level 100 poora ho gaya — exchange launch par rate announce hoga, abhi koi rate ka vaada nahi hai.'
+    : 'Level 100 par Dollar Exchange khulega — tumhara level '+lvl+'/100. Roz tasks karke XP kamao, level dheere-dheere badhega.');
+  set('exchangeBadge', dolOpen ? '💵 COMING SOON' : '🔒 LEVEL 100');
+  bar('exchangeGateBar',100);
+  if (updateLevelUI._lvl !== lvl){ updateLevelUI._lvl = lvl; try{ renderGames(); }catch(e){} }
+}
 function render(){
   renderBalance();
+  updateLevelUI();
   document.getElementById('availCoins').textContent = state.balance + ' FC';
   document.getElementById('totalEarned').textContent = state.earned + ' FC';
   document.querySelectorAll('.coinBal').forEach(e=>e.textContent = state.balance + ' FC');
@@ -828,7 +935,7 @@ async function loadActivity(){
 function renderGames(){
   const dl = state.downloads || {};
   const games=[['🎲','Ludo Multiplayer','2-4 players, jeet par +50 FC','ludo',null],['🔥','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
-   ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],['💎','Diamond Redeem','Coming Soon','diamond',null]];
+   ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],['💎','Diamond Redeem',(Number(state.level)||1)>=50?'🔓 Level 50 poora — khula hai':'🔒 Level 50 par khulega','diamond',null]];
   document.getElementById('gamesList').innerHTML = games.map(g=>`
    <div class="card"><div class="task"><div class="ic" style="font-size:26px">${g[0]}</div>
    <div class="grow"><b>${g[1]}</b><div class="muted small">${g[2]}</div></div>
@@ -1314,10 +1421,11 @@ function applyProfile(r){
   state.redeemed=r.wallet.total_redeemed; state.streak=r.user.streak_count;
   state.uid=r.user.free_fire_uid||''; state.refCode=r.user.referral_code;
   document.getElementById('pReg').textContent=(r.user.created_at||'').slice(0,10)||'—';
-  const lvl=r.user.level??1, xp=r.user.xp??0;
-  document.getElementById('levelText').textContent='Level '+lvl;
-  document.getElementById('xpText').textContent=xp+'/500 XP • LV-'+lvl;
-  document.getElementById('xpBar').style.width=Math.min(100,Math.round(xp/500*100))+'%';
+  state.level = r.level ?? r.user.level ?? 1;
+  state.xp = r.xp ?? r.user.xp ?? 0;
+  state.xpNext = r.xp_next_level ?? 0;
+  state.xpToNext = r.xp_to_next ?? 0;
+  state.xpPct = (r.xp_progress && r.xp_progress.percent) ?? 0;
   if (r.channel_joined || r.user.channel_joined) state.channelJoined=true;
   applyClaimedFromApi(r.claimed_today);
   render(); renderTasks();
@@ -1662,7 +1770,20 @@ const I18N = [
 ["Sirf room banane wala shuru kar sakta hai","सिर्फ़ रूम बनाने वाला शुरू कर सकता है","Only the room creator can start"],
 ["6 akshar ka room code daalo","6 अक्षर का रूम कोड डालो","Enter the 6-letter room code"],
 ["Room chhod diya","रूम छोड़ दिया","You left the room"],
-["jeet gaya!","जीत गया!","won!"]
+["jeet gaya!","जीत गया!","won!"],
+["🔒 Level 50 par khulega","🔒 स्तर 50 पर खुलेगा","🔒 Unlocks at Level 50"],
+["🔒 Level 100 par khulega","🔒 स्तर 100 पर खुलेगा","🔒 Unlocks at Level 100"],
+["🔒 Diamond Redeem locked hai","🔒 Diamond Redeem बंद है","🔒 Diamond Redeem is locked"],
+["🔓 Diamond Redeem khul gaya","🔓 Diamond Redeem खुल गया","🔓 Diamond Redeem unlocked"],
+["🔓 Level 50 poora — khula hai","🔓 स्तर 50 पूरा — खुला है","🔓 Level 50 reached — open"],
+["🔓 Level 50 poora — Diamond Redeem khul gaya","🔓 स्तर 50 पूरा — Diamond Redeem खुल गया","🔓 Level 50 reached — Diamond Redeem unlocked"],
+["Level 50 poora ho gaya — redeem options neeche hain. Asli diamonds ka vaada nahi hai, launch par Admin enable karega.","स्तर 50 पूरा हो गया — रिडीम विकल्प नीचे हैं। असली डायमंड का वादा नहीं है, लॉन्च पर एडमिन चालू करेगा।","Level 50 reached — redeem options are below. No promise of real diamonds; Admin will enable it at launch."],
+["🔒 Dollar Exchange locked hai","🔒 डॉलर एक्सचेंज बंद है","🔒 Dollar Exchange is locked"],
+["🔓 Dollar Exchange khul gaya","🔓 डॉलर एक्सचेंज खुल गया","🔓 Dollar Exchange unlocked"],
+["🔓 Level 100 poora — exchange launch jald aa raha hai","🔓 स्तर 100 पूरा — एक्सचेंज लॉन्च जल्द आ रहा है","🔓 Level 100 reached — exchange launch coming soon"],
+["Level 100 poora ho gaya — exchange launch par rate announce hoga, abhi koi rate ka vaada nahi hai.","स्तर 100 पूरा हो गया — एक्सचेंज लॉन्च पर रेट घोषित होगा, अभी कोई रेट का वादा नहीं है।","Level 100 reached — the rate will be announced at exchange launch, no rate is promised yet."],
+["💵 Dollar Exchange — Level 100 par khulega","💵 डॉलर एक्सचेंज — स्तर 100 पर खुलेगा","💵 Dollar Exchange — Unlocks at Level 100"],
+["💎 Diamond Redeem: Level 50 par khulega • 💵 Dollar Exchange: Level 100 par khulega","💎 Diamond Redeem: स्तर 50 पर खुलेगा • 💵 डॉलर एक्सचेंज: स्तर 100 पर खुलेगा","💎 Diamond Redeem: unlocks at Level 50 • 💵 Dollar Exchange: unlocks at Level 100"]
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, hindi, english]
 const I18N_PATTERNS = [
@@ -1707,7 +1828,19 @@ const I18N_PATTERNS = [
  [/^👥 ([\d,]+) players joined$/,"👥 $1 players joined","👥 $1 खिलाड़ी जुड़े","👥 $1 players joined"],
  [/^👥 ([\d,]+) खिलाड़ी जुड़े$/,"👥 $1 players joined","👥 $1 खिलाड़ी जुड़े","👥 $1 players joined"],
  [/^👥 ([\d,]+) players joined • 📣 ([\d,]+) channel members$/,"👥 $1 players joined • 📣 $2 channel members","👥 $1 खिलाड़ी जुड़े • 📣 $2 चैनल सदस्य","👥 $1 players joined • 📣 $2 channel members"],
- [/^👥 ([\d,]+) खिलाड़ी जुड़े • 📣 ([\d,]+) चैनल सदस्य$/,"👥 $1 players joined • 📣 $2 channel members","👥 $1 खिलाड़ी जुड़े • 📣 $2 चैनल सदस्य","👥 $1 players joined • 📣 $2 channel members"]
+ [/^👥 ([\d,]+) खिलाड़ी जुड़े • 📣 ([\d,]+) चैनल सदस्य$/,"👥 $1 players joined • 📣 $2 channel members","👥 $1 खिलाड़ी जुड़े • 📣 $2 चैनल सदस्य","👥 $1 players joined • 📣 $2 channel members"],
+ [/^Level (\d+) • (\d+) XP • agla level (\d+) XP baad$/,"Level $1 • $2 XP • agla level $3 XP baad","स्तर $1 • $2 XP • अगला स्तर $3 XP बाद","Level $1 • $2 XP • next level in $3 XP"],
+ [/^स्तर (\d+) • (\d+) XP • अगला स्तर (\d+) XP बाद$/,"Level $1 • $2 XP • agla level $3 XP baad","स्तर $1 • $2 XP • अगला स्तर $3 XP बाद","Level $1 • $2 XP • next level in $3 XP"],
+ [/^Level (\d+)\/(\d+)$/,"Level $1/$2","स्तर $1/$2","Level $1/$2"],
+ [/^स्तर (\d+)\/(\d+)$/,"Level $1/$2","स्तर $1/$2","Level $1/$2"],
+ [/^Tumhara level (\d+)\/(\d+) — level badhao, dollar exchange khulega$/,"Tumhara level $1/$2 — level badhao, dollar exchange khulega","तुम्हारा स्तर $1/$2 — स्तर बढ़ाओ, डॉलर एक्सचेंज खुलेगा","Your level $1/$2 — level up to unlock dollar exchange"],
+ [/^तुम्हारा स्तर (\d+)\/(\d+) — स्तर बढ़ाओ, डॉलर एक्सचेंज खुलेगा$/,"Tumhara level $1/$2 — level badhao, dollar exchange khulega","तुम्हारा स्तर $1/$2 — स्तर बढ़ाओ, डॉलर एक्सचेंज खुलेगा","Your level $1/$2 — level up to unlock dollar exchange"],
+ [/^🔒 Level 100 par khulega — tumhara level (\d+)\/(\d+)$/,"🔒 Level 100 par khulega — tumhara level $1/$2","🔒 स्तर 100 पर खुलेगा — तुम्हारा स्तर $1/$2","🔒 Unlocks at Level 100 — your level $1/$2"],
+ [/^🔒 स्तर 100 पर खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)$/,"🔒 Level 100 par khulega — tumhara level $1/$2","🔒 स्तर 100 पर खुलेगा — तुम्हारा स्तर $1/$2","🔒 Unlocks at Level 100 — your level $1/$2"],
+ [/^Level 50 par Diamond Redeem khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level 50 par Diamond Redeem khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Diamond Redeem unlocks at Level 50 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
+ [/^स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।$/,"Level 50 par Diamond Redeem khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 50 पर Diamond Redeem खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Diamond Redeem unlocks at Level 50 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
+ [/^Level 100 par Dollar Exchange khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
+ [/^स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर (\d+)\/(\d+)। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","स्तर 100 पर डॉलर एक्सचेंज खुलेगा — तुम्हारा स्तर $1/$2। रोज़ टास्क करके XP कमाओ, स्तर धीरे-धीरे बढ़ेगा।","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."]
 ];
 const I18N_MAP = {}, I18N_REV = {};
 I18N.forEach(([h,hi,en])=>{ I18N_MAP[h]={hinglish:h,hi:hi,en:en};
