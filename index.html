@@ -831,6 +831,12 @@ html[data-theme="light"] .seg{background:#eceaf7}
   <h3 id="psName" style="margin-top:6px">Guest Player</h3>
   <p class="muted small" id="psMeta">Telegram ID: —</p>
   <p class="muted small" id="psFrameLabel"></p></div>
+ <div class="card"><h3>📸 Meri DP</h3>
+  <p class="muted small">Apni photo lagao — har jagah tumhari DP level frame ke saath dikhegi. Photo na lagao to Telegram DP dikhegi.</p>
+  <input type="file" id="dpFile" accept="image/*" style="display:none" onchange="onDpPicked(this)">
+  <button class="btn" id="dpUploadBtn" style="margin-top:10px" onclick="document.getElementById('dpFile').click()">📸 Apni DP Lagao</button>
+  <button class="btn secondary" id="dpRemoveBtn" style="margin-top:8px;display:none" onclick="removeManualDp()">↩️ Telegram DP wapas</button>
+  <p class="muted small" id="dpStatus" style="margin-top:8px"></p></div>
  <div class="card"><h3>⭐ My Level</h3><p class="muted small" id="psXpText">Level 1 • 0 XP</p>
   <div class="progress"><i id="psXpBar" style="width:0%"></i></div>
   <div class="tx" style="margin-top:6px"><span>Registration Date</span><b id="psReg">—</b></div></div>
@@ -926,7 +932,7 @@ const FRAMES = [
 state.photo = (tgUser && tgUser.photo_url) ||
   (tgUser && API_BASE ? API_BASE + '/api/avatar/tg-' + tgUser.id : '');
 state.myName = tgUser ? ([tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || 'Player') : 'Guest Player';
-state.frame = null; state.refHistory = [];
+state.frame = null; state.refHistory = []; state.hasManualAvatar = false;
 try{ state.frame = localStorage.getItem('gh_frame') || null; }catch(e){}
 function frameDef(id){ return FRAMES.find(f=>f.id===id) || null; }
 function frameUnlocked(id, level){ const f=frameDef(id); return !!f && (Number(level)||1) >= f.level; }
@@ -939,6 +945,7 @@ function escAttr(v){ return String(v??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<
 function safePhotoUrl(u){
   const v=String(u||'');
   if (v.startsWith('/api/avatar/') && API_BASE) return API_BASE + v;
+  if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) return v; // manual DP preview
   try{ const x=new URL(v); return x.protocol==='https:' ? x.href : ''; }catch(e){ return ''; }
 }
 // Avatar with premium frame ring + badge. Photo na ho / load fail ho to
@@ -1133,6 +1140,67 @@ function renderProfileSettings(){
   const ui=document.getElementById('psUidInput');
   if(ui && document.activeElement!==ui) ui.value=state.uid||'';
   try{ renderMyAvatar(); }catch(e){}
+  renderDpCard();
+}
+function renderDpCard(){
+  const rm=document.getElementById('dpRemoveBtn'), st=document.getElementById('dpStatus');
+  if(rm) rm.style.display = state.hasManualAvatar ? 'block' : 'none';
+  if(st) st.textContent = trText(state.hasManualAvatar
+    ? '✅ Tumhari apni DP lagi hai' : 'Abhi Telegram DP dikh rahi hai');
+}
+let dpBusy=false;
+function onDpPicked(input){
+  const file=input.files && input.files[0]; input.value='';
+  if(!file || dpBusy) return;
+  if(!/^image\//.test(file.type)){ toast('Sirf photo wali file chuno'); return; }
+  dpBusy=true;
+  const btn=document.getElementById('dpUploadBtn');
+  if(btn){ btn.disabled=true; btn.textContent=trText('DP lag rahi hai…'); }
+  const url=URL.createObjectURL(file), img=new Image();
+  img.onload=async ()=>{
+    try{
+      // Center-crop square, 256x256, jpeg ~50KB tak compress
+      const side=Math.min(img.naturalWidth,img.naturalHeight);
+      const cv=document.createElement('canvas'); cv.width=cv.height=256;
+      cv.getContext('2d').drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,256,256);
+      let dataUrl=cv.toDataURL('image/jpeg',0.85);
+      for(let q=0.75; dataUrl.length>70000 && q>=0.4; q-=0.1)
+        dataUrl=cv.toDataURL('image/jpeg',q);
+      state.photo=dataUrl; renderMyAvatar(); // preview turant
+      if(DEMO){ toast('DEMO: DP preview lag gaya, asli save backend par hoga'); return; }
+      const r=await api('/api/profile/avatar',{method:'POST',body:JSON.stringify({image:dataUrl})});
+      state.hasManualAvatar=true;
+      if(r.photo_url) state.photo=r.photo_url;
+      renderMyAvatar(); renderDpCard();
+      toast('✅ DP lag gayi!');
+    }catch(e){
+      toast(e.message==='image_too_large' ? 'Photo bahut badi hai — chhoti photo try karo'
+        : 'DP nahi lagi: '+e.message);
+      refreshLive(true);
+    }finally{
+      URL.revokeObjectURL(url); dpBusy=false;
+      if(btn){ btn.disabled=false; btn.textContent=trText('📸 Apni DP Lagao'); }
+    }
+  };
+  img.onerror=()=>{ URL.revokeObjectURL(url); dpBusy=false;
+    if(btn){ btn.disabled=false; btn.textContent=trText('📸 Apni DP Lagao'); }
+    toast('Photo khul nahi payi — dusri photo try karo'); };
+  img.src=url;
+}
+async function removeManualDp(){
+  if(dpBusy) return; dpBusy=true;
+  try{
+    if(!DEMO){
+      const r=await api('/api/profile/avatar',{method:'POST',body:JSON.stringify({remove:true})});
+      if(r.photo_url) state.photo=r.photo_url+'?v='+Date.now();
+    } else {
+      state.photo=(tgUser && tgUser.photo_url) || '';
+    }
+    state.hasManualAvatar=false;
+    renderMyAvatar(); renderDpCard();
+    toast('↩️ Telegram DP wapas lag gayi');
+  }catch(e){ toast('DP hat nahi payi: '+e.message); }
+  finally{ dpBusy=false; }
 }
 function saveUidFromProfile(){
   const v=document.getElementById('psUidInput').value.trim();
@@ -2676,6 +2744,7 @@ function applyProfile(r){
   state.isAdmin = !!r.is_admin;
   if (r.user){
     state.photo = r.user.photo_url || state.photo || '';
+    state.hasManualAvatar = !!r.user.has_manual_avatar;
     const nm=[r.user.first_name,r.user.last_name].filter(Boolean).join(' ') || r.user.username;
     if (nm) state.myName = nm;
   }
@@ -2761,6 +2830,18 @@ if (!DEMO) startRealtime();
 const I18N = [
 ["⚙️ App Settings","⚙️ ऐप सेटिंग्स","⚙️ App Settings"],
 ["👤 Profile Settings","👤 प्रोफ़ाइल सेटिंग्स","👤 Profile Settings"],
+["📸 Meri DP","📸 मेरी DP","📸 My DP"],
+["Apni photo lagao — har jagah tumhari DP level frame ke saath dikhegi. Photo na lagao to Telegram DP dikhegi.","अपनी फ़ोटो लगाओ — हर जगह तुम्हारी DP लेवल फ़्रेम के साथ दिखेगी। फ़ोटो न लगाओ तो Telegram DP दिखेगी।","Set your own photo — your DP will show everywhere with your level frame. Without it, your Telegram DP shows."],
+["📸 Apni DP Lagao","📸 अपनी DP लगाओ","📸 Set My DP"],
+["↩️ Telegram DP wapas","↩️ Telegram DP वापस","↩️ Back to Telegram DP"],
+["✅ Tumhari apni DP lagi hai","✅ तुम्हारी अपनी DP लगी है","✅ Your own DP is set"],
+["Abhi Telegram DP dikh rahi hai","अभी Telegram DP दिख रही है","Telegram DP is showing right now"],
+["DP lag rahi hai…","DP लग रही है…","Setting DP…"],
+["✅ DP lag gayi!","✅ DP लग गई!","✅ DP set!"],
+["↩️ Telegram DP wapas lag gayi","↩️ Telegram DP वापस लग गई","↩️ Telegram DP restored"],
+["Sirf photo wali file chuno","सिर्फ़ फ़ोटो वाली फ़ाइल चुनो","Choose an image file only"],
+["Photo bahut badi hai — chhoti photo try karo","फ़ोटो बहुत बड़ी है — छोटी फ़ोटो ट्राई करो","Photo is too large — try a smaller photo"],
+["Photo khul nahi payi — dusri photo try karo","फ़ोटो खुल नहीं पाई — दूसरी फ़ोटो ट्राई करो","Could not open the photo — try another one"],
 ["App ki settings — language, theme, popup aur channels","ऐप की सेटिंग्स — भाषा, थीम, पॉपअप और चैनल","App settings — language, theme, popup and channels"],
 ["Tumhari profile ki settings — photo, UID, referral aur frame","तुम्हारी प्रोफ़ाइल की सेटिंग्स — फ़ोटो, UID, रेफ़रल और फ़्रेम","Your profile settings — photo, UID, referral and frame"],
 ["Language","भाषा","Language"],
