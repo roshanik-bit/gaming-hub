@@ -95,6 +95,10 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .stepnum{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--gold);color:#451a03;font-size:11px;font-weight:900;margin-right:4px;vertical-align:-3px}
 .btn.download{background:linear-gradient(90deg,#92400e,var(--gold) 55%,var(--purple2));color:#2a1503;box-shadow:0 10px 24px #fbbf2455;margin-top:8px}
 .dlwrap{margin-top:2px}.dlwrap:empty{display:none}
+.catlinkcard{display:none}.catlinkcard.haslinks{display:block}
+.catlinkbtn{display:flex;align-items:center;gap:8px;width:100%;text-align:left}
+.catlinkbtn .cltitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catlinkbtn .clgo{font-weight:900;opacity:.8}
 .lbrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #26264d}.lbrow:last-of-type{border-bottom:0}
 .lbmedal{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#26264d;border:1px solid #33335f;font-weight:900}
 .lbmedal.gold{background:linear-gradient(135deg,#92400e,var(--gold));color:#451a03;border-color:var(--gold);animation:pulseGlow 1.8s infinite}
@@ -740,6 +744,8 @@ html[data-theme="light"] .ach{background:#f4f2fd}
   <h3 style="margin-top:4px">🎮 More Games</h3>
   <div class="muted small">6 naye mystery games jald aa rahe hain</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
  </button>
+ <div class="card catlinkcard" data-cat-card="social"><h3>🔗 Social / Channel</h3><div class="dlwrap" data-cat-links="social"></div></div>
+ <div class="card catlinkcard" data-cat-card="other"><h3>📌 Aur Links</h3><div class="dlwrap" data-cat-links="other"></div></div>
  <div class="card dlcard" id="downloadCardHome">
   <div class="row"><div class="dlicon">📲</div>
   <div class="grow"><span class="glowbadge">DOWNLOAD APP</span>
@@ -747,6 +753,7 @@ html[data-theme="light"] .ach{background:#f4f2fd}
   <div class="muted small">Gaming Hub app phone ya laptop par install karo — home screen se seedha kholo, bina browser khole</div></div></div>
   <button class="btn" style="margin-top:10px" id="downloadBtnHome" onclick="installApp()">📲 Download / Install Karo</button>
   <a class="btn secondary dlfilebtn" href="GamingHub-Install.html" download="GamingHub-Install.html">⬇️ Install File Download Karo</a>
+  <div class="dlwrap" data-cat-links="apps"></div>
  <div class="dlrows">
   <div class="dlrow" aria-disabled="true"><span>🤖 Android APK — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
   <div class="dlrow" aria-disabled="true"><span>🍎 iOS App — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
@@ -886,6 +893,7 @@ html[data-theme="light"] .ach{background:#f4f2fd}
  <div class="card wheelwrap" id="spinCard"><h3>🎡 Spin it to win it</h3><div class="pointer">▼</div>
  <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Ek segment <b style="color:var(--gold)">? Mystery</b> hai — wahan ruka to surprise! Result backend decide karega.</p>
  <button class="btn" id="spinBtn" onclick="spin()">Spin now</button></div>
+ <div class="card catlinkcard" data-cat-card="offers"><h3>🎁 Offers</h3><div class="muted small">Admin ke diye hue khaas offers</div><div class="dlwrap" data-cat-links="offers"></div></div>
  <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('referral')">
   <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#14532d,#7c3aed)">👥</div>
   <div class="grow"><span class="glowbadge">REFER &amp; EARN</span>
@@ -1010,7 +1018,8 @@ html[data-theme="light"] .ach{background:#f4f2fd}
 <section id="view-games" class="view"><h2>🎮 All Games</h2><p class="muted">Sirf games — khelo aur FC kamao</p>
  <input id="gameSearch" type="search" placeholder="Game dhundho…" aria-label="Game dhundho" oninput="setGameQuery(this.value)" style="margin-top:8px">
  <div class="chiprow"><button class="fchip active" id="favAllChip" onclick="setFavOnly(false)">Saare Games</button><button class="fchip" id="favOnlyChip" onclick="setFavOnly(true)">⭐ Favorites</button></div>
- <div id="gamesList"></div></section>
+ <div id="gamesList"></div>
+ <div class="card catlinkcard" data-cat-card="games"><h3>🎮 Game Downloads</h3><div class="muted small">Admin ke add kiye hue game links</div><div class="dlwrap" data-cat-links="games"></div></div></section>
 
 <!-- MORE GAMES (mystery / coming soon; naye games MORE_GAMES array se aate hain) -->
 <section id="view-moregames" class="view"><h2>🎮 More Games</h2><p class="muted">Naye games jald aa rahe hain — naam abhi mystery hai ❓</p>
@@ -1103,6 +1112,7 @@ html[data-theme="light"] .ach{background:#f4f2fd}
   <div class="setrow" onclick="joinChannel()"><span class="sic">📣</span><div class="grow"><b>Gaming Hub Channel</b><div class="muted small">Professional updates aur announcements</div></div><span>›</span></div>
   <div class="setrow" onclick="openPromoChannel()"><span class="sic">🎟️</span><div class="grow"><b>Free FC Codes Channel</b><div class="muted small">Har ghante promo code aur Ludo code</div></div><span>›</span></div>
  </div>
+ <div class="card catlinkcard" data-cat-card="social"><h3>🔗 Social / Channel Links</h3><div class="dlwrap" data-cat-links="social"></div></div>
  <div class="card"><h3>🆘 Support</h3>
   <div class="setrow" onclick="openBot()"><span class="sic">🤖</span><div class="grow"><b>Bot Kholo</b><div class="muted small">@GamingHubOfficialBot par /help bhejo</div></div><span>›</span></div>
   <div class="setrow" onclick="joinChannel()"><span class="sic">💬</span><div class="grow"><b>Channel Support</b><div class="muted small">Gaming Hub channel par updates dekho</div></div><span>›</span></div>
@@ -1116,6 +1126,7 @@ html[data-theme="light"] .ach{background:#f4f2fd}
   <p class="muted small" id="installHint" style="margin:6px 0 0"></p>
   <button class="btn" style="margin-top:10px" id="downloadBtnSettings" onclick="installApp()">📲 Download / Install Karo</button>
   <a class="btn secondary dlfilebtn" href="GamingHub-Install.html" download="GamingHub-Install.html">⬇️ Install File Download Karo</a>
+  <div class="dlwrap" data-cat-links="apps"></div>
  <div class="dlrows">
   <div class="dlrow" aria-disabled="true"><span>🤖 Android APK — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
   <div class="dlrow" aria-disabled="true"><span>🍎 iOS App — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
@@ -1254,7 +1265,7 @@ const DEMO = !API_BASE;
 if (DEMO) document.getElementById('demoBanner').style.display = 'block';
 
 // Demo state — clearly labelled, kabhi asli transaction nahi dikhayenge
-let state = { isAdmin:false, level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
+let state = { isAdmin:false, level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, appLinks:[], balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
   streak: DEMO ? 2 : 0, streakInfo: null, uid: '', ffTasks: null, refCode: 'DEMO123', tx: DEMO ? [
     {description:'Daily Check-in (DEMO)', amount:10}, {description:'Channel Join (DEMO)', amount:20},
     {description:'Quiz Reward (DEMO)', amount:10}] : [] };
@@ -2337,7 +2348,11 @@ async function verifyChannel(){
     toast('🎉 Channel verified'+(r.reward?', +'+r.reward+' FC':'')+' — saare tasks active ho gaye!'); refreshLive(true);
   }catch(e){ toast(e.message==='not_member'?'Pehle channel join karo, phir verify karo':'Verify fail: '+e.message); }
 }
-// ===== Admin-added Download links (GET /api/games) =====
+// ===== Admin category links (GET /api/links, live polling) =====
+// Categories: games -> Games tab + game page, apps -> Download card,
+// social -> Settings + Home footer, offers -> Tasks, other -> Home bottom.
+// Admin Panel mein jo change hoga, polling se bina reopen kiye yahan dikhega.
+const LINK_CAT_ICON = { games:'🎮', apps:'📲', social:'🔗', offers:'🎁', other:'📌' };
 function safeHttpsUrl(u){
   try{ const url = new URL(String(u||'')); return url.protocol==='https:' ? url.href : null; }
   catch(e){ return null; }
@@ -2348,41 +2363,55 @@ function openDownload(url){
 }
 function makeDownloadBtn(link){
   const btn = document.createElement('button');
-  btn.className = 'btn download';
-  const icon = document.createElement('span'); icon.textContent = '⬇️ ';
-  const label = document.createElement('span'); label.textContent = 'Download karo';
-  const title = document.createElement('span'); title.setAttribute('data-no-i18n','');
-  title.textContent = ': ' + String(link.title || 'Download');
-  btn.append(icon, label, title);
+  btn.className = 'btn download catlinkbtn';
+  const icon = document.createElement('span');
+  icon.textContent = (LINK_CAT_ICON[link.category] || '⬇️') + ' ';
+  const title = document.createElement('span');
+  title.className = 'cltitle'; title.setAttribute('data-no-i18n','');
+  title.textContent = String(link.title || 'Download');
+  const label = document.createElement('span');
+  label.setAttribute('data-no-i18n','');
+  label.textContent = String(link.button_text || 'Download karo');
+  const go = document.createElement('span'); go.className = 'clgo'; go.textContent = '›';
+  btn.append(icon, title, label, go);
   btn.addEventListener('click', ()=>openDownload(link.url));
   return btn;
 }
 function renderDownloads(){
+  const links = (state.appLinks || []).filter(l=>safeHttpsUrl(l.url));
+  // Category containers (Games tab / Download card / Settings / Tasks / Home)
+  document.querySelectorAll('[data-cat-links]').forEach(box=>{
+    const cat = box.getAttribute('data-cat-links');
+    const mine = links.filter(l=>l.category===cat);
+    box.innerHTML=''; mine.forEach(l=>box.appendChild(makeDownloadBtn(l)));
+    const card = box.closest('[data-cat-card]');
+    if (card) card.classList.toggle('haslinks', mine.length>0);
+  });
+  // Game-specific pages + Games tab per-game rows (slug wale links)
+  const bySlug = {};
+  links.filter(l=>l.category==='games' && l.game_slug)
+    .forEach(l=>{ (bySlug[l.game_slug] = bySlug[l.game_slug] || []).push(l); });
+  state.downloads = bySlug;
   ['free_fire','teen_patti','yono'].forEach(slug=>{
-    const links = state.downloads[slug] || [];
+    const mine = bySlug[slug] || [];
     const box = document.getElementById('dl-'+slug);
-    if (box){ box.innerHTML=''; links.forEach(l=>box.appendChild(makeDownloadBtn(l))); }
-    document.querySelectorAll('.pending-'+slug).forEach(el=>el.style.display = links.length ? 'none' : '');
+    if (box){ box.innerHTML=''; mine.forEach(l=>box.appendChild(makeDownloadBtn(l))); }
+    document.querySelectorAll('.pending-'+slug).forEach(el=>el.style.display = mine.length ? 'none' : '');
+    const gbox = document.getElementById('dl-games-'+slug);
+    if (gbox){ gbox.innerHTML=''; mine.forEach(l=>gbox.appendChild(makeDownloadBtn(l))); }
   });
 }
 async function loadDownloads(){
   if (DEMO) return;
   try{
-    const r = await api('/api/games');
-    const slugById = {};
-    (r.games||[]).forEach(g=>{ if(g && g.id!=null && g.slug) slugById[g.id]=g.slug; });
-    const bySlug = {};
-    (r.links||[]).forEach(l=>{
-      const slug = slugById[l.game_id];
-      if (!['free_fire','teen_patti','yono'].includes(slug)) return;
-      if (l.approval_status && l.approval_status!=='approved') return;
-      if (l.is_enabled!=null && !Number(l.is_enabled)) return;
-      if (!safeHttpsUrl(l.url)) return;
-      (bySlug[slug] = bySlug[slug] || []).push(l);
-    });
-    const sig = JSON.stringify(bySlug);
-    if (sig !== loadDownloads._sig){ loadDownloads._sig = sig; state.downloads = bySlug; renderDownloads(); renderGames(); }
-  }catch(e){ /* fetch fail: existing pending copy rehti hai, koi toast nahi */ }
+    const r = await api('/api/links');
+    const links = (r.links||[]).filter(l=>l && safeHttpsUrl(l.url));
+    const sig = JSON.stringify(links);
+    if (sig !== loadDownloads._sig){
+      loadDownloads._sig = sig; state.appLinks = links;
+      renderDownloads(); renderGames();
+    }
+  }catch(e){ /* purana backend ho to chup raho, baaki app chalta rahega */ }
 }
 async function loadLeaderboard(silent){
   const box = document.getElementById('lbList'), meBox = document.getElementById('lbMe');
@@ -2717,10 +2746,7 @@ function renderGames(){
    <button class="starbtn${favs.includes(g[3])?' fav':''}" aria-label="Favorite" aria-pressed="${favs.includes(g[3])}" onclick="toggleFav('${g[3]}')">${favs.includes(g[3])?'★':'☆'}</button>
    <button class="btn smallbtn" onclick="show('${g[3]}')">${g[5]||'Play'}</button>${g[3]==='freefire'?'<button class="btn smallbtn" onclick="openFreeFire()">🎮 Kholo</button>':''}</div>
    ${g[4]?`<div class="dlwrap" id="dl-games-${g[4]}"></div>`:''}</div>`).join('');
-  ['free_fire','teen_patti','yono'].forEach(slug=>{
-    const b = document.getElementById('dl-games-'+slug);
-    if (b) (dl[slug]||[]).forEach(l=>b.appendChild(makeDownloadBtn(l)));
-  });
+  renderDownloads(); // per-game + category buttons fresh bhar do
 }
 // Spin wheel: 8 segments, labels match backend prizes [1,2,4,5,7,8,10,20].
 // '?' segment is the 20 FC mystery jackpot. Segment i center is at
@@ -4196,6 +4222,12 @@ const I18N = [
 ["Play tasks and earn FC","Play tasks and earn FC"],
 ["Links verification pending","Links verification pending"],
 ["Download karo","Download"],
+["📌 Aur Links","📌 More Links"],
+["🎁 Offers","🎁 Offers"],
+["Admin ke diye hue khaas offers","Special offers added by the Admin"],
+["🎮 Game Downloads","🎮 Game Downloads"],
+["Admin ke add kiye hue game links","Game links added by the Admin"],
+["🔗 Social / Channel Links","🔗 Social / Channel Links"],
 ["Download available hai","Download available"],
 ["Play","Play"],
 ["👥 Refer & Earn","👥 Refer & Earn"],
