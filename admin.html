@@ -237,7 +237,7 @@ input[type=range]{width:100%}
  <div id="noAuthCard" class="card" style="display:none;text-align:center;padding:26px 18px">
   <div style="font-size:40px">👑</div>
   <h1 data-i="openFromBotT">Admin panel bot ke andar se kholo</h1>
-  <p class="muted" data-i="openFromBot">Admin panel bot ke andar se kholo — Gaming Hub app → Profile → 👑 Admin Panel. Browser mein seedha kholne se Telegram pehchan nahi milti, isliye data nahi dikhta.</p>
+  <p class="muted" data-i="openFromBot">Admin panel bot ke andar se kholo, ya website par owner email se login karke app se aao — Gaming Hub app → Profile → 👑 Admin Panel.</p>
   <p><a class="btn" style="display:inline-block;text-decoration:none" href="https://t.me/GamingHubOfficialBot" data-i="openBot">🤖 Bot Kholo</a></p>
   <p><button class="btn secondary" onclick="location.href='index.html'" data-i="backToApp">‹ App par wapas</button></p>
  </div>
@@ -272,14 +272,14 @@ input[type=range]{width:100%}
   <p><button class="btn gold" id="exportBtn" onclick="exportUsersCsv()" data-i="exportCsv">⬇️ Users CSV Export Karo</button>
   <span class="muted" data-i="exportHint">Naye 1000 users tak ki asli list CSV file mein download hogi.</span></p>
   <div class="card tblwrap"><table><thead><tr>
-   <th>Telegram ID</th><th>Username</th><th>Free Fire UID</th><th>Level / XP</th><th>🔥 Streak</th><th data-i="channelCol">Channel</th><th data-i="coins">Coins</th><th data-i="joined">Joined</th>
+   <th>Telegram ID</th><th>Email / Linked</th><th>Username</th><th>Free Fire UID</th><th>Level / XP</th><th>🔥 Streak</th><th data-i="channelCol">Channel</th><th data-i="coins">Coins</th><th data-i="joined">Joined</th>
   </tr></thead><tbody id="usersBody"></tbody></table></div>
  </section>
 
  <section id="view-coins" class="view"><h1 data-i="coinsMgmt">Coins Management</h1>
   <div class="card"><h3 data-i="adjustCoins">User ko coins add / deduct karo</h3>
    <div class="row">
-    <div><label>Telegram ID</label><input id="coinTgId" inputmode="numeric" placeholder="123456789"></div>
+    <div><label>Telegram ID / User</label><input id="coinTgId" placeholder="123456789" oninput="document.getElementById('coinUserId').value=''"><input id="coinUserId" type="hidden"></div>
     <div><label data-i="amount">Amount (+ add, − deduct)</label><input id="coinAmount" inputmode="numeric" placeholder="+50 / -20"></div>
    </div>
    <label data-i="reason">Reason (zaroori)</label>
@@ -585,6 +585,16 @@ const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 let initData = (tg && tg.initData) ? tg.initData : "";
 if (!initData) { try { initData = sessionStorage.getItem('gh_initdata') || ""; } catch(e) {} }
+// Combined login: website par owner email session se bhi admin khulta hai
+// (backend tabhi allow karta hai jab email account owner Telegram se linked ho).
+let sessionToken = "";
+try { sessionToken = localStorage.getItem('gh_session_token') || ""; } catch(e) {}
+function authHeaders(extra){
+  const h = { ...(extra || {}) };
+  if (initData) h['x-telegram-init-data'] = initData;
+  else if (sessionToken) h['authorization'] = 'Bearer ' + sessionToken;
+  return h;
+}
 const DEMO = !API_BASE;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -645,7 +655,7 @@ const STR = {
  status:["Status","Status"],
  refresh:["↻ Refresh","↻ Refresh"],
  searchUser:["User search karo","Search user"],
- searchPh:["Telegram ID ya username","Telegram ID or username"],
+ searchPh:["Telegram ID, email ya username","Telegram ID, email or username"],
  search:["Search","Search"],
  joined:["Joined","Joined"],
  tapUserHint:["User par tap karne se Coins page mein uski ID bhar jayegi.","Tap a user to fill their ID on the Coins page."],
@@ -909,7 +919,7 @@ function setLang(lang){
 
 // ---------- API (unchanged endpoints/payloads) ----------
 async function api(path, opts={}){
-  const r = await fetch(API_BASE+path,{...opts,headers:{'content-type':'application/json','x-telegram-init-data':initData}});
+  const r = await fetch(API_BASE+path,{...opts,headers:authHeaders({'content-type':'application/json'})});
   const d = await r.json().catch(()=>({}));
   if(!r.ok) throw new Error(d.error||'api_error');
   return d;
@@ -917,7 +927,7 @@ async function api(path, opts={}){
 function toast(msg){ const el=$('toast'); el.textContent=msg; el.style.display='block';
   clearTimeout(el._h); el._h=setTimeout(()=>el.style.display='none',3400); }
 function showErr(e){
-  if (e && (e.message==='unauthorized' || e.message==='admin_only' || !initData)) { showNoAuth(); return; }
+  if (e && (e.message==='unauthorized' || e.message==='admin_only' || (!initData && !sessionToken))) { showNoAuth(); return; }
   const b=$('errBanner'); b.style.display='block';
   b.textContent = t('backendErr') + (e ? e.message : '');
 }
@@ -1003,7 +1013,7 @@ async function exportUsersCsv(){
   const btn=$('exportBtn'); if(btn) btn.disabled=true;
   try{
     const r=await fetch(API_BASE+'/api/admin/users/export',
-      {headers:{'x-telegram-init-data':initData}});
+      {headers:authHeaders()});
     if(!r.ok) throw new Error('http_'+r.status);
     const blob=await r.blob();
     const url=URL.createObjectURL(blob);
@@ -1015,29 +1025,29 @@ async function exportUsersCsv(){
   }catch(e){ toast(t('exportFail')+e.message); }
   finally{ if(btn) btn.disabled=false; }
 }
-if (initData) renderStats({total_users:0,active_users:0,coins_distributed:0,total_tasks:0,completed_tasks:0,total_referrals:0,pending_verifications:0});
+if (initData || sessionToken) renderStats({total_users:0,active_users:0,coins_distributed:0,total_tasks:0,completed_tasks:0,total_referrals:0,pending_verifications:0});
 $('activity').textContent = '…';
 
 // ---------- Users ----------
 async function loadUsers(){
   if(DEMO){ toast(t('demoAction')); return; }
-  $('usersBody').innerHTML=`<tr><td colspan="8" class="muted"><span class="spin"></span> ${t('loading')}</td></tr>`;
+  $('usersBody').innerHTML=`<tr><td colspan="9" class="muted"><span class="spin"></span> ${t('loading')}</td></tr>`;
   try{ const q=$('userSearch').value;
     const r=await api('/api/admin/users?q='+encodeURIComponent(q));
     usersLoaded=true;
     $('usersBody').innerHTML=r.users.map(u=>
-     `<tr class="clickable" onclick="pickUser('${esc(u.telegram_id)}')"><td>${esc(u.telegram_id)}</td><td>${esc(u.first_name||'')}<br><span class="muted">@${esc(u.username||'-')}</span></td><td>${esc(u.free_fire_uid||'-')}</td><td>⭐ LV ${esc(u.level??1)}<br><span class="muted">${esc(u.xp??0)} XP</span></td><td>🔥 ${esc(u.streak_count??0)}</td><td>${u.channel_joined?'✅':'—'}</td><td>🪙 ${esc(u.available_balance??0)}<br><span class="muted">Σ ${esc(u.total_earned??0)}</span></td><td>${esc((u.created_at||'').slice(0,10))}</td></tr>`).join('')
-     || `<tr><td colspan="8" class="muted">${t('noUsers')}</td></tr>`;
-  }catch(e){ $('usersBody').innerHTML=`<tr><td colspan="8" class="muted">${t('fail')}${esc(e.message)}</td></tr>`; showErr(e); }
+     `<tr class="clickable" onclick="pickUser('${esc(u.id)}','${esc(u.telegram_id||'')}')"><td>${esc(u.telegram_id||'—')}<br><span class="muted">#${esc(u.id)}</span></td><td>${esc(u.email||'—')}<br><span class="muted">${u.has_telegram?'✈️ Telegram':'✈️ —'} • ${u.has_email?'📧 Email':'📧 —'}</span></td><td>${esc(u.first_name||'')}<br><span class="muted">@${esc(u.username||'-')}</span></td><td>${esc(u.free_fire_uid||'-')}</td><td>⭐ LV ${esc(u.level??1)}<br><span class="muted">${esc(u.xp??0)} XP</span></td><td>🔥 ${esc(u.streak_count??0)}</td><td>${u.channel_joined?'✅':'—'}</td><td>🪙 ${esc(u.available_balance??0)}<br><span class="muted">Σ ${esc(u.total_earned??0)}</span></td><td>${esc((u.created_at||'').slice(0,10))}</td></tr>`).join('')
+     || `<tr><td colspan="9" class="muted">${t('noUsers')}</td></tr>`;
+  }catch(e){ $('usersBody').innerHTML=`<tr><td colspan="9" class="muted">${t('fail')}${esc(e.message)}</td></tr>`; showErr(e); }
 }
-function pickUser(id){ $('coinTgId').value=id; show('coins'); toast('Telegram ID: '+id); }
+function pickUser(userId, tgId){ $('coinUserId').value=userId; $('coinTgId').value=tgId||('#'+userId); show('coins'); toast(tgId ? 'Telegram ID: '+tgId : 'User #'+userId+' (email account)'); }
 
 // ---------- Coins (with confirmation) ----------
 function confirmCoins(){
   const id=$('coinTgId').value.trim(), amt=Number($('coinAmount').value), reason=$('coinReason').value.trim();
   if(!id || !amt || !reason){ toast(t('fillAll')); return; }
   $('confirmTitle').textContent=t('confirmCoinsT');
-  $('confirmText').textContent=`${amt>0?'+':''}${amt} FC → Telegram ID ${id} • ${reason}`;
+  $('confirmText').textContent=`${amt>0?'+':''}${amt} FC → ${id.startsWith('#') ? 'User '+id : 'Telegram ID '+id} • ${reason}`;
   $('confirmModal').style.display='flex';
   $('confirmYes').onclick=()=>{ closeConfirm(); adjustCoins(); };
 }
@@ -1045,6 +1055,7 @@ function closeConfirm(){ $('confirmModal').style.display='none'; }
 async function adjustCoins(){
   if(DEMO){ toast(t('demoAction')); return; }
   try{ await api('/api/admin/coins',{method:'POST',body:JSON.stringify({
+    user_id:$('coinUserId').value ? Number($('coinUserId').value) : undefined,
     telegram_id:$('coinTgId').value,
     amount:Number($('coinAmount').value),
     reason:$('coinReason').value})});
@@ -1800,5 +1811,5 @@ function setTheme(theme){
   });
 }
 setTheme(curTheme);
-if (!initData && !DEMO) showNoAuth(); else loadAll();
+if (!initData && !sessionToken && !DEMO) showNoAuth(); else loadAll();
 </script></body></html>

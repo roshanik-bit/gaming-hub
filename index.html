@@ -842,6 +842,24 @@ html[data-theme="light"] .bottomnav button.active{background:#ede9fe}
   .btn.smallbtn{padding:7px 9px}
 }
 
+/* ===== Combined login (Telegram + Email) ===== */
+.authgate{position:fixed;inset:0;z-index:60;display:none;overflow-y:auto;padding:18px 14px calc(18px + env(safe-area-inset-bottom));background:radial-gradient(700px 420px at 50% -10%,color-mix(in srgb,var(--purple) 55%,transparent) 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.authgate.show{display:block}
+.authcard{max-width:440px;margin:4vh auto 0;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:20px;padding:20px 18px;box-shadow:var(--shadow-card)}
+.authcard h1{font-size:24px;margin:6px 0 2px;text-align:center}
+.authlogo{font-size:44px;text-align:center;line-height:1}
+.authtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#0b0b1e;border:1px solid var(--border);border-radius:12px;padding:4px;margin:14px 0 10px}
+.authtabs button{border:0;background:none;color:var(--muted);border-radius:9px;padding:9px;font-weight:850;cursor:pointer;font-size:13px}
+.authtabs button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff}
+.authcard label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin:10px 0 5px}
+.autherr{display:none;background:#450a0a;border:1px solid #ef4444;color:#fecaca;border-radius:11px;padding:9px 11px;font-size:12.5px;margin-top:11px}
+.autherr.show{display:block}
+.authdivider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;margin:15px 0 3px}
+.authdivider:before,.authdivider:after{content:"";flex:1;border-top:1px solid var(--border)}
+.tgbtn{background:linear-gradient(90deg,#229ed9,#1d7fb8)!important;box-shadow:0 10px 24px #229ed966!important}
+.acctrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border-soft,#26264d);font-size:13px}
+.linkcode{font-size:19px;font-weight:900;letter-spacing:1px;text-align:center;background:#0b0b1e;border:1px dashed var(--purple2);border-radius:12px;padding:11px;margin-top:9px;word-break:break-all}
+@media(min-width:900px){.authcard{margin-top:9vh;padding:26px 28px}}
 /* ===== Interface customize (admin panel templates + manual) ===== */
 :root{--btn-radius:13px;--tile-scale:1}
 body{background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--purple) 55%,transparent) 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
@@ -858,6 +876,40 @@ body{background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--
 .applogo.show{display:block}
 </style></head><body>
 <div class="wrap">
+<!-- COMBINED LOGIN: website par (Telegram ke bahar) dikhta hai -->
+<div class="authgate" id="authGate" role="dialog" aria-modal="true" aria-label="Login">
+ <div class="authcard">
+  <div style="display:flex;justify-content:flex-end"><div class="langcorner" data-no-i18n aria-label="Language">
+   <button data-lang-btn="hinglish" onclick="setLang('hinglish')">Hinglish</button>
+   <button data-lang-btn="en" onclick="setLang('en')">EN</button></div></div>
+  <div class="authlogo">🎮</div>
+  <h1>Gaming Hub</h1>
+  <p class="muted center" style="margin:0">Telegram ya Email — ek hi account, ek hi balance</p>
+  <button class="btn tgbtn" style="margin-top:16px" onclick="continueWithTelegram()">✈️ Continue with Telegram</button>
+  <div class="authdivider">ya email se</div>
+  <div class="authtabs" role="tablist">
+   <button id="authTabLogin" class="active" onclick="authTab('login')">Login</button>
+   <button id="authTabRegister" onclick="authTab('register')">Register</button>
+  </div>
+  <form onsubmit="return authSubmit(event)">
+   <div id="authNameRow" style="display:none"><label>Naam</label>
+    <input id="authName" autocomplete="name" maxlength="60" placeholder="Tumhara naam"></div>
+   <label>Email</label>
+   <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+   <label>Password</label>
+   <input id="authPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Kam se kam 8 characters">
+   <div id="authRefRow" style="display:none"><label>Referral Code (optional)</label>
+    <input id="authRef" maxlength="32" placeholder="Dost ka referral code"></div>
+   <div class="autherr" id="authError" role="alert"></div>
+   <button class="btn" id="authSubmitBtn" type="submit" style="margin-top:15px">Login Karo</button>
+  </form>
+  <p class="muted small center" style="margin-top:12px">Pehle se Telegram account hai? Register ke baad Profile Settings se Telegram link kar do — coins aur level jud jayenge. Channel verify sirf Telegram se hota hai.</p>
+  <p class="muted small center">Coins non-cash promotional points hain — cash, deposit ya withdrawal nahi hai.</p>
+ </div>
+</div>
+<script>try{var _tg=window.Telegram&&window.Telegram.WebApp;
+if(!(_tg&&_tg.initData)&&!localStorage.getItem('gh_session_token'))
+document.getElementById('authGate').classList.add('show');}catch(e){}</script>
 <header class="top">
  <div class="toprow">
   <img id="appLogo" class="applogo" alt="" data-no-i18n>
@@ -1485,6 +1537,38 @@ body{background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--
   <h3 id="psName" style="margin-top:6px">Guest Player</h3>
   <p class="muted small" id="psMeta">Telegram ID: —</p>
   <p class="muted small" id="psFrameLabel"></p></div>
+ <div class="card" id="accountCard"><h3>🔐 Mera Account (Telegram + Email)</h3>
+  <div class="acctrow"><span>✈️ Telegram</span><b id="acctTelegram">—</b></div>
+  <div class="acctrow"><span>📧 Email</span><b id="acctEmail">—</b></div>
+  <div id="acctAddEmail">
+   <p class="muted small">Email + password add karo, phir website par bina Telegram ke bhi login hoga. Agar ye email pehle se website account par hai to usi ka password daalo — dono accounts merge ho jayenge (coins judenge).</p>
+   <input id="linkEmailInput" type="email" autocomplete="email" placeholder="you@example.com" style="margin-top:6px">
+   <input id="linkEmailPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Password (kam se kam 8 characters)" style="margin-top:8px">
+   <button class="btn" style="margin-top:10px" onclick="linkEmail()">📧 Email Link Karo</button>
+  </div>
+  <div id="acctConnectTelegram" style="display:none">
+   <p class="muted small">Telegram link karne se channel verify khulega aur saare tasks active honge. Code banao, phir bot ko bhejo ya bot kholo — purana Telegram account hai to coins/level jud jayenge.</p>
+   <button class="btn tgbtn" style="margin-top:8px" onclick="generateLinkCode()">✈️ Telegram Link Code Banao</button>
+   <div id="linkCodeBox" style="display:none">
+    <div class="linkcode" id="linkCodeText" data-no-i18n></div>
+    <p class="muted small center" id="linkCodeHint"></p>
+    <button class="btn secondary" style="margin-top:8px" onclick="copyLinkCode()">📋 Code Copy Karo</button>
+    <button class="btn" style="margin-top:8px" onclick="openBotWithCode()">🤖 Bot Kholo aur Link Karo</button>
+   </div>
+  </div>
+  <div id="acctRedeemCode">
+   <p class="muted small" style="margin-top:12px">Website par code banaya tha? Yahan daalo, account jud jayega:</p>
+   <div class="linkrow" style="margin-top:6px"><input id="redeemCodeInput" placeholder="LINK-XXXXXXXXXX" maxlength="20" style="text-transform:uppercase">
+   <button class="btn smallbtn" onclick="redeemLinkCode()">Link Karo</button></div>
+  </div>
+  <div id="acctChangePassword" style="display:none">
+   <p class="muted small" style="margin-top:12px">Password badlo:</p>
+   <input id="curPasswordInput" type="password" autocomplete="current-password" placeholder="Abhi wala password" style="margin-top:6px">
+   <input id="newPasswordInput" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Naya password (kam se kam 8 characters)" style="margin-top:8px">
+   <button class="btn secondary" style="margin-top:10px" onclick="changePassword()">🔑 Password Badlo</button>
+  </div>
+  <button class="btn secondary" id="logoutBtn" style="margin-top:14px;display:none" onclick="logoutAccount()">🚪 Logout</button>
+ </div>
  <div class="card"><h3>📸 Meri DP</h3>
   <p class="muted small">Apni photo lagao — har jagah tumhari DP level frame ke saath dikhegi. Photo na lagao to Telegram DP dikhegi.</p>
   <input type="file" id="dpFile" accept="image/*" style="display:none" onchange="onDpPicked(this)">
@@ -1607,6 +1691,17 @@ const initData = tg ? tg.initData : "";
 const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
 const DEMO = !API_BASE;
 if (DEMO) document.getElementById('demoBanner').style.display = 'block';
+// Combined login: Telegram ke andar initData auto-login; website par
+// email session token (localStorage) — dono ek hi account par jaate hain.
+let sessionToken = '';
+try{ sessionToken = localStorage.getItem('gh_session_token') || ''; }catch(e){}
+let authMode = 'login';
+function isAuthed(){ return DEMO || !!initData || !!sessionToken; }
+function setSessionToken(t){
+  sessionToken = t || '';
+  try{ if (sessionToken) localStorage.setItem('gh_session_token', sessionToken);
+       else localStorage.removeItem('gh_session_token'); }catch(e){}
+}
 
 // Demo state — clearly labelled, kabhi asli transaction nahi dikhayenge
 let state = { isAdmin:false, level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, appLinks:[], balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
@@ -1956,12 +2051,184 @@ function applyClaimedFromApi(c){
 }
 loadClaimedLocal();
 async function api(path, opts = {}) {
-  const r = await fetch(API_BASE + path, { ...opts,
-    headers: { 'content-type':'application/json', 'x-telegram-init-data': initData, ...(opts.headers||{}) } });
+  const headers = { 'content-type':'application/json', ...(opts.headers||{}) };
+  // Telegram ke andar hamesha initData (auto-login); website par Bearer.
+  if (initData) headers['x-telegram-init-data'] = initData;
+  else if (sessionToken) headers['authorization'] = 'Bearer ' + sessionToken;
+  const r = await fetch(API_BASE + path, { ...opts, headers });
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.error || 'api_error');
+  if (!r.ok) {
+    if (r.status === 401 && !initData && sessionToken &&
+        !path.startsWith('/api/auth/')) {
+      setSessionToken(''); showAuthGate();
+      toast(L('Session expire ho gaya — dobara login karo','Session expired — please login again'));
+    }
+    const err = new Error(data.error || 'api_error'); err.status = r.status;
+    throw err;
+  }
   return data;
 }
+// ===== Combined login UI =====
+function showAuthGate(){
+  const gate = document.getElementById('authGate');
+  if (!gate) return;
+  const showGate = !DEMO && !initData && !sessionToken;
+  gate.classList.toggle('show', showGate);
+  if (showGate) {
+    try{
+      const ref = new URLSearchParams(location.search).get('ref');
+      if (ref) document.getElementById('authRef').value = ref.slice(0,32);
+    }catch(e){}
+  }
+}
+function authTab(mode){
+  authMode = mode === 'register' ? 'register' : 'login';
+  document.getElementById('authTabLogin').classList.toggle('active', authMode==='login');
+  document.getElementById('authTabRegister').classList.toggle('active', authMode==='register');
+  document.getElementById('authNameRow').style.display = authMode==='register' ? '' : 'none';
+  document.getElementById('authRefRow').style.display = authMode==='register' ? '' : 'none';
+  document.getElementById('authPassword').autocomplete =
+    authMode==='register' ? 'new-password' : 'current-password';
+  document.getElementById('authSubmitBtn').textContent =
+    authMode==='register' ? 'Account Banao' : 'Login Karo';
+  document.getElementById('authError').classList.remove('show');
+  try{ applyI18n(document.getElementById('authGate')); }catch(e){}
+}
+function authErrorText(code){
+  const map = {
+    invalid_credentials: L('Email ya password galat hai','Wrong email or password'),
+    email_taken: L('Ye email pehle se registered hai — Login karo','This email is already registered — please login'),
+    invalid_email: L('Sahi email daalo','Enter a valid email'),
+    weak_password: L('Password kam se kam 8 characters ka rakho','Password must be at least 8 characters'),
+    rate_limited: L('Bahut zyada try ho gaya — kuch der baad try karo','Too many attempts — try again later'),
+    email_already_linked: L('Email pehle se link hai','Email is already linked'),
+    telegram_already_linked: L('Telegram pehle se link hai','Telegram is already linked'),
+    invalid_or_expired_link_code: L('Code galat ya expire ho gaya — naya code banao','Code is wrong or expired — make a new code'),
+    invalid_link_code: L('Code sahi format mein daalo (LINK-XXXXXXXXXX)','Enter the code in the right format (LINK-XXXXXXXXXX)'),
+    telegram_link_required: L('Pehle Profile Settings se Telegram link karo','Link Telegram first from Profile Settings'),
+    auth_conflict: L('Do alag accounts login hain — Profile Settings se link karo','Two different accounts are logged in — link them from Profile Settings'),
+  };
+  return map[code] || L('Nahi hua — dobara try karo','Failed — please try again') + (code ? ' ('+code+')' : '');
+}
+async function authSubmit(ev){
+  if (ev) ev.preventDefault();
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const btn = document.getElementById('authSubmitBtn');
+  const errBox = document.getElementById('authError');
+  errBox.classList.remove('show'); btn.disabled = true;
+  try{
+    const body = { email, password };
+    if (authMode === 'register') {
+      body.name = document.getElementById('authName').value.trim();
+      body.referral_code = document.getElementById('authRef').value.trim();
+    }
+    const r = await fetch(API_BASE + '/api/auth/' + authMode, {
+      method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify(body) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || 'api_error');
+    setSessionToken(data.token);
+    document.getElementById('authPassword').value = '';
+    showAuthGate();
+    toast(authMode==='register'
+      ? L('🎉 Account ban gaya — welcome to Gaming Hub!','🎉 Account created — welcome to Gaming Hub!')
+      : L('✅ Login ho gaya — welcome back!','✅ Logged in — welcome back!'));
+    refreshLive(true); scheduleRealtime();
+  }catch(e){
+    errBox.textContent = authErrorText(e.message);
+    errBox.classList.add('show');
+  }finally{ btn.disabled = false; }
+  return false;
+}
+function continueWithTelegram(){
+  const url = 'https://t.me/' + BOT_USERNAME;
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+  else window.open(url, '_blank');
+}
+let currentLinkCode = '';
+function renderAccount(){
+  const a = state.auth || {};
+  const set = (id, txt) => { const e=document.getElementById(id); if(e) e.textContent = txt; };
+  const showEl = (id, on) => { const e=document.getElementById(id); if(e) e.style.display = on ? '' : 'none'; };
+  set('acctTelegram', a.has_telegram
+    ? '✅ ' + L('Link hai','Linked') + (a.telegram_id ? ' ('+a.telegram_id+')' : '')
+    : '— ' + L('Link nahi hai','Not linked'));
+  set('acctEmail', a.has_email ? '✅ ' + (a.email || '') : '— ' + L('Link nahi hai','Not linked'));
+  showEl('acctAddEmail', !a.has_email && !DEMO);
+  showEl('acctConnectTelegram', !a.has_telegram && !DEMO);
+  showEl('acctRedeemCode', !DEMO);
+  showEl('acctChangePassword', !!a.has_email && !DEMO);
+  showEl('logoutBtn', !!sessionToken);
+}
+async function linkEmail(){
+  const email = document.getElementById('linkEmailInput').value.trim();
+  const password = document.getElementById('linkEmailPassword').value;
+  try{
+    const r = await api('/api/auth/link-email',
+      {method:'POST', body:JSON.stringify({email, password})});
+    if (r.token) setSessionToken(r.token);
+    document.getElementById('linkEmailPassword').value = '';
+    toast(r.merged
+      ? L('🎉 Accounts merge ho gaye — coins jud gaye!','🎉 Accounts merged — coins combined!')
+      : L('✅ Email link ho gaya — ab website par bhi login hoga','✅ Email linked — you can now login on the website too'));
+    refreshLive(true);
+  }catch(e){ toast(authErrorText(e.message)); }
+}
+async function generateLinkCode(){
+  try{
+    const r = await api('/api/auth/link-telegram/code', {method:'POST', body:'{}'});
+    currentLinkCode = r.code;
+    document.getElementById('linkCodeText').textContent = r.code;
+    document.getElementById('linkCodeHint').textContent =
+      L('Ye code 10 minute valid hai. Bot ko /start ' + r.code + ' bhejo.',
+        'This code is valid for 10 minutes. Send /start ' + r.code + ' to the bot.');
+    document.getElementById('linkCodeBox').style.display = '';
+  }catch(e){ toast(authErrorText(e.message)); }
+}
+function copyLinkCode(){
+  if (!currentLinkCode) return;
+  if (navigator.clipboard) navigator.clipboard.writeText(currentLinkCode);
+  toast(L('📋 Code copy ho gaya','📋 Code copied'));
+}
+function openBotWithCode(){
+  const url = 'https://t.me/' + BOT_USERNAME +
+    (currentLinkCode ? '?start=' + encodeURIComponent(currentLinkCode) : '');
+  window.open(url, '_blank');
+  toast(L('Bot mein Start dabao, phir yahan wapas aakar refresh karo',
+          'Press Start in the bot, then come back here and refresh'));
+}
+async function redeemLinkCode(){
+  const code = document.getElementById('redeemCodeInput').value.trim().toUpperCase();
+  if (!code) { toast(authErrorText('invalid_link_code')); return; }
+  try{
+    const r = await api('/api/auth/link-telegram/redeem',
+      {method:'POST', body:JSON.stringify({code})});
+    document.getElementById('redeemCodeInput').value = '';
+    toast(L('🎉 Accounts merge ho gaye — coins jud gaye!','🎉 Accounts merged — coins combined!'));
+    refreshLive(true);
+  }catch(e){ toast(authErrorText(e.message)); }
+}
+async function changePassword(){
+  const cur = document.getElementById('curPasswordInput').value;
+  const next = document.getElementById('newPasswordInput').value;
+  try{
+    await api('/api/auth/change-password', {method:'POST',
+      body:JSON.stringify({current_password:cur, new_password:next})});
+    document.getElementById('curPasswordInput').value = '';
+    document.getElementById('newPasswordInput').value = '';
+    toast(L('✅ Password badal gaya — baaki sessions band ho gaye',
+            '✅ Password changed — other sessions were signed out'));
+  }catch(e){ toast(authErrorText(e.message)); }
+}
+async function logoutAccount(){
+  try{ await api('/api/auth/logout', {method:'POST', body:'{}'}); }catch(e){}
+  setSessionToken('');
+  if (!initData) { location.reload(); return; }
+  toast(L('✅ Email session logout ho gaya','✅ Email session logged out'));
+  renderAccount();
+}
+showAuthGate();
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block';
   try{ if(typeof beep==='function' && /\+\d+ FC|claim/i.test(msg)) beep(); }catch(e){}
   setTimeout(()=>t.style.display='none',3200); }
@@ -1981,7 +2248,7 @@ const TASK_EVENTS = { visit_games:'visit_games', open_ludo:'open_ludo',
   share_referral:'share_referral' };
 const _eventDay = {}; // event -> {day, promise}
 function recordEvent(event){
-  if (DEMO || !initData || !event) return Promise.resolve(false);
+  if (DEMO || (!initData && !sessionToken) || !event) return Promise.resolve(false);
   const day = claimDayKey();
   const cur = _eventDay[event];
   if (cur && cur.day === day) return cur.promise;
@@ -2112,6 +2379,7 @@ function renderProfileSettings(){
   const ui=document.getElementById('psUidInput');
   if(ui && document.activeElement!==ui) ui.value=state.uid||'';
   try{ renderMyAvatar(); }catch(e){}
+  try{ renderAccount(); }catch(e){}
   renderDpCard();
 }
 let dpBusy=false;
@@ -2947,6 +3215,11 @@ function updateJoinCard(){
 }
 function requireChannel(){
   if (state.channelJoined) return true;
+  if (state.auth && !state.auth.has_telegram) {
+    toast(L('🔒 Pehle Profile Settings se Telegram link karo, phir channel verify hoga',
+            '🔒 Link Telegram from Profile Settings first, then channel verification will work'));
+    show('profilesettings'); return false;
+  }
   toast('🔒 Pehle Telegram channel join + verify karo, phir ye active hoga');
   show('tasks'); return false;
 }
@@ -2965,7 +3238,11 @@ async function verifyChannel(){
     render(); renderTasks();
     const tl=document.getElementById('taskList'); tl.classList.remove('just-unlocked'); void tl.offsetWidth; tl.classList.add('just-unlocked');
     toast('🎉 Channel verified'+(r.reward?', +'+r.reward+' FC':'')+' — saare tasks active ho gaye!'); refreshLive(true);
-  }catch(e){ toast(e.message==='not_member'?'Pehle channel join karo, phir verify karo':'Verify fail: '+e.message); }
+  }catch(e){
+    if (e.message==='telegram_link_required') {
+      toast(authErrorText('telegram_link_required')); show('profilesettings');
+    } else toast(e.message==='not_member'?'Pehle channel join karo, phir verify karo':'Verify fail: '+e.message);
+  }
 }
 // ===== Admin category links (GET /api/links, live polling) =====
 // Categories: games -> Games tab + game page, apps -> Download card,
@@ -4953,6 +5230,16 @@ function applyProfile(r){
   state.xpNeed = (r.xp_progress && r.xp_progress.needed) ?? 0;
   if (r.channel_joined || r.user.channel_joined) state.channelJoined=true;
   state.isAdmin = !!r.is_admin;
+  state.auth = r.auth || { email:r.user.email || null,
+    has_email:!!r.user.has_email, has_telegram:!!r.user.has_telegram,
+    telegram_id:r.user.telegram_id || null };
+  const pm = document.getElementById('profileMeta');
+  if (pm) pm.textContent = state.auth.has_telegram
+    ? 'Telegram ID: ' + state.auth.telegram_id +
+      (r.user.username ? ' • @' + r.user.username : '') +
+      (state.auth.email ? ' • ' + state.auth.email : '')
+    : (state.auth.email || 'Email account');
+  try{ renderAccount(); }catch(e){}
   if (r.user){
     state.photo = r.user.photo_url || state.photo || '';
     state.hasManualAvatar = !!r.user.has_manual_avatar;
@@ -4999,7 +5286,7 @@ function rtDayRollover(){
   loadClaimedLocal(); render(); renderTasks();
 }
 async function refreshLive(force){
-  if (DEMO) return;
+  if (DEMO || !isAuthed()) { showAuthGate(); return; }
   if (rtInFlight){ if (force) rtQueued = true; return; }
   if (!force && Date.now() - rtLast < 5000) return; // focus/visibility throttle
   rtInFlight = true; rtLast = Date.now();
@@ -5646,6 +5933,32 @@ document.addEventListener('keydown',e=>{
 // ===== LANGUAGE (Hinglish / English) =====
 // Dictionary keyed by the original Hinglish string: [hinglish, english]
 const I18N = [
+["Telegram ya Email — ek hi account, ek hi balance","Telegram or Email — one account, one balance"],
+["ya email se","or with email"],
+["Naam","Name"],
+["Tumhara naam","Your name"],
+["Kam se kam 8 characters","At least 8 characters"],
+["Referral Code (optional)","Referral Code (optional)"],
+["Dost ka referral code","Your friend's referral code"],
+["Login Karo","Login"],
+["Account Banao","Create Account"],
+["Pehle se Telegram account hai? Register ke baad Profile Settings se Telegram link kar do — coins aur level jud jayenge. Channel verify sirf Telegram se hota hai.","Already have a Telegram account? After registering, link Telegram from Profile Settings — coins and level will combine. Channel verification works only via Telegram."],
+["Coins non-cash promotional points hain — cash, deposit ya withdrawal nahi hai.","Coins are non-cash promotional points — no cash, deposit or withdrawal."],
+["🔐 Mera Account (Telegram + Email)","🔐 My Account (Telegram + Email)"],
+["Email + password add karo, phir website par bina Telegram ke bhi login hoga. Agar ye email pehle se website account par hai to usi ka password daalo — dono accounts merge ho jayenge (coins judenge).","Add email + password to login on the website without Telegram too. If this email already has a website account, enter its password — both accounts will merge (coins combine)."],
+["Password (kam se kam 8 characters)","Password (at least 8 characters)"],
+["📧 Email Link Karo","📧 Link Email"],
+["Telegram link karne se channel verify khulega aur saare tasks active honge. Code banao, phir bot ko bhejo ya bot kholo — purana Telegram account hai to coins/level jud jayenge.","Linking Telegram unlocks channel verification and all tasks. Make a code, then send it to the bot or open the bot — if you have an old Telegram account, coins/level will combine."],
+["✈️ Telegram Link Code Banao","✈️ Make Telegram Link Code"],
+["📋 Code Copy Karo","📋 Copy Code"],
+["🤖 Bot Kholo aur Link Karo","🤖 Open Bot and Link"],
+["Website par code banaya tha? Yahan daalo, account jud jayega:","Made a code on the website? Enter it here to link the account:"],
+["Link Karo","Link"],
+["Password badlo:","Change password:"],
+["Abhi wala password","Current password"],
+["Naya password (kam se kam 8 characters)","New password (at least 8 characters)"],
+["🔑 Password Badlo","🔑 Change Password"],
+["🚪 Logout","🚪 Logout"],
 ["🐍 Snake live hai — 5 mystery games jald aa rahe hain","🐍 Snake is live — 5 mystery games coming soon"],
 ["🐍 Snake live hai — khelo, score banao, FC kamao. Baaki games ke naam abhi mystery hain ❓","🐍 Snake is live — play, score and earn FC. The other game names are still a mystery ❓"],
 ["Khana khao, snake lamba karo. Har khana = 2 FC, ek game max 50 FC, roz max 50 FC (3 claim). Reward server cap se milega.","Eat food to grow the snake. Each food = 2 FC, max 50 FC per game, max 50 FC per day (3 claims). Rewards are capped by the server."],
