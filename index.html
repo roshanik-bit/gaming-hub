@@ -2481,7 +2481,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  </div>
 </div>
 <div class="joinmodal" id="joinModal" role="dialog" aria-modal="true" aria-label="Channel join" onclick="if(event.target===this)dismissJoinPopup()"><div class="joinbox" id="joinBox"></div></div>
-<div class="dlmodal" id="shareModal" role="dialog" aria-modal="true" aria-label="More Share" onclick="if(event.target===this)closeShareChooser()">
+<div class="dlmodal" style="z-index:95" id="shareModal" role="dialog" aria-modal="true" aria-label="More Share" onclick="if(event.target===this)closeShareChooser()">
  <div class="dlbox">
   <h3>📤 More Share</h3>
   <p class="muted small" id="shareModalSub" style="margin:0">Apna app chuno — link wahi bhejega:</p>
@@ -7835,7 +7835,7 @@ function shareStudioHTML(withPreview){
     + (withPreview ? '<canvas class="shareCanvasPreview" width="1080" height="1350" aria-label="Share card preview"></canvas>' : '')
     + '<div class="sharemeta"><h3>'+COIN_ICON+' ' + L('Share Card', 'Share Card') + '</h3>'
     + '<p class="shareTextPreview"></p>'
-    + '<p class="muted small" style="margin:8px 0 0">📤 ' + L('More Share dabao — phone ke saare apps khulenge, na khule to app list aa jayegi.', 'Tap More Share — your phone apps will open, or an app list will appear.') + '</p>'
+    + '<p class="muted small" style="margin:8px 0 0">📤 ' + L('More Share dabao — app list khulegi, apna app chuno.', 'Tap More Share — an app list will open, choose your app.') + '</p>'
     + '</div></div></div>';
 }
 let _shareSig = '';
@@ -7900,8 +7900,36 @@ function closeShareChooser(){
   if (m) m.classList.remove('show');
 }
 function shareChooserGo(kind){
-  const text = _shareChooser.text, url = _shareChooser.url;
+  const text = _shareChooser.text || 'Gold Cash';
+  const url = _shareChooser.url || ('https://t.me/' + BOT_USERNAME);
   const full = text + '\n\n👉 ' + url;
+  try{ recordEvent('share_referral'); }catch(e){}
+  if (kind === 'native'){
+    // Modal ke andar pehla option: browser/device native sheet.
+    // Modal band NAHI karte pehle — sheet fail/cancel ho to user wapas
+    // yahi app list dekh kar dusra app chun sake. Success par band.
+    if (!navigator.share){
+      toast('📤 ' + L('Phone share yahan nahi khula — neeche se app chuno',
+        'Phone share did not open here — choose an app below'));
+      return;
+    }
+    let done = false;
+    try{
+      const pr = navigator.share({title: 'Gold Cash', text, url});
+      if (pr && pr.then) pr.then(()=>{ if(!done){ done=true; closeShareChooser(); } })
+        .catch(e=>{
+          if (done) return; done = true;
+          if (!(e && e.name === 'AbortError'))
+            toast('📤 ' + L('Phone share nahi khula — neeche se app chuno',
+              'Phone share did not open — choose an app below'));
+        });
+      else { done = true; closeShareChooser(); }
+    }catch(e){
+      toast('📤 ' + L('Phone share nahi khula — neeche se app chuno',
+        'Phone share did not open — choose an app below'));
+    }
+    return;
+  }
   if (kind === 'copy'){
     copyText(full);
     toast('📋 ' + L('Link copy ho gaya — jahan chaho paste karo', 'Link copied — paste it anywhere'));
@@ -7925,7 +7953,8 @@ function shareChooserGo(kind){
     + encodeURIComponent(text) + '&url=' + encodeURIComponent(url));
 }
 function openShareChooser(text, url){
-  _shareChooser = {text, url};
+  _shareChooser = {text: text || 'Gold Cash',
+    url: url || ('https://t.me/' + BOT_USERNAME)};
   const sub = document.getElementById('shareModalSub');
   const note = document.getElementById('shareModalNote');
   const box = document.getElementById('shareChooserBtns');
@@ -7933,7 +7962,10 @@ function openShareChooser(text, url){
   if (note) note.textContent = '📸 ' + L('Instagram ke liye text copy hoga, wahan paste kar dena.',
     'For Instagram the text will be copied — paste it there.');
   if (box) box.innerHTML =
-      '<button class="btn sharebtn wa" onclick="shareChooserGo(\'whatsapp\')">🟢 WhatsApp</button>'
+      (navigator.share
+        ? '<button class="btn wide" onclick="shareChooserGo(\'native\')">📱 '
+          + L('Phone ke Saare Apps', 'All Phone Apps') + '</button>' : '')
+    + '<button class="btn sharebtn wa" onclick="shareChooserGo(\'whatsapp\')">🟢 WhatsApp</button>'
     + '<button class="btn sharebtn tg" onclick="shareChooserGo(\'telegram\')">✈️ Telegram</button>'
     + '<button class="btn secondary" onclick="shareChooserGo(\'facebook\')">📘 Facebook</button>'
     + '<button class="btn secondary" onclick="shareChooserGo(\'x\')">𝕏 X</button>'
@@ -7941,24 +7973,19 @@ function openShareChooser(text, url){
     + '<button class="btn secondary" onclick="shareChooserGo(\'copy\')">📋 ' + L('Link Copy', 'Copy Link') + '</button>';
   const m = document.getElementById('shareModal');
   if (m) m.classList.add('show');
+  return !!m;
 }
-async function shareNative(){
-  if(!needRefCode()) return;
-  recordEvent('share_referral');
-  const text = shareTextCurrent();
-  const url = shareBotLink();
-  // Pehle sirf text+url native sheet (card file Telegram WebView mein fail
-  // hota hai aur pehle silent copy ho jata tha). Browser mein sheet khulegi.
-  if (navigator.share){
-    try{
-      await navigator.share({title: 'Gold Cash', text, url});
-      shareTextAdvance();
-      return;
-    }catch(e){ if (e && e.name === 'AbortError') return; }
-  }
-  // Sheet nahi khuli (Telegram Mini App aksar) — chup-chaap copy nahi,
-  // app chooser dikhao taaki user khud app chune.
-  shareTextAdvance();
+function shareNative(){
+  // MODAL-FIRST, synchronous: Telegram WebView mein navigator.share maujood
+  // hota hai lekin sheet khule bina promise hang ho jata tha — isliye click
+  // par pehle kuch await nahi, app chooser turant khulta hai. Native sheet
+  // modal ke andar pehla option hai (browser mein wahi kaam karega).
+  let text = 'Gold Cash', url = 'https://t.me/' + BOT_USERNAME;
+  try{ text = shareTextCurrent() || text; }catch(e){}
+  try{ if (hasRefCode()) url = shareBotLink(); }catch(e){}
+  if (!hasRefCode()){ try{ needRefCode(); }catch(e){} }
+  try{ recordEvent('share_referral'); }catch(e){}
+  try{ shareTextAdvance(); }catch(e){}
   openShareChooser(text, url);
 }
 function shareProfileCard(){ shareNative(); }
