@@ -1759,6 +1759,59 @@ html[data-theme="dark"] .toast,html[data-theme="dark"] .activitypop{background:l
  backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
 @media (prefers-reduced-motion:reduce){html[data-theme="dark"] .hero::after{animation:none!important}html[data-theme="dark"] .btn{transition:none!important}}
 body.noanim html[data-theme="dark"] .hero::after,body.noanim .hero::after{animation:none!important}
+
+/* ===== Taurus-style: referral milestone strip + share row + task wall ===== */
+.refmilestrip{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:start;gap:2px;
+ background:linear-gradient(135deg,#fff7e0,#fef3c7);border:1px solid #f0d488;border-radius:16px;
+ padding:12px 8px 10px;margin-top:12px}
+html[data-theme="dark"] .refmilestrip{background:linear-gradient(135deg,#3a2f10,#2a2408);border-color:#8a6d1f}
+.tms{text-align:center;min-width:0}
+.tms .tmscoins{font-size:27px;line-height:1.15;filter:drop-shadow(0 3px 4px rgba(184,134,11,.35))}
+.tms.locked .tmscoins{filter:grayscale(.75);opacity:.55}
+.tms .tmsreward{display:inline-block;margin-top:2px;background:#3f2d04;color:#ffd54d;font-weight:900;
+ font-size:11.5px;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.tms.claimed .tmsreward{background:#047857;color:#d1fae5}
+.tms.claimable .tmsreward{background:#0aa66e;color:#fff;animation:joinPulse 1.2s ease-in-out infinite}
+.tms .tmslabel{display:block;margin-top:4px;font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.tms button.tmsbtn{background:none;border:0;font:inherit;cursor:pointer;padding:0;width:100%}
+.tmsdots{align-self:center;color:#c9a227;font-weight:900;letter-spacing:2px;font-size:13px;padding-top:8px}
+.refstripnote{margin:7px 2px 0;font-size:11px;color:var(--muted);text-align:center}
+.sharewithhead{display:flex;align-items:center;gap:10px;margin:14px 2px 0;color:var(--muted);
+ font-size:10.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+.sharewithhead:before,.sharewithhead:after{content:"";flex:1;height:1px;background:var(--border)}
+.refactions{margin-top:9px}
+.taskwallhead{display:flex;align-items:center;gap:8px}
+.taskwallhead h3{margin:0}
+.taskwallrow{display:flex;align-items:center;gap:11px;width:100%;text-align:left;font:inherit;color:var(--text);
+ background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:10px 12px;margin-top:9px;cursor:pointer}
+.taskwallrow:active{transform:scale(.99)}
+.taskwallrow.claimed-card{opacity:.72}
+.taskwallrow .twlogo{width:54px;height:54px;flex:none;border-radius:13px;overflow:hidden;display:grid;place-items:center;
+ background:linear-gradient(135deg,#fef3c7,#fde68a);font-size:27px;border:1px solid var(--border)}
+.taskwallrow .twlogo img{width:100%;height:100%;object-fit:cover;display:block}
+.taskwallrow .twname{font-weight:850;font-size:14.5px;line-height:1.25}
+.taskwallrow .twtasks{color:var(--muted);font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}
+.twget{flex:none;margin-left:auto;background:linear-gradient(90deg,#12c07f,#0aa66e);color:#fff;font-weight:900;
+ font-size:12.5px;border-radius:999px;padding:9px 13px;text-align:center;line-height:1.25;box-shadow:0 6px 16px rgba(10,166,110,.3);white-space:nowrap}
+.twget small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.6px;opacity:.92}
+.twget.grey{background:#9ca3af;box-shadow:none}
+.twget.wait{background:linear-gradient(90deg,#f59e0b,#d97706);box-shadow:0 6px 16px rgba(217,119,6,.3)}
+.lgdetailhead{display:flex;align-items:center;gap:12px}
+.lgdetailhead .twlogo{width:58px;height:58px;flex:none;border-radius:14px;overflow:hidden;display:grid;place-items:center;
+ background:linear-gradient(135deg,#fef3c7,#fde68a);font-size:29px;border:1px solid var(--border)}
+.lgdetailhead .twlogo img{width:100%;height:100%;object-fit:cover;display:block}
+.lgcountdown{display:flex;align-items:center;gap:8px;margin-top:13px;background:linear-gradient(90deg,#0aa66e,#047857);
+ color:#fff;border-radius:13px;padding:10px 13px;font-weight:800;font-size:13px}
+.lgcountdown .lgcd{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:900;font-size:15px;white-space:nowrap}
+.lgprogress{margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:10px 13px}
+.lgstep{display:flex;align-items:center;gap:11px;margin-top:11px;background:var(--surface);
+ border:1px solid var(--border);border-radius:14px;padding:11px 13px}
+.lgstep .lgnum{width:27px;height:27px;flex:none;border-radius:50%;display:grid;place-items:center;
+ background:var(--surface2);color:var(--muted);font-weight:900;font-size:13px}
+.lgstep.done .lgnum{background:#0aa66e;color:#fff}
+.lgstep.now{border-color:#0aa66e88}
+.lgstep .grow{min-width:0}
+.coinart{background:linear-gradient(135deg,#fef3c7,#fbbf24)!important}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Gold Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Gold Cash.</p></noscript>
 <div class="wrap">
@@ -1901,6 +1954,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="grid2 homeaurgrid">
   <button class="card gamecard" onclick="show('teenpatti')"><div class="thumb tp">🃏<span class="statuschip free" data-no-i18n>FREE</span></div><b>Teen Patti</b><div class="muted small">Free practice only</div></button>
   <button class="card gamecard" onclick="show('yono')"><div class="thumb yono">🎲<span class="statuschip soon" data-no-i18n>SOON</span></div><b>Yono Game</b><div class="muted small">Game details</div></button>
+  <button class="card gamecard" onclick="openCoinCatch()"><div class="thumb coinart">🪙<span class="statuschip free" data-no-i18n>LIVE</span></div><b>Coin Catch</b><div class="muted small">Coins pakdo, score banao</div></button>
  </div>
 
  <button class="notifbanner" id="dollarBanner" onclick="show('exchange')" aria-label="Dollar Exchange"><span class="nicon" id="dollarBannerIcon">🔒</span><span class="grow"><b id="dollarBannerTitle">💵 Dollar Exchange — Level 100 par khulega</b><span class="nsub" id="dollarBannerSub">Tumhara level 1/100 — level badhao, dollar exchange khulega</span><span class="nbar"><i id="dollarBannerBar" style="width:1%"></i></span></span><span class="nchev">›</span></button>
@@ -1923,7 +1977,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#065f46,#0aa66e);border:1px dashed var(--gold)">❓</div>
   <div class="grow"><span class="glowbadge">🐍 SNAKE LIVE</span>
   <h3 style="margin-top:4px">🎮 More Games</h3>
-  <div class="muted small">🐍 Snake live hai — 5 mystery games jald aa rahe hain</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
+  <div class="muted small">🐍 Snake + 🪙 Coin Catch live hain — 4 mystery games jald aa rahe hain</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
  </button>
  <div class="card catlinkcard" data-cat-card="social"><h3>🔗 Social / Channel</h3><div class="dlwrap" data-cat-links="social"></div></div>
  <div class="card catlinkcard" data-cat-card="other"><h3>📌 Aur Links</h3><div class="dlwrap" data-cat-links="other"></div></div>
@@ -2328,7 +2382,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div id="gamesList"></div></section>
 
 <!-- MORE GAMES (mystery / coming soon; naye games MORE_GAMES array se aate hain) -->
-<section id="view-moregames" class="view"><h2>🎮 More Games</h2><p class="muted">🐍 Snake live hai — khelo, score banao, GC kamao. Baaki games ke naam abhi mystery hain ❓</p>
+<section id="view-moregames" class="view"><h2>🎮 More Games</h2><p class="muted">🐍 Snake aur 🪙 Coin Catch live hain — khelo aur score banao. Baaki games ke naam abhi mystery hain ❓</p>
  <div class="grid4" id="moreGamesList"></div>
  <button class="btn secondary" style="margin-top:10px" onclick="show('games')">‹ Wapas</button></section>
 
@@ -2367,7 +2421,9 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <input id="refLink" readonly value="" tabindex="-1" aria-hidden="true" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
   <div class="refcoderow"><span class="refcodelabel">Code</span><b id="refCode" data-no-i18n>—</b><button class="btn secondary smallbtn" onclick="copyRefCode()">Copy code</button><a href="#" id="refWebLink" class="refweblink" onclick="return copyWebRef(event)">🌐 Browser link</a></div>
   <p class="refstate" id="refLinkState">⏳ Link ban raha hai…</p>
-  <div class="refactions"><button class="btn sharebtn tg" onclick="shareTelegram()">✈️ Telegram</button><button class="btn sharebtn wa" onclick="shareWhatsApp()">🟢 WhatsApp</button><button class="btn secondary" onclick="shareNative()">📤 More Share</button></div>
+  <div class="sharewithhead">Doston ke saath share karo</div>
+  <div class="refactions"><button class="btn sharebtn wa" onclick="shareWhatsApp()">🟢 WhatsApp</button><button class="btn sharebtn tg" onclick="shareTelegram()">✈️ Telegram</button><button class="btn secondary" onclick="shareNative()">📤 More Share</button></div>
+  <div id="refMileStrip"></div>
   <div class="refstats"><div class="refstat"><b id="refInvited">0</b><span>Invited</span></div><div class="refstat"><b id="refSuccess">0</b><span>Successful</span></div><div class="refstat"><b id="refEarned">0</b><span>Earned GC</span></div></div>
   <div id="refProgress"></div>
  </div>
@@ -2654,6 +2710,9 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <p class="muted small" id="shareModalNote" style="margin:10px 0 0"></p>
   <button class="btn secondary" style="margin-top:12px" onclick="closeShareChooser()">Band Karo</button>
  </div>
+</div>
+<div class="dlmodal" style="z-index:96" id="linkGameModal" role="dialog" aria-modal="true" aria-label="Game Task" onclick="if(event.target===this)closeLinkGameDetail()">
+ <div class="dlbox" id="linkGameDetail"></div>
 </div>
 <div class="tourmodal" id="tourModal" role="dialog" aria-modal="true" aria-label="Welcome tour"><div class="tourbox" id="tourBox"></div></div>
 <div class="activitypop" id="activityPop" aria-live="polite" role="button" aria-label="Band Karo" onclick="dismissActivityPop()"></div>
@@ -5718,6 +5777,7 @@ async function loadActivity(){
 // kar do — wohi tile interface mein naam + Play button ke saath khul jayegi.
 const MORE_GAMES = [
   {id:'snake', name:'Snake', status:'live', icon:'🐍', action:'snake'},
+  {id:'coincatch', name:'Coin Catch', status:'live', icon:'🪙', action:'coincatch'},
   {id:'mystery1', name:null, status:'coming_soon', icon:'❓'},
   {id:'mystery2', name:null, status:'coming_soon', icon:'❓'},
   {id:'mystery3', name:null, status:'coming_soon', icon:'❓'},
@@ -5736,8 +5796,15 @@ function renderMoreGames(){
 }
 function moreGameTap(id){
   const g = MORE_GAMES.find(x=>x.id===id);
+  if(g && g.status==='live' && g.action==='coincatch'){ openCoinCatch(); return; }
   if(g && g.status==='live' && g.action){ show(g.action); return; }
   toast('Jald aa raha hai 🔒');
+}
+function openCoinCatch(){
+  // Alag standalone game page. Telegram ke andar absolute URL browser mein
+  // khulta hai (Mini App band nahi hota); browser/PWA mein wahi tab.
+  if (inTelegram) openExternal(SITE_URL + 'coin-catch.html');
+  else window.location.href = 'coin-catch.html';
 }
 const PUBG_LOGO_SM = '<span class="gamelogo sm" data-no-i18n role="img" aria-label="PUBG Mobile logo"><span class="gicon">🪖</span><span class="gtext">PUBG <em>MOBILE</em></span></span>';
 const BGMI_LOGO_SM = '<span class="gamelogo sm" data-no-i18n role="img" aria-label="BGMI logo"><span class="gicon">🏆</span><span class="gtext">BG<em>MI</em></span></span>';
@@ -5773,12 +5840,13 @@ function renderGames(){
    ['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
    ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],
    ['🐍','Snake','Khelo, score banao, roz 150 GC tak','snake',null,'Khelo'],
-   ['❓','More Games','Snake live + 5 mystery games','moregames',null,'Dekho']];
+   ['🪙','Coin Catch','Coins pakdo, bomb se bacho, score banao','coincatch',null,'Khelo'],
+   ['❓','More Games','Snake + Coin Catch live, 4 mystery games','moregames',null,'Dekho']];
   games = games.filter(g=> (g[3]!=='ludo' || featureOn('ludo'))
     && (g[3]!=='snake' || featureOn('snake')));
   if (favOnly) games = games.filter(g=>favs.includes(g[3]));
   if (gameQuery) games = games.filter(g=>(g[1]+' '+g[2]).toLowerCase().includes(gameQuery));
-  const gameOrder = {freefire:0,pubg:1,bgmi:2,ludo:3,teenpatti:4,yono:5,snake:6,moregames:7};
+  const gameOrder = {freefire:0,pubg:1,bgmi:2,ludo:3,teenpatti:4,yono:5,snake:6,coincatch:7,moregames:8};
   games = games.slice().sort((a,b)=> a[3]==='freefire' ? -1 : b[3]==='freefire' ? 1
     : ((favs.includes(b[3])?1:0)-(favs.includes(a[3])?1:0))
       || ((gameOrder[a[3]]??9)-(gameOrder[b[3]]??9)));
@@ -5796,7 +5864,7 @@ function renderGames(){
    <div class="card"><div class="task"><div class="ic" style="font-size:30px">${g[0]==='FFLOGO'?FF_LOGO_SM:g[0]==='PUBGLOGO'?PUBG_LOGO_SM:g[0]==='BGMILOGO'?BGMI_LOGO_SM:g[0]}</div>
    <div class="grow"><b>${g[1]}</b><div class="muted small">${g[2]}</div></div>
    <button class="starbtn${favs.includes(g[3])?' fav':''}" aria-label="Favorite" aria-pressed="${favs.includes(g[3])}" onclick="toggleFav('${g[3]}')">${favs.includes(g[3])?'★':'☆'}</button>
-   <button class="btn smallbtn" onclick="show('${g[3]}')">${g[5]||'Play'}</button>${['freefire','pubg','bgmi'].includes(g[3])?`<a class="btn smallbtn" href="${g[3]==='bgmi'?'https://in-url.globh.com/url/noD8edmL5CsKnD':g[3]==='pubg'?'https://play.google.com/store/apps/details?id=com.tencent.ig':'https://play.google.com/store/apps/details?id=com.dts.freefiremax'}" target="_blank" rel="noopener" onclick="return openGameDirect(event,'${g[3]}')">🎮 Kholo</a>`:''}</div>
+   <button class="btn smallbtn" onclick="${g[3]==='coincatch'?'openCoinCatch()':`show('${g[3]}')`}">${g[5]||'Play'}</button>${['freefire','pubg','bgmi'].includes(g[3])?`<a class="btn smallbtn" href="${g[3]==='bgmi'?'https://in-url.globh.com/url/noD8edmL5CsKnD':g[3]==='pubg'?'https://play.google.com/store/apps/details?id=com.tencent.ig':'https://play.google.com/store/apps/details?id=com.dts.freefiremax'}" target="_blank" rel="noopener" onclick="return openGameDirect(event,'${g[3]}')">🎮 Kholo</a>`:''}</div>
    ${g[4]?`<div class="dlwrap" id="dl-games-${g[4]}"></div>`:''}</div>`).join('');
   renderDownloads(); // per-game + category buttons fresh bhar do
 }
@@ -6527,41 +6595,141 @@ function linkGameRemaining(t){
   if(!t.play_started_at) return null;
   return Math.max(0, Math.ceil((t.play_started_at + min*1000 - Date.now())/1000));
 }
+function linkGameStepsDone(t){
+  // 3 steps: 1 game kholo, 2 paanch minute khelo, 3 claim karo.
+  if(t.claimed) return 3;
+  const rem=linkGameRemaining(t);
+  if(rem===null) return 0;
+  return rem>0 ? 1 : 2;
+}
+function linkGameEsc(v){ return String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function linkGameLogoHtml(t){
+  const logo=safeLogoUrl(t.logo_url);
+  return logo?`<img src="${linkGameEsc(logo)}" alt="" loading="lazy">`:'🎮';
+}
+function dailyResetCountdown(){
+  // Backend daily reset = midnight IST (Asia/Kolkata).
+  const IST=5.5*60*60*1000, now=Date.now();
+  const istNow=new Date(now+IST);
+  const nextIstMidnight=Date.UTC(istNow.getUTCFullYear(),istNow.getUTCMonth(),istNow.getUTCDate()+1)-IST;
+  let sec=Math.max(0,Math.floor((nextIstMidnight-now)/1000));
+  const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), ss=sec%60;
+  const pad=n=>String(n).padStart(2,'0');
+  return pad(h)+':'+pad(m)+':'+pad(ss);
+}
 function renderLinkGameTasks(){
   const box=document.getElementById('linkGameTasks'); if(!box) return;
   const tasks=state.linkGameTasks;
-  if(!tasks || !tasks.length){ box.innerHTML=''; return; }
-  const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const head='<div class="card mystery"><div class="taskwallhead"><span aria-hidden="true">✅</span><h3>'
+    +L('Tasks poore karo, rewards claim karo','Complete tasks to claim rewards')+'</h3>'
+    +'<span class="glowbadge" style="margin-left:auto">DAILY</span></div>'
+    +'<p class="muted small" style="margin:4px 0 2px">'
+    +L('Game kholo, 5 minute khelo, phir GC claim karo. Roz har game ka ek task milega. Card par tap karo, poori detail khulegi.',
+      'Open the game, play 5 minutes, then claim GC. One task per game daily. Tap a card for full details.')+'</p>';
+  if(!tasks || !tasks.length){
+    // Admin game na ho to bhi wall khali nahi: apne live games dikhao
+    // (Coin Catch score-only hai, GC ka vaada nahi; Snake ka GC server deta hai).
+    box.innerHTML=head
+      +`<button class="taskwallrow" onclick="openCoinCatch()"><span class="twlogo">🪙</span>
+        <span class="grow"><span class="twname">Gold Coin Catch</span>
+        <span class="twtasks" style="display:block">${L('Score banao — best score todo','Build your score — beat your best')}</span></span>
+        <span class="twget"><small>PLAY</small>${L('Khelo','Play')}</span></button>`
+      +`<button class="taskwallrow" onclick="show('snake')"><span class="twlogo">🐍</span>
+        <span class="grow"><span class="twname">Snake</span>
+        <span class="twtasks" style="display:block">${L('Roz 150 GC tak kamao','Earn up to 150 GC daily')}</span></span>
+        <span class="twget"><small>GET</small>+150 GC</span></button>`
+      +'</div>';
+    return;
+  }
   const channelLocked=!DEMO && !state.channelJoined;
-  box.innerHTML='<div class="card mystery"><div class="row between"><h3 style="margin:0">🎮 '+
-    L('Naye Games Daily Task','New Games Daily Task')+'</h3><span class="glowbadge">DAILY</span></div>'+
-    '<p class="muted small" style="margin:4px 0 2px">'+
-    L('Game kholo, 5 minute khelo, phir GC claim karo. Roz har game ka ek task milega.',
-      'Open the game, play 5 minutes, then claim GC. One task per game daily.')+'</p>'+
-    tasks.map(t=>{
+  box.innerHTML=head+tasks.map(t=>{
       const rem=linkGameRemaining(t);
-      let btn;
-      if(t.claimed) btn='<button class="btn smallbtn claimed" style="margin-top:6px" disabled aria-disabled="true">✅ Claimed</button>';
-      else if(rem===null) btn=`<button class="btn smallbtn" style="margin-top:6px" onclick="startLinkGameTask(${Number(t.link_id)})">${L('▶ Kholo + Khelo','▶ Open + Play')}</button>`;
-      else if(rem>0) btn=`<button class="btn smallbtn claimed lockedbtn" style="margin-top:6px" disabled aria-disabled="true" data-linkgame-timer="${Number(t.link_id)}">⏳ ${ffFmtTime(rem)} ${L('baaki','left')}</button>`;
-      else btn=`<button class="btn smallbtn" style="margin-top:6px" onclick="claimLinkGameTask(${Number(t.link_id)})">Claim</button>`;
-      const logo=safeLogoUrl(t.logo_url);
-      const ic=logo?`<img src="${esc(logo)}" alt="" loading="lazy" style="width:44px;height:44px;object-fit:cover;border-radius:10px">`:'🎮';
-      const inner=`<div class="card task${t.claimed?' claimed-card':''}" style="margin-top:10px"><div class="ic">${ic}</div>
-       <div class="grow"><b data-no-i18n>${esc(t.title)}</b><div class="muted small">${L('Aaj is game ko 5 minute khelo','Play this game 5 minutes today')}</div>
-       ${t.claimed?'<span class="badge grey">✅ Claimed</span>':''}</div>
-       <div><div class="reward">+${Number(t.reward)||30} ${COIN_ICON}</div>${btn}</div></div>`;
-      if(channelLocked && !t.claimed)
-        return `<div class="lockedwrap"><div class="lockedinner">${inner}</div><div class="tasklock"><div><div class="lock">🔒</div><b class="small" data-no-i18n>${esc(t.title)}</b><div class="muted small">${L('Channel join karne ke baad active hoga','Active after joining the channel')}</div></div></div></div>`;
-      return inner;
+      const done=linkGameStepsDone(t);
+      let pill;
+      if(t.claimed) pill='<span class="twget grey">✅ Claimed</span>';
+      else if(rem!==null && rem>0) pill=`<span class="twget wait" data-linkgame-timer="${Number(t.link_id)}"><small>${L('WAIT','WAIT')}</small>⏳ ${ffFmtTime(rem)}</span>`;
+      else pill=`<span class="twget"><small>GET</small>+${Number(t.reward)||30} GC</span>`;
+      const lockNote=(channelLocked && !t.claimed)
+        ? `<span class="twtasks" style="display:block">🔒 ${L('Channel join karne ke baad active hoga','Active after joining the channel')}</span>`:'';
+      return `<button class="taskwallrow${t.claimed?' claimed-card':''}" onclick="openLinkGameDetail(${Number(t.link_id)})" aria-label="${linkGameEsc(t.title)}">
+       <span class="twlogo">${linkGameLogoHtml(t)}</span>
+       <span class="grow"><span class="twname" data-no-i18n>${linkGameEsc(t.title)}</span>
+       <span class="twtasks" style="display:block" data-no-i18n>Tasks: ${done}/3</span>${lockNote}</span>
+       ${pill}</button>`;
     }).join('')+'</div>';
   if(linkGameTimerInt) clearInterval(linkGameTimerInt);
-  if(box.querySelector('[data-linkgame-timer]')){
+  if(box.querySelector('[data-linkgame-timer]') || linkGameDetailId!==null){
     linkGameTimerInt=setInterval(()=>{
-      if(!document.querySelector('[data-linkgame-timer]')){clearInterval(linkGameTimerInt);linkGameTimerInt=null;return;}
+      const modalOpen=linkGameDetailId!==null;
+      if(!document.querySelector('[data-linkgame-timer]') && !modalOpen){
+        clearInterval(linkGameTimerInt);linkGameTimerInt=null;return;}
       renderLinkGameTasks();
+      if(modalOpen) renderLinkGameDetail();
     },1000);
   }
+}
+let linkGameDetailId=null;
+function openLinkGameUrl(linkId){
+  const t=(state.linkGameTasks||[]).find(x=>Number(x.link_id)===Number(linkId));
+  if(t && safeHttpsUrl(t.url)) openDownload(t.url);
+}
+function openLinkGameDetail(linkId){
+  linkGameDetailId=Number(linkId);
+  renderLinkGameDetail();
+  const m=document.getElementById('linkGameModal');
+  if(m) m.classList.add('show');
+  renderLinkGameTasks(); // countdown tick chalu karne ke liye
+}
+function closeLinkGameDetail(){
+  linkGameDetailId=null;
+  const m=document.getElementById('linkGameModal');
+  if(m) m.classList.remove('show');
+}
+function renderLinkGameDetail(){
+  const box=document.getElementById('linkGameDetail'); if(!box) return;
+  const t=(state.linkGameTasks||[]).find(x=>Number(x.link_id)===Number(linkGameDetailId));
+  if(!t){ box.innerHTML='<p class="muted">'+L('Ye game ab available nahi hai','This game is no longer available')+'</p>'
+    +'<button class="btn secondary" style="margin-top:10px" onclick="closeLinkGameDetail()">'+L('Band Karo','Close')+'</button>'; return; }
+  const rem=linkGameRemaining(t), done=linkGameStepsDone(t);
+  const channelLocked=!DEMO && !state.channelJoined;
+  const reward=Number(t.reward)||30;
+  const stepRow=(n,title,sub,stateCls,right)=>`<div class="lgstep ${stateCls}"><span class="lgnum">${stateCls==='done'?'✓':n}</span>
+    <span class="grow"><b>${title}</b><span class="muted small" style="display:block">${sub}</span></span>${right||''}</div>`;
+  let openBtn, claimBtn;
+  if(t.claimed){
+    openBtn=`<button class="btn smallbtn" onclick="openLinkGameUrl(${Number(t.link_id)})">${L('🎮 Game Kholo','🎮 Open Game')}</button>`;
+    claimBtn='<button class="btn claimed" style="margin-top:12px" disabled aria-disabled="true">✅ Claimed — +'+reward+' GC</button>';
+  } else if(channelLocked){
+    openBtn='<button class="btn smallbtn claimed lockedbtn" disabled aria-disabled="true">🔒 '+L('Locked','Locked')+'</button>';
+    claimBtn='<button class="btn claimed lockedbtn" style="margin-top:12px" disabled aria-disabled="true">🔒 '
+      +L('Pehle channel join + verify karo','Join + verify the channel first')+'</button>';
+  } else if(rem===null){
+    openBtn=`<button class="btn smallbtn" onclick="startLinkGameTask(${Number(t.link_id)})">${L('▶ Kholo + Khelo','▶ Open + Play')}</button>`;
+    claimBtn='<button class="btn claimed lockedbtn" style="margin-top:12px" disabled aria-disabled="true">'
+      +L('Pehle game kholo, 5 minute khelo','Open the game and play 5 minutes first')+'</button>';
+  } else if(rem>0){
+    openBtn=`<button class="btn smallbtn" onclick="openLinkGameUrl(${Number(t.link_id)})">${L('🎮 Game Phir Kholo','🎮 Open Game Again')}</button>`;
+    claimBtn='<button class="btn claimed lockedbtn" style="margin-top:12px" disabled aria-disabled="true">⏳ '
+      +ffFmtTime(rem)+' '+L('baaki — timer khatm hone par claim khulega','left — claim unlocks when the timer ends')+'</button>';
+  } else {
+    openBtn=`<button class="btn smallbtn" onclick="openLinkGameUrl(${Number(t.link_id)})">${L('🎮 Game Kholo','🎮 Open Game')}</button>`;
+    claimBtn=`<button class="btn" style="margin-top:12px" onclick="claimLinkGameTask(${Number(t.link_id)})">🎁 `
+      +L('Claim Karo','Claim')+' +'+reward+' GC</button>';
+  }
+  box.innerHTML=`
+   <div class="lgdetailhead"><span class="twlogo">${linkGameLogoHtml(t)}</span>
+    <span class="grow"><b style="font-size:16px" data-no-i18n>${linkGameEsc(t.title)}</b>
+    <span class="muted small" style="display:block">${L('Aaj ka daily task — 5 minute khelo, +'+reward+' GC claim karo','Today\'s daily task — play 5 minutes, claim +'+reward+' GC')}</span></span>
+    ${openBtn}</div>
+   <div class="lgcountdown"><span>⏰ ${L('Aaj ka task reset hone mein','Task resets in')}</span><span class="lgcd" data-no-i18n>${dailyResetCountdown()}</span></div>
+   <div class="lgprogress"><div class="row between"><b data-no-i18n>${done}/3</b>
+    <span class="reward" data-no-i18n>${t.claimed?reward:0}/${reward} GC</span></div>
+    <div class="gatebar" style="margin-top:7px"><i style="width:${Math.round(done/3*100)}%"></i></div></div>
+   ${stepRow(1,L('Game kholo','Open the game'),L('Kholo dabao — timer server par start hoga','Tap Open — the timer starts on the server'),done>=1?'done':'now','')}
+   ${stepRow(2,L('5 minute khelo','Play for 5 minutes'),rem!==null&&rem>0?('⏳ '+ffFmtTime(rem)+' '+L('baaki','left')):L('Timer poora hone par claim khulega','Claim unlocks when the timer completes'),done>=2?'done':(done===1?'now':''),'')}
+   ${stepRow(3,L('Wapas aakar claim karo','Come back and claim'),L('+'+reward+' GC tumhare balance mein judega','+'+reward+' GC will be added to your balance'),done>=3?'done':(done===2?'now':''),'')}
+   ${claimBtn}
+   <button class="btn secondary" style="margin-top:9px" onclick="closeLinkGameDetail()">${L('Band Karo','Close')}</button>`;
 }
 async function loadLinkGameTasks(){
   if(DEMO){ state.linkGameTasks=(state.appLinks||[]).filter(l=>l.category==='games')
@@ -6597,6 +6765,7 @@ async function startLinkGameTask(linkId){
       if(Array.isArray(r.tasks)) state.linkGameTasks=r.tasks;
       renderLinkGameTasks();
     }
+    if(linkGameDetailId!==null) renderLinkGameDetail();
     toast(L('▶ Timer start! 5 minute khelo, phir claim khulega','▶ Timer started! Play 5 minutes, then claim unlocks'));
     if(t && safeHttpsUrl(t.url)) openDownload(t.url);
   }catch(e){ linkGameError(e); }
@@ -6617,6 +6786,7 @@ async function claimLinkGameTask(linkId){
     if(Array.isArray(r.tasks)) state.linkGameTasks=r.tasks;
     if(r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
     render(); renderLinkGameTasks();
+    if(linkGameDetailId!==null) renderLinkGameDetail();
     toast(L('🎉 Task complete, +'+r.reward+' GC mil gaye!','🎉 Task complete, +'+r.reward+' GC!'));
     refreshLive(true);
   }catch(e){
@@ -7093,7 +7263,8 @@ function renderTxList(){
 const REF_MILESTONES = [
   {n:1, reward:100, icon:'🥉'}, {n:2, reward:300, icon:'🥈'},
   {n:3, reward:500, icon:'🥇'}, {n:5, reward:1000, icon:'💎'},
-  {n:10, reward:2500, icon:'👑'}, {n:25, reward:7500, icon:'🏆'},
+  {n:10, reward:2500, icon:'👑'}, {n:20, reward:5000, icon:'🔥'},
+  {n:25, reward:7500, icon:'🏆'}, {n:50, reward:15000, icon:'🚀'},
 ];
 let refMilestoneBusy = 0;
 function renderRefTiers(){
@@ -7125,6 +7296,26 @@ function renderRefTiers(){
       ? '<div class="refnext">🎯 ' + L('Agla milestone: '+nextMs.n+' dost = +'+nextMs.reward+' GC',
                                        'Next milestone: '+nextMs.n+' friends = +'+nextMs.reward+' GC') + '</div>'
       : '<div class="refnext">🎉 ' + L('Saare milestones poore!','All milestones complete!') + '</div>';
+  }
+  const strip=document.getElementById('refMileStrip');
+  if(strip){
+    const stripMs=[1,5,20,50].map(n=>milestones.find(m=>m.n===n)).filter(Boolean);
+    strip.innerHTML='<div class="refmilestrip" role="list" aria-label="Referral milestones">'
+      + stripMs.map((m,i)=>{
+          const cls=m.claimed?'claimed':m.claimable?'claimable':'locked';
+          const inner='<div class="tmscoins" aria-hidden="true">🪙🪙</div>'
+            +'<span class="tmsreward" data-no-i18n>'+(m.claimed?'✅ ':'')+'+'+Number(m.reward).toLocaleString('en-IN')+' GC</span>'
+            +'<span class="tmslabel" data-no-i18n>'+Math.min(success,m.n)+'/'+m.n+' '
+            +L('Dost', m.n===1?'Friend':'Friends')+'</span>';
+          const cell=m.claimable
+            ? '<div class="tms '+cls+'" role="listitem"><button class="tmsbtn" onclick="claimRefMilestone('+m.n+')" aria-label="Claim +'+m.reward+' GC">'+inner+'</button></div>'
+            : '<div class="tms '+cls+'" role="listitem">'+inner+'</div>';
+          return (i?'<span class="tmsdots" aria-hidden="true">•••</span>':'')+cell;
+        }).join('')
+      +'</div><p class="refstripnote">'
+      +L('Qualified dost = channel join + verify. Har milestone ek baar claim hota hai — claimable milestone par tap karo.',
+         'Qualified friend = channel join + verify. Each milestone claims once — tap a claimable milestone.')
+      +'</p>';
   }
   box.innerHTML = milestones.map(m=>{
     const pct = Math.min(100, Math.round(success/m.n*100));
@@ -9207,6 +9398,8 @@ const I18N = [
 ["🎁 Daily Rewards","🎁 Daily Rewards"],
 ["Roz ke free rewards Home par milenge — check-in, mystery chest aur spin.","Daily free rewards are on Home — check-in, mystery chest and spin."],
 ["Dost ko invite karo, GC kamao","Invite friends, earn GC"],
+["Doston ke saath share karo","Share with friends"],
+["Coins pakdo, score banao","Catch coins, build your score"],
 ["Referral missions aur invite link yahan hai ›","Referral missions and your invite link are here ›"],
 ["‹ Wapas","‹ Back"],
 ["Tumhara balance","Your balance"],

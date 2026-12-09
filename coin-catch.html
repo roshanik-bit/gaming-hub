@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gold Coin Catch — Gold Cash Game</title>
+<meta name="description" content="Gold Coin Catch: girte hue gold coins basket mein pakdo, bomb se bacho. Score banao, best score todo.">
+<meta name="theme-color" content="#0aa66e">
+<link rel="icon" href="gold-cash-logo.png">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14301f;
+    background:linear-gradient(180deg,#fffdf2,#eefaf1 55%,#e2f5e7);min-height:100dvh;
+    display:flex;flex-direction:column;align-items:center;padding:10px 12px 22px}
+  .topbar{width:min(520px,100%);display:flex;align-items:center;gap:8px}
+  .back{flex:none;text-decoration:none;font-weight:800;font-size:13px;color:#047857;
+    background:#fff;border:1px solid #cfe8d8;border-radius:999px;padding:8px 13px;
+    box-shadow:0 1px 3px rgba(16,24,40,.06)}
+  .back:active{transform:scale(.97)}
+  .brand{flex:1;text-align:center;font-weight:900;font-size:17px;letter-spacing:.2px}
+  .brand .gold{color:#b8860b}.brand .cash{color:#047857}
+  .langseg{flex:none;display:flex;background:#fff;border:1px solid #cfe8d8;border-radius:999px;padding:2px}
+  .langseg button{border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:800;
+    color:#5b7263;border-radius:999px;padding:5px 9px;cursor:pointer}
+  .langseg button.on{background:#0aa66e;color:#fff}
+  h1{margin:12px 0 2px;font-size:26px;text-align:center}
+  .sub{margin:0 0 10px;color:#5b7263;font-size:13px;text-align:center;max-width:520px}
+  .hud{width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+  .hud .cell{background:#fff;border:1px solid #e3ead9;border-radius:13px;padding:7px 2px;text-align:center;
+    box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  .hud .lab{display:block;font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#7d8f82}
+  .hud .val{display:block;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25}
+  .hud .val.warn{color:#dc2626}
+  .stage{position:relative;width:min(520px,100%)}
+  canvas{display:block;width:100%;aspect-ratio:4/5;max-height:62dvh;border-radius:20px;
+    background:linear-gradient(180deg,#fdf6d8,#f7ecc0 60%,#f3e2a4);
+    border:2px solid #e8d488;box-shadow:0 12px 30px rgba(184,134,11,.18);
+    touch-action:none;cursor:pointer}
+  .overlay{position:absolute;inset:0;display:none;place-items:center;text-align:center;
+    background:rgba(255,253,242,.82);backdrop-filter:blur(3px);border-radius:20px;padding:20px}
+  .overlay.show{display:grid}
+  .overlay .big{font-size:52px;line-height:1.1}
+  .overlay h2{margin:6px 0 4px;font-size:23px}
+  .overlay p{margin:0 0 6px;color:#5b7263;font-size:13.5px;line-height:1.55}
+  .overlay .finalscore{font-size:40px;font-weight:900;color:#b8860b;font-variant-numeric:tabular-nums}
+  .controls{width:min(520px,100%);display:flex;gap:8px;margin-top:10px}
+  .btn{flex:1;border:0;font:inherit;font-weight:900;font-size:15px;border-radius:14px;padding:14px 10px;
+    cursor:pointer;color:#fff;background:linear-gradient(90deg,#0aa66e,#047857);
+    box-shadow:0 8px 20px rgba(10,166,110,.32)}
+  .btn:active{transform:scale(.98)}
+  .btn.secondary{flex:.7;background:#fff;color:#047857;border:1.5px solid #0aa66e;box-shadow:none}
+  .btn:disabled{opacity:.45;box-shadow:none}
+  .howto{width:min(520px,100%);margin-top:12px;background:#fff;border:1px solid #e3ead9;border-radius:16px;
+    padding:12px 14px;font-size:13px;line-height:1.65;color:#33513f}
+  .howto b{color:#14301f}
+  .note{width:min(520px,100%);margin-top:9px;font-size:11.5px;color:#7d8f82;text-align:center;line-height:1.5}
+  @media(max-width:380px){.hud .val{font-size:14px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back" href="index.html" id="backBtn">‹ Gold Cash</a>
+    <div class="brand"><span class="gold">Gold</span> <span class="cash">Cash</span></div>
+    <div class="langseg" role="group" aria-label="Language">
+      <button id="langHi" onclick="setLang('hinglish')">Hinglish</button>
+      <button id="langEn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <h1 id="title">🪙 Gold Coin Catch</h1>
+  <p class="sub" id="subtitle">Girte hue gold coins basket mein pakdo — bomb se bacho!</p>
+
+  <div class="hud" aria-live="off">
+    <div class="cell"><span class="lab" id="labScore">Score</span><span class="val" id="hudScore">0</span></div>
+    <div class="cell"><span class="lab" id="labBest">Best</span><span class="val" id="hudBest">0</span></div>
+    <div class="cell"><span class="lab" id="labLives">Lives</span><span class="val" id="hudLives">❤️❤️❤️</span></div>
+    <div class="cell"><span class="lab" id="labLevel">Level</span><span class="val" id="hudLevel">1</span></div>
+    <div class="cell"><span class="lab" id="labTime">Time</span><span class="val" id="hudTime">90</span></div>
+  </div>
+
+  <div class="stage">
+    <canvas id="game" width="480" height="600" aria-label="Gold Coin Catch game"></canvas>
+    <div class="overlay show" id="overlay">
+      <div>
+        <div class="big" id="ovIcon">🪙</div>
+        <h2 id="ovTitle">Taiyaar ho?</h2>
+        <div class="finalscore" id="ovScore" style="display:none">0</div>
+        <p id="ovText">Basket ko ungli ya mouse se ghumao.<br>🪙 Coin = +10 &nbsp; ⭐ Star = +30 &nbsp; 💣 Bomb = ek life gayi!<br>Coin chhoot gaya to bhi ek life jayegi. 90 second, speed badhti jayegi.</p>
+        <p id="ovBest" style="font-weight:800;color:#b8860b"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="startBtn" onclick="toggleStart()">▶️ Shuru Karo</button>
+    <button class="btn secondary" id="pauseBtn" onclick="togglePause()" disabled>⏸️ Pause</button>
+  </div>
+
+  <div class="howto" id="howto"></div>
+  <p class="note" id="scoreNote"></p>
+
+<script>
+'use strict';
+// ===== Gold Coin Catch — standalone real game (score only, koi GC claim nahi) =====
+var GAME_SECONDS = 90, START_LIVES = 3;
+var STR = {
+  hinglish: {
+    subtitle:'Girte hue gold coins basket mein pakdo — bomb se bacho!',
+    score:'Score', best:'Best', lives:'Lives', level:'Level', time:'Time',
+    ready:'Taiyaar ho?', again:'Phir Khelo', start:'▶️ Shuru Karo', restart:'🔄 Phir Se Khelo',
+    pause:'⏸️ Pause', resume:'▶️ Chalu Karo', paused:'Ruka hua hai',
+    pausedText:'Pause dabakar phir se chalu karo.',
+    over:'Game Khatm!', timeUp:'Time Khatm!',
+    rules:'Basket ko ungli ya mouse se ghumao.<br>🪙 Coin = +10 &nbsp; ⭐ Star = +30 &nbsp; 💣 Bomb = ek life gayi!<br>Coin chhoot gaya to bhi ek life jayegi. 90 second, speed badhti jayegi.',
+    bestLine:function(b){ return b>0 ? '🏆 Tumhara best score: '+b : ''; },
+    newBest:'🎉 Naya best score!',
+    finalLine:function(s,b){ return 'Score: '+s+' • Best: '+b; },
+    howto:'<b>Kaise khelein:</b> 📱 Phone par ungli ghumao ya basket ko drag karo. 💻 Computer par mouse ghumao, ya <b>← →</b> / <b>A D</b> keys dabao. <b>P</b> ya <b>Space</b> se pause/start. Har 15 second mein level aur speed badhegi — coins tez girenge, bomb bhi zyada aayenge. ⭐ Star kabhi-kabhi aata hai, +30 deta hai, chhoot jaye to life nahi jati.',
+    note:'Ye game sirf score ke liye hai — isse GC coins claim nahi hote. GC kamane ke liye Gold Cash ke Tasks, Snake aur Ludo khelo. GC non-cash promotional points hain.'
+  },
+  en: {
+    subtitle:'Catch the falling gold coins in your basket — dodge the bombs!',
+    score:'Score', best:'Best', lives:'Lives', level:'Level', time:'Time',
+    ready:'Ready?', again:'Play Again', start:'▶️ Start', restart:'🔄 Play Again',
+    pause:'⏸️ Pause', resume:'▶️ Resume', paused:'Paused',
+    pausedText:'Press Resume to keep playing.',
+    over:'Game Over!', timeUp:"Time's Up!",
+    rules:'Move the basket with your finger or mouse.<br>🪙 Coin = +10 &nbsp; ⭐ Star = +30 &nbsp; 💣 Bomb = lose a life!<br>Missing a coin also costs a life. 90 seconds, speed keeps rising.',
+    bestLine:function(b){ return b>0 ? '🏆 Your best score: '+b : ''; },
+    newBest:'🎉 New best score!',
+    finalLine:function(s,b){ return 'Score: '+s+' • Best: '+b; },
+    howto:'<b>How to play:</b> 📱 Drag with your finger on phone. 💻 Move the mouse, or press <b>← →</b> / <b>A D</b> keys. <b>P</b> or <b>Space</b> to pause/start. Every 15 seconds the level and speed rise — coins fall faster and more bombs appear. ⭐ Stars are rare, worth +30, and missing one costs no life.',
+    note:'This game is for score only — no GC coins are claimed from it. Earn GC from Gold Cash Tasks, Snake and Ludo. GC are non-cash promotional points.'
+  }
+};
+var lang = 'hinglish';
+try{ lang = localStorage.getItem('gh_lang') === 'en' ? 'en' : 'hinglish'; }catch(e){}
+function t(){ return STR[lang]; }
+function setLang(l){
+  lang = (l === 'en') ? 'en' : 'hinglish';
+  try{ localStorage.setItem('gh_lang', lang); }catch(e){}
+  applyLang();
+}
+function applyLang(){
+  var s = t();
+  document.getElementById('langHi').className = lang==='hinglish' ? 'on' : '';
+  document.getElementById('langEn').className = lang==='en' ? 'on' : '';
+  document.getElementById('subtitle').textContent = s.subtitle;
+  document.getElementById('labScore').textContent = s.score;
+  document.getElementById('labBest').textContent = s.best;
+  document.getElementById('labLives').textContent = s.lives;
+  document.getElementById('labLevel').textContent = s.level;
+  document.getElementById('labTime').textContent = s.time;
+  document.getElementById('howto').innerHTML = s.howto;
+  document.getElementById('scoreNote').textContent = s.note;
+  renderHud(); renderOverlay(); renderButtons();
+}
+
+// ===== State =====
+var best = 0;
+try{ best = Math.max(0, parseInt(localStorage.getItem('gc_coin_catch_best')||'0',10)||0); }catch(e){}
+var G = null;
+function freshState(){
+  return { phase:'ready', score:0, lives:START_LIVES, level:1,
+    timeLeft:GAME_SECONDS, elapsed:0, items:[], basketX:0.5, basketV:0,
+    spawnIn:0.35, flash:0, shake:0, caught:0, missed:0, newBest:false, endReason:'' };
+}
+G = freshState();
+
+var canvas = document.getElementById('game');
+var ctx = canvas.getContext('2d');
+var W = 480, H = 600;
+function resize(){
+  var r = canvas.getBoundingClientRect();
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = Math.max(300, Math.round(r.width));
+  H = Math.max(360, Math.round(r.height));
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  draw();
+}
+window.addEventListener('resize', resize);
+
+// ===== Game logic (pure-ish, testable) =====
+function levelFor(elapsed){ return 1 + Math.floor(elapsed / 15); }
+function fallSpeed(level){ return 150 + (level - 1) * 38; }        // px/sec base
+function spawnGap(level){ return Math.max(0.34, 0.85 - (level - 1) * 0.08); }
+function bombChance(level){ return Math.min(0.30, 0.10 + (level - 1) * 0.035); }
+function pickKind(level, rnd){
+  var r = (typeof rnd === 'number') ? rnd : Math.random();
+  if (r < 0.06) return 'star';
+  if (r < 0.06 + bombChance(level)) return 'bomb';
+  return 'coin';
+}
+function spawnItem(){
+  var kind = pickKind(G.level);
+  G.items.push({ kind:kind, x:0.07 + Math.random()*0.86, y:-30,
+    vy: fallSpeed(G.level) * (0.85 + Math.random()*0.4),
+    r: kind==='star' ? 17 : 16, spin: Math.random()*6.28, vr:(Math.random()-0.5)*3 });
+}
+function basketGeom(){
+  var bw = Math.max(74, W * 0.21), bh = 30;
+  return { w:bw, h:bh, x:G.basketX * W, y:H - 46 };
+}
+function step(dt){
+  if (G.phase !== 'playing') return;
+  G.elapsed += dt;
+  G.timeLeft = Math.max(0, GAME_SECONDS - G.elapsed);
+  G.level = levelFor(G.elapsed);
+  if (G.timeLeft <= 0){ endGame('time'); return; }
+  // keyboard velocity
+  if (keys.left)  G.basketX -= dt * 1.15;
+  if (keys.right) G.basketX += dt * 1.15;
+  G.basketX = Math.min(0.95, Math.max(0.05, G.basketX));
+  G.spawnIn -= dt;
+  if (G.spawnIn <= 0){ spawnItem(); G.spawnIn = spawnGap(G.level) * (0.75 + Math.random()*0.5); }
+  var b = basketGeom();
+  for (var i = G.items.length - 1; i >= 0; i--){
+    var it = G.items[i];
+    it.y += it.vy * dt;
+    it.spin += it.vr * dt;
+    var ix = it.x * W;
+    var caught = it.y + it.r >= b.y - 4 && it.y - it.r <= b.y + b.h &&
+                 Math.abs(ix - b.x) <= b.w/2 + it.r * 0.35;
+    if (caught){
+      G.items.splice(i,1);
+      if (it.kind === 'bomb'){ loseLife('bomb'); }
+      else { G.score += it.kind === 'star' ? 30 : 10; G.caught++; G.flash = 0.18; }
+      if (G.phase !== 'playing') return;
+      continue;
+    }
+    if (it.y - it.r > H){
+      G.items.splice(i,1);
+      if (it.kind === 'coin'){ G.missed++; loseLife('miss'); if (G.phase !== 'playing') return; }
+    }
+  }
+  if (G.flash > 0) G.flash -= dt;
+  if (G.shake > 0) G.shake -= dt;
+}
+function loseLife(why){
+  G.lives -= 1; G.shake = 0.35;
+  try{ if (navigator.vibrate) navigator.vibrate(60); }catch(e){}
+  if (G.lives <= 0){ G.lives = 0; endGame('lives'); }
+}
+function startGame(){
+  var keepX = G.basketX;
+  G = freshState(); G.basketX = keepX; G.phase = 'playing';
+  renderAll();
+}
+function endGame(reason){
+  G.phase = 'over'; G.endReason = reason;
+  if (G.score > best){
+    best = G.score; G.newBest = true;
+    try{ localStorage.setItem('gc_coin_catch_best', String(best)); }catch(e){}
+  }
+  renderAll();
+}
+function toggleStart(){
+  if (G.phase === 'playing'){ togglePause(); return; }
+  startGame();
+}
+function togglePause(){
+  if (G.phase === 'playing'){ G.phase = 'paused'; }
+  else if (G.phase === 'paused'){ G.phase = 'playing'; }
+  else return;
+  renderAll();
+}
+
+// ===== Render =====
+function renderHud(){
+  document.getElementById('hudScore').textContent = G.score;
+  document.getElementById('hudBest').textContent = Math.max(best, G.score);
+  document.getElementById('hudLives').textContent =
+    '❤️'.repeat(G.lives) + '🖤'.repeat(Math.max(0, START_LIVES - G.lives));
+  document.getElementById('hudLevel').textContent = G.level;
+  var timeEl = document.getElementById('hudTime');
+  timeEl.textContent = Math.ceil(G.timeLeft);
+  timeEl.className = 'val' + (G.phase==='playing' && G.timeLeft <= 10 ? ' warn' : '');
+}
+function renderButtons(){
+  var s = t(), start = document.getElementById('startBtn'), pause = document.getElementById('pauseBtn');
+  start.textContent = G.phase==='over' ? s.restart
+    : G.phase==='playing' ? s.pause
+    : G.phase==='paused' ? s.resume : s.start;
+  pause.textContent = G.phase==='paused' ? s.resume : s.pause;
+  pause.disabled = !(G.phase==='playing' || G.phase==='paused');
+}
+function renderOverlay(){
+  var s = t(), ov = document.getElementById('overlay');
+  var icon = document.getElementById('ovIcon'), title = document.getElementById('ovTitle');
+  var score = document.getElementById('ovScore'), text = document.getElementById('ovText');
+  var bestLine = document.getElementById('ovBest');
+  if (G.phase === 'playing'){ ov.className = 'overlay'; return; }
+  ov.className = 'overlay show';
+  if (G.phase === 'ready'){
+    icon.textContent = '🪙'; title.textContent = s.ready;
+    score.style.display = 'none'; text.innerHTML = s.rules;
+    bestLine.textContent = s.bestLine(best);
+  } else if (G.phase === 'paused'){
+    icon.textContent = '⏸️'; title.textContent = s.paused;
+    score.style.display = 'none'; text.textContent = s.pausedText;
+    bestLine.textContent = s.finalLine(G.score, Math.max(best, G.score));
+  } else { // over
+    icon.textContent = G.endReason==='time' ? '⏰' : '💥';
+    title.textContent = G.endReason==='time' ? s.timeUp : s.over;
+    score.style.display = ''; score.textContent = G.score;
+    text.innerHTML = s.rules;
+    bestLine.textContent = G.newBest ? s.newBest : s.bestLine(best);
+  }
+}
+function renderAll(){ renderHud(); renderButtons(); renderOverlay(); draw(); }
+
+function drawCoin(x, y, r, spin){
+  var squash = 0.55 + 0.45 * Math.abs(Math.cos(spin));
+  ctx.save(); ctx.translate(x, y); ctx.scale(squash, 1);
+  var g = ctx.createRadialGradient(-r*0.35, -r*0.4, r*0.15, 0, 0, r);
+  g.addColorStop(0, '#fff3b0'); g.addColorStop(0.55, '#ffd54d'); g.addColorStop(1, '#e8a90c');
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = '#b8860b'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, r*0.68, 0, 6.29);
+  ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(146,64,14,.65)'; ctx.stroke();
+  ctx.fillStyle = '#92400e'; ctx.font = '900 ' + Math.round(r*0.95) + 'px system-ui,sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('G', 0, 1);
+  ctx.restore();
+}
+function draw(){
+  ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  if (G.shake > 0) ctx.translate((Math.random()-0.5)*7, (Math.random()-0.5)*5);
+  // soft background dots
+  ctx.fillStyle = 'rgba(184,134,11,.10)';
+  for (var gx = 26; gx < W; gx += 52)
+    for (var gy = 26; gy < H - 70; gy += 52){
+      ctx.beginPath(); ctx.arc(gx, gy, 3, 0, 6.29); ctx.fill();
+    }
+  // ground
+  ctx.fillStyle = 'rgba(10,166,110,.16)';
+  ctx.fillRect(0, H - 16, W, 16);
+  // items
+  for (var i = 0; i < G.items.length; i++){
+    var it = G.items[i], x = it.x * W;
+    if (it.kind === 'coin') drawCoin(x, it.y, it.r, it.spin);
+    else {
+      ctx.font = (it.r*2) + 'px system-ui,sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(it.kind === 'star' ? '⭐' : '💣', x, it.y);
+    }
+  }
+  // basket
+  var b = basketGeom();
+  var bx = b.x - b.w/2, by = b.y;
+  ctx.save();
+  if (G.flash > 0){ ctx.shadowColor = 'rgba(255,213,77,.95)'; ctx.shadowBlur = 26; }
+  var bg = ctx.createLinearGradient(0, by, 0, by + b.h);
+  bg.addColorStop(0, '#12c07f'); bg.addColorStop(1, '#047857');
+  ctx.beginPath();
+  ctx.moveTo(bx, by); ctx.lineTo(bx + b.w, by);
+  ctx.lineTo(bx + b.w - 12, by + b.h); ctx.lineTo(bx + 12, by + b.h);
+  ctx.closePath(); ctx.fillStyle = bg; ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.lineWidth = 2.5; ctx.strokeStyle = '#065f46'; ctx.stroke();
+  ctx.fillStyle = '#065f46';
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(bx - 4, by - 7, b.w + 8, 11, 6); else ctx.rect(bx - 4, by - 7, b.w + 8, 11);
+  ctx.fill();
+  ctx.font = '17px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('🪙', b.x, by + b.h/2 + 3);
+  ctx.restore();
+  ctx.restore();
+}
+
+// ===== Main loop =====
+var lastTs = 0, hudTick = 0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  if (!lastTs) lastTs = ts;
+  var dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  if (G.phase === 'playing'){
+    step(dt);
+    draw();
+    hudTick += dt;
+    if (hudTick > 0.12){ hudTick = 0; renderHud(); }
+    if (G.phase !== 'playing') renderAll();
+  }
+}
+requestAnimationFrame(loop);
+
+// ===== Controls =====
+var keys = { left:false, right:false };
+function pointerToBasket(clientX){
+  var r = canvas.getBoundingClientRect();
+  G.basketX = Math.min(0.95, Math.max(0.05, (clientX - r.left) / r.width));
+  if (G.phase !== 'playing') draw();
+}
+canvas.addEventListener('pointermove', function(e){ pointerToBasket(e.clientX); });
+canvas.addEventListener('pointerdown', function(e){
+  pointerToBasket(e.clientX);
+  try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+  if (G.phase === 'ready' || G.phase === 'over') startGame();
+  else if (G.phase === 'paused') togglePause();
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A'){ keys.left = true; e.preventDefault(); }
+  else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D'){ keys.right = true; e.preventDefault(); }
+  else if (e.key === 'p' || e.key === 'P'){ togglePause(); }
+  else if (e.key === ' ' || e.key === 'Enter'){
+    if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+    e.preventDefault(); toggleStart();
+  }
+});
+document.addEventListener('keyup', function(e){
+  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+  if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+});
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden && G.phase === 'playing'){ G.phase = 'paused'; renderAll(); }
+});
+
+applyLang();
+resize();
+renderAll();
+
+// Test hook (logic checks ke liye)
+window.__coinCatch = { get state(){ return G; }, start:startGame, step:step,
+  levelFor:levelFor, fallSpeed:fallSpeed, spawnGap:spawnGap, bombChance:bombChance,
+  pickKind:pickKind, GAME_SECONDS:GAME_SECONDS };
+</script>
+</body>
+</html>

@@ -1,8 +1,9 @@
 // Gold Cash service worker — app shell cache (mobile + desktop PWA)
-const CACHE = 'gold-cash-v10';
+const CACHE = 'gold-cash-v11';
 const SHELL = [
   './',
   './index.html',
+  './coin-catch.html',
   './manifest.webmanifest',
   './GamingHub-Install.html',
   './icon-192.png',
