@@ -788,6 +788,8 @@ const STR = {
  demoMode:["● DEMO MODE","● DEMO MODE"],
  ownerErr:["⛔ Ye panel sirf owner ke liye hai (backend ne mana kar diya). App ko Telegram mein owner account se kholo.","⛔ This panel is owner-only (backend refused). Open it in Telegram with the owner account."],
  backendErr:["Backend se connect nahi ho paya: ","Could not connect to backend: "],
+ rateBusy:["Thodi der ruko bhai — server busy hai, khud dobara try kar raha hoon…","Please wait — server is busy, retrying automatically…"],
+ rateBusyFail:["Server abhi busy hai — 1 minute baad Refresh dabao, data safe hai.","Server is busy right now — press Refresh after a minute, your data is safe."],
  statsOk:["Sab theek chal raha hai. Stats upar live hain.","Everything is running. Stats above are live."],
  fail:["Fail: ","Failed: "],
  coinsDone:["✅ Coins adjust ho gaye, audit log mein save hai","✅ Coins adjusted and saved in audit log"],
@@ -1025,18 +1027,36 @@ function setLang(lang){
 }
 
 // ---------- API (unchanged endpoints/payloads) ----------
+const apiInflight={};
 async function api(path, opts={}){
-  const r = await fetch(API_BASE+path,{...opts,headers:authHeaders({'content-type':'application/json'})});
-  const d = await r.json().catch(()=>({}));
-  if(!r.ok) throw new Error(d.error||'api_error');
-  return d;
+  const method=(opts.method||'GET').toUpperCase();
+  // Ek hi GET ek saath do baar na jaye (settings/interface duplicate load).
+  if(method==='GET' && apiInflight[path]) return apiInflight[path];
+  const run=(async()=>{
+    for(let attempt=0;;attempt++){
+      const r = await fetch(API_BASE+path,{...opts,headers:authHeaders({'content-type':'application/json'})});
+      const d = await r.json().catch(()=>({}));
+      if(r.ok) return d;
+      // 429 par GET ek baar khud retry (POST dobara nahi — double action na ho)
+      if(r.status===429 && method==='GET' && attempt===0){
+        try{ toast(t('rateBusy')); }catch(e){}
+        await new Promise(res=>setTimeout(res,3000));
+        continue;
+      }
+      const err=new Error(d.error||'api_error'); err.status=r.status; throw err;
+    }
+  })();
+  if(method==='GET'){ apiInflight[path]=run;
+    run.finally(()=>{ if(apiInflight[path]===run) delete apiInflight[path]; }); }
+  return run;
 }
 function toast(msg){ const el=$('toast'); el.textContent=msg; el.style.display='block';
   clearTimeout(el._h); el._h=setTimeout(()=>el.style.display='none',3400); }
 function showErr(e){
   if (e && (e.message==='unauthorized' || e.message==='admin_only' || (!initData && !sessionToken))) { showNoAuth(); return; }
   const b=$('errBanner'); b.style.display='block';
-  b.textContent = t('backendErr') + (e ? e.message : '');
+  b.textContent = (e && e.message==='rate_limited') ? t('rateBusyFail')
+    : t('backendErr') + (e ? e.message : '');
 }
 function showNoAuth(){
   $('noAuthCard').style.display='block';
@@ -2060,7 +2080,8 @@ async function loadAll(){
   if(DEMO) return;
   try{ const r=await api('/api/admin/stats'); renderStats(r.stats);
     $('activity').textContent=t('statsOk'); $('errBanner').style.display='none';
-  }catch(e){ $('activity').textContent = e.message==='admin_only' ? t('ownerErr') : t('backendErr')+e.message; showErr(e); }
+  }catch(e){ $('activity').textContent = e.message==='admin_only' ? t('ownerErr')
+    : e.message==='rate_limited' ? t('rateBusyFail') : t('backendErr')+e.message; showErr(e); }
   loadReferrals();
 }
 if (DEMO) $('demoBanner').style.display='block';
