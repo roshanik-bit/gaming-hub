@@ -1938,7 +1938,12 @@ function ifaceDerive(cfg, theme){
     blue: light ? '#0284c7' : '#38bdf8',
     green: light ? '#16a34a' : '#22c55e' };
 }
+// Purana saved theme-name banner text app mein kabhi na dikhe —
+// banner sirf admin ke manually likhe text par show hoga.
+function ifaceCleanBannerText(v){ const s=String(v||'').trim().slice(0,120);
+  return /^(?:\S+\s+)?(?:Purple Neon|Royal Gold|Emerald|Sapphire(?: Blue)?|Ruby Red|Midnight(?: Black)?|Light Clean|Cyberpunk|Ocean|Sunset|Forest|Galaxy|Ice|Candy)\s+—\s+play games, complete tasks, earn coins!$/i.test(s) ? '' : s; }
 function applyInterfaceConfig(cfg, force){
+  if (cfg && typeof cfg==='object' && ifaceCleanBannerText(cfg.banner_text)!==String(cfg.banner_text||'').trim()) cfg={...cfg,banner_text:''};
   if (!cfg || typeof cfg!=='object') return;
   const sig = JSON.stringify(cfg);
   if (sig === state.interfaceSig && !force) return;
@@ -1992,7 +1997,7 @@ function applyInterfaceConfig(cfg, force){
     else { logo.classList.remove('show'); logo.removeAttribute('src'); } }
   const banner=document.getElementById('customBanner');
   const bImg=document.getElementById('customBannerImg'), bTxt=document.getElementById('customBannerText');
-  const bSrc=ifaceImg(cfg.banner_image), bText=String(cfg.banner_text||'').trim().slice(0,120);
+  const bSrc=ifaceImg(cfg.banner_image), bText=ifaceCleanBannerText(cfg.banner_text);
   if (banner){
     if (bImg){ if (bSrc){ if (bImg.getAttribute('src')!==bSrc) bImg.src=bSrc; bImg.style.display=''; }
       else { bImg.style.display='none'; bImg.removeAttribute('src'); } }

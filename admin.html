@@ -184,7 +184,7 @@ html[data-theme="light"] .btn.deletebtn{background:#fef2f2;color:#b91c1c;border-
 .tplsel{position:absolute;top:12px;right:12px;background:var(--gold);color:#231a00;font-size:10px;font-weight:900;border-radius:999px;padding:2px 7px;z-index:2}
 .tplmock{display:block;padding:7px;overflow:hidden}
 .tplhead{display:block;height:12px;border-radius:6px;margin-bottom:6px}
-.tplbanner{display:block;font-size:9.5px;font-weight:800;color:#fff;padding:5px 7px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tplbanner{display:block;min-height:18px;font-size:9.5px;font-weight:800;color:#fff;padding:5px 7px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tpltiles{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
 .tpltiles i{display:block;height:30px}
 .tplbtnmock{display:block;height:15px;margin-bottom:6px}
@@ -593,7 +593,7 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
     <input type="range" id="ifaceGlow" min="0" max="100" step="5" oninput="ifaceManual()">
     <label data-i="ifaceTitle">App title</label><input id="ifaceTitle" maxlength="40" oninput="ifacePreview()">
     <label data-i="ifaceTagline">Tagline</label><input id="ifaceTagline" maxlength="80" oninput="ifacePreview()">
-    <label data-i="ifaceBannerText">Banner text</label><input id="ifaceBannerText" maxlength="120" oninput="ifacePreview()">
+    <label data-i="ifaceBannerText">Banner text</label><input id="ifaceBannerText" maxlength="120" placeholder="🎮 Play games, complete tasks, earn FC!" oninput="ifacePreview()">
     <label data-i="ifaceBannerImg">Banner photo upload</label>
     <input type="file" id="ifaceBannerFile" accept="image/png,image/jpeg,image/webp" onchange="ifaceImageFile(this,'banner')">
     <input id="ifaceBannerUrl" placeholder="https://… banner image URL (optional)" oninput="ifaceImageUrl('banner')">
@@ -1604,9 +1604,9 @@ async function loadSettings(){
 
 
 // ---------- Interface Customize (full theme templates + manual) ----------
-// Har theme PURA theme hai: rang + button/banner gradient + banner text +
+// Har theme PURA theme hai: rang + button/banner gradient +
 // radius/tile + font + header/nav/tile style + glow. Ek tap = saare theme
-// fields bhar jate hain (title/tagline/logo/banner photo/sections bache
+// fields bhar jate hain (title/tagline/logo/banner photo/banner text/sections bache
 // rehte hain). Uske baad koi manual theme-field badlav = template 'custom'.
 // Font sirf system font stacks hain — bahar se koi font load nahi hota.
 const IFACE_FONTS = {
@@ -1615,30 +1615,34 @@ const IFACE_FONTS = {
   condensed:'"Arial Narrow","Roboto Condensed","Segoe UI",system-ui,sans-serif',
   mono:'ui-monospace,"SF Mono",Consolas,"Roboto Mono",monospace' };
 const IFACE_TEMPLATES = [
- ['purple','🟣 Purple Neon',{primary:'#7c3aed',accent:'#ec4899',bg:'#070714',card:'#171733',btn_from:'#7c3aed',btn_to:'#db2777',banner_from:'#2e1065',banner_to:'#be185d',banner_text:'🟣 Purple Neon — play games, complete tasks, earn coins!',radius:16,tile:100,font:'default',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:60}],
- ['gold','👑 Royal Gold',{primary:'#d97706',accent:'#fbbf24',bg:'#140f02',card:'#241a05',btn_from:'#92400e',btn_to:'#b45309',banner_from:'#451a03',banner_to:'#92400e',banner_text:'👑 Royal Gold — play games, complete tasks, earn coins!',radius:14,tile:100,font:'condensed',header_style:'solid',nav_style:'bar',tile_style:'solid',glow:40}],
- ['emerald','💚 Emerald',{primary:'#059669',accent:'#34d399',bg:'#02120c',card:'#06231a',btn_from:'#047857',btn_to:'#059669',banner_from:'#022c22',banner_to:'#047857',banner_text:'💚 Emerald — play games, complete tasks, earn coins!',radius:16,tile:100,font:'rounded',header_style:'glass',nav_style:'pill',tile_style:'glass',glow:45}],
- ['sapphire','💙 Sapphire Blue',{primary:'#2563eb',accent:'#38bdf8',bg:'#020617',card:'#0b1e3f',btn_from:'#1d4ed8',btn_to:'#0284c7',banner_from:'#172554',banner_to:'#1d4ed8',banner_text:'💙 Sapphire — play games, complete tasks, earn coins!',radius:16,tile:100,font:'default',header_style:'gradient',nav_style:'bar',tile_style:'gradient',glow:50}],
- ['ruby','❤️ Ruby Red',{primary:'#dc2626',accent:'#fb7185',bg:'#160404',card:'#2a0a0a',btn_from:'#b91c1c',btn_to:'#e11d48',banner_from:'#450a0a',banner_to:'#9f1239',banner_text:'❤️ Ruby Red — play games, complete tasks, earn coins!',radius:14,tile:100,font:'condensed',header_style:'solid',nav_style:'pill',tile_style:'solid',glow:55}],
- ['midnight','🌑 Midnight Black',{primary:'#475569',accent:'#94a3b8',bg:'#000000',card:'#111827',btn_from:'#334155',btn_to:'#475569',banner_from:'#020617',banner_to:'#1e293b',banner_text:'🌑 Midnight — play games, complete tasks, earn coins!',radius:10,tile:100,font:'mono',header_style:'minimal',nav_style:'minimal',tile_style:'outline',glow:15}],
- ['light','☀️ Light Clean',{primary:'#7c3aed',accent:'#ec4899',bg:'#f3f2fa',card:'#ffffff',btn_from:'#7c3aed',btn_to:'#db2777',banner_from:'#5b21b6',banner_to:'#be185d',banner_text:'☀️ Light Clean — play games, complete tasks, earn coins!',radius:18,tile:100,font:'rounded',header_style:'minimal',nav_style:'floating',tile_style:'solid',glow:20}],
- ['cyberpunk','🤖 Cyberpunk',{primary:'#d946ef',accent:'#22d3ee',bg:'#0a0014',card:'#1a0533',btn_from:'#db2777',btn_to:'#7c3aed',banner_from:'#2a0057',banner_to:'#be185d',banner_text:'🤖 Cyberpunk — play games, complete tasks, earn coins!',radius:6,tile:105,font:'mono',header_style:'solid',nav_style:'bar',tile_style:'outline',glow:95}],
- ['ocean','🌊 Ocean',{primary:'#0284c7',accent:'#2dd4bf',bg:'#02141f',card:'#06283d',btn_from:'#0369a1',btn_to:'#0d9488',banner_from:'#082f49',banner_to:'#0e7490',banner_text:'🌊 Ocean — play games, complete tasks, earn coins!',radius:18,tile:100,font:'rounded',header_style:'glass',nav_style:'floating',tile_style:'glass',glow:45}],
- ['sunset','🌅 Sunset',{primary:'#ea580c',accent:'#f43f5e',bg:'#1a0a05',card:'#2d1408',btn_from:'#c2410c',btn_to:'#e11d48',banner_from:'#431407',banner_to:'#be123c',banner_text:'🌅 Sunset — play games, complete tasks, earn coins!',radius:20,tile:100,font:'rounded',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:60}],
- ['forest','🌲 Forest',{primary:'#16a34a',accent:'#a3e635',bg:'#04150a',card:'#0a2a16',btn_from:'#15803d',btn_to:'#65a30d',banner_from:'#052e16',banner_to:'#166534',banner_text:'🌲 Forest — play games, complete tasks, earn coins!',radius:14,tile:100,font:'default',header_style:'solid',nav_style:'bar',tile_style:'solid',glow:30}],
- ['galaxy','🌌 Galaxy',{primary:'#6366f1',accent:'#e879f9',bg:'#050510',card:'#12122e',btn_from:'#4f46e5',btn_to:'#c026d3',banner_from:'#1e1b4b',banner_to:'#701a75',banner_text:'🌌 Galaxy — play games, complete tasks, earn coins!',radius:18,tile:105,font:'default',header_style:'gradient',nav_style:'floating',tile_style:'glass',glow:85}],
- ['ice','🧊 Ice',{primary:'#0284c7',accent:'#67e8f9',bg:'#eef7ff',card:'#ffffff',btn_from:'#0369a1',btn_to:'#0891b2',banner_from:'#0c4a6e',banner_to:'#0284c7',banner_text:'🧊 Ice — play games, complete tasks, earn coins!',radius:20,tile:100,font:'rounded',header_style:'glass',nav_style:'floating',tile_style:'glass',glow:25}],
- ['candy','🍬 Candy',{primary:'#ec4899',accent:'#a855f7',bg:'#fff5fa',card:'#ffffff',btn_from:'#db2777',btn_to:'#9333ea',banner_from:'#9d174d',banner_to:'#7e22ce',banner_text:'🍬 Candy — play games, complete tasks, earn coins!',radius:24,tile:105,font:'rounded',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:55}],
+ ['purple','🟣 Purple Neon',{primary:'#7c3aed',accent:'#ec4899',bg:'#070714',card:'#171733',btn_from:'#7c3aed',btn_to:'#db2777',banner_from:'#2e1065',banner_to:'#be185d',radius:16,tile:100,font:'default',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:60}],
+ ['gold','👑 Royal Gold',{primary:'#d97706',accent:'#fbbf24',bg:'#140f02',card:'#241a05',btn_from:'#92400e',btn_to:'#b45309',banner_from:'#451a03',banner_to:'#92400e',radius:14,tile:100,font:'condensed',header_style:'solid',nav_style:'bar',tile_style:'solid',glow:40}],
+ ['emerald','💚 Emerald',{primary:'#059669',accent:'#34d399',bg:'#02120c',card:'#06231a',btn_from:'#047857',btn_to:'#059669',banner_from:'#022c22',banner_to:'#047857',radius:16,tile:100,font:'rounded',header_style:'glass',nav_style:'pill',tile_style:'glass',glow:45}],
+ ['sapphire','💙 Sapphire Blue',{primary:'#2563eb',accent:'#38bdf8',bg:'#020617',card:'#0b1e3f',btn_from:'#1d4ed8',btn_to:'#0284c7',banner_from:'#172554',banner_to:'#1d4ed8',radius:16,tile:100,font:'default',header_style:'gradient',nav_style:'bar',tile_style:'gradient',glow:50}],
+ ['ruby','❤️ Ruby Red',{primary:'#dc2626',accent:'#fb7185',bg:'#160404',card:'#2a0a0a',btn_from:'#b91c1c',btn_to:'#e11d48',banner_from:'#450a0a',banner_to:'#9f1239',radius:14,tile:100,font:'condensed',header_style:'solid',nav_style:'pill',tile_style:'solid',glow:55}],
+ ['midnight','🌑 Midnight Black',{primary:'#475569',accent:'#94a3b8',bg:'#000000',card:'#111827',btn_from:'#334155',btn_to:'#475569',banner_from:'#020617',banner_to:'#1e293b',radius:10,tile:100,font:'mono',header_style:'minimal',nav_style:'minimal',tile_style:'outline',glow:15}],
+ ['light','☀️ Light Clean',{primary:'#7c3aed',accent:'#ec4899',bg:'#f3f2fa',card:'#ffffff',btn_from:'#7c3aed',btn_to:'#db2777',banner_from:'#5b21b6',banner_to:'#be185d',radius:18,tile:100,font:'rounded',header_style:'minimal',nav_style:'floating',tile_style:'solid',glow:20}],
+ ['cyberpunk','🤖 Cyberpunk',{primary:'#d946ef',accent:'#22d3ee',bg:'#0a0014',card:'#1a0533',btn_from:'#db2777',btn_to:'#7c3aed',banner_from:'#2a0057',banner_to:'#be185d',radius:6,tile:105,font:'mono',header_style:'solid',nav_style:'bar',tile_style:'outline',glow:95}],
+ ['ocean','🌊 Ocean',{primary:'#0284c7',accent:'#2dd4bf',bg:'#02141f',card:'#06283d',btn_from:'#0369a1',btn_to:'#0d9488',banner_from:'#082f49',banner_to:'#0e7490',radius:18,tile:100,font:'rounded',header_style:'glass',nav_style:'floating',tile_style:'glass',glow:45}],
+ ['sunset','🌅 Sunset',{primary:'#ea580c',accent:'#f43f5e',bg:'#1a0a05',card:'#2d1408',btn_from:'#c2410c',btn_to:'#e11d48',banner_from:'#431407',banner_to:'#be123c',radius:20,tile:100,font:'rounded',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:60}],
+ ['forest','🌲 Forest',{primary:'#16a34a',accent:'#a3e635',bg:'#04150a',card:'#0a2a16',btn_from:'#15803d',btn_to:'#65a30d',banner_from:'#052e16',banner_to:'#166534',radius:14,tile:100,font:'default',header_style:'solid',nav_style:'bar',tile_style:'solid',glow:30}],
+ ['galaxy','🌌 Galaxy',{primary:'#6366f1',accent:'#e879f9',bg:'#050510',card:'#12122e',btn_from:'#4f46e5',btn_to:'#c026d3',banner_from:'#1e1b4b',banner_to:'#701a75',radius:18,tile:105,font:'default',header_style:'gradient',nav_style:'floating',tile_style:'glass',glow:85}],
+ ['ice','🧊 Ice',{primary:'#0284c7',accent:'#67e8f9',bg:'#eef7ff',card:'#ffffff',btn_from:'#0369a1',btn_to:'#0891b2',banner_from:'#0c4a6e',banner_to:'#0284c7',radius:20,tile:100,font:'rounded',header_style:'glass',nav_style:'floating',tile_style:'glass',glow:25}],
+ ['candy','🍬 Candy',{primary:'#ec4899',accent:'#a855f7',bg:'#fff5fa',card:'#ffffff',btn_from:'#db2777',btn_to:'#9333ea',banner_from:'#9d174d',banner_to:'#7e22ce',radius:24,tile:105,font:'rounded',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:55}],
 ];
 const IFACE_DEFAULT = { template:'purple', primary:'#7c3aed', accent:'#ec4899',
   bg:'#070714', card:'#171733', btn_from:'#7c3aed', btn_to:'#db2777',
   banner_from:'#2e1065', banner_to:'#be185d', title:'Gaming Hub',
   tagline:'Play games. Earn coins. 🎁',
-  banner_text:'🟣 Purple Neon — play games, complete tasks, earn coins!',
+  banner_text:'',
   banner_image:'', logo:'', radius:16, tile:100,
   font:'default', header_style:'gradient', nav_style:'pill',
   tile_style:'gradient', glow:60,
   sections:{mining:true,leaderboard:true,poll:true,download:true,dollar:true} };
+// Purana saved theme-name banner text ("🟣 Purple Neon — play games...")
+// saaf karo — banner text sirf admin ke manually likhne par dikhega.
+function ifaceCleanBannerText(v){ const s=String(v||'').trim().slice(0,120);
+  return /^(?:\S+\s+)?(?:Purple Neon|Royal Gold|Emerald|Sapphire(?: Blue)?|Ruby Red|Midnight(?: Black)?|Light Clean|Cyberpunk|Ocean|Sunset|Forest|Galaxy|Ice|Candy)\s+—\s+play games, complete tasks, earn coins!$/i.test(s) ? '' : s; }
 // Safed text gradient par padha jaye: zyada halka rang app ki tarah gehra karo
 function ifaceMixHex(a,b,t){ const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);
   const ch=sh=>Math.round(((pa>>sh)&255)*(1-t)+((pb>>sh)&255)*t);
@@ -1674,7 +1678,7 @@ function ifaceCollect(){
   ifaceCfg.glow=Math.max(0,Math.min(100,Number($('ifaceGlow').value)||0));
   ifaceCfg.title=$('ifaceTitle').value.trim().slice(0,40)||'Gaming Hub';
   ifaceCfg.tagline=$('ifaceTagline').value.trim().slice(0,80);
-  ifaceCfg.banner_text=$('ifaceBannerText').value.trim().slice(0,120);
+  ifaceCfg.banner_text=ifaceCleanBannerText($('ifaceBannerText').value);
   ifaceCfg.radius=Number($('ifaceRadius').value)||0;
   ifaceCfg.tile=Number($('ifaceTile').value)||100;
   ifaceCfg.sections={ mining:$('ifaceSecMining').checked,
@@ -1718,7 +1722,7 @@ function ifaceRenderTemplates(){
       ${on?`<span class="tplsel">${esc(t('ifaceSelected'))}</span>`:''}
       <span class="tplmock" style="background:${c.bg};border-radius:${r}px;font-family:${IFACE_FONTS[c.font]||IFACE_FONTS.default}">
         <span class="tplhead" style="background:${ifaceHeadBg(c)}"></span>
-        <span class="tplbanner" style="background:linear-gradient(90deg,${ifaceWhiteSafe(c.banner_from)},${ifaceWhiteSafe(c.banner_to)});border-radius:${Math.max(0,r-6)}px">${esc(c.banner_text)}</span>
+        <span class="tplbanner" style="background:linear-gradient(90deg,${ifaceWhiteSafe(c.banner_from)},${ifaceWhiteSafe(c.banner_to)});border-radius:${Math.max(0,r-6)}px"></span>
         <span class="tpltiles">
           <i style="background:${ifaceTileBg(c)};${tileBorder}border-radius:${Math.max(0,r-4)}px"></i>
           <i style="background:${ifaceTileBg(c)};${tileBorder}border-radius:${Math.max(0,r-4)}px"></i>
@@ -1735,7 +1739,9 @@ function ifaceRenderTemplates(){
 }
 function applyIfaceTemplate(id){
   const tpl=IFACE_TEMPLATES.find(x=>x[0]===id); if(!tpl) return;
-  ifaceCollect(); Object.assign(ifaceCfg, tpl[2]); ifaceCfg.template=id;
+  ifaceCollect(); const keepBannerText=ifaceCfg.banner_text;
+  Object.assign(ifaceCfg, tpl[2]); ifaceCfg.template=id;
+  ifaceCfg.banner_text=keepBannerText; // theme banner text nahi lagata
   ifaceFill();
 }
 function ifaceManual(){ ifaceCfg.template='custom'; ifacePreview(); }
@@ -1825,7 +1831,7 @@ async function loadInterface(){
       if(parsed.btn_to===undefined) ifaceCfg.btn_to=ifaceCfg.accent;
       if(parsed.banner_from===undefined) ifaceCfg.banner_from=ifaceCfg.primary;
       if(parsed.banner_to===undefined) ifaceCfg.banner_to=ifaceCfg.accent;
-      if(parsed.banner_text===undefined) ifaceCfg.banner_text='';
+      ifaceCfg.banner_text=ifaceCleanBannerText(parsed.banner_text);
       ifaceFill(); }
     ifaceLoaded=true;
   }catch(e){ showErr(e); }
