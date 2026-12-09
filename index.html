@@ -1818,7 +1818,8 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
 <section id="view-referral" class="view">
  <h2>👥 Refer &amp; Earn</h2><p class="muted" id="refRewardLine">Dost ko invite karo — dost channel join + verify kare to <b>dono ko</b> reward milega: tumhe bhi, dost ko bhi. Sirf ek baar, server verify karega.</p>
  <div class="card"><h3>Invite Friends</h3><p class="muted small">Tumhara referral code: <b id="refCode">—</b></p>
- <div class="linkrow"><input id="refLink" readonly value=""><button class="btn smallbtn" onclick="copyRef()">Copy</button></div>
+ <div class="linkrow"><input id="refLink" readonly value="" placeholder="Unique link ban raha hai…"><button class="btn smallbtn" id="refCopyBtn" onclick="copyRef()">Copy</button></div>
+ <p class="muted small" id="refLinkState" style="margin:6px 0 0">⏳ Tumhara unique referral link ban raha hai…</p>
  <button class="btn" style="margin-top:10px" onclick="invite()">Invite Friend</button>
  <div class="refstats"><div class="refstat"><div class="muted">Invited</div><b id="refInvited">0</b></div>
  <div class="refstat"><div class="muted">Successful</div><b id="refSuccess">0</b></div></div>
@@ -2103,6 +2104,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
 // Khali rakha to app DEMO mode mein chalegi (design preview, asli coins nahi).
 const API_BASE = "https://gaming-hub-api.roshanik-gaminghub.workers.dev";
 const BOT_USERNAME = "GamingHubOfficialBot";
+const SITE_URL = "https://roshanik-bit.github.io/gaming-hub/";
 try{ const _pr = new URLSearchParams(location.search).get('ref');
   if (_pr) localStorage.setItem('gh_pending_ref', _pr.slice(0,32)); }catch(e){}
 const CHANNEL_LINK = "https://t.me/GamingHubOfficialChannel";
@@ -2170,13 +2172,64 @@ function setSessionToken(t){
 // Demo state — clearly labelled, kabhi asli transaction nahi dikhayenge
 let state = { isAdmin:false, level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, appLinks:[], balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
   streak: DEMO ? 2 : 0, streakInfo: null, uid: '', ffTasks: null,
-  gameUids: { pubg:'', bgmi:'' }, battleTasks: { pubg:null, bgmi:null }, refCode: 'DEMO123', tx: DEMO ? [
+  gameUids: { pubg:'', bgmi:'' }, battleTasks: { pubg:null, bgmi:null }, refCode: DEMO ? 'DEMO123' : '', refLoading: !DEMO, refError: false, tx: DEMO ? [
     {description:'Daily Check-in (DEMO)', amount:10}, {description:'Channel Join (DEMO)', amount:20},
     {description:'Quiz Reward (DEMO)', amount:10}] : [] };
 // Admin-managed app settings from /api/profile app_settings
 // {diamond_unlock_level, uc_unlock_level, dollar_unlock_level, daily_target_fc, announcement}.
 // Defaults match backend seeds; admin panel changes apply on next profile load.
 state.settings = { diamond:50, uc:50, dollar:100, target:500, announcement:'', maintenance:false, support:'' };
+// Referral code sirf backend se (profile/referral API) — DEMO123 logged
+// user ko kabhi nahi. Code na ho to loading, fail ho to retry dikhao.
+function hasRefCode(){ return !!(state.refCode && state.refCode !== 'DEMO123') || DEMO; }
+function setRefCode(code){
+  const c = String(code || '').trim();
+  if (!c || (!DEMO && c === 'DEMO123')) return false;
+  state.refCode = c; state.refLoading = false; state.refError = false;
+  try{ renderRefLink(); }catch(e){}
+  try{ renderShareCard(); }catch(e){}
+  return true;
+}
+function renderRefLink(){
+  const ok = hasRefCode();
+  const codeEl=document.getElementById('refCode');
+  if (codeEl) codeEl.textContent = ok ? state.refCode
+    : (state.refError ? '—' : '⏳ Loading…');
+  const p=document.getElementById('pRefCode'); if (p) p.textContent = ok ? state.refCode : '—';
+  const ps=document.getElementById('psRefCode'); if (ps) ps.value = ok ? state.refCode : '';
+  const inp=document.getElementById('refLink');
+  if (inp) inp.value = ok ? shareWebLink() : '';
+  const st=document.getElementById('refLinkState');
+  if (st) st.innerHTML = ok
+    ? '🔗 ' + L('Ye tumhara unique link hai — dost isse join karega to referral tumhe milega.',
+                'This is your unique link — friends joining with it count as your referral.')
+    : (state.refError
+      ? '⚠️ ' + L('Unique link load nahi hua.', 'Your unique link could not load.')
+        + ' <button class="btn secondary smallbtn" onclick="retryRefCode()">🔁 '
+        + L('Dobara Try Karo','Retry') + '</button>'
+      : '⏳ ' + L('Tumhara unique referral link ban raha hai…','Creating your unique referral link…'));
+  const cb=document.getElementById('refCopyBtn'); if (cb) cb.disabled = !ok;
+}
+async function retryRefCode(){
+  if (DEMO) return;
+  state.refLoading = true; state.refError = false; renderRefLink();
+  try{
+    const r = await api('/api/referral');
+    if (!setRefCode(r.referral_code)) throw new Error('no_code');
+    toast('✅ ' + L('Unique link taiyaar hai','Your unique link is ready'));
+  }catch(e){
+    state.refLoading = false; state.refError = true; renderRefLink();
+    toast('⚠️ ' + L('Link load nahi hua — dobara try karo','Link could not load — try again'));
+  }
+}
+function needRefCode(){
+  if (hasRefCode()) return true;
+  toast(state.refError
+    ? '⚠️ ' + L('Pehle unique link load karo','Load your unique link first')
+    : '⏳ ' + L('Unique link ban raha hai, ek second…','Your unique link is loading, one second…'));
+  if (state.refError) retryRefCode();
+  return false;
+}
 function posInt(v, dflt){ const n = Math.floor(Number(v)); return (Number.isFinite(n) && n>0) ? n : dflt; }
 function gateDiamond(){ return posInt(state.settings && state.settings.diamond, 50); }
 function gateUc(){ return posInt(state.settings && state.settings.uc, 50); }
@@ -3177,7 +3230,7 @@ function saveUidFromProfile(){
   const main=document.getElementById('uidInput'); if(main) main.value=v;
   saveUid();
 }
-function copyRefCode(){ const v=state.refCode||'';
+function copyRefCode(){ if(!needRefCode()) return; const v=state.refCode||'';
   copyText(v);
   recordEvent('share_referral'); // share/copy ka server event (claim se pehle)
   toast('Referral code copy ho gaya'); }
@@ -4019,12 +4072,9 @@ function render(){ try{ renderDpCard(); }catch(e){}
     if (inp && document.activeElement!==inp) inp.value = gu;
   });
   document.getElementById('pUid').textContent = state.uid || '—';
-  document.getElementById('refCode').textContent = state.refCode;
-  document.getElementById('pRefCode').textContent = state.refCode;
-  const _psrc=document.getElementById('psRefCode'); if(_psrc) _psrc.value=state.refCode;
+  renderRefLink();
   const _psui=document.getElementById('psUidInput');
   if(_psui && document.activeElement!==_psui) _psui.value=state.uid||'';
-  document.getElementById('refLink').value = shareWebLink();
   renderTxList();
   renderDailyMissions();
   renderRefTiers();
@@ -6247,7 +6297,7 @@ function applyProfile(r){
   state.redeemed=r.wallet.total_redeemed;
   if (r.streak_info){ state.streakInfo=r.streak_info; state.streak=r.streak_info.streak_count; }
   else state.streak=r.user.streak_count;
-  state.uid=r.user.free_fire_uid||''; state.refCode=r.user.referral_code;
+  state.uid=r.user.free_fire_uid||''; setRefCode(r.user.referral_code || r.referral_code);
   const _gu = r.game_uids || r.user.game_uids;
   if (_gu) state.gameUids = { pubg:_gu.pubg||'', bgmi:_gu.bgmi||'' };
   document.getElementById('pReg').textContent=(r.user.created_at||'').slice(0,10)||'—';
@@ -6336,6 +6386,7 @@ async function refreshLive(force){
     loadAchievements(),
     loadMediumLow(),
     api('/api/referral').then(r=>{
+      setRefCode(r.referral_code);
       state.refHistory = r.history || [];
       state.refProgress = r.progress || null;
       state.refRewards = r.rewards || null;
@@ -6354,6 +6405,7 @@ async function refreshLive(force){
   const okCount = results.filter(r=>r.status==='fulfilled').length;
   const any429 = results.some(r=>r.status==='rejected' && r.reason && r.reason.status===429);
   if (any429) rtFails = Math.min(3, rtFails + 1); // 429 = polling slow karo
+  if (!hasRefCode() && !DEMO){ state.refLoading=false; state.refError=true; renderRefLink(); }
   if (okCount === 0){
     rtFails++;
     if (!refreshLive._warned){ refreshLive._warned = true; toast('Backend se connect nahi ho paya'); }
@@ -6744,7 +6796,6 @@ function renderVip(){
 // ----- Premium sharing: personalized card image + rotating texts -----
 // Website link (?ref=) WhatsApp/Telegram par OG banner preview deta hai;
 // bot link (?start=) Telegram ke andar seedha referral lagata hai.
-const SITE_URL = 'https://roshanik-bit.github.io/gaming-hub/';
 function shareWebLink(){ return SITE_URL + '?ref=' + encodeURIComponent(state.refCode || ''); }
 function shareBotLink(){ return 'https://t.me/' + BOT_USERNAME + '?start=' + encodeURIComponent(state.refCode || ''); }
 let _shareVariant = 0;
@@ -6845,18 +6896,21 @@ function copyShareCard(){
   toast('📋 ' + L('Profile card copy ho gaya', 'Profile card copied'));
 }
 function copyShareLink(){
+  if(!needRefCode()) return;
   recordEvent('share_referral');
   copyText(shareWebLink());
   toast('📋 ' + L('Referral link copy ho gaya — preview ke saath jayega', 'Referral link copied — it will show a preview'));
   shareTextAdvance();
 }
 function shareWhatsApp(){
+  if(!needRefCode()) return;
   recordEvent('share_referral');
   const text = shareTextCurrent() + '\n\n👉 ' + shareWebLink();
   shareTextAdvance();
   openExternal('https://wa.me/?text=' + encodeURIComponent(text));
 }
 function shareTelegram(){
+  if(!needRefCode()) return;
   recordEvent('share_referral');
   const text = shareTextCurrent();
   shareTextAdvance();
@@ -6864,6 +6918,7 @@ function shareTelegram(){
     + '&text=' + encodeURIComponent(text), {telegram: true});
 }
 function shareNative(){
+  if(!needRefCode()) return;
   recordEvent('share_referral');
   const text = shareTextCurrent(), link = shareWebLink();
   shareTextAdvance();
@@ -7062,6 +7117,7 @@ async function shareCardBlob(){
   return blob;
 }
 async function downloadShareCard(){
+  if(!needRefCode()) return;
   recordEvent('share_referral');
   const blob = await shareCardBlob();
   if (!blob){ toast(L('Card nahi ban paya — dobara try karo', 'Card could not be created — try again')); return; }
@@ -7073,6 +7129,7 @@ async function downloadShareCard(){
   toast('⬇️ ' + L('Card download ho gaya — doston ko bhejo!', 'Card downloaded — send it to friends!'));
 }
 async function shareCardImage(){
+  if(!needRefCode()) return;
   recordEvent('share_referral');
   const blob = await shareCardBlob();
   if (!blob){ toast(L('Card nahi ban paya — dobara try karo', 'Card could not be created — try again')); return; }
@@ -7636,6 +7693,8 @@ const I18N = [
 ["🎟️ Naya promo code channel par aa gaya — Get Promo dabao!","🎟️ New promo code is on the channel — tap Get Promo!"],
 ["⛏️ Mining ready hai — 200–300 FC claim karo!","⛏️ Mining is ready — claim 200–300 FC!"],
 ["Referral code copy ho gaya","Referral code copied"],
+["Unique link ban raha hai…","Creating your unique link…"],
+["⏳ Tumhara unique referral link ban raha hai…","⏳ Creating your unique referral link…"],
 ["👑 Premium Avatar Frames","👑 Premium Avatar Frames"],
 ["Level 5 par Frame 1 (Silver), Level 6 par Frame 2 (Gold) — phir har premium frame level se khulta hai. Khula frame tap karke lagao.","Frame 1 (Silver) at Level 5, Frame 2 (Gold) at Level 6 — then each premium frame unlocks by level. Tap an unlocked frame to wear it."],
 ["Level 5 par pehla premium frame khulega","First premium frame unlocks at Level 5"],
