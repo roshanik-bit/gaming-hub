@@ -1419,6 +1419,13 @@ html[data-theme="dark"] .refmiles .gatebar{background:#24513c}
 .sharebtns .btn{width:auto;padding:8px 12px}
 @media(max-width:360px){.refactions,.sharegrid{grid-template-columns:1fr 1fr 1.1fr}.refactions .btn,.sharegrid .btn{font-size:11.5px;padding:10px 3px}
   .shareCanvasPreview{width:min(118px,34vw)}}
+.growthcard{border:1px solid #10d98a66}
+.growthsteps{display:grid;gap:7px;margin:9px 0}
+.growthstep{display:flex;gap:9px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:9px 11px}
+.growthstep .gic{font-size:19px;flex:none}.growthstep b{font-size:13.5px}
+.growthbtns{display:grid;grid-template-columns:1fr 1fr;gap:7px}.growthbtns .btn{margin:0}
+.contestrow{display:flex;align-items:center;gap:9px;padding:8px 2px;border-bottom:1px solid var(--border)}
+.contestrow:last-child{border-bottom:0}.contestrow.me{background:#10d98a14;border-radius:10px;padding-left:7px;padding-right:7px}
 @media(min-width:1024px){#view-referral>.refhead,#view-referral>.refmiles,#view-referral>#refListCard{grid-column:1/-1}}
 
 
@@ -1640,6 +1647,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <span class="wsmain"><b>Wallet</b><span class="coinBal" data-no-i18n>0 FC</span></span>
   <span class="wsconvert">🔄 Convert • Coming Soon</span><span class="wschev" aria-hidden="true">›</span>
  </button>
+ <div id="growthHome"></div>
  <div class="hero"><div class="small" id="heroTitle" data-no-i18n><span class="pm-word"><span class="pm-play">Play</span> <span class="pm-mint">Mint</span></span></div><h1 id="heroTagline">Play games. Earn coins. 🎁</h1>
  <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
  <div class="herometa">
@@ -1826,6 +1834,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div id="promoTimer" data-no-i18n style="display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px"></div>
   <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off" oninput="validatePromoBtn()"><button class="btn smallbtn claimed lockedbtn" id="promoBtn" onclick="redeemPromo()" disabled aria-disabled="true">Redeem</button></div>
   <button class="btn" style="width:100%;margin:10px 0 2px;padding:13px 12px;font-size:14px;background:linear-gradient(90deg,var(--btn-from),var(--btn-to));box-shadow:0 10px 24px #0aa66e55" onclick="openPromoChannel()">🎟️ Get Promo Code — Channel se lao</button></div>
+ <div id="growthTasks"></div>
  <div id="dailyTargetTasks"></div>
  <div id="dailyMissionsTasks"></div>
  <div id="eventsBox"></div>
@@ -2124,6 +2133,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="refstats"><div class="refstat"><b id="refInvited">0</b><span>Invited</span></div><div class="refstat"><b id="refSuccess">0</b><span>Successful</span></div><div class="refstat"><b id="refEarned">0</b><span>Earned FC</span></div></div>
   <div id="refProgress"></div>
  </div>
+ <div id="growthRefer"></div>
  <div id="shareStudio"></div>
  <div class="card refmiles"><div class="row between"><h3 style="margin:0">🎁 Milestones</h3><span class="muted small">1 dost = 100 FC</span></div>
   <div id="refTiers"></div></div>
@@ -6479,6 +6489,106 @@ function renderRefTiers(){
       + right + '</div>';
   }).join('');
 }
+
+// ===== Growth campaign: real followers (join tasks + invite contest) =====
+state.growth = null; let contestClaimBusy = false;
+async function loadGrowth(){
+  if (DEMO){ renderGrowth(); return; }
+  try{ state.growth = await api('/api/growth'); }catch(e){ /* purana data rakho */ }
+  renderGrowth();
+}
+function growthEsc(v){ return String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function renderGrowth(){
+  const g = state.growth;
+  const w = (g && g.welcome) || {channel_join_fc:50,codes_channel_fc:30,new_user_bonus_fc:50,referrer_fc:50};
+  const ch = (g && g.channel) || {joined:!!state.channelJoined,codes_joined:false};
+  const sd = (g && g.share_daily) || {reward_fc:30,shared_today:false,referrals_today:0,claimed_today:false};
+  const ct = (g && g.contest) || {prizes:[3000,2000,1000],leaders:[],me:{rank:null,qualified:0},my_prize:null,week:null};
+  const joinHtml = '<div class="card growthcard"><div class="row between"><h3 style="margin:0">🚀 '
+    + L('Welcome Bonus — pehle ye karo','Welcome Bonus — do this first')
+    + '</h3><span class="glowbadge">GROWTH</span></div>'
+    + '<div class="growthsteps">'
+    + '<div class="growthstep"><span class="gic">📣</span><div class="grow"><b>'
+    + L('Main channel join + verify','Join + verify main channel') + '</b><div class="muted small">'
+    + (ch.joined ? '✅ '+L('Verified User — bonus mil gaya','Verified User — bonus received')
+        : L('Verify karte hi +'+w.channel_join_fc+' FC, saare tasks active','+'+w.channel_join_fc+' FC on verify, all tasks unlock'))
+    + '</div></div><span class="reward" data-no-i18n>+'+w.channel_join_fc+' FC</span></div>'
+    + '<div class="growthstep"><span class="gic">🎟️</span><div class="grow"><b>'
+    + L('Free FC Codes channel join','Join Free FC Codes channel') + '</b><div class="muted small">'
+    + (ch.codes_joined ? '✅ '+L('Join ho gaya','Joined')
+        : L('Har ghante promo code + join bonus +'+w.codes_channel_fc+' FC','Hourly promo codes + join bonus +'+w.codes_channel_fc+' FC'))
+    + '</div></div><span class="reward" data-no-i18n>+'+w.codes_channel_fc+' FC</span></div>'
+    + '<div class="growthstep"><span class="gic">👥</span><div class="grow"><b>'
+    + L('Dost ko invite karo','Invite a friend') + '</b><div class="muted small">'
+    + L('Dost join + verify kare to tumhe +'+w.referrer_fc+' FC, dost ko +'+w.new_user_bonus_fc+' FC welcome bonus',
+        'When your friend joins + verifies, you get +'+w.referrer_fc+' FC and they get +'+w.new_user_bonus_fc+' FC welcome bonus')
+    + '</div></div><span class="reward" data-no-i18n>+'+w.referrer_fc+' FC</span></div></div>'
+    + '<div class="growthbtns">'
+    + (ch.joined ? '<button class="btn secondary" onclick="joinChannel()">📣 '+L('Channel Kholo','Open Channel')+'</button>'
+        : '<button class="btn" onclick="joinChannel()">📣 '+L('Channel Join Karo','Join Channel')+'</button>')
+    + '<button class="btn secondary" onclick="openPromoChannel()">🎟️ '+L('Codes Channel','Codes Channel')+'</button></div></div>';
+  const shareHtml = '<div class="card growthcard"><div class="row between"><h3 style="margin:0">📤 '
+    + L('Aaj ka Share Task','Today\'s Share Task') + '</h3><span class="reward" data-no-i18n>+'+sd.reward_fc+' FC</span></div>'
+    + '<p class="muted small" style="margin:6px 0 9px">'
+    + (sd.claimed_today ? '✅ '+L('Aaj ka share task claim ho gaya. Kal phir share karo!','Today\'s share task claimed. Share again tomorrow!')
+       : L('Apna invite link share karo. Aaj koi dost tumhare link se join kare to +'+sd.reward_fc+' FC claim hoga. (Share: '+(sd.shared_today?'✅':'⏳')+' • Aaj join: '+sd.referrals_today+')',
+           'Share your invite link. If a friend joins through it today, claim +'+sd.reward_fc+' FC. (Shared: '+(sd.shared_today?'✅':'⏳')+' • Joined today: '+sd.referrals_today+')'))
+    + '</p>'
+    + (sd.claimed_today ? '<button class="btn claimed" disabled>✅ Claimed</button>'
+       : '<button class="btn" onclick="shareReferralTask(this)">📤 '+L('Link Share Karo + Claim','Share Link + Claim')+'</button>')
+    + '</div>';
+  const medals = ['🥇','🥈','🥉'];
+  const leadersHtml = (ct.leaders && ct.leaders.length)
+    ? ct.leaders.map(r=>'<div class="contestrow'+(r.is_me?' me':'')+'"><span data-no-i18n>'+(medals[r.rank-1]||('#'+r.rank))+'</span>'
+        + '<div class="grow"><b>'+growthEsc(r.first_name)+'</b>'+(r.is_me?' <span class="badge green">'+L('Tum','You')+'</span>':'')
+        + '<div class="muted small">'+r.qualified+' '+L('qualified dost','qualified friends')+'</div></div>'
+        + (r.prize?'<span class="reward" data-no-i18n>'+Number(r.prize).toLocaleString('en-IN')+' FC</span>':'')+'</div>').join('')
+    : '<p class="muted small">'+L('Is hafte abhi koi qualified invite nahi hai — pehle dost ko invite karke top par aao!',
+        'No qualified invites this week yet — invite a friend and take the top spot!')+'</p>';
+  const contestHtml = '<div class="card growthcard"><div class="row between"><h3 style="margin:0">🏆 '
+    + L('Weekly Invite Contest','Weekly Invite Contest') + '</h3><span class="glowbadge">'
+    + L('HAR HAFTE','EVERY WEEK') + '</span></div>'
+    + '<p class="muted small" style="margin:6px 0 4px">'
+    + L('Is hafte sabse zyada qualified dost invite karne wale top 3 ko bonus FC: ',
+        'Top 3 inviters with the most qualified friends this week win bonus FC: ')
+    + '<b data-no-i18n>🥇 '+Number(ct.prizes[0]).toLocaleString('en-IN')+' • 🥈 '+Number(ct.prizes[1]).toLocaleString('en-IN')+' • 🥉 '+Number(ct.prizes[2]).toLocaleString('en-IN')+' FC</b>. '
+    + L('Sirf asli dost gintee mein — dost channel join + verify kare tabhi count hoga.',
+        'Only real friends count — they must join the channel and verify.')
+    + (ct.week ? ' <span data-no-i18n>(' + ct.week.start + ' → ' + ct.week.end + ')</span>' : '')
+    + '</p>'
+    + '<div class="refnext">🎯 ' + L('Tum: '+(ct.me.qualified||0)+' qualified dost'+(ct.me.rank?' • Rank #'+ct.me.rank:''),
+        'You: '+(ct.me.qualified||0)+' qualified friends'+(ct.me.rank?' • Rank #'+ct.me.rank:'')) + '</div>'
+    + leadersHtml
+    + (ct.my_prize ? '<button class="btn gold" style="margin-top:10px" '+(contestClaimBusy?'disabled':'')
+        +' onclick="claimContestPrize()">🏆 '+L('Pichhle hafte ka prize claim karo','Claim last week\'s prize')
+        +' — Rank #'+ct.my_prize.rank+' • +'+Number(ct.my_prize.prize).toLocaleString('en-IN')+' FC</button>' : '')
+    + '</div>';
+  const home=document.getElementById('growthHome');
+  if(home) home.innerHTML = ch.joined ? contestHtml : joinHtml;
+  const tasks=document.getElementById('growthTasks');
+  if(tasks) tasks.innerHTML = shareHtml;
+  const refer=document.getElementById('growthRefer');
+  if(refer) refer.innerHTML = joinHtml + contestHtml;
+}
+async function claimContestPrize(){
+  if (contestClaimBusy) return;
+  if (DEMO){ toast(L('DEMO preview hai — asli claim backend par hoga','DEMO preview — real claim happens on the backend')); return; }
+  contestClaimBusy = true; renderGrowth();
+  try{
+    const r = await api('/api/growth/contest/claim',{method:'POST',body:'{}'});
+    if (r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+    if (state.growth && state.growth.contest) state.growth.contest.my_prize = null;
+    render(); renderGrowth();
+    toast('🏆 '+L('Contest prize mila','Contest prize received')+', +'+r.prize+' FC!');
+    buzz(40); refreshLive(true);
+  }catch(e){
+    toast(e.message==='already_claimed' ? '✅ '+L('Prize pehle hi claim ho chuka hai','Prize already claimed')
+      : e.message==='no_pending_prize' ? L('Abhi koi pending prize nahi hai','No pending prize right now')
+      : L('Claim nahi hua — dobara try karo','Claim failed — try again'));
+    refreshLive(true);
+  } finally { contestClaimBusy = false; renderGrowth(); }
+}
+
 async function claimRefMilestone(n){
   if (refMilestoneBusy) return;
   if (DEMO){ toast(L('DEMO preview hai — asli claim backend par hoga','DEMO preview — real claim happens on the backend')); return; }
@@ -6792,6 +6902,7 @@ async function refreshLive(force){
     loadShop(true),
     loadAchievements(),
     loadMediumLow(),
+    loadGrowth(),
     api('/api/referral').then(r=>{
       setRefCode(r.referral_code);
       state.refHistory = r.history || [];

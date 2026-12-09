@@ -383,6 +383,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
   <button data-v="users" onclick="show('users')">👥 <span data-i="users">Users</span></button>
   <button data-v="coins" onclick="show('coins')">🪙 <span data-i="coins">Coins</span></button>
   <button data-v="referrals" onclick="show('referrals')">🔗 <span data-i="referrals">Referrals</span></button>
+  <button data-v="growth" onclick="show('growth')">🚀 <span data-i="growth">Growth / Followers</span></button>
   <button data-v="weekly" onclick="show('weekly')">🏆 <span data-i="weekly">Weekly Prize</span></button>
   <button data-v="flags" onclick="show('flags')">🛡️ <span data-i="flags">Anti-Fraud</span></button>
   <button data-v="activity" onclick="show('activity')">🔔 <span data-i="activityLog">Activity</span></button>
@@ -590,6 +591,26 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
   </tr></thead><tbody id="refBody"></tbody></table></div>
  </section>
 
+
+ <section id="view-growth" class="view"><h1>🚀 <span data-i="growth">Growth / Followers</span></h1>
+  <p class="muted" data-i="growthSub">Asli followers badhao — fake followers/bots kabhi nahi. Join tasks, weekly invite contest aur roz ke channel posts se growth hoga.</p>
+  <div class="grid" id="growthStats"></div>
+  <div class="card"><h3 data-i="growthChecklist">✅ Growth Checklist (roz / hafte ke kaam)</h3>
+   <div id="growthChecklist"><p class="muted">…</p></div></div>
+  <div class="card"><h3 data-i="growthTemplates">📣 Channel Post Templates (copy karke post karo)</h3>
+   <div id="growthTemplates"><p class="muted">…</p></div></div>
+  <div class="card"><h3 data-i="contestPrizes">🏆 Invite Contest Prize config (FC)</h3>
+   <div class="row">
+    <div><label>🥇 Rank 1</label><input id="contestPrize1" value="3000" inputmode="numeric"></div>
+    <div><label>🥈 Rank 2</label><input id="contestPrize2" value="2000" inputmode="numeric"></div>
+    <div><label>🥉 Rank 3</label><input id="contestPrize3" value="1000" inputmode="numeric"></div>
+   </div>
+   <br><button class="btn" onclick="saveContestPrizes()" data-i="saveSettings">Settings save karo</button>
+   <button class="btn sm secondary" onclick="loadGrowth()" data-i="refresh">↻ Refresh</button>
+  </div>
+  <div class="card"><h3 data-i="contestStandings">🏆 Invite Contest Standings</h3><div id="growthStandings"><p class="muted">…</p></div></div>
+  <div class="card"><h3 data-i="contestWinners">Contest Winners</h3><div id="growthWinners"><p class="muted">…</p></div></div>
+ </section>
 
  <section id="view-broadcast" class="view"><h1>📣 <span data-i="broadcast">Broadcast</span></h1>
   <p class="muted" data-i="broadcastSub">Sab users ko bot se message bhejo. Confirm ke baad batch mein jayega (Telegram limit safe) aur log save hoga.</p>
@@ -894,6 +915,15 @@ const STR = {
  allCats:["Saari Categories","All Categories"],
  hiddenPill:["● BAND","● OFF"],
  referrals:["Referrals","Referrals"],
+ growth:["Growth / Followers","Growth / Followers"],
+ growthSub:["Asli followers badhao — fake followers/bots kabhi nahi. Join tasks, weekly invite contest aur roz ke channel posts se growth hoga.","Grow real followers — never fake followers/bots. Growth comes from join tasks, the weekly invite contest and daily channel posts."],
+ growthChecklist:["✅ Growth Checklist (roz / hafte ke kaam)","✅ Growth Checklist (daily / weekly actions)"],
+ growthTemplates:["📣 Channel Post Templates (copy karke post karo)","📣 Channel Post Templates (copy and post)"],
+ contestPrizes:["🏆 Invite Contest Prize config (FC)","🏆 Invite Contest Prize config (FC)"],
+ contestStandings:["🏆 Invite Contest Standings","🏆 Invite Contest Standings"],
+ contestWinners:["Contest Winners","Contest Winners"],
+ growthCopy:["📋 Copy karo","📋 Copy"], growthCopied:["Copy ho gaya — channel par paste karo","Copied — paste it in the channel"],
+ growthDone:["Ho gaya","Done"],
  settings:["Settings","Settings"],
  navOverview:["Overview","Overview"],
  navContent:["Content / Games","Content / Games"],
@@ -1459,6 +1489,7 @@ function show(name){
   if (name==='weekly') loadWeekly();
   if (name==='flags') loadFlags();
   if (name==='referrals') loadReferrals();
+  if (name==='growth') loadGrowth();
   if (name==='events') loadEventsPolls();
   if (name==='blog') loadBlogAdmin();
   window.scrollTo(0,0);
@@ -2389,6 +2420,62 @@ async function payWeekly(weekStart, rank){
     loadWeekly();
   }catch(e){ toast(t('fail')+e.message); }
 }
+
+// ---------- Growth / Followers (real only) ----------
+let lastGrowth=null;
+function growthRowsHtml(rows){
+  return (rows&&rows.length) ? rows.map(r=>
+   `<div class="linkrow"><div style="flex:2;min-width:200px"><b>#${esc(r.rank)}</b> ${esc(r.first_name||'Player')} <span class="muted">@${esc(r.username||'-')}</span></div><span class="pill live">👥 ${esc(r.qualified)} qualified</span></div>`).join('')
+   : `<p class="muted">${curLang==='en'?'No qualified invites yet.':'Abhi koi qualified invite nahi hai.'}</p>`;
+}
+async function loadGrowth(){
+  if(DEMO) return;
+  try{ const r=await api('/api/admin/growth'); lastGrowth=r;
+    const s=r.stats||{};
+    const items=[['👥',curLang==='en'?'Total users':'Total users',s.total_users],
+      ['📣',curLang==='en'?'Channel joined':'Channel join kiya',s.channel_joined_users],
+      ['🎟️',curLang==='en'?'Codes channel joined':'Codes channel join',s.codes_joined_users],
+      ['✅',curLang==='en'?'Qualified referrals':'Qualified referrals',s.referrals_rewarded],
+      ['⏳',curLang==='en'?'Pending referrals':'Pending referrals',s.referrals_pending],
+      ['🆕',curLang==='en'?'New users today':'Aaj naye users',s.new_users_today],
+      ['👥',curLang==='en'?'Referrals today':'Aaj referrals',s.referrals_today]];
+    $('growthStats').innerHTML=items.map(i=>
+     `<div class="stat"><span class="ic">${i[0]}</span><b>${esc(i[2] ?? 0)}</b><span class="lbl">${esc(i[1])}</span></div>`).join('');
+    $('growthChecklist').innerHTML=(r.checklist||[]).map(c=>
+     `<label class="linkrow" style="cursor:pointer"><input type="checkbox" ${c.done?'checked':''} onchange="toggleGrowthCheck('${esc(c.id)}',this.checked)" style="width:auto;margin-right:9px"><span style="flex:2">${esc(c.label)}</span>${c.done?`<span class="pill live">✅ ${t('growthDone')}</span>`:''}</label>`).join('');
+    $('growthTemplates').innerHTML=(r.templates||[]).map((tp,i)=>
+     `<div class="linkrow"><div style="flex:2;min-width:220px"><b>${esc(tp.title)}</b><pre style="white-space:pre-wrap;font:inherit;font-size:12.5px;margin:6px 0 0" id="growthTpl${i}">${esc(tp.text)}</pre></div><button class="btn sm gold" onclick="copyGrowthTemplate(${i})">${t('growthCopy')}</button></div>`).join('');
+    if(Array.isArray(r.prizes)){ $('contestPrize1').value=r.prizes[0]; $('contestPrize2').value=r.prizes[1]; $('contestPrize3').value=r.prizes[2]; }
+    $('growthStandings').innerHTML=
+      `<h4>${t('thisWeek')} (${esc(r.current_week.start)} → ${esc(r.current_week.end)})</h4>`
+      +growthRowsHtml(r.current_week.standings)
+      +`<h4>${t('lastWeek')} (${esc(r.previous_week.start)} → ${esc(r.previous_week.end)})</h4>`
+      +growthRowsHtml(r.previous_week.standings);
+    $('growthWinners').innerHTML=(r.winners||[]).map(w=>
+     `<div class="linkrow"><div style="flex:2;min-width:200px"><b>${esc(w.week_start)} • #${esc(w.rank)}</b> ${esc(w.first_name||'Player')} <span class="muted">@${esc(w.username||'-')} • ${esc(w.qualified)} qualified • ${esc(w.status)}</span></div><span class="pill ${w.status==='pending'?'pend':'live'}">🏆 ${esc(w.prize)} FC</span></div>`).join('')
+     || `<p class="muted">${curLang==='en'?'No winners yet.':'Abhi koi winner nahi hai.'}</p>`;
+  }catch(e){ $('growthStandings').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
+}
+async function toggleGrowthCheck(item,done){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ await api('/api/admin/growth/checklist',{method:'POST',body:JSON.stringify({item,done})}); loadGrowth(); }
+  catch(e){ toast(t('fail')+e.message); loadGrowth(); }
+}
+async function copyGrowthTemplate(i){
+  const el=$('growthTpl'+i); if(!el) return;
+  try{ await navigator.clipboard.writeText(el.textContent); toast(t('growthCopied')); }
+  catch(e){ toast(t('fail')+e.message); }
+}
+async function saveContestPrizes(){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ await api('/api/admin/settings',{method:'POST',body:JSON.stringify({settings:{
+      contest_prize_1:$('contestPrize1').value,
+      contest_prize_2:$('contestPrize2').value,
+      contest_prize_3:$('contestPrize3').value}})});
+    toast(t('settingsDone')); loadGrowth();
+  }catch(e){ toast(t('fail')+e.message); }
+}
+
 async function loadFlags(){
   if(DEMO) return;
   try{ const r=await api('/api/admin/flags'); lastFlags=r;
