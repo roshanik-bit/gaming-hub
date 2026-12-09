@@ -1,14 +1,14 @@
 {
-  "name": "Play Mint",
-  "short_name": "Play Mint",
-  "description": "Play games, complete tasks, mining, promo codes aur FC coins kamao — browser aur Telegram dono mein same account.",
+  "name": "Gold Cash",
+  "short_name": "Gold Cash",
+  "description": "Play games, complete tasks, mining, promo codes aur GC coins kamao — browser aur Telegram dono mein same account.",
   "lang": "hi-Latn",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f4fbf7",
-  "theme_color": "#0aa66e",
+  "background_color": "#fffaf0",
+  "theme_color": "#0a9d58",
   "icons": [
     {
       "src": "icon-192.png",

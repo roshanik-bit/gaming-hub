@@ -1,12 +1,12 @@
-// Play Mint service worker — app shell cache (mobile + desktop PWA)
-const CACHE = 'play-mint-v7';
+// Gold Cash service worker — app shell cache (mobile + desktop PWA)
+const CACHE = 'gold-cash-v8';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './GamingHub-Install.html',
   './icon-192.png',
-  './play-mint-logo.png',
+  './gold-cash-logo.png',
   './share-banner.png',
   './admin.html',
   './icon-512.png',

@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Play Mint — Admin Panel</title><meta name="theme-color" content="#06110c">
+<title>Gold Cash — Admin Panel</title><meta name="theme-color" content="#06110c">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
-const COIN_ICON='<span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/></svg></span>';try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content',_t==='light'?'#f4fbf7':'#06110c');var _l=localStorage.getItem('gh_lang')==='en'?'en':'hinglish';document.documentElement.dataset.lang=_l;document.documentElement.lang=_l==='en'?'en':'hi-Latn'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+const COIN_ICON='<span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/></svg></span>';try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content',_t==='light'?'#fffaf0':'#06110c');var _l=localStorage.getItem('gh_lang')==='en'?'en':'hinglish';document.documentElement.dataset.lang=_l;document.documentElement.lang=_l==='en'?'en':'hi-Latn'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#06110c;--bg2:#0a1d14;--card:#12291e;--card2:#183628;--line:#2a5a44;--purp:#0aa66e;--pink:#10d98a;--gold:#fbbf24;--txt:#f4fbf7;--mut:#b7d3c4;--ok:#10d98a;--bad:#f87171;--btn-from:#047857;--btn-to:#067a52;--surface:#0e2419;--surface2:#1a3829;--input-bg:#08170f}
+:root{--bg:#06110c;--bg2:#0a1d14;--card:#12291e;--card2:#183628;--line:#6b5a2a;--purp:#0a9d58;--pink:#e3b341;--gold:#fbbf24;--txt:#f4fbf7;--mut:#b7d3c4;--ok:#10d98a;--bad:#f87171;--btn-from:#047857;--btn-to:#067a52;--surface:#0e2419;--surface2:#1a3829;--input-bg:#08170f}
 body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#0d3d2a 0,var(--bg) 55%);color:var(--txt);display:flex;min-height:100vh;font-size:14px}
 aside{width:224px;background:rgba(8,23,15,.94);border-right:1px solid var(--line);padding:18px 12px;flex:none;position:sticky;top:0;height:100vh}
 .logo{font-size:19px;font-weight:900;margin:2px 8px;color:var(--txt)}
-/* ===== Play Mint wordmark: Play dark navy / Mint mint-green (logo style) ===== */
-.pm-word{font-weight:900;letter-spacing:-.02em;white-space:nowrap}
-.pm-play{color:#ffffff}.pm-mint{color:#10d98a}
-html[data-theme="light"] .pm-play{color:#101828}
-html[data-theme="light"] .pm-mint{color:#00a86b}
+/* ===== Gold Cash wordmark: Play dark navy / Mint mint-green (logo style) ===== */
+.gc-word{font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.gc-gold{color:#ffffff}.gc-cash{color:#10d98a}
+html[data-theme="light"] .gc-gold{color:#101828}
+html[data-theme="light"] .gc-cash{color:#00a86b}
 
 .sub{color:var(--mut);font-size:12px;margin:2px 8px 16px}
 aside nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#c9e2d4;padding:11px 12px;border-radius:12px;cursor:pointer;font-size:14px;margin:2px 0}
@@ -77,7 +77,7 @@ button{font-family:inherit}button:focus-visible,input:focus-visible,select:focus
 .theme{position:fixed;top:10px;right:96px;z-index:70;display:flex;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px}
 .theme button{border:0;background:none;color:var(--mut);padding:4px 7px;border-radius:999px;cursor:pointer;font-size:11px;line-height:1.2}
 .theme button.on{background:linear-gradient(90deg,var(--btn-from),var(--btn-to));color:#fff}
-html[data-theme="light"]{--bg:#f4fbf7;--bg2:#e6f5ec;--card:#ffffff;--card2:#f0faf4;--line:#cfe8da;--gold:#b45309;--txt:#10231a;--mut:#466354;--ok:#0a8a5f;--bad:#dc2626;color-scheme:light}
+html[data-theme="light"]{--bg:#fffaf0;--bg2:#fdf3d8;--card:#ffffff;--card2:#f0faf4;--line:#e7d9ae;--gold:#b45309;--txt:#10231a;--mut:#466354;--ok:#0a8a5f;--bad:#dc2626;color-scheme:light}
 html[data-theme="light"] body{background:radial-gradient(900px 500px at 80% -10%,#c9f2dd 0,var(--bg) 55%)}
 html[data-theme="light"] aside{background:rgba(255,255,255,.94)}
 html[data-theme="light"] aside nav button{color:#2c4a3a}
@@ -269,7 +269,7 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
 .ctlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 14px}
 @media(max-width:760px){.navgroup{display:none}}
 
-/* ===== Play Mint dark mode final layer (admin) ===== */
+/* ===== Gold Cash dark mode final layer (admin) ===== */
 html[data-theme="dark"]{color-scheme:dark}
 html[data-theme="dark"] body{background:radial-gradient(900px 500px at 80% -10%,#0d3d2a 0,var(--bg) 55%);color:var(--txt)}
 html[data-theme="dark"] ::selection{background:#10d98a;color:#04120c}
@@ -309,14 +309,14 @@ html[data-theme="dark"] .secgrid label{border-color:var(--line);color:var(--txt)
 html[data-theme="dark"] .toast{background:var(--surface2);color:var(--txt);border-color:var(--line)}
 html[data-theme="dark"] .modal{background:rgba(2,8,5,.72)}
 html[data-theme="dark"] .modal .box{background:linear-gradient(160deg,var(--card2),var(--card));color:var(--txt);border-color:var(--line)}
-html[data-theme="dark"] .pm-play{color:#ffffff}
-html[data-theme="dark"] .pm-mint{color:#10d98a}
+html[data-theme="dark"] .gc-gold{color:#ffffff}
+html[data-theme="dark"] .gc-cash{color:#10d98a}
 html[data-theme="dark"] [data-theme-btn="dark"],html[data-theme="light"] [data-theme-btn="light"]{
   background:linear-gradient(90deg,var(--btn-from),var(--btn-to));color:#fff}
 
 
 .cicon{display:inline-flex;line-height:0;vertical-align:-.2em}.cicon svg{width:1.15em;height:1.15em}.cicon .cbody{fill:#f6b81f;stroke:#b45309;stroke-width:1.3}.cicon .cring{fill:#ffd54d;stroke:#fff0b3}.cicon .cgem{fill:#0aa66e;stroke:#065f46;stroke-width:.8}.cicon .cgemtop{fill:#6ee7b7}.cicon .cshine{fill:#fff;opacity:.6}html[data-theme="dark"] .cicon svg{filter:drop-shadow(0 0 5px #fbbf2466)}
-/* ===== Play Mint dark glazing (premium glass + mint glow; dark only) ===== */
+/* ===== Gold Cash dark glazing (premium glass + mint glow; dark only) ===== */
 @keyframes pmGlazeSheen{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
 html[data-theme="dark"] body{background:
  radial-gradient(820px 460px at 82% -10%,rgba(16,217,138,.20) 0,transparent 62%),
@@ -367,7 +367,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
  <button data-theme-btn="light" onclick="setTheme('light')" aria-label="Light theme">☀️</button>
 </div>
 <aside>
- <div class="logo"><span class="pm-word"><span class="pm-play">Play</span> <span class="pm-mint">Mint</span></span></div><p class="sub" data-i="adminPanel">Admin Panel</p>
+ <div class="logo"><span class="gc-word"><span class="gc-gold">Gold</span> <span class="gc-cash">Cash</span></span></div><p class="sub" data-i="adminPanel">Admin Panel</p>
  <nav>
   <div class="navgroup" data-i="navOverview">Overview</div>
   <button data-v="dashboard" class="active" onclick="show('dashboard')">📊 <span data-i="dashboard">Dashboard</span></button>
@@ -406,14 +406,14 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
  <div id="noAuthCard" class="card" style="display:none;text-align:center;padding:26px 18px">
   <div style="font-size:40px">👑</div>
   <h1 data-i="openFromBotT">Admin panel bot ke andar se kholo</h1>
-  <p class="muted" data-i="openFromBot">Admin panel bot ke andar se kholo, ya website par owner email se login karke app se aao — Play Mint app → Profile → 👑 Admin Panel.</p>
+  <p class="muted" data-i="openFromBot">Admin panel bot ke andar se kholo, ya website par owner email se login karke app se aao — Gold Cash app → Profile → 👑 Admin Panel.</p>
   <p><a class="btn" style="display:inline-block;text-decoration:none" href="https://t.me/GamingHubOfficialBot" data-i="openBot">🤖 Bot Kholo</a></p>
   <p><button class="btn secondary" onclick="location.href='index.html'" data-i="backToApp">‹ App par wapas</button></p>
  </div>
 
  <section id="view-dashboard" class="view active">
   <h1 data-i="welcome">Welcome Back! 👋</h1>
-  <p class="muted" data-i="welcomeSub">Aaj Play Mint mein kya ho raha hai, ye raha.</p>
+  <p class="muted" data-i="welcomeSub">Aaj Gold Cash mein kya ho raha hai, ye raha.</p>
   <div class="grid" id="statsGrid"></div>
   <div class="card"><h3>📈 <span data-i="analytics">Analytics (pichhle 7 din)</span></h3>
    <div id="analyticsBox"><p class="muted">…</p></div>
@@ -472,7 +472,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
    </div>
    <label data-i="description">Description</label><input id="taskDesc">
    <div class="row">
-    <div><label data-i="rewardFc">Reward (FC)</label><input id="taskReward" inputmode="numeric" placeholder="10"></div>
+    <div><label data-i="rewardFc">Reward (GC)</label><input id="taskReward" inputmode="numeric" placeholder="10"></div>
     <div><label data-i="dailyLimit">Daily limit</label><input id="taskLimit" inputmode="numeric" value="1"></div>
     <div><label>Status</label><select id="taskActive">
      <option value="1" data-i="active">Active</option><option value="0" data-i="inactive">Inactive</option></select></div>
@@ -549,11 +549,11 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
 
  <section id="view-promo" class="view"><h1>🎟️ <span data-i="promoCodes">Promo Codes</span></h1>
   <div class="card"><h3 data-i="promoCreate">Naya promo code banao</h3>
-   <p class="muted" data-i="promoSub">Code banao aur channel par post karo. Users app ke Tasks mein code daal kar FC points paayenge. Reward: 50/100/150/200 FC.</p>
+   <p class="muted" data-i="promoSub">Code banao aur channel par post karo. Users app ke Tasks mein code daal kar GC points paayenge. Reward: 50/100/150/200 GC.</p>
    <div class="row">
-    <div><label data-i="rewardFc">Reward (FC)</label><select id="promoReward">
-      <option value="50">50 FC</option><option value="100" selected>100 FC</option>
-      <option value="150">150 FC</option><option value="200">200 FC</option>
+    <div><label data-i="rewardFc">Reward (GC)</label><select id="promoReward">
+      <option value="50">50 GC</option><option value="100" selected>100 GC</option>
+      <option value="150">150 GC</option><option value="200">200 GC</option>
      </select></div>
     <div><label data-i="promoMaxUses">Kitne users use kar sakte hain</label><input id="promoMaxUses" value="50" inputmode="numeric"></div>
     <div><label data-i="promoHours">Kitne ghante valid</label><input id="promoHours" value="2" inputmode="numeric"></div>
@@ -582,14 +582,14 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
  <section id="view-activity" class="view"><h1>🔔 <span data-i="activityLog">Activity Log</span></h1>
   <p class="muted" data-i="activitySub">Sab users ke haal ke claims aur coin changes (sirf admin ko dikhta hai).</p>
   <div class="card tblwrap"><table><thead><tr>
-   <th data-i="userCol">User</th><th>Type</th><th>FC</th><th data-i="description">Description</th><th data-i="date">Date</th>
+   <th data-i="userCol">User</th><th>Type</th><th>GC</th><th data-i="description">Description</th><th data-i="date">Date</th>
   </tr></thead><tbody id="activityBody"></tbody></table></div>
   <button class="btn sm secondary" onclick="loadActivity()" data-i="refresh">↻ Refresh</button>
  </section>
 
  <section id="view-referrals" class="view"><h1 data-i="referrals">Referrals</h1>
   <div class="card tblwrap"><table><thead><tr>
-   <th data-i="referrer">Referrer</th><th data-i="referred">Referred</th><th>Status</th><th data-i="rewardFc">Reward (FC)</th><th data-i="date">Date</th>
+   <th data-i="referrer">Referrer</th><th data-i="referred">Referred</th><th>Status</th><th data-i="rewardFc">Reward (GC)</th><th data-i="date">Date</th>
   </tr></thead><tbody id="refBody"></tbody></table></div>
  </section>
 
@@ -601,7 +601,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
    <div id="growthChecklist"><p class="muted">…</p></div></div>
   <div class="card"><h3 data-i="growthTemplates">📣 Channel Post Templates (copy karke post karo)</h3>
    <div id="growthTemplates"><p class="muted">…</p></div></div>
-  <div class="card"><h3 data-i="contestPrizes">🏆 Invite Contest Prize config (FC)</h3>
+  <div class="card"><h3 data-i="contestPrizes">🏆 Invite Contest Prize config (GC)</h3>
    <div class="row">
     <div><label>🥇 Rank 1</label><input id="contestPrize1" value="3000" inputmode="numeric"></div>
     <div><label>🥈 Rank 2</label><input id="contestPrize2" value="2000" inputmode="numeric"></div>
@@ -633,7 +633,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
 
  <section id="view-weekly" class="view"><h1>🏆 <span data-i="weekly">Weekly Prize</span></h1>
   <p class="muted" data-i="weeklySub">Hafta Monday–Sunday (IST). Top 3 weekly earners ko prize — pehle winners record karo, phir pay karo ya user khud app se claim karega.</p>
-  <div class="card"><h3 data-i="weeklyPrizes">Prize config (FC)</h3>
+  <div class="card"><h3 data-i="weeklyPrizes">Prize config (GC)</h3>
    <div class="row">
     <div><label>🥇 Rank 1</label><input id="weeklyPrize1" value="2000" inputmode="numeric"></div>
     <div><label>🥈 Rank 2</label><input id="weeklyPrize2" value="1200" inputmode="numeric"></div>
@@ -656,7 +656,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
 
 
  <section id="view-events" class="view"><h1>🏆 <span data-i="eventsPolls">Events / Polls</span></h1>
-  <p class="muted" data-i="eventsSub">Tournament event banao — users Tasks mein join karenge, event ke dauraan ki kamai par leaderboard banega, khatm hone par Top 3 ko prize FC pay karo. Poll Home par dikhega, ek user ek vote.</p>
+  <p class="muted" data-i="eventsSub">Tournament event banao — users Tasks mein join karenge, event ke dauraan ki kamai par leaderboard banega, khatm hone par Top 3 ko prize GC pay karo. Poll Home par dikhega, ek user ek vote.</p>
   <div class="card"><h3 data-i="eventCreate">Naya tournament event</h3>
    <label data-i="eventTitle">Event title</label>
    <input id="evTitle" maxlength="80" data-ph="eventTitlePh" placeholder="Weekend Tournament">
@@ -667,9 +667,9 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
     <div><label data-i="eventEnd">Khatm (tumhare time par)</label><input id="evEnd" type="datetime-local"></div>
    </div>
    <div class="row">
-    <div><label>🥇 <span data-i="prizeFc">Prize (FC)</span></label><input id="evPrize1" value="2000" inputmode="numeric"></div>
-    <div><label>🥈 <span data-i="prizeFc">Prize (FC)</span></label><input id="evPrize2" value="1200" inputmode="numeric"></div>
-    <div><label>🥉 <span data-i="prizeFc">Prize (FC)</span></label><input id="evPrize3" value="600" inputmode="numeric"></div>
+    <div><label>🥇 <span data-i="prizeFc">Prize (GC)</span></label><input id="evPrize1" value="2000" inputmode="numeric"></div>
+    <div><label>🥈 <span data-i="prizeFc">Prize (GC)</span></label><input id="evPrize2" value="1200" inputmode="numeric"></div>
+    <div><label>🥉 <span data-i="prizeFc">Prize (GC)</span></label><input id="evPrize3" value="600" inputmode="numeric"></div>
    </div>
    <br><button class="btn gold" onclick="createEvent()" data-i="eventMake">🏆 Event banao</button>
   </div>
@@ -739,7 +739,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
     <input type="range" id="ifaceGlow" min="0" max="100" step="5" oninput="ifaceManual()">
     <label data-i="ifaceTitle">App title</label><input id="ifaceTitle" maxlength="40" oninput="ifacePreview()">
     <label data-i="ifaceTagline">Tagline</label><input id="ifaceTagline" maxlength="80" oninput="ifacePreview()">
-    <label data-i="ifaceBannerText">Banner text</label><input id="ifaceBannerText" maxlength="120" data-ph="bannerTextPh" placeholder="🎮 Play games, complete tasks, earn FC!" oninput="ifacePreview()">
+    <label data-i="ifaceBannerText">Banner text</label><input id="ifaceBannerText" maxlength="120" data-ph="bannerTextPh" placeholder="🎮 Play games, complete tasks, earn GC!" oninput="ifacePreview()">
     <label data-i="ifaceBannerImg">Banner photo upload</label>
     <input type="file" id="ifaceBannerFile" accept="image/png,image/jpeg,image/webp" onchange="ifaceImageFile(this,'banner')">
     <input id="ifaceBannerUrl" data-ph="bannerUrlPh" placeholder="https://… banner image URL (optional)" oninput="ifaceImageUrl('banner')">
@@ -810,7 +810,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
    <input id="controlSearch" data-ph="controlSearchPh" placeholder="e.g. mining, blog, promo, maintenance…" oninput="filterControl(this.value)">
    <div id="controlGroups"><p class="muted">…</p></div>
    <label data-i="ctlWelcomeText">Welcome text (app ke upar dikhega, khaali = default)</label>
-   <input id="ctlWelcomeText" maxlength="80" data-ph="ctlWelcomePh" placeholder="Welcome to Play Mint">
+   <input id="ctlWelcomeText" maxlength="80" data-ph="ctlWelcomePh" placeholder="Welcome to Gold Cash">
    <label data-i="ctlMaintMsg">Maintenance message (maintenance ON ho tab dikhega, khaali = default)</label>
    <textarea id="ctlMaintMsg" rows="2" maxlength="200" data-ph="ctlMaintPh" placeholder="App mein sudhaar chal raha hai…"></textarea>
    <br><button class="btn" onclick="saveControl()" data-i="controlSave">💾 Control Save Karo — App Mein Live</button>
@@ -823,20 +823,20 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
 
  <section id="view-settings" class="view"><h1 data-i="settings">Settings</h1>
   <div class="card">
-   <label data-i="appName">App name</label><input id="setAppName" value="Play Mint">
-   <label data-i="welcomeMsg">Welcome message</label><input id="setWelcome" value="Welcome to Play Mint">
+   <label data-i="appName">App name</label><input id="setAppName" value="Gold Cash">
+   <label data-i="welcomeMsg">Welcome message</label><input id="setWelcome" value="Welcome to Gold Cash">
    <label data-i="channelUser">Telegram channel username (bina @)</label><input id="setChannel" placeholder="GamingHubOfficialChannel">
    <label data-i="supportLink">Support link</label><input id="setSupport" placeholder="https://t.me/...">
    <div class="row">
-    <div><label data-i="refReward">Referral reward — dost bulane wale ko (FC)</label><input id="setRefReward" value="50" inputmode="numeric"></div>
-    <div><label data-i="refNewReward">Referral reward — naye dost ko (FC)</label><input id="setRefNewReward" value="50" inputmode="numeric"></div>
+    <div><label data-i="refReward">Referral reward — dost bulane wale ko (GC)</label><input id="setRefReward" value="50" inputmode="numeric"></div>
+    <div><label data-i="refNewReward">Referral reward — naye dost ko (GC)</label><input id="setRefNewReward" value="50" inputmode="numeric"></div>
    </div>
    <p class="muted" data-i="refBothHint">Dono reward tab milte hain jab naya dost channel join + verify kar le. Sirf ek baar.</p>
    <div class="row">
     <div><label>💎 <span data-i="diamondGate">Diamond unlock level</span></label><input id="setDiamondGate" value="50" inputmode="numeric"></div>
     <div><label>🪖 <span data-i="ucGate">UC unlock level (PUBG + BGMI)</span></label><input id="setUcGate" value="50" inputmode="numeric"></div>
     <div><label>💵 <span data-i="dollarGate">Dollar unlock level</span></label><input id="setDollarGate" value="100" inputmode="numeric"></div>
-    <div><label>🎯 <span data-i="dailyTarget">Daily target (FC)</span></label><input id="setDailyTarget" value="500" inputmode="numeric"></div>
+    <div><label>🎯 <span data-i="dailyTarget">Daily target (GC)</span></label><input id="setDailyTarget" value="500" inputmode="numeric"></div>
    </div>
    <label>📣 <span data-i="announcement">Announcement (app mein dikhega)</span></label>
    <textarea id="setAnnouncement" rows="2" data-ph="announcementPh" placeholder="Announcement likho — khaali chhodo to kuch nahi dikhega"></textarea>
@@ -900,7 +900,7 @@ const STR = {
  removeLogo:["Logo hatao","Remove logo"],
  logoTooBig:["Logo photo bahut badi hai — chhoti photo chuno","Logo photo is too large — pick a smaller photo"],
  logoBad:["Logo sahi nahi hai — photo, https image URL ya emoji do","Invalid logo — give a photo, https image URL or emoji"],
- catWhere:["🎮 Games = Home top 1:1 tile + Games tab top + game page • 📲 Apps = Download App card • 🔗 Social = Settings + Home neeche • 🎁 Offers = Tasks • 📌 Other = Home neeche","🎮 Games = Home top 1:1 tile + Games tab top + game page • 📲 Apps = Download App card • 🔗 Social = Settings + Home bottom • 🎁 Offers = Tasks • 📌 Other = Home bottom"],
+ catWhere:["🎮 Games = Home top 1:1 tile + Games tab top + game page + Tasks mein daily task (5 min khelo, +30 GC) • 📲 Apps = Download App card • 🔗 Social = Settings + Home neeche • 🎁 Offers = Tasks • 📌 Other = Home neeche","🎮 Games = Home top 1:1 tile + Games tab top + game page + daily task in Tasks (play 5 min, +30 GC) • 📲 Apps = Download App card • 🔗 Social = Settings + Home bottom • 🎁 Offers = Tasks • 📌 Other = Home bottom"],
  allCatLinks:["Saare category links — Customize / Edit / Delete","All category links — Customize / Edit / Delete"],
  customizeHint:["Neeche har link par ✏️ Customize / Edit, Band/Chalu aur 🗑️ Delete button hai — naam, logo, link, button text, category, order sab badal sakte ho.","Every link below has ✏️ Customize / Edit, Disable/Enable and 🗑️ Delete buttons — change name, logo, link, button text, category and order."],
  saveChanges:["💾 Changes Save Karo — App Mein Live","💾 Save Changes — Live in App"],
@@ -921,7 +921,7 @@ const STR = {
  growthSub:["Asli followers badhao — fake followers/bots kabhi nahi. Join tasks, weekly invite contest aur roz ke channel posts se growth hoga.","Grow real followers — never fake followers/bots. Growth comes from join tasks, the weekly invite contest and daily channel posts."],
  growthChecklist:["✅ Growth Checklist (roz / hafte ke kaam)","✅ Growth Checklist (daily / weekly actions)"],
  growthTemplates:["📣 Channel Post Templates (copy karke post karo)","📣 Channel Post Templates (copy and post)"],
- contestPrizes:["🏆 Invite Contest Prize config (FC)","🏆 Invite Contest Prize config (FC)"],
+ contestPrizes:["🏆 Invite Contest Prize config (GC)","🏆 Invite Contest Prize config (GC)"],
  contestStandings:["🏆 Invite Contest Standings","🏆 Invite Contest Standings"],
  contestWinners:["Contest Winners","Contest Winners"],
  growthCopy:["📋 Copy karo","📋 Copy"], growthCopied:["Copy ho gaya — channel par paste karo","Copied — paste it in the channel"],
@@ -938,7 +938,7 @@ const STR = {
  controlSearch:["Settings / feature search karo","Search settings / features"],
  controlSearchPh:["e.g. mining, blog, promo, maintenance…","e.g. mining, blog, promo, maintenance…"],
  ctlWelcomeText:["Welcome text (app ke upar dikhega, khaali = default)","Welcome text (shown at the top of the app, empty = default)"],
- ctlWelcomePh:["Welcome to Play Mint","Welcome to Play Mint"],
+ ctlWelcomePh:["Welcome to Gold Cash","Welcome to Gold Cash"],
  ctlMaintMsg:["Maintenance message (maintenance ON ho tab dikhega, khaali = default)","Maintenance message (shown when maintenance is ON, empty = default)"],
  ctlMaintPh:["App mein sudhaar chal raha hai…","The app is being improved…"],
  controlSave:["💾 Control Save Karo — App Mein Live","💾 Save Control — Live in App"],
@@ -953,7 +953,7 @@ const STR = {
  backendVerified:["Backend verified","Backend verified"],
  demoText:["Backend connected nahi hai. Numbers demo hain, asli data nahi.","Backend is not connected. Numbers are demo, not real data."],
  welcome:["Welcome Back! 👋","Welcome Back! 👋"],
- welcomeSub:["Aaj Play Mint mein kya ho raha hai, ye raha.","Here is what is happening in Play Mint today."],
+ welcomeSub:["Aaj Gold Cash mein kya ho raha hai, ye raha.","Here is what is happening in Gold Cash today."],
  userMgmt:["User Management","User Management"],
  userMgmtSub:["Users dekho, coins manage karo.","View users and manage coins."],
  viewUsers:["Users dekho","View Users"],
@@ -979,7 +979,7 @@ const STR = {
  taskForm:["Task banao / edit karo","Create / edit task"],
  taskName:["Task name","Task name"],
  description:["Description","Description"],
- rewardFc:["Reward (FC)","Reward (FC)"],
+ rewardFc:["Reward (GC)","Reward (GC)"],
  dailyLimit:["Daily limit","Daily limit"],
  active:["Active","Active"],
  inactive:["Inactive","Inactive"],
@@ -1003,7 +1003,7 @@ const STR = {
  welcomeMsg:["Welcome message","Welcome message"],
  channelUser:["Telegram channel username (bina @)","Telegram channel username (without @)"],
  supportLink:["Support link","Support link"],
- refReward:["Referral reward — dost bulane wale ko (FC)","Referral reward — to the inviter (FC)"],
+ refReward:["Referral reward — dost bulane wale ko (GC)","Referral reward — to the inviter (GC)"],
  maintenance:["Maintenance mode","Maintenance mode"],
  saveSettings:["Settings save karo","Save Settings"],
  cancel:["Cancel","Cancel"],
@@ -1041,7 +1041,7 @@ const STR = {
  pendingVer:["Pending Verifications","Pending Verifications"],
  promoCodes:["Promo Codes","Promo Codes"],
  promoCreate:["Naya promo code banao","Create a new promo code"],
- promoSub:["Code banao aur channel par post karo. Users app ke Tasks mein code daal kar FC points paayenge. Reward: 50/100/150/200 FC.","Create a code and post it on the channel. Users enter it in the app Tasks to get FC points. Rewards: 50/100/150/200 FC."],
+ promoSub:["Code banao aur channel par post karo. Users app ke Tasks mein code daal kar GC points paayenge. Reward: 50/100/150/200 GC.","Create a code and post it on the channel. Users enter it in the app Tasks to get GC points. Rewards: 50/100/150/200 GC."],
  promoMaxUses:["Kitne users use kar sakte hain","How many users can use it"],
  promoHours:["Kitne ghante valid","Valid for how many hours"],
  promoMake:["🎟️ Code banao","🎟️ Create code"],
@@ -1067,7 +1067,7 @@ const STR = {
  diamondGate:["Diamond unlock level","Diamond unlock level"],
  ucGate:["UC unlock level (PUBG + BGMI)","UC unlock level (PUBG + BGMI)"],
  dollarGate:["Dollar unlock level","Dollar unlock level"],
- dailyTarget:["Daily target (FC)","Daily target (FC)"],
+ dailyTarget:["Daily target (GC)","Daily target (GC)"],
  announcement:["Announcement (app mein dikhega)","Announcement (shown in app)"],
  announcementPh:["Announcement likho — khaali chhodo to kuch nahi dikhega","Write an announcement — leave empty to hide"],
  enable:["Chalu karo","Enable"],
@@ -1076,12 +1076,12 @@ const STR = {
  promoDisabled:["Promo code band kar diya","Promo code disabled"],
  saved:["✅ Save ho gaya","✅ Saved"],
  openFromBotT:["Admin panel bot ke andar se kholo","Open the admin panel from inside the bot"],
- openFromBot:["Admin panel owner ke liye hai. Telegram mein Play Mint app → Profile → 👑 Admin Panel se kholo, ya browser mein pehle website par owner email se login karo (email owner Telegram se linked hona chahiye) phir ye panel kholo — dono jagah same panel chalega.","This panel is owner-only. Open it in Telegram via Play Mint app → Profile → 👑 Admin Panel, or in the browser first login on the website with the owner email (linked to the owner Telegram), then open this panel — the same panel works in both places."],
+ openFromBot:["Admin panel owner ke liye hai. Telegram mein Gold Cash app → Profile → 👑 Admin Panel se kholo, ya browser mein pehle website par owner email se login karo (email owner Telegram se linked hona chahiye) phir ye panel kholo — dono jagah same panel chalega.","This panel is owner-only. Open it in Telegram via Gold Cash app → Profile → 👑 Admin Panel, or in the browser first login on the website with the owner email (linked to the owner Telegram), then open this panel — the same panel works in both places."],
  openBot:["🤖 Bot Kholo","🤖 Open Bot"],
  backToApp:["‹ App par wapas","‹ Back to App"],
  analytics:["Analytics (pichhle 7 din)","Analytics (last 7 days)"],
  chartNewUsers:["Naye users / din","New users / day"],
- chartCoins:["Diye gaye FC / din","FC given / day"],
+ chartCoins:["Diye gaye GC / din","GC given / day"],
  chartClaims:["Claims / din","Claims / day"],
  analyticsEmpty:["Chart ke liye data nahi mila — naya Worker deploy karne par asli 7 din ka data dikhega.","No chart data yet — deploy the new Worker to see real 7-day data."],
  exportCsv:["⬇️ Users CSV Export Karo","⬇️ Export Users CSV"],
@@ -1094,7 +1094,7 @@ const STR = {
  channelJoinedUsers:["Channel join kiye users","Channel-joined users"],
  codesJoinedUsers:["Codes channel join kiye users","Codes-channel-joined users"],
  channelNotJoinedUsers:["Channel join NAHI kiye users","Users NOT channel-joined"],
- coinsToday:["Aaj diye FC","FC given today"],
+ coinsToday:["Aaj diye GC","GC given today"],
  claimsTodayStat:["Aaj ke claims","Claims today"],
  badgesClaimed:["Claim hue badges","Badges claimed"],
  ludoWins:["Ludo jeet","Ludo wins"],
@@ -1118,7 +1118,7 @@ const STR = {
  optedUsers:["Opt-in users","Opted-in users"],
  weekly:["Weekly Prize","Weekly Prize"],
  weeklySub:["Hafta Monday–Sunday (IST). Top 3 weekly earners ko prize — pehle winners record karo, phir pay karo ya user khud app se claim karega.","Week is Monday–Sunday (IST). Top 3 weekly earners win prizes — record the winners first, then pay them or let users claim in the app."],
- weeklyPrizes:["Prize config (FC)","Prize config (FC)"],
+ weeklyPrizes:["Prize config (GC)","Prize config (GC)"],
  weeklyStandings:["Standings","Standings"],
  weeklyRecord:["🏆 Pichhle hafte ke winners record karo","🏆 Record last week's winners"],
  weeklyWinners:["Winners","Winners"],
@@ -1134,17 +1134,17 @@ const STR = {
  flagResolve:["Resolve karo","Resolve"],
  flagResolved:["✅ Flag resolve ho gaya","✅ Flag resolved"],
  openFlags:["Khule flags","Open flags"],
- refNewReward:["Referral reward — naye dost ko (FC)","Referral reward — to the new friend (FC)"],
+ refNewReward:["Referral reward — naye dost ko (GC)","Referral reward — to the new friend (GC)"],
  refBothHint:["Dono reward tab milte hain jab naya dost channel join + verify kar le. Sirf ek baar.","Both rewards are paid when the new friend joins + verifies the channel. Once only."],
  promoUsedStat:["Promo use hue","Promo redemptions"],
  eventsPolls:["Events / Polls","Events / Polls"],
- eventsSub:["Tournament event banao — users Tasks mein join karenge, event ke dauraan ki kamai par leaderboard banega, khatm hone par Top 3 ko prize FC pay karo. Poll Home par dikhega, ek user ek vote.","Create a tournament event — users join in Tasks, the leaderboard counts earnings during the event, and you pay prize FC to the Top 3 after it ends. Polls show on Home, one vote per user."],
+ eventsSub:["Tournament event banao — users Tasks mein join karenge, event ke dauraan ki kamai par leaderboard banega, khatm hone par Top 3 ko prize GC pay karo. Poll Home par dikhega, ek user ek vote.","Create a tournament event — users join in Tasks, the leaderboard counts earnings during the event, and you pay prize GC to the Top 3 after it ends. Polls show on Home, one vote per user."],
  eventCreate:["Naya tournament event","New tournament event"],
  eventTitle:["Event title","Event title"],
  eventTitlePh:["Weekend Tournament","Weekend Tournament"],
  eventStart:["Shuru (tumhare time par)","Starts (your time)"],
  eventEnd:["Khatm (tumhare time par)","Ends (your time)"],
- prizeFc:["Prize (FC)","Prize (FC)"],
+ prizeFc:["Prize (GC)","Prize (GC)"],
  eventMake:["🏆 Event banao","🏆 Create event"],
  eventList:["Events","Events"],
  eventCreated:["✅ Event ban gaya — users Tasks mein join kar sakte hain","✅ Event created — users can join in Tasks"],
@@ -1239,7 +1239,7 @@ const STR = {
  confirmWord:["Confirm","Confirm"],
  bannerUrlPh:["https://… banner image URL (optional)","https://… banner image URL (optional)"],
  logoUrlPh:["https://… logo image URL (optional)","https://… logo image URL (optional)"],
- bannerTextPh:["🎮 Play games, complete tasks, earn FC!","🎮 Play games, complete tasks, earn FC!"],
+ bannerTextPh:["🎮 Play games, complete tasks, earn GC!","🎮 Play games, complete tasks, earn GC!"],
  prevPage:["Pichhla page (Back)","Previous page (Back)"],
  nextPage:["Agla page (Next)","Next page"],
  blog:["Blog","Blog"],
@@ -1563,7 +1563,7 @@ async function exportUsersCsv(){
     const blob=await r.blob();
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');
-    a.href=url; a.download='play-mint-users.csv';
+    a.href=url; a.download='gold-cash-users.csv';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(url), 4000);
     toast(t('exportDone'));
@@ -1592,7 +1592,7 @@ function confirmCoins(){
   const id=$('coinTgId').value.trim(), amt=Number($('coinAmount').value), reason=$('coinReason').value.trim();
   if(!id || !amt || !reason){ toast(t('fillAll')); return; }
   $('confirmTitle').textContent=t('confirmCoinsT');
-  $('confirmText').textContent=`${amt>0?'+':''}${amt} FC → ${id.startsWith('#') ? 'User '+id : 'Telegram ID '+id} • ${reason}`;
+  $('confirmText').textContent=`${amt>0?'+':''}${amt} GC → ${id.startsWith('#') ? 'User '+id : 'Telegram ID '+id} • ${reason}`;
   $('confirmModal').style.display='flex';
   $('confirmYes').onclick=()=>{ closeConfirm(); adjustCoins(); };
 }
@@ -1810,7 +1810,7 @@ async function createPromo(){
     toast(t('promoDone'));
     $('promoNew').innerHTML =
      `<div class="linkrow" style="margin-top:12px"><div><b style="font-size:22px;letter-spacing:1px">${esc(r.code)}</b><br>
-      <span class="muted">+${esc(r.reward_fc)} FC • 0/${esc(r.max_uses)} ${t('promoUsed')} • ${t('promoExpires')} ${esc(r.expires_at)} UTC</span></div>
+      <span class="muted">+${esc(r.reward_fc)} GC • 0/${esc(r.max_uses)} ${t('promoUsed')} • ${t('promoExpires')} ${esc(r.expires_at)} UTC</span></div>
       <button class="btn sm gold" onclick="copyPromo('${esc(r.code)}')">${t('promoCopy')}</button></div>`;
     loadPromos();
   }catch(e){ toast(t('fail')+e.message); }
@@ -1826,7 +1826,7 @@ function renderPromos(promos){
   $('promoList').innerHTML = promos.length ? promos.map(x=>{
     const dead = !x.is_active || x.expires_at<=now || x.used_count>=x.max_uses;
     return `<div class="linkrow"><div><b>${esc(x.code)}</b> <span class="pill ${dead?'pend':'live'}">${dead?t('promoExpired'):t('live')}</span><br>
-     <span class="muted">+${esc(x.reward_fc)} FC • ${esc(x.used_count)}/${esc(x.max_uses)} ${t('promoUsed')} • ${t('promoExpires')} ${esc(x.expires_at)} UTC</span></div>
+     <span class="muted">+${esc(x.reward_fc)} GC • ${esc(x.used_count)}/${esc(x.max_uses)} ${t('promoUsed')} • ${t('promoExpires')} ${esc(x.expires_at)} UTC</span></div>
      <div style="display:flex;gap:6px"><button class="btn sm secondary" onclick="copyPromo('${esc(x.code)}')">${t('promoCopy')}</button>
      ${x.is_active?`<button class="btn sm danger" onclick="disablePromo('${esc(x.code)}')">${t('disable')}</button>`:''}</div></div>`;}).join('')
    : `<p class="muted">${t('promoNone')}</p>`;
@@ -1871,7 +1871,7 @@ async function loadTasks(){
   try{ const r=await api('/api/admin/tasks');
     $('taskList').innerHTML=(r.tasks||[]).map(x=>
      `<div class="linkrow"><div><b>${esc(x.name)}</b> <span class="pill ${x.is_active?'live':'pend'}">${x.is_active?t('active'):t('inactive')}</span><br>
-      <span class="muted">${esc(x.slug)} • +${esc(x.reward)} FC • ${esc(x.completions_today)} ${t('claimsToday')} • Σ ${esc(x.completions_total)}</span></div>
+      <span class="muted">${esc(x.slug)} • +${esc(x.reward)} GC • ${esc(x.completions_today)} ${t('claimsToday')} • Σ ${esc(x.completions_total)}</span></div>
       <button class="btn sm secondary" onclick="editTask(${Number(x.id)},'${esc(x.slug)}','${esc(x.name)}',${Number(x.reward)},${Number(x.daily_limit)},${x.is_active?1:0})">✏️</button></div>`).join('')
      || `<p class="muted">${t('noData')}</p>`;
   }catch(e){ $('taskList').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
@@ -1900,13 +1900,13 @@ async function loadFreeFire(){
       <span class="muted">${esc(x.slug)} • ${esc(x.claims_today)} ${t('claimsToday')} • Σ ${esc(x.claims_total)}</span></div>
       <div style="display:flex;gap:6px;align-items:center">
        <input id="ffReward${Number(x.id)}" value="${esc(x.reward)}" inputmode="numeric" style="width:76px;padding:8px">
-       <button class="btn sm" onclick="saveFfReward(${Number(x.id)},'${esc(x.slug)}','${esc(x.name)}',${Number(x.daily_limit)},${x.is_active?1:0})">FC</button>
+       <button class="btn sm" onclick="saveFfReward(${Number(x.id)},'${esc(x.slug)}','${esc(x.name)}',${Number(x.daily_limit)},${x.is_active?1:0})">GC</button>
        <button class="btn sm ${x.is_active?'danger':'secondary'}" onclick="toggleTask(${Number(x.id)},'${esc(x.slug)}','${esc(x.name)}',${Number(x.reward)},${Number(x.daily_limit)},${x.is_active?0:1})">${x.is_active?t('disable'):t('enable')}</button>
       </div></div>`).join('') || `<p class="muted">${t('noData')}</p>`;
     const tbl=(rows,cols)=>rows.length?`<div class="tblwrap"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`:`<div class="emptystate">📭<br>${t('noData')}</div>`;
     $('ffClaims').innerHTML=tbl((r.claims||[]).map(c=>
-     `<tr><td>${esc(c.first_name||'')} <span class="muted">@${esc(c.username||'-')}</span></td><td>${esc(c.name)}</td><td>+${esc(c.reward)} FC</td><td>${esc(c.free_fire_uid||'-')}</td><td>${esc(c.created_at)}</td></tr>`),
-     [t('userCol'),'Task','FC','UID',t('date')]);
+     `<tr><td>${esc(c.first_name||'')} <span class="muted">@${esc(c.username||'-')}</span></td><td>${esc(c.name)}</td><td>+${esc(c.reward)} GC</td><td>${esc(c.free_fire_uid||'-')}</td><td>${esc(c.created_at)}</td></tr>`),
+     [t('userCol'),'Task','GC','UID',t('date')]);
     $('ffSessions').innerHTML=tbl((r.play_sessions||[]).map(c=>
      `<tr><td>${esc(c.first_name||'')} <span class="muted">@${esc(c.username||'-')}</span></td><td>${esc(c.slug)}</td><td>${esc(c.free_fire_uid||'-')}</td><td>${esc(c.started_at)} UTC</td></tr>`),
      [t('userCol'),'Task','UID',t('date')]);
@@ -1916,7 +1916,7 @@ async function loadLudo(){
   if(DEMO) return;
   try{ const r=await api('/api/admin/ludo');
     $('ludoWinners').innerHTML=(r.winners||[]).length?(r.winners).map(w=>
-     `<div class="linkrow"><div>🏆 <b>${esc(w.winner_name)}</b> <span class="muted">room ${esc(w.code)} • +${esc(w.reward_amount)} FC • ${esc((w.updated_at||'').slice(0,16))}</span></div></div>`).join('')
+     `<div class="linkrow"><div>🏆 <b>${esc(w.winner_name)}</b> <span class="muted">room ${esc(w.code)} • +${esc(w.reward_amount)} GC • ${esc((w.updated_at||'').slice(0,16))}</span></div></div>`).join('')
      : `<p class="muted">${t('noData')}</p>`;
     $('ludoRooms').innerHTML=(r.rooms||[]).length?
      `<table><thead><tr><th>Code</th><th>Status</th><th>Host</th><th>Players</th><th>Winner</th><th>${t('date')}</th></tr></thead><tbody>`+
@@ -1940,8 +1940,8 @@ async function disablePromo(code){
 async function loadSettings(){
   if(DEMO) return;
   try{ const r=await api('/api/admin/settings'); const st=r.settings||{};
-    if(st.app_name) $('setAppName').value=/^gaming hub$/i.test(st.app_name.trim())?'Play Mint':st.app_name;
-    if(st.welcome_message) $('setWelcome').value=/^welcome to gaming hub$/i.test(st.welcome_message.trim())?'Welcome to Play Mint':st.welcome_message;
+    if(st.app_name) $('setAppName').value=/^(gaming hub|play mint)$/i.test(st.app_name.trim())?'Gold Cash':st.app_name;
+    if(st.welcome_message) $('setWelcome').value=/^welcome to (gaming hub|play mint)$/i.test(st.welcome_message.trim())?'Welcome to Gold Cash':st.welcome_message;
     if(st.channel_username!==undefined) $('setChannel').value=st.channel_username;
     if(st.support_link!==undefined) $('setSupport').value=st.support_link;
     if(st.referral_reward) $('setRefReward').value=st.referral_reward;
@@ -1980,7 +1980,7 @@ const FEATURE_DEFS = [
    ['leaderboard','🏆 Leaderboard','🏆 Leaderboard'],
    ['download','📲 Download App card','📲 Download App card']]],
  ['ctlGroupWallet', [
-   ['shop','🛒 FC Shop','🛒 FC Shop'], ['gift','🎁 Gift FC','🎁 Gift FC'],
+   ['shop','🛒 GC Shop','🛒 GC Shop'], ['gift','🎁 Gift GC','🎁 Gift GC'],
    ['dollar','💵 Dollar Exchange card','💵 Dollar Exchange card'],
    ['diamond','💎 Diamond Redeem card','💎 Diamond Redeem card'],
    ['uc','🪖 UC Exchange card','🪖 UC Exchange card']]],
@@ -2072,7 +2072,7 @@ const IFACE_FONTS = {
   condensed:'"Arial Narrow","Roboto Condensed","Segoe UI",system-ui,sans-serif',
   mono:'ui-monospace,"SF Mono",Consolas,"Roboto Mono",monospace' };
 const IFACE_TEMPLATES = [
- ['playmint','🪙 Play Mint',{primary:'#0aa66e',accent:'#10d98a',bg:'#f4fbf7',card:'#ffffff',btn_from:'#047857',btn_to:'#0aa66e',banner_from:'#065f46',banner_to:'#0aa66e',radius:20,tile:100,font:'rounded',header_style:'minimal',nav_style:'floating',tile_style:'solid',glow:25}],
+ ['goldcash','🪙 Gold Cash',{primary:'#0a9d58',accent:'#c99700',bg:'#fffaf0',card:'#ffffff',btn_from:'#047857',btn_to:'#92700c',banner_from:'#065f46',banner_to:'#b45309',radius:20,tile:100,font:'rounded',header_style:'minimal',nav_style:'floating',tile_style:'solid',glow:25}],
  ['purple','🟣 Purple Neon',{primary:'#7c3aed',accent:'#ec4899',bg:'#070714',card:'#171733',btn_from:'#7c3aed',btn_to:'#db2777',banner_from:'#2e1065',banner_to:'#be185d',radius:16,tile:100,font:'default',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:60}],
  ['gold','👑 Royal Gold',{primary:'#d97706',accent:'#fbbf24',bg:'#140f02',card:'#241a05',btn_from:'#92400e',btn_to:'#b45309',banner_from:'#451a03',banner_to:'#92400e',radius:14,tile:100,font:'condensed',header_style:'solid',nav_style:'bar',tile_style:'solid',glow:40}],
  ['emerald','💚 Emerald',{primary:'#059669',accent:'#34d399',bg:'#02120c',card:'#06231a',btn_from:'#047857',btn_to:'#059669',banner_from:'#022c22',banner_to:'#047857',radius:16,tile:100,font:'rounded',header_style:'glass',nav_style:'pill',tile_style:'glass',glow:45}],
@@ -2088,9 +2088,9 @@ const IFACE_TEMPLATES = [
  ['ice','🧊 Ice',{primary:'#0284c7',accent:'#67e8f9',bg:'#eef7ff',card:'#ffffff',btn_from:'#0369a1',btn_to:'#0891b2',banner_from:'#0c4a6e',banner_to:'#0284c7',radius:20,tile:100,font:'rounded',header_style:'glass',nav_style:'floating',tile_style:'glass',glow:25}],
  ['candy','🍬 Candy',{primary:'#ec4899',accent:'#a855f7',bg:'#fff5fa',card:'#ffffff',btn_from:'#db2777',btn_to:'#9333ea',banner_from:'#9d174d',banner_to:'#7e22ce',radius:24,tile:105,font:'rounded',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:55}],
 ];
-const IFACE_DEFAULT = { theme_v:2, template:'playmint', primary:'#0aa66e', accent:'#10d98a',
-  bg:'#f4fbf7', card:'#ffffff', btn_from:'#047857', btn_to:'#0aa66e',
-  banner_from:'#065f46', banner_to:'#0aa66e', title:'Play Mint',
+const IFACE_DEFAULT = { theme_v:3, template:'goldcash', primary:'#0a9d58', accent:'#c99700',
+  bg:'#fffaf0', card:'#ffffff', btn_from:'#047857', btn_to:'#92700c',
+  banner_from:'#065f46', banner_to:'#b45309', title:'Gold Cash',
   tagline:'Play games. Earn coins. 🎁',
   banner_text:'',
   banner_image:'', logo:'', radius:20, tile:100,
@@ -2100,7 +2100,7 @@ const IFACE_DEFAULT = { theme_v:2, template:'playmint', primary:'#0aa66e', accen
 // Purana saved theme-name banner text ("🟣 Purple Neon — play games...")
 // saaf karo — banner text sirf admin ke manually likhne par dikhega.
 function ifaceCleanBannerText(v){ const s=String(v||'').trim().slice(0,120);
-  return /^(?:\S+\s+)?(?:Play Mint|Purple Neon|Royal Gold|Emerald|Sapphire(?: Blue)?|Ruby Red|Midnight(?: Black)?|Light Clean|Cyberpunk|Ocean|Sunset|Forest|Galaxy|Ice|Candy)\s+—\s+play games, complete tasks, earn coins!$/i.test(s) ? '' : s; }
+  return /^(?:\S+\s+)?(?:Gold Cash|Purple Neon|Royal Gold|Emerald|Sapphire(?: Blue)?|Ruby Red|Midnight(?: Black)?|Light Clean|Cyberpunk|Ocean|Sunset|Forest|Galaxy|Ice|Candy)\s+—\s+play games, complete tasks, earn coins!$/i.test(s) ? '' : s; }
 // Safed text gradient par padha jaye: zyada halka rang app ki tarah gehra karo
 function ifaceMixHex(a,b,t){ const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);
   const ch=sh=>Math.round(((pa>>sh)&255)*(1-t)+((pb>>sh)&255)*t);
@@ -2124,7 +2124,7 @@ function ifaceHeadBg(c){
 let ifaceCfg = JSON.parse(JSON.stringify(IFACE_DEFAULT));
 let ifaceLoaded = false;
 function ifaceCollect(){
-  ifaceCfg.theme_v=2; // admin ka chuna template ab barkarar rahega
+  ifaceCfg.theme_v=3; // admin ka chuna template ab barkarar rahega
   ifaceCfg.primary=$('ifacePrimary').value; ifaceCfg.accent=$('ifaceAccent').value;
   ifaceCfg.bg=$('ifaceBg').value; ifaceCfg.card=$('ifaceCard').value;
   ifaceCfg.btn_from=$('ifaceBtnFrom').value; ifaceCfg.btn_to=$('ifaceBtnTo').value;
@@ -2135,7 +2135,7 @@ function ifaceCollect(){
   ifaceCfg.nav_style=$('ifaceNavStyle').value;
   ifaceCfg.tile_style=$('ifaceTileStyle').value;
   ifaceCfg.glow=Math.max(0,Math.min(100,Number($('ifaceGlow').value)||0));
-  ifaceCfg.title=$('ifaceTitle').value.trim().slice(0,40)||'Play Mint';
+  ifaceCfg.title=$('ifaceTitle').value.trim().slice(0,40)||'Gold Cash';
   ifaceCfg.tagline=$('ifaceTagline').value.trim().slice(0,80);
   ifaceCfg.banner_text=ifaceCleanBannerText($('ifaceBannerText').value);
   ifaceCfg.radius=Number($('ifaceRadius').value)||0;
@@ -2204,11 +2204,11 @@ function applyIfaceTemplate(id){
   ifaceFill();
 }
 function ifaceManual(){ ifaceCfg.template='custom'; ifacePreview(); }
-// Preview title: "Play Mint" two-tone wordmark, custom title plain (esc)
+// Preview title: "Gold Cash" two-tone wordmark, custom title plain (esc)
 function brandTitleHtml(title,light){
-  const t=String(title||'Play Mint');
-  if(!/^play mint$/i.test(t.trim())) return esc(t);
-  return `<span class="pm-word"><span style="color:${light?'#101828':'#ffffff'}">Play</span> <span style="color:${light?'#00a86b':'#10d98a'}">Mint</span></span>`;
+  const t=String(title||'Gold Cash');
+  if(!/^gold cash$/i.test(t.trim())) return esc(t);
+  return `<span class="gc-word"><span style="color:${light?'#101828':'#ffffff'}">Gold</span> <span style="color:${light?'#00a86b':'#10d98a'}">Cash</span></span>`;
 }
 function ifacePreview(){
   ifaceCollect(); ifaceRenderTemplates();
@@ -2296,10 +2296,10 @@ async function loadInterface(){
       if(parsed.banner_from===undefined) ifaceCfg.banner_from=ifaceCfg.primary;
       if(parsed.banner_to===undefined) ifaceCfg.banner_to=ifaceCfg.accent;
       ifaceCfg.banner_text=ifaceCleanBannerText(parsed.banner_text);
-      if(/^gaming hub$/i.test(String(ifaceCfg.title||'').trim())) ifaceCfg.title='Play Mint'; // legacy rebrand
-      // Play Mint full theme migration: theme_v 2 se purana saved config
+      if(/^(gaming hub|play mint)$/i.test(String(ifaceCfg.title||'').trim())) ifaceCfg.title='Gold Cash'; // legacy rebrand
+      // Gold Cash full theme migration: theme_v 3 se purana saved config
       // mint/white theme par; title/tagline/banner/sections barkarar.
-      if(parsed.theme_v!==2){
+      if(parsed.theme_v!==3){
         const keep={title:ifaceCfg.title,tagline:ifaceCfg.tagline,
           banner_text:ifaceCfg.banner_text,banner_image:ifaceCfg.banner_image,
           logo:ifaceCfg.logo,sections:ifaceCfg.sections};
@@ -2381,7 +2381,7 @@ function weeklyRowsHtml(rows){
   if(!rows || !rows.length) return `<p class="muted">${t('noData')}</p>`;
   return rows.map(x=>`<div class="linkrow"><div><b>#${esc(x.rank)}</b> ${esc(x.first_name||'Player')}
     <span class="muted">@${esc(x.username||'-')}</span></div>
-    <span class="pill live">${esc(x.weekly_earned)} FC</span></div>`).join('');
+    <span class="pill live">${esc(x.weekly_earned)} GC</span></div>`).join('');
 }
 async function loadWeekly(){
   if(DEMO) return;
@@ -2398,8 +2398,8 @@ async function loadWeekly(){
     $('weeklyWinners').innerHTML=(r.winners||[]).map(w=>
      `<div class="linkrow"><div style="flex:2;min-width:200px"><b>${esc(w.week_start)} • #${esc(w.rank)}</b>
        ${esc(w.first_name||'Player')} <span class="muted">@${esc(w.username||'-')} • ${esc(w.telegram_id)}</span><br>
-       <span class="muted">${esc(w.weekly_earned)} FC ${t('thisWeek').toLowerCase()} • ${esc(w.status)}</span></div>
-      <span class="pill ${w.status==='pending'?'pend':'live'}">🏆 ${esc(w.prize)} FC</span>
+       <span class="muted">${esc(w.weekly_earned)} GC ${t('thisWeek').toLowerCase()} • ${esc(w.status)}</span></div>
+      <span class="pill ${w.status==='pending'?'pend':'live'}">🏆 ${esc(w.prize)} GC</span>
       ${w.status==='pending'?`<button class="btn sm gold" onclick="payWeekly('${esc(w.week_start)}',${Number(w.rank)})">${t('weeklyPay')}</button>`:''}
       </div>`).join('') || `<p class="muted">${t('weeklyNone')}</p>`;
   }catch(e){ $('weeklyStandings').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
@@ -2424,7 +2424,7 @@ async function payWeekly(weekStart, rank){
   if(DEMO){ toast(t('demoAction')); return; }
   try{ const r=await api('/api/admin/weekly/pay',{method:'POST',
       body:JSON.stringify({week_start:weekStart, rank})});
-    toast(t('weeklyPaid')+' — '+r.prize+' FC');
+    toast(t('weeklyPaid')+' — '+r.prize+' GC');
     loadWeekly();
   }catch(e){ toast(t('fail')+e.message); }
 }
@@ -2465,7 +2465,7 @@ async function loadGrowth(){
       +`<h4>${t('lastWeek')} (${esc(r.previous_week.start)} → ${esc(r.previous_week.end)})</h4>`
       +growthRowsHtml(r.previous_week.standings);
     $('growthWinners').innerHTML=(r.winners||[]).map(w=>
-     `<div class="linkrow"><div style="flex:2;min-width:200px"><b>${esc(w.week_start)} • #${esc(w.rank)}</b> ${esc(w.first_name||'Player')} <span class="muted">@${esc(w.username||'-')} • ${esc(w.qualified)} qualified • ${esc(w.status)}</span></div><span class="pill ${w.status==='pending'?'pend':'live'}">🏆 ${esc(w.prize)} FC</span></div>`).join('')
+     `<div class="linkrow"><div style="flex:2;min-width:200px"><b>${esc(w.week_start)} • #${esc(w.rank)}</b> ${esc(w.first_name||'Player')} <span class="muted">@${esc(w.username||'-')} • ${esc(w.qualified)} qualified • ${esc(w.status)}</span></div><span class="pill ${w.status==='pending'?'pend':'live'}">🏆 ${esc(w.prize)} GC</span></div>`).join('')
      || `<p class="muted">${curLang==='en'?'No winners yet.':'Abhi koi winner nahi hai.'}</p>`;
   }catch(e){ $('growthStandings').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
 }
@@ -2555,9 +2555,9 @@ function renderEventsPolls(r){
      <span class="pill ${ev.status==='active'?'live':'pend'}">${esc(ev.status)}</span><br>
      <span class="muted">${esc(fmtAdminDt(ev.starts_at))} → ${esc(fmtAdminDt(ev.ends_at))}
      • 👥 ${esc(ev.participants)} ${t('participants')}
-     • 🥇 ${esc(ev.prize_1)} 🥈 ${esc(ev.prize_2)} 🥉 ${esc(ev.prize_3)} FC</span>
+     • 🥇 ${esc(ev.prize_1)} 🥈 ${esc(ev.prize_2)} 🥉 ${esc(ev.prize_3)} GC</span>
      ${(ev.leaders||[]).map(l=>`<br><span class="muted">#${esc(l.rank)} ${esc(l.first_name)}
-       @${esc(l.username||'-')} — ${esc(l.event_earned)} FC</span>`).join('')}
+       @${esc(l.username||'-')} — ${esc(l.event_earned)} GC</span>`).join('')}
     </div>
     <span>${ev.status!=='paid'?`<button class="btn sm gold" onclick="payEvent(${Number(ev.id)})">${t('eventPay')}</button>`:''}
     ${ev.status==='active'?`<button class="btn sm secondary" onclick="closeEvent(${Number(ev.id)})">${t('eventClose')}</button>`:''}</span>
@@ -2804,7 +2804,7 @@ function setTheme(theme){
   });
   document.documentElement.style.colorScheme = curTheme;
   try { const m=document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', curTheme==='light' ? '#f4fbf7' : '#06110c'); } catch(e) {}
+    if (m) m.setAttribute('content', curTheme==='light' ? '#fffaf0' : '#06110c'); } catch(e) {}
   try { updateNavArrows(); } catch(e) {}
 }
 setTheme(curTheme);
