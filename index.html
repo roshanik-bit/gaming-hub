@@ -1949,6 +1949,48 @@ html[data-theme="dark"] .bottomnav button{color:#5b6b60}
 html[data-theme="dark"] .bottomnav button.active{background:#d9f2df!important;color:#0a7a52!important;text-shadow:none}
 .sidebar{background:linear-gradient(180deg,#ffffff,#eafff1)!important;color:#17251b}
 @media(max-width:380px){.getpill,.photolist .twget,.twget{min-width:84px;font-size:14px}.top .walletbtn{padding:6px 10px;font-size:14px}}
+
+/* ===== Photo list order fix: logo left, naam beech, Get right chota =====
+   Bug: grid-row wale item pehle place hote hain, isliye sqbtns beech me
+   aur naam right me chala gaya tha. Ab har column pakka fixed hai. */
+#adminGameTilesHome,#adminGameTilesGames{display:grid;grid-template-columns:1fr;gap:8px}
+.hometiles .sqtile,#adminGamesGrid .sqtile,.homeaurgrid .gamecard{grid-template-columns:60px minmax(0,1fr) 86px;column-gap:10px;padding:10px;border-radius:16px}
+.hometiles .sqart,#adminGamesGrid .sqart{grid-column:1;grid-row:1/3;width:60px;height:60px}
+.hometiles .sqname,#adminGamesGrid .sqname{grid-column:2;grid-row:1;font-size:15px;font-weight:700;align-self:end}
+.hometiles .sqsub,#adminGamesGrid .sqsub{grid-column:2;grid-row:2;display:block;font-size:12px;font-weight:500;align-self:start;margin-top:1px}
+.hometiles .sqbtns,#adminGamesGrid .sqbtns{grid-column:3;grid-row:1/3;width:86px;margin:0;align-items:stretch}
+.homeaurgrid .gamecard .thumb{grid-column:1;grid-row:1/3;width:60px;height:60px;font-size:28px}
+.homeaurgrid .gamecard b{grid-column:2;grid-row:1;font-size:15px;font-weight:700;align-self:end}
+.homeaurgrid .gamecard .small{grid-column:2;grid-row:2;display:block;font-size:12px;font-weight:500;align-self:start}
+.homeaurgrid .gamecard::after{grid-column:3;grid-row:1/3;width:86px;min-width:86px;min-height:42px;padding:6px 8px;font-size:13px;font-weight:700}
+.getpill,.photolist .twget,.twget{width:86px;min-width:86px;max-width:86px;min-height:42px;padding:6px 8px;font-size:13px;font-weight:700;line-height:1.25;flex:none;box-sizing:border-box}
+.getpill small,.twget small{font-size:9px;font-weight:600;letter-spacing:.4px}
+.hometiles .sqbtns .kholo,.gameactions .kholo{font-size:11px;font-weight:600;padding:1px}
+#gamesList>.card{padding:10px;border-radius:16px;margin-top:8px}
+#gamesList .task{gap:10px}
+#gamesList .task .ic{width:60px;height:60px}
+#gamesList .task b{font-size:15px;font-weight:700}
+#gamesList .task .small{font-size:12px;font-weight:500}
+.gameactions{width:86px;flex:none;margin-left:0}
+.photolist .taskwallrow{padding:10px;gap:10px;border-radius:16px;margin-top:8px}
+.photolist .taskwallrow .twlogo{width:60px;height:60px;font-size:28px}
+.photolist .taskwallrow .twname{font-size:15px;font-weight:700}
+.photolist .taskwallrow .twtasks{font-size:12px;font-weight:500}
+.photolist .taskwallhead h3,.hometileshead h2,#view-games h2{font-weight:700}
+/* Bold kam: heading/naam/button halka professional */
+h1,h2,h3{font-weight:700}
+.hero h1{font-weight:700}
+#tgName{font-weight:700}
+.btn{font-weight:700}
+@media(max-width:380px){
+ .hometiles .sqtile,#adminGamesGrid .sqtile,.homeaurgrid .gamecard{grid-template-columns:54px minmax(0,1fr) 80px;column-gap:9px;padding:9px}
+ .hometiles .sqart,#adminGamesGrid .sqart,.homeaurgrid .gamecard .thumb{width:54px;height:54px}
+ .hometiles .sqbtns,#adminGamesGrid .sqbtns,.gameactions{width:80px}
+ .getpill,.photolist .twget,.twget,.homeaurgrid .gamecard::after{width:80px;min-width:80px;max-width:80px;font-size:12.5px}
+ #gamesList .task .ic,.photolist .taskwallrow .twlogo{width:54px;height:54px}
+ .hometiles .sqname,#adminGamesGrid .sqname,#gamesList .task b,.photolist .taskwallrow .twname{font-size:14px}
+}
+@media(min-width:1024px){.hometiles,.homeaurgrid{grid-template-columns:1fr 1fr}}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Gold Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Gold Cash.</p></noscript>
 <div class="wrap">
