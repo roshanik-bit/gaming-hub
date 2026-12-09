@@ -151,6 +151,14 @@ html[data-theme="light"] tbody tr:hover td{background:rgba(124,58,237,.08)}
 .pill{letter-spacing:.3px}
 .fchip{min-height:32px;transition:all .13s}
 .linkrow{min-height:46px}
+.linkrow{align-items:flex-start;background:var(--card2,rgba(255,255,255,.03));border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.linkrow.editing{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,197,66,.35)}
+.linkmain{flex:1;min-width:200px}
+.linkactions{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:4px}
+.linkactions .btn{flex:1 1 140px;min-height:44px;font-size:13.5px}
+.btn.customize{background:linear-gradient(90deg,#d97706,var(--gold));color:#1a1205}
+.btn.deletebtn{background:#450a0a;color:#fecaca;border:1px solid #ef4444}
+html[data-theme="light"] .btn.deletebtn{background:#fef2f2;color:#b91c1c;border-color:#f87171}
 .toast{text-align:center;line-height:1.45}
 .modal .box{border:1px solid var(--line);box-shadow:0 24px 60px #00000088}
 @media(min-width:1024px){
@@ -279,7 +287,8 @@ html[data-theme="light"] tbody tr:hover td{background:rgba(124,58,237,.08)}
 
  <section id="view-games" class="view"><h1>🔗 <span data-i="linksCats">Links / Categories</span></h1>
   <p class="muted" data-i="linksCatsSub">Category chuno, link add karo — app mein usi category ki jagah par button dikhega. Yahan jo change karoge, app mein live badal jayega.</p>
-  <div class="card"><h3 data-i="addDownloadTitle">Link add karo → Download button banao</h3>
+  <div class="card" id="linkFormCard"><h3 id="linkFormTitle" data-i="addDownloadTitle">Link add karo → Download button banao</h3>
+   <p class="muted small" data-i="customizeHint">Neeche har link par ✏️ Customize / Edit, Band/Chalu aur 🗑️ Delete button hai — naam, logo, link, button text, category, order sab badal sakte ho.</p>
    <div class="row">
     <div><label data-i="category">Category</label>
      <select id="linkCategory" onchange="linkCatChanged()">
@@ -333,7 +342,7 @@ html[data-theme="light"] tbody tr:hover td{background:rgba(124,58,237,.08)}
    <div id="pendingBox"></div>
   </div>
 
-  <div class="card"><h3 data-i="allCatLinks">Saare category links</h3>
+  <div class="card"><h3 data-i="allCatLinks">Saare category links — Customize / Edit / Delete</h3>
    <div class="chiprow" id="linkCatFilter"></div>
    <div id="liveLinks"><p class="muted">…</p></div>
    <button class="btn sm secondary" onclick="loadLiveLinks()" data-i="refresh">↻ Refresh</button>
@@ -535,15 +544,19 @@ const STR = {
  logoTooBig:["Logo photo bahut badi hai — chhoti photo chuno","Logo photo is too large — pick a smaller photo"],
  logoBad:["Logo sahi nahi hai — photo, https image URL ya emoji do","Invalid logo — give a photo, https image URL or emoji"],
  catWhere:["🎮 Games = Home top 1:1 tile + Games tab top + game page • 📲 Apps = Download App card • 🔗 Social = Settings + Home neeche • 🎁 Offers = Tasks • 📌 Other = Home neeche","🎮 Games = Home top 1:1 tile + Games tab top + game page • 📲 Apps = Download App card • 🔗 Social = Settings + Home bottom • 🎁 Offers = Tasks • 📌 Other = Home bottom"],
- allCatLinks:["Saare category links","All category links"],
- editLink:["✏️ Edit","✏️ Edit"],
+ allCatLinks:["Saare category links — Customize / Edit / Delete","All category links — Customize / Edit / Delete"],
+ customizeHint:["Neeche har link par ✏️ Customize / Edit, Band/Chalu aur 🗑️ Delete button hai — naam, logo, link, button text, category, order sab badal sakte ho.","Every link below has ✏️ Customize / Edit, Disable/Enable and 🗑️ Delete buttons — change name, logo, link, button text, category and order."],
+ saveChanges:["💾 Changes Save Karo — App Mein Live","💾 Save Changes — Live in App"],
+ editingNow:["✏️ Customize kar rahe ho — upar form mein sab badlo, phir Save dabao","✏️ Customizing — change everything in the form above, then tap Save"],
+ disableLink:["⏸️ Band karo","⏸️ Disable"],
+ editLink:["✏️ Customize / Edit","✏️ Customize / Edit"],
  deleteLink:["🗑️ Delete","🗑️ Delete"],
  enableLink:["✅ Chalu karo","✅ Enable"],
  linkSaved:["✅ Link save ho gaya — app mein live dikhega","✅ Link saved — now live in the app"],
  linkDeleted:["🗑️ Link delete ho gaya — app se hat gaya","🗑️ Link deleted — removed from the app"],
  linkEnabledMsg:["✅ Link chalu ho gaya — app mein dikhega","✅ Link enabled — visible in the app"],
  confirmDeleteLink:["Ye link delete kar dein? App se turant hat jayega.","Delete this link? It will disappear from the app immediately."],
- editLinkTitle:["✏️ Link edit karo","✏️ Edit link"],
+ editLinkTitle:["💾 Changes Save Karo — App Mein Live","💾 Save Changes — Live in App"],
  allCats:["Saari Categories","All Categories"],
  hiddenPill:["● BAND","● OFF"],
  referrals:["Referrals","Referrals"],
@@ -1059,9 +1072,12 @@ function editLink(id){
   $('linkSort').value = l.sort_order??0;
   $('linkEnabled').value = Number(l.is_enabled) ? '1' : '0';
   linkCatChanged();
-  $('addLinkBtn').textContent = t('editLinkTitle');
+  $('addLinkBtn').textContent = t('saveChanges');
+  $('linkFormTitle').textContent = t('editingNow')+' — '+(l.title||'');
   $('cancelEditBtn').style.display='';
-  window.scrollTo(0,0);
+  if(lastLinks) renderLiveLinks(lastLinks);
+  const card=$('linkFormCard'); if(card) card.scrollIntoView({behavior:'smooth',block:'start'});
+  else window.scrollTo(0,0);
 }
 function cancelEditLink(){
   editingLinkId = null;
@@ -1069,7 +1085,9 @@ function cancelEditLink(){
   clearLinkLogo();
   $('linkSort').value='0'; $('linkEnabled').value='1';
   $('addLinkBtn').textContent = t('addAsDownload');
+  $('linkFormTitle').textContent = t('addDownloadTitle');
   $('cancelEditBtn').style.display='none';
+  if(lastLinks) renderLiveLinks(lastLinks);
   $('pendingBox').innerHTML='';
 }
 async function toggleLink(id, on){
@@ -1081,7 +1099,8 @@ async function toggleLink(id, on){
 }
 async function deleteLink(id){
   if(DEMO){ toast(t('demoAction')); return; }
-  if(!confirm(t('confirmDeleteLink'))) return;
+  const l=(lastLinks||[]).find(x=>Number(x.id)===Number(id));
+  if(!confirm((l?('“'+l.title+'”\n'):'')+t('confirmDeleteLink'))) return;
   try{ await api('/api/admin/links/delete',{method:'POST',
       body:JSON.stringify({id:Number(id)})});
     if (editingLinkId===Number(id)) cancelEditLink();
@@ -1106,16 +1125,16 @@ function renderLiveLinks(links){
   const shown = linkCatFilter==='all' ? links : links.filter(l=>l.category===linkCatFilter);
   const catLabel = c => (LINK_CATS.find(x=>x[0]===c)||[c,c])[1];
   $('liveLinks').innerHTML = shown.length ? shown.map(l=>
-   `<div class="linkrow">${logoThumbHtml(l)}<div><b>${esc(catLabel(l.category))} • ${esc(l.title)}</b>
+   `<div class="linkrow${editingLinkId===Number(l.id)?' editing':''}">${logoThumbHtml(l)}<div class="linkmain"><b>${esc(catLabel(l.category))} • ${esc(l.title)}</b>
     <span class="pill ${Number(l.is_enabled)?'live':'pend'}">${Number(l.is_enabled)?t('live'):t('hiddenPill')}</span><br>
     <span class="muted">Button: ${esc(l.button_text||'Download karo')}${l.game_slug?' • '+esc(l.game_slug):''} • Order ${esc(l.sort_order??0)}</span><br>
     <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.url)}</a></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap">
-     <button class="btn sm secondary" onclick="editLink(${Number(l.id)})">${t('editLink')}</button>
+    <div class="linkactions">
+     <button class="btn customize" onclick="editLink(${Number(l.id)})">${t('editLink')}</button>
      ${Number(l.is_enabled)
-       ? `<button class="btn sm danger" onclick="toggleLink(${Number(l.id)},false)">${t('disable')}</button>`
-       : `<button class="btn sm" onclick="toggleLink(${Number(l.id)},true)">${t('enableLink')}</button>`}
-     <button class="btn sm danger" onclick="deleteLink(${Number(l.id)})">${t('deleteLink')}</button>
+       ? `<button class="btn secondary" onclick="toggleLink(${Number(l.id)},false)">${t('disableLink')}</button>`
+       : `<button class="btn" onclick="toggleLink(${Number(l.id)},true)">${t('enableLink')}</button>`}
+     <button class="btn deletebtn" onclick="deleteLink(${Number(l.id)})">${t('deleteLink')}</button>
     </div></div>`).join('')
    : `<p class="muted">${t('noLiveLinks')}</p>`;
 }
