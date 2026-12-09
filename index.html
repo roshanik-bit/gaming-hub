@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t;var _l=localStorage.getItem('gh_lang')==='en'?'en':'hinglish';document.documentElement.dataset.lang=_l;document.documentElement.lang=_l==='en'?'en':'hi-Latn'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#070714;--bg2:#12122b;--card:#171733;--card2:#1e1e42;--purple:#7c3aed;--purple2:#a855f7;--pink:#ec4899;--blue:#38bdf8;--gold:#fbbf24;--text:#fff;--muted:#a5a3c7;--green:#22c55e;--radius:16px}
@@ -1154,6 +1154,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="hometileswrap">
   <div class="row between hometileshead"><h2>🎮 Games</h2><span class="glowbadge" data-no-i18n>🔥 LIVE</span></div>
   <div class="hometiles">
+  <div id="adminGameTilesHome"></div>
   <div class="card sqtile">
    <button class="sqart ff" onclick="show('freefire')" aria-label="Free Fire"><span class="statuschip" data-no-i18n>LIVE</span><span class="fflogo lg" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span></button>
    <div class="sqname">Free Fire</div><div class="sqsub">🆔 UID: <b id="homeUidStatus">set nahi hai</b></div>
@@ -1169,7 +1170,6 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
    <div class="sqname">BGMI</div><div class="sqsub">🆔 UID: <b id="homeBgmiUidStatus">set nahi hai</b></div>
    <div class="sqbtns"><a class="btn bgmikholo" href="https://in-url.globh.com/url/noD8edmL5CsKnD" target="_blank" rel="noopener" onclick="return openGameDirect(event,'bgmi')">🎮 Kholo</a><button class="btn secondary" onclick="show('bgmi')">🏆 Tasks</button></div>
   </div>
-  <div id="adminGameTilesHome"></div>
   <div class="card sqtile" id="homeFallbackTile">
    <button class="sqart snakeart" onclick="show('snake')" aria-label="Snake"><span class="statuschip" data-no-i18n>LIVE</span><span class="snakeemoji" data-no-i18n aria-hidden="true">🐍</span></button>
    <div class="sqname">Snake</div><div class="sqsub">Roz 50 FC tak kamao</div>
@@ -3765,10 +3765,14 @@ function renderDownloads(){
   });
   renderAdminGameTiles(links);
 }
-// Admin ke Games-category links: Home top tiles mein BGMI ke turant baad
-// (Ludo wali jagah — owner ne Ludo Home se hataya, woh sirf Games tab mein hai)
-// + Games tab sabse upar, 1:1 square, logo ke saath. Admin game na ho to
-// Home par Snake fallback tile dikhta hai; admin link aate hi woh hat jata hai.
+// Admin ke Games-category links: Home top tiles mein SABSE PEHLE (naya add
+// kiya game sabse upar, purane uske baad), phir Free Fire/PUBG Mobile/BGMI.
+// Games tab mein bhi admin games sabse upar (newest first), phir built-in
+// games (Ludo sirf Games tab mein hai, Home par nahi). 1:1 square, logo ke
+// saath. Admin game na ho to Home par BGMI ke baad Snake fallback tile
+// dikhta hai; admin link aate hi woh hat jata hai. /api/links sirf enabled
+// links deta hai aur created_at nahi deta, isliye newest = id descending
+// (created_at kabhi aaye to woh pehle).
 function safeLogoUrl(v){
   const s = String(v||'').trim();
   if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s) && s.length<=120000) return s;
@@ -3816,7 +3820,12 @@ function makeAdminGameTile(link){
   return tile;
 }
 function renderAdminGameTiles(links){
-  const games=(links||[]).filter(l=>l.category==='games' && safeHttpsUrl(l.url));
+  const games=(links||[]).filter(l=>l.category==='games' && safeHttpsUrl(l.url))
+    .slice().sort((a,b)=>{
+      const ca=Date.parse(a.created_at||'')||0, cb=Date.parse(b.created_at||'')||0;
+      if(cb!==ca) return cb-ca;
+      return (Number(b.id)||0)-(Number(a.id)||0);
+    });
   ['adminGameTilesHome','adminGameTilesGames'].forEach(id=>{
     const box=document.getElementById(id); if(!box) return;
     box.innerHTML=''; games.forEach(l=>box.appendChild(makeAdminGameTile(l)));
@@ -5287,6 +5296,16 @@ function shareLudo(){
 // L(): Hinglish/EN for dynamic text (reads saved language directly so it is
 // safe to call during first paint, before the i18n block runs).
 function L(hinglish, en){
+  // Pair register karo taaki pehle se render hua text language toggle par
+  // bina re-render ke bhi flip ho jaye (i18n block is registry ko dictionary
+  // mein mila deta hai; uske baad naye pairs seedha register hote hain).
+  try{
+    if(hinglish && en && hinglish!==en){
+      if(globalThis.__ghI18nRegister) globalThis.__ghI18nRegister(hinglish, en);
+      else { const r=globalThis.__ghLReg||(globalThis.__ghLReg=[]);
+        if(!r.some(p=>p[0]===hinglish&&p[1]===en)) r.push([hinglish,en]); }
+    }
+  }catch(e){}
   let lang = 'hinglish';
   try{ lang = localStorage.getItem('gh_lang') || 'hinglish'; }catch(e){}
   return lang === 'en' ? en : hinglish; // purani 'hi' setting bhi Hinglish degi
@@ -5547,6 +5566,7 @@ const SHOP_CATALOG_DEMO = [
 state.shop = null; state.shopInventory = state.shopInventory || {}; state.badges = [];
 let shopBusy = false;
 function askConfirm(msg, cb){
+  try{ msg = trText(String(msg)); }catch(e){}
   if(tg && tg.showConfirm) tg.showConfirm(msg, ok=>{ if(ok) cb(); });
   else if(window.confirm(msg)) cb();
 }
@@ -6556,7 +6576,6 @@ const I18N = [
 ["Settings","Settings"],
 ["Profile","Profile"],
 ["Ludo","Ludo"],
-["Refer & Earn","Refer & Earn"],
 ["⚙️ App Settings","⚙️ App Settings"],
 ["👤 Profile Settings","👤 Profile Settings"],
 ["📸 Meri DP","📸 My DP"],
@@ -6751,7 +6770,6 @@ const I18N = [
 ["UID save karo, daily tasks karo aur FC kamao","Save your UID, do daily tasks and earn FC"],
 ["🔥 Tasks & UID","🔥 Tasks & UID"],
 ["🆔 UID:","🆔 UID:"],
-["Free practice only","Free practice only"],
 ["Game details","Game details"],
 ["Coming Soon","Coming Soon"],
 ["💵 Dollar Exchange","💵 Dollar Exchange"],
@@ -6896,7 +6914,6 @@ const I18N = [
 ["Channel join karne ke baad active hoga","Activates after joining the channel"],
 ["Daily Check-in","Daily Check-in"],
 ["Roz check-in karo","Check in daily"],
-["Claim","Claim"],
 ["Join Our Telegram Channel","Join Our Telegram Channel"],
 ["Channel join karo aur Verify Join dabao","Join the channel and press Verify Join"],
 ["Daily Quiz","Daily Quiz"],
@@ -6922,8 +6939,6 @@ const I18N = [
 ["Transactions","Transactions"],
 ["Abhi koi transaction nahi hai.","No transactions yet."],
 ["🎮 All Games","🎮 All Games"],
-["🎮 More Games","🎮 More Games"],
-["More Games","More Games"],
 ["6 naye mystery games jald aa rahe hain","6 new mystery games coming soon"],
 ["6 naye mystery games — Coming Soon","6 new mystery games — Coming Soon"],
 ["Naye games jald aa rahe hain — naam abhi mystery hai ❓","New games coming soon — names are still a mystery ❓"],
@@ -6932,8 +6947,6 @@ const I18N = [
 ["Jald aa raha hai 🔒","Coming soon 🔒"],
 ["Dekho","View"],
 ["Sirf games — khelo aur FC kamao","Games only — play and earn FC"],
-["Play tasks and earn FC","Play tasks and earn FC"],
-["Links verification pending","Links verification pending"],
 ["Download karo","Download"],
 ["📌 Aur Links","📌 More Links"],
 ["🎁 Offers","🎁 Offers"],
@@ -6942,8 +6955,6 @@ const I18N = [
 ["Admin ke add kiye hue game links","Game links added by the Admin"],
 ["🔗 Social / Channel Links","🔗 Social / Channel Links"],
 ["Download available hai","Download available"],
-["Play","Play"],
-["👥 Refer & Earn","👥 Refer & Earn"],
 ["Dost ko invite karo, woh qualifying task kare to coins milenge.","Invite a friend; when they complete a qualifying task, you get coins."],
 ["Invite Friends","Invite Friends"],
 ["Tumhara referral code:","Your referral code:"],
@@ -7154,7 +7165,6 @@ const I18N = [
 ["🎮 BGMI Kholo", "🎮 Open BGMI"],
 ["Mobile mein installed PUBG Mobile khul jayega", "The PUBG Mobile installed on your mobile will open"],
 ["Mobile mein installed BGMI khul jayega", "The BGMI installed on your mobile will open"],
-["⬇️ Game nahi hai? Play Store se download karo", "⬇️ Don't have the game? Download it from Play Store"],
 ["Mera PUBG Mobile UID", "My PUBG Mobile UID"],
 ["Mera BGMI UID", "My BGMI UID"],
 ["PUBG Mobile UID daalo (sirf numbers)", "Enter PUBG Mobile UID (numbers only)"],
@@ -7190,7 +7200,83 @@ const I18N = [
 ["Band hai — kholo ?","Locked — open it ?"],
 ["Spin ? Segment","Spin ? Segment"],
 ["? par ruka to surprise","Land on ? for a surprise"],
-["Coins poore hain","Coins complete"]
+["Coins poore hain","Coins complete"],
+["🎮 Game Kholo", "🎮 Open Game"],
+["Kholo", "Open"],
+["Khelo", "Play"],
+["⭐ Mera Level", "⭐ My Level"],
+["✈️ Telegram se continue karo", "✈️ Continue with Telegram"],
+["Game dhundho", "Search games"],
+["Leaderboard ka samay", "Leaderboard period"],
+["Snake controls", "Snake controls"],
+["Upar", "Up"],
+["Neeche", "Down"],
+["Baayein", "Left"],
+["Daayein", "Right"],
+["Vault progress", "Vault progress"],
+["Welcome tour", "Welcome tour"],
+["Tasks khelo aur FC kamao", "Play tasks and earn FC"],
+["Links verification baaki hai", "Links verification pending"],
+["Khelo, score banao, roz 50 FC tak", "Play, score, up to 50 FC daily"],
+["Snake live + 5 mystery games", "Snake live + 5 mystery games"],
+["Aaj ka spin ho gaya ho to ek aur spin — prize server decide karega (1–20 FC). Roz max 3 extra spin.", "One more spin after today's spin — the server decides the prize (1–20 FC). Max 3 extra spins a day."],
+["Ek din miss ho jaye to streak bacha lo — pehle arm karo ya miss ke agle din restore karo.", "Save your streak if you miss a day — arm it first or restore it the day after a miss."],
+["Chal rahi mining par lagao — claim par +50 FC extra milega (ek session par ek hi boost).", "Apply to running mining — +50 FC extra on claim (one boost per session)."],
+["Special DP frame — level ke bina, shop se hamesha ke liye unlock.", "Special DP frame — unlock forever from the shop, no level needed."],
+["Profile par special VIP badge — hamesha ke liye.", "Special VIP badge on your profile — forever."],
+["Aaj ki gift limit poori ho gayi", "Today's gift limit is complete"],
+["Balance kam hai", "Not enough balance"],
+["Bot mein Start dabao, phir yahan wapas aakar refresh karo", "Tap Start in the bot, then come back here and refresh"],
+["DEMO: DP preview lag gaya, asli save backend par hoga", "DEMO: DP preview applied; real saving happens on the backend"],
+["DEMO: asli FC backend live hone par milega", "DEMO: real FC comes once the backend is live"],
+["Dost ka code/username/ID daalo", "Enter your friend's code/username/ID"],
+["Gift 10–100 FC ke beech rakho", "Keep the gift between 10–100 FC"],
+["Khud ko gift nahi kar sakte", "You cannot gift yourself"],
+["Pehle channel join + verify karo", "Join + verify the channel first"],
+["Session expire ho gaya — dobara login karo", "Session expired — log in again"],
+["Squad full hai (20 members)", "Squad is full (20 members)"],
+["Squad naam kam se kam 3 akshar ka rakho", "Keep the squad name at least 3 characters"],
+["Ye dost nahi mila — code/username check karo", "Friend not found — check the code/username"],
+["Ye squad code nahi mila", "Squad code not found"],
+["⛏️ Mining chal rahi hai — timer khatm hone par 200–300 FC claim khulega", "⛏️ Mining is running — 200–300 FC claim unlocks when the timer ends"],
+["✅ Email session logout ho gaya", "✅ Email session logged out"],
+["✅ Password badal gaya — baaki sessions band ho gaye", "✅ Password changed — other sessions closed"],
+["✅ Ye badge pehle hi claim ho chuka hai", "✅ This badge is already claimed"],
+["✅ Ye pehle hi ho chuka hai", "✅ This is already done"],
+["⬇️ Install file download ho rahi hai", "⬇️ Install file is downloading"],
+["🎉 Accounts merge ho gaye — coins jud gaye!", "🎉 Accounts merged — coins combined!"],
+["🏅 Badge claim ho gaya", "🏅 Badge claimed"],
+["🏆 Event join ho gaya — ab FC kamao!", "🏆 Event joined — now earn FC!"],
+["📋 Code copy ho gaya", "📋 Code copied"],
+["📋 Profile card copy ho gaya", "📋 Profile card copied"],
+["📋 Squad code copy ho gaya", "📋 Squad code copied"],
+["🔒 Milestone abhi poora nahi hua", "🔒 Milestone not complete yet"],
+["🔒 Pehle Profile Settings se Telegram link karo, phir channel verify hoga", "🔒 Link Telegram from Profile Settings first, then channel verification works"],
+["🔒 Pehle Telegram channel join + verify karo", "🔒 Join + verify the Telegram channel first"],
+["🗳️ Vote mil gaya, dhanyavaad!", "🗳️ Vote received, thank you!"],
+["🚪 Squad chhod diya", "🚪 Left the squad"],
+["🛒 Neon Frame FC Shop mein milega", "🛒 Neon Frame is available in the FC Shop"],
+["🛠️ Maintenance chal raha hai — thodi der baad try karo", "🛠️ Maintenance in progress — try again shortly"],
+["🛡️ Squad ban gaya! Code doston ko bhejo", "🛡️ Squad created! Send the code to friends"],
+["🛡️ Squad join ho gaya!", "🛡️ Squad joined!"],
+["Freeze arm ho gaya — aaj miss ho to streak bachegi", "Freeze armed — your streak survives a miss today"],
+["Gaming Hub join karo aur coins kamao!", "Join Gaming Hub and earn coins!"],
+["🎲 Mere saath Ludo khelo! Gaming Hub kholo, Ludo mein jaakar room code daalo:", "🎲 Play Ludo with me! Open Gaming Hub, go to Ludo and enter the room code:"],
+["Pehle ye dabao — BGMI khulne ka page khulega", "Tap this first — the BGMI open page will appear"],
+["Phone mein BGMI installed hai to ye dabao", "Tap this if BGMI is installed on your phone"],
+["Phone mein PUBG Mobile installed hai to ye dabao", "Tap this if PUBG Mobile is installed on your phone"],
+["🚀 BGMI Kholo", "🚀 Open BGMI"],
+["🚀 BGMI khul raha hai...", "🚀 Opening BGMI..."],
+["🎮 Installed BGMI Kholo", "🎮 Open Installed BGMI"],
+["🔥 Free Fire MAX ke liye Play Store khul raha hai — wahan Open dabao", "🔥 Opening Play Store for Free Fire MAX — tap Open there"],
+["🪖 PUBG Mobile ke liye Play Store khul raha hai — wahan Open dabao", "🪖 Opening Play Store for PUBG Mobile — tap Open there"],
+["khul raha hai... agar direct na khule to Play Store wala dabao, wahan Open milega", "is opening... if it does not open directly, tap the Play Store one and use Open there"],
+["👥 Dost ko Refer Karo", "👥 Refer & Earn"],
+["Dost ko refer karo", "Refer & Earn"],
+["Game Kholo", "Open Game"],
+["Favorite", "Favorite"],
+["Dark theme", "Dark theme"],
+["Light theme", "Light theme"],
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, english]
 const I18N_PATTERNS = [
@@ -7221,7 +7307,10 @@ const I18N_PATTERNS = [
  [/^Doston ka intezaar hai… \((\d+)\/(\d+) players\)$/,"Doston ka intezaar hai… ($1/$2 players)","Waiting for friends… ($1/$2 players)"],
  [/^⏳ (.+) ki turn hai…$/,"⏳ $1 ki turn hai…","⏳ $1's turn…"],
  [/^🏆 (.+) jeet gaya!( \+\d+ FC)?$/,"🏆 $1 jeet gaya!$2","🏆 $1 won!$2"],
- [/^🏆 Tum jeet gaye!( \+\d+ FC mile!)?$/,"🏆 Tum jeet gaye!$1","🏆 You won!$1"],
+ [/^🏆 Tum jeet gaye!$/,"🏆 Tum jeet gaye!","🏆 You won!"],
+ [/^🏆 You won!$/,"🏆 Tum jeet gaye!","🏆 You won!"],
+ [/^🏆 Tum jeet gaye!(?: \+(\d+) FC mile!)?$/,"🏆 Tum jeet gaye! +$1 FC mile!","🏆 You won! +$1 FC!"],
+ [/^🏆 You won!(?: \+(\d+) FC!)?$/,"🏆 Tum jeet gaye! +$1 FC mile!","🏆 You won! +$1 FC!"],
  [/^Room code copy ho gaya: (.+)$/,"Room code copy ho gaya: $1","Room code copied: $1"],
  [/^(\d+) din$/,"$1 din","$1 days"],
  [/^Level (\d+)$/,"Level $1","Level $1"],
@@ -7302,10 +7391,41 @@ const I18N_PATTERNS = [
  [/^DEMO spin: (\d+) par ruka — asli coins backend se milenge$/,"DEMO spin: $1 par ruka — asli coins backend se milenge","DEMO spin: stopped on $1 — real coins come from the backend"],
  [/^DEMO spin: stopped on (\d+) — real coins come from the backend$/,"DEMO spin: $1 par ruka — asli coins backend se milenge","DEMO spin: stopped on $1 — real coins come from the backend"],
  [/^Spin (✅|⏳) • Quiz (✅|⏳) — dono poore karke claim karo$/,"Spin $1 • Quiz $2 — dono poore karke claim karo","Spin $1 • Quiz $2 — finish both, then claim"],
- [/^Spin (✅|⏳) • Quiz (✅|⏳) — finish both, then claim$/,"Spin $1 • Quiz $2 — dono poore karke claim karo","Spin $1 • Quiz $2 — finish both, then claim"]
+ [/^Spin (✅|⏳) • Quiz (✅|⏳) — finish both, then claim$/,"Spin $1 • Quiz $2 — dono poore karke claim karo","Spin $1 • Quiz $2 — finish both, then claim"],
+ [/^⭐ Level (\d+)$/,"⭐ Level $1","⭐ Level $1"],
+ [/^Premium DP Logo (\d+) Level (\d+)$/,"Premium DP Logo $1 Level $2","Premium DP Logo $1 Level $2"],
+ [/^Level (\d+) • (\d+) XP • agla level (\d+) XP baad$/,"Level $1 • $2 XP • agla level $3 XP baad","Level $1 • $2 XP • next level in $3 XP"],
+ [/^Level (\d+) • (\d+) XP • next level in (\d+) XP$/,"Level $1 • $2 XP • agla level $3 XP baad","Level $1 • $2 XP • next level in $3 XP"],
+ [/^✅ Day (\d+) Claimed — kal Day (\d+)$/,"✅ Day $1 Claimed — kal Day $2","✅ Day $1 Claimed — Day $2 tomorrow"],
+ [/^🎟️ Extra Spin Karo \(Token: (\d+)\)$/,"🎟️ Extra Spin Karo (Token: $1)","🎟️ Use Extra Spin (Tokens: $1)"],
+ [/^🎟️ Use Extra Spin \(Tokens: (\d+)\)$/,"🎟️ Extra Spin Karo (Token: $1)","🎟️ Use Extra Spin (Tokens: $1)"],
+ [/^Sirf (\d+) FC aur, phir Vault khulega! \((\d+)\/(\d+) FC\)$/,"Sirf $1 FC aur, phir Vault khulega! ($2/$3 FC)","Just $1 FC more, then the Vault opens! ($2/$3 FC)"],
+ [/^Just (\d+) FC more, then the Vault opens! \((\d+)\/(\d+) FC\)$/,"Sirf $1 FC aur, phir Vault khulega! ($2/$3 FC)","Just $1 FC more, then the Vault opens! ($2/$3 FC)"],
+ [/^🏆 Weekly prize mila, \+(\d+) FC \(Rank (\d+)\)!$/,"🏆 Weekly prize mila, +$1 FC (Rank $2)!","🏆 Weekly prize received, +$1 FC (Rank $2)!"],
+ [/^🏅 Badge claim ho gaya, \+(\d+) FC!$/,"🏅 Badge claim ho gaya, +$1 FC!","🏅 Badge claimed, +$1 FC!"],
+ [/^🎫 Season Level (\d+): \+(\d+) FC$/,"🎫 Season Level $1: +$2 FC","🎫 Season Level $1: +$2 FC"],
+ [/^🎉 Channel verified( — .*)? — saare tasks active ho gaye!$/,"🎉 Channel verified$1 — saare tasks active ho gaye!","🎉 Channel verified$1 — all tasks are active!"],
+ [/^DP (hat nahi payi|nahi lagi): (.+)$/,"DP $1: $2","DP could not be updated: $2"],
+ [/^Task fail: (.+)$/,"Task fail: $1","Task failed: $1"],
+ [/^Nahi hua — dobara try karo(.+)?$/,"Nahi hua — dobara try karo$1","It did not work — try again$1"],
+ [/^(.+) on ho gaya$/,"$1 on ho gaya","$1 turned on"],
+ [/^(.+) band ho gaya$/,"$1 band ho gaya","$1 turned off"],
+ [/^DEMO: Day (\d+) check-in \(asli backend se milega\)$/,"DEMO: Day $1 check-in (asli backend se milega)","DEMO: Day $1 check-in (real reward comes from the backend)"],
+ [/^Day (\d+) claimed — kal Day (\d+)$/,"Day $1 claimed — kal Day $2","Day $1 claimed — Day $2 tomorrow"],
+ [/^Aaj Day (\d+) ka claim hai$/,"Aaj Day $1 ka claim hai","Today is the Day $1 claim"],
+ [/^Today is the Day (\d+) claim$/,"Aaj Day $1 ka claim hai","Today is the Day $1 claim"],
 ];const I18N_MAP = {}, I18N_REV = {};
+function i18nRegister(h,en){
+  if(!h || !en || h===en) return;
+  if(!I18N_MAP[h]) I18N_MAP[h]={hinglish:h,en:en};
+  if(!I18N_REV[en]) I18N_REV[en]=h;
+}
 I18N.forEach(([h,en])=>{ I18N_MAP[h]={hinglish:h,en:en};
   if(en && en!==h && !I18N_REV[en]) I18N_REV[en]=h; });
+// L() se render hue pairs bhi dictionary mein — toggle par purana rendered
+// text bhi flip hoga, sirf dobara render hone wala nahi.
+(globalThis.__ghLReg||[]).forEach(([h,en])=>i18nRegister(h,en));
+globalThis.__ghI18nRegister = i18nRegister;
 let curLang = 'hinglish';
 try{ curLang = localStorage.getItem('gh_lang') || 'hinglish'; }catch(e){}
 if(curLang==='hi') curLang='hinglish'; // purani Hindi setting -> Hinglish
@@ -7335,8 +7455,14 @@ function applyI18n(root){
       }});
     const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(n=>{ const t=trText(n.nodeValue); if(t!==n.nodeValue) n.nodeValue=t; });
-    document.querySelectorAll('input[placeholder]').forEach(inp=>{
-      const t=trText(inp.placeholder); if(t!==inp.placeholder) inp.placeholder=t; });
+    const scope = (root && root.querySelectorAll) ? root : document;
+    scope.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{
+      if(el.closest && el.closest('[data-no-i18n]')) return;
+      ['placeholder','title','aria-label'].forEach(attr=>{
+        const v=el.getAttribute(attr); if(!v) return;
+        const t=trText(v); if(t!==v) el.setAttribute(attr,t);
+      });
+    });
     document.documentElement.lang = curLang==='en' ? 'en' : 'hi-Latn';
   } finally { i18nApplying = false; }
 }
@@ -7346,9 +7472,24 @@ function setLang(lang){
   try{ localStorage.setItem('gh_lang', lang); }catch(e){}
   document.querySelectorAll('[data-lang-btn]').forEach(b=>
     b.classList.toggle('active', b.dataset.langBtn===lang));
+  document.documentElement.dataset.lang = lang;
   applyI18n();
   try{ updateNavArrows(); }catch(e){}
-  try{ renderDailyMissions(); renderAchievements(); renderGames(); renderTxList(); renderRefTiers(); renderFFTasks(); renderBattleTasks('pubg'); renderBattleTasks('bgmi'); renderShop(); setLbPeriod(lbPeriod); updateSpinBtn(); renderMediumLow(); renderSnakeHud(); renderMysteryTrail(); }catch(e){}
+  // L() se bane hisse nayi language mein dobara render karo (jo reh jaye,
+  // use dictionary/registry flip kar deta hai). Har ek alag try mein hai
+  // taaki ek fail ho to baaki na rukein.
+  [()=>render(), ()=>renderDailyMissions(), ()=>renderAchievements(),
+   ()=>renderGames(), ()=>renderDownloads(), ()=>renderTxList(),
+   ()=>renderRefTiers(), ()=>renderFFTasks(), ()=>renderBattleTasks('pubg'),
+   ()=>renderBattleTasks('bgmi'), ()=>renderShop(), ()=>setLbPeriod(lbPeriod),
+   ()=>updateSpinBtn(), ()=>renderMediumLow(), ()=>renderSnakeHud(),
+   ()=>renderMysteryTrail(), ()=>renderMining(), ()=>renderTasks(),
+   ()=>renderPoll(), ()=>renderEvents(), ()=>renderSeason(),
+   ()=>renderSquad(), ()=>renderGift(), ()=>renderVip(),
+   ()=>renderShareCard(), ()=>renderNotifications(), ()=>renderLudo(),
+   ()=>renderMoreGames(), ()=>renderAccount(), ()=>renderTour(),
+   ()=>updateExchangeUI(), ()=>renderInstallRow(), ()=>renderPrefs(),
+   ()=>applyI18n()].forEach(fn=>{ try{ fn(); }catch(e){} });
 }
 // Translate toast messages too
 const _toastOrig = toast;
@@ -7358,7 +7499,8 @@ let i18nTimer = null;
 new MutationObserver(()=>{
   if(i18nApplying) return;
   clearTimeout(i18nTimer); i18nTimer = setTimeout(()=>applyI18n(), 30);
-}).observe(document.body, {childList:true, subtree:true, characterData:true});
+ }).observe(document.body, {childList:true, subtree:true, characterData:true,
+  attributes:true, attributeFilter:['placeholder','title','aria-label']});
 setLang(curLang);
 // ===== THEME (Dark default / Light, corner toggle, shared gh_theme) =====
 let curTheme = 'dark';

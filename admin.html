@@ -2,7 +2,7 @@
 <html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaming Hub — Admin Panel</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t;var _l=localStorage.getItem('gh_lang')==='en'?'en':'hinglish';document.documentElement.dataset.lang=_l;document.documentElement.lang=_l==='en'?'en':'hi-Latn'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#070714;--bg2:#0d0d24;--card:#141432;--card2:#1b1b40;--line:#2a2a55;--purp:#7c3aed;--pink:#ec4899;--gold:#fbbf24;--txt:#fff;--mut:#a5a3c7;--ok:#34d399;--bad:#f87171}
@@ -321,14 +321,14 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
   <p><button class="btn gold" id="exportBtn" onclick="exportUsersCsv()" data-i="exportCsv">⬇️ Users CSV Export Karo</button>
   <span class="muted" data-i="exportHint">Naye 1000 users tak ki asli list CSV file mein download hogi.</span></p>
   <div class="card tblwrap"><table><thead><tr>
-   <th>Telegram ID</th><th>Email / Linked</th><th>Username</th><th>Free Fire UID</th><th>Level / XP</th><th>🔥 Streak</th><th data-i="channelCol">Channel</th><th data-i="coins">Coins</th><th data-i="joined">Joined</th>
+   <th>Telegram ID</th><th data-i="emailLinked">Email / Linked</th><th>Username</th><th>Free Fire UID</th><th data-i="levelXp">Level / XP</th><th>🔥 Streak</th><th data-i="channelCol">Channel</th><th data-i="coins">Coins</th><th data-i="joined">Joined</th>
   </tr></thead><tbody id="usersBody"></tbody></table></div>
  </section>
 
  <section id="view-coins" class="view"><h1 data-i="coinsMgmt">Coins Management</h1>
   <div class="card"><h3 data-i="adjustCoins">User ko coins add / deduct karo</h3>
    <div class="row">
-    <div><label>Telegram ID / User</label><input id="coinTgId" placeholder="123456789" oninput="document.getElementById('coinUserId').value=''"><input id="coinUserId" type="hidden"></div>
+    <div><label data-i="tgIdUser">Telegram ID / User</label><input id="coinTgId" placeholder="123456789" oninput="document.getElementById('coinUserId').value=''"><input id="coinUserId" type="hidden"></div>
     <div><label data-i="amount">Amount (+ add, − deduct)</label><input id="coinAmount" inputmode="numeric" placeholder="+50 / -20"></div>
    </div>
    <label data-i="reason">Reason (zaroori)</label>
@@ -372,7 +372,7 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
      </select></div>
     <div id="linkGameWrap"><label data-i="section">Section / Game</label>
      <select id="linkGame">
-      <option value="">🎮 Saare Games (Games tab)</option>
+      <option value="" data-i="allGamesTab">🎮 Saare Games (Games tab)</option>
       <option value="free_fire">🔥 Free Fire</option>
       <option value="pubg_mobile">🪖 PUBG Mobile</option>
       <option value="bgmi">🏆 BGMI</option>
@@ -593,13 +593,13 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
     <input type="range" id="ifaceGlow" min="0" max="100" step="5" oninput="ifaceManual()">
     <label data-i="ifaceTitle">App title</label><input id="ifaceTitle" maxlength="40" oninput="ifacePreview()">
     <label data-i="ifaceTagline">Tagline</label><input id="ifaceTagline" maxlength="80" oninput="ifacePreview()">
-    <label data-i="ifaceBannerText">Banner text</label><input id="ifaceBannerText" maxlength="120" placeholder="🎮 Play games, complete tasks, earn FC!" oninput="ifacePreview()">
+    <label data-i="ifaceBannerText">Banner text</label><input id="ifaceBannerText" maxlength="120" data-ph="bannerTextPh" placeholder="🎮 Play games, complete tasks, earn FC!" oninput="ifacePreview()">
     <label data-i="ifaceBannerImg">Banner photo upload</label>
     <input type="file" id="ifaceBannerFile" accept="image/png,image/jpeg,image/webp" onchange="ifaceImageFile(this,'banner')">
-    <input id="ifaceBannerUrl" placeholder="https://… banner image URL (optional)" oninput="ifaceImageUrl('banner')">
+    <input id="ifaceBannerUrl" data-ph="bannerUrlPh" placeholder="https://… banner image URL (optional)" oninput="ifaceImageUrl('banner')">
     <label data-i="ifaceLogo">Logo upload</label>
     <input type="file" id="ifaceLogoFile" accept="image/png,image/jpeg,image/webp" onchange="ifaceImageFile(this,'logo')">
-    <input id="ifaceLogoUrl" placeholder="https://… logo image URL (optional)" oninput="ifaceImageUrl('logo')">
+    <input id="ifaceLogoUrl" data-ph="logoUrlPh" placeholder="https://… logo image URL (optional)" oninput="ifaceImageUrl('logo')">
     <label><span data-i="ifaceRadius">Button golai</span>: <b id="ifaceRadiusVal">16</b>px</label>
     <input type="range" id="ifaceRadius" min="0" max="28" step="1" oninput="ifaceManual()">
     <label><span data-i="ifaceTile">Game tile size</span>: <b id="ifaceTileVal">100</b>%</label>
@@ -652,7 +652,7 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
 
 <div class="toast" id="toast"></div>
 <div class="modal" id="confirmModal"><div class="box">
- <h3 id="confirmTitle">Confirm</h3><p class="muted" id="confirmText"></p>
+ <h3 id="confirmTitle" data-i="confirmWord">Confirm</h3><p class="muted" id="confirmText"></p>
  <div class="row"><button class="btn secondary" onclick="closeConfirm()" data-i="cancel">Cancel</button>
  <button class="btn" id="confirmYes" data-i="yesApply">Haan, apply karo</button></div>
 </div></div>
@@ -1000,6 +1000,18 @@ const STR = {
  ifaceImgBad:["Photo sahi nahi hai — PNG/JPG/WebP chuno","Invalid image — choose PNG/JPG/WebP"],
  ifaceImgBig:["Photo bahut badi hai — chhoti photo chuno","Image too large — choose a smaller image"],
  dauChart:["Roz ke active users (14 din)","Daily active users (14 days)"],
+ allGamesTab:["🎮 Saare Games (Games tab)","🎮 All Games (Games tab)"],
+ emailLinked:["Email / Linked","Email / Linked"],
+ levelXp:["Level / XP","Level / XP"],
+ tgIdUser:["Telegram ID / User","Telegram ID / User"],
+ confirmWord:["Confirm","Confirm"],
+ bannerUrlPh:["https://… banner image URL (optional)","https://… banner image URL (optional)"],
+ logoUrlPh:["https://… logo image URL (optional)","https://… logo image URL (optional)"],
+ bannerTextPh:["🎮 Play games, complete tasks, earn FC!","🎮 Play games, complete tasks, earn FC!"],
+ prevPage:["Pichhla page (Back)","Previous page (Back)"],
+ nextPage:["Agla page (Next)","Next page"],
+ darkTheme:["Dark theme","Dark theme"],
+ lightTheme:["Light theme","Light theme"],
 };
 let curLang = 'hinglish';
 try { curLang = localStorage.getItem('gh_lang') || 'hinglish'; } catch(e) {}
@@ -1007,13 +1019,77 @@ if (curLang === 'hi') curLang = 'hinglish'; // purani Hindi setting -> Hinglish
 if (!['hinglish','en'].includes(curLang)) curLang = 'hinglish';
 const LIDX = { hinglish:0, en:1 };
 const t = k => (STR[k] ? STR[k][LIDX[curLang] ?? 0] : k);
+// Fallback dictionary: STR ke [hinglish, english] pairs se. Jo text data-i
+// se nahi aaya (dynamic lists, toasts ke baad ke renders, select options,
+// title/aria-label) woh bhi toggle par flip hota hai.
+const ADMIN_I18N_MAP = {}, ADMIN_I18N_REV = {};
+Object.values(STR).forEach(([h,en])=>{
+  if(h && en && h!==en){
+    if(!ADMIN_I18N_MAP[h]) ADMIN_I18N_MAP[h]={hinglish:h,en:en};
+    if(!ADMIN_I18N_REV[en]) ADMIN_I18N_REV[en]=h;
+  }
+});
+const ADMIN_I18N_PATTERNS = [
+ [/^(\d+) aaj claims$/,"$1 aaj claims","$1 claims today"],
+ [/^(\d+) claims today$/,"$1 aaj claims","$1 claims today"],
+ [/^⬅️ Pichhla page \(Back\)$/,"⬅️ Pichhla page (Back)","⬅️ Previous page (Back)"],
+ [/^⬅️ Previous page \(Back\)$/,"⬅️ Pichhla page (Back)","⬅️ Previous page (Back)"],
+ [/^➡️ Agla page \(Next\)$/,"➡️ Agla page (Next)","➡️ Next page"],
+ [/^➡️ Next page$/,"➡️ Agla page (Next)","➡️ Next page"],
+];
+function adminTrText(s){
+  if(!s || !s.trim()) return s;
+  const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  const core = m[2];
+  let out = null;
+  const key = ADMIN_I18N_MAP[core] ? core : ADMIN_I18N_REV[core];
+  if(key) out = ADMIN_I18N_MAP[key][curLang];
+  else for(const [re,hing,en] of ADMIN_I18N_PATTERNS){
+    if(re.test(core)){ out = core.replace(re, curLang==='en'?en:hing); break; }
+  }
+  return out===null ? s : m[1]+out+m[3];
+}
+let adminI18nApplying = false;
+function applyAdminI18n(){
+  if(adminI18nApplying || !document.body) return;
+  adminI18nApplying = true;
+  try{
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(n){
+        const p = n.parentElement;
+        if(!p || ['SCRIPT','STYLE'].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
+        // data-i wala text setLang khud set karta hai; user data (naam,
+        // link title) data-no-i18n se bacha rehta hai.
+        if(p.closest && p.closest('[data-i],[data-no-i18n]')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }});
+    const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n=>{ const v=adminTrText(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v; });
+    document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{
+      if(el.closest && el.closest('[data-ph],[data-no-i18n]')) return;
+      ['placeholder','title','aria-label'].forEach(attr=>{
+        const v=el.getAttribute(attr); if(!v) return;
+        const nv=adminTrText(v); if(nv!==v) el.setAttribute(attr,nv);
+      });
+    });
+  } finally { adminI18nApplying = false; }
+}
+let adminI18nTimer = null;
+new MutationObserver(()=>{
+  if(adminI18nApplying) return;
+  clearTimeout(adminI18nTimer);
+  adminI18nTimer = setTimeout(()=>applyAdminI18n(), 30);
+}).observe(document.body, {childList:true, subtree:true, characterData:true,
+  attributes:true, attributeFilter:['placeholder','title','aria-label']});
 function setLang(lang){
   curLang = lang === 'hi' ? 'hinglish' : (LIDX[lang] !== undefined ? lang : 'hinglish');
   document.documentElement.lang = curLang === 'en' ? 'en' : 'hi-Latn';
   try { localStorage.setItem('gh_lang', curLang); } catch(e) {}
+  document.documentElement.dataset.lang = curLang;
   document.querySelectorAll('[data-lang-btn]').forEach(b => b.classList.toggle('on', b.dataset.langBtn === curLang));
   document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
   document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph); });
+  applyAdminI18n();
   try { updateNavArrows(); } catch(e) {}
   $('sysStatus').textContent = DEMO ? t('demoMode') : t('online');
   if (lastStats) renderStats(lastStats);
@@ -1024,6 +1100,7 @@ function setLang(lang){
   if (lastFlags) loadFlags();
   if (lastEventsPolls) renderEventsPolls(lastEventsPolls);
   try { ifaceRenderTemplates(); } catch(e) {}
+  applyAdminI18n();
 }
 
 // ---------- API (unchanged endpoints/payloads) ----------
