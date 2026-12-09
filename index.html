@@ -2097,6 +2097,27 @@ h3{font-size:12.5px;margin:0 0 4px}
 .shareCanvasPreview{max-width:150px}
 .bottomnav{padding:3px 6px calc(3px + env(safe-area-inset-bottom))}
 .bottomnav button{font-size:9px;min-height:36px;font-weight:600}
+
+/* ===== Home bottom info: note+update+streak/level sabse niche, fresh halka compact ===== */
+#view-home>#homeBottomInfo{order:99}
+@media(min-width:1024px){#view-home>#homeBottomInfo{grid-column:1/-1}}
+.homebottominfo{background:#ffffff!important;color:#17251b;padding:9px 10px 10px;border-radius:13px}
+.homebottominfo .heronote{color:#7a8a7e;font-size:10px;font-weight:500;line-height:1.35;margin:0;letter-spacing:.1px}
+.homebottominfo .heroupd{color:#17251b;background:#eef9f0;border:1px solid #d7ecd9;margin-top:7px;padding:6px 8px;gap:7px;border-radius:11px}
+.homebottominfo .heroupd .huicon{background:#ffffff;width:26px;height:26px;font-size:15px;border-radius:8px}
+.homebottominfo .heroupd .hutitle{font-size:11.5px;font-weight:600;color:#17251b}
+.homebottominfo .heroupd .hunew{font-size:7.5px;font-weight:600}
+.homebottominfo .heroupd .husub{color:#7a8a7e;opacity:1;font-size:10px;font-weight:500}
+.homebottominfo .heroupd .hulevel{color:#14532d;background:#ffffff;border-color:#d7ecd9;font-weight:600;font-size:9px;padding:2px 7px}
+.homebottominfo .heroupd .hudots i{background:#cfe6d2}
+.homebottominfo .heroupd .hudots i.on{background:#f59e0b}
+.homebottominfo .heroupd .huchev{font-size:14px;font-weight:600;color:#7a8a7e}
+.homebottominfo .herometa{margin-top:7px;gap:7px}
+.homebottominfo .herometa .hm{background:#eef9f0;border:1px solid #d7ecd9;border-radius:11px;padding:6px 9px}
+.homebottominfo .herometa .hmlabel{color:#7a8a7e;font-weight:600;font-size:9px;letter-spacing:.5px}
+.homebottominfo .herometa .hmvalue{color:#17251b;font-weight:600;font-size:13px}
+.homebottominfo .herometa .hmvalue .xpsub{color:#7a8a7e;font-weight:500}
+.homebottominfo .progress{background:#d7ecd9;height:5px;margin-top:5px}
 .bottomnav button span{font-size:14px}
 input,select,textarea{padding:8px 10px;font-size:12.5px}
 @media(max-width:380px){
@@ -2198,22 +2219,22 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="card sqtile">
    <button class="sqart ff" onclick="show('freefire')" aria-label="Free Fire"><span class="statuschip" data-no-i18n>LIVE</span><span class="fflogo lg" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span></button>
    <div class="sqname">Free Fire</div><div class="sqsub"><span id="homeFfTasksLine" data-no-i18n>Tasks:0/4</span><b id="homeUidStatus" hidden>set nahi hai</b></div>
-   <div class="sqbtns"><button class="getpill" data-no-i18n onclick="show('freefire')"><small>GET</small><span class="gc-coin" aria-hidden="true"></span>+30 GC</button><a class="kholo ffkholo" href="https://play.google.com/store/apps/details?id=com.dts.freefiremax" target="_blank" rel="noopener" onclick="return openGameDirect(event,'freefire')">🎮 Kholo</a></div>
+   <div class="sqbtns"><button class="getpill" id="homeFfGetPill" data-no-i18n onclick="show('freefire')"><small>Get</small><span class="gc-coin" aria-hidden="true"></span>170</button><a class="kholo ffkholo" href="https://play.google.com/store/apps/details?id=com.dts.freefiremax" target="_blank" rel="noopener" onclick="return openGameDirect(event,'freefire')">🎮 Kholo</a></div>
   </div>
   <div class="card sqtile">
    <button class="sqart pubgart" onclick="show('pubg')" aria-label="PUBG Mobile"><span class="statuschip" data-no-i18n>LIVE</span><span class="gamelogo" data-no-i18n role="img" aria-label="PUBG Mobile logo"><span class="gicon">🪖</span><span class="gtext">PUBG <em>MOBILE</em></span></span></button>
    <div class="sqname">PUBG Mobile</div><div class="sqsub"><span id="homePubgTasksLine" data-no-i18n>Tasks:0/3</span><b id="homePubgUidStatus" hidden>set nahi hai</b></div>
-   <div class="sqbtns"><button class="getpill" data-no-i18n onclick="show('pubg')"><small>GET</small><span class="gc-coin" aria-hidden="true"></span>+30 GC</button><a class="kholo pubgkholo" href="https://play.google.com/store/apps/details?id=com.tencent.ig" target="_blank" rel="noopener" onclick="return openGameDirect(event,'pubg')">🎮 Kholo</a></div>
+   <div class="sqbtns"><button class="getpill" id="homePubgGetPill" data-no-i18n onclick="show('pubg')"><small>Get</small><span class="gc-coin" aria-hidden="true"></span>120</button><a class="kholo pubgkholo" href="https://play.google.com/store/apps/details?id=com.tencent.ig" target="_blank" rel="noopener" onclick="return openGameDirect(event,'pubg')">🎮 Kholo</a></div>
   </div>
   <div class="card sqtile">
    <button class="sqart bgmiart" onclick="show('bgmi')" aria-label="BGMI"><span class="statuschip" data-no-i18n>LIVE</span><span class="gamelogo" data-no-i18n role="img" aria-label="BGMI logo"><span class="gicon">🏆</span><span class="gtext">BG<em>MI</em></span><span class="gsub">BATTLEGROUNDS</span></span></button>
    <div class="sqname">BGMI</div><div class="sqsub"><span id="homeBgmiTasksLine" data-no-i18n>Tasks:0/3</span><b id="homeBgmiUidStatus" hidden>set nahi hai</b></div>
-   <div class="sqbtns"><button class="getpill" data-no-i18n onclick="show('bgmi')"><small>GET</small><span class="gc-coin" aria-hidden="true"></span>+30 GC</button><a class="kholo bgmikholo" href="https://in-url.globh.com/url/noD8edmL5CsKnD" target="_blank" rel="noopener" onclick="return openGameDirect(event,'bgmi')">🎮 Kholo</a></div>
+   <div class="sqbtns"><button class="getpill" id="homeBgmiGetPill" data-no-i18n onclick="show('bgmi')"><small>Get</small><span class="gc-coin" aria-hidden="true"></span>120</button><a class="kholo bgmikholo" href="https://in-url.globh.com/url/noD8edmL5CsKnD" target="_blank" rel="noopener" onclick="return openGameDirect(event,'bgmi')">🎮 Kholo</a></div>
   </div>
   <div class="card sqtile" id="homeFallbackTile">
    <button class="sqart snakeart" onclick="show('snake')" aria-label="Snake"><span class="statuschip" data-no-i18n>LIVE</span><span class="snakeemoji" data-no-i18n aria-hidden="true">🐍</span></button>
    <div class="sqname">Snake</div><div class="sqsub" data-no-i18n>Tasks:0/1</div>
-   <div class="sqbtns"><button class="getpill" data-no-i18n onclick="show('snake')"><small>GET</small><span class="gc-coin" aria-hidden="true"></span>+150 GC</button><button class="kholo" onclick="show('moregames')">🎮 Aur Games</button></div>
+   <div class="sqbtns"><button class="getpill" data-no-i18n onclick="show('snake')"><small>Get</small><span class="gc-coin" aria-hidden="true"></span>150</button><button class="kholo" onclick="show('moregames')">🎮 Aur Games</button></div>
   </div>
   </div>
  </div>
@@ -2235,21 +2256,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="herosharehead"><span>Doston ke saath share karo</span><span id="heroShareGc" data-no-i18n>+50 GC</span></div>
   <div class="heroshareRow"><button class="btn sharebtn wa" type="button" onclick="shareWhatsApp()">🟢 WhatsApp</button><button class="btn sharebtn tg" type="button" onclick="shareTelegram()">✈️ Telegram</button><button class="btn secondary" type="button" onclick="shareNative()">📤 More Share</button></div>
  </div>
- <div class="herobelow">
- <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
- <button class="heroupd" id="heroUpdateStrip" onclick="heroUpdateTap()" aria-label="Diamond Redeem update">
-  <span class="huicon" id="heroUpdIcon" aria-hidden="true">💎</span>
-  <span class="humain"><span class="hutitle"><span class="hunew">NEW</span><span id="heroUpdTitle">Diamond Redeem update</span></span>
-  <span class="husub" id="heroUpdSub">Coming Soon • Level 50 par khulega</span></span>
-  <span class="huright"><span class="hulevel" id="heroUpdLevel">🔒 Level 50</span>
-  <span class="hudots" id="heroUpdDots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></span>
-  <span class="huchev" aria-hidden="true">›</span>
- </button>
- <div class="herometa">
-  <div class="hm"><div class="hmlabel">🔥 Daily Streak</div><div class="hmvalue" id="streak">0 days</div></div>
-  <div class="hm"><div class="hmlabel">⭐ <span id="levelText">Level 1</span></div><div class="hmvalue"><span id="heroXp" data-no-i18n>0 / 1,000 GC</span></div>
-  <div class="progress"><i id="xpBar" style="width:0%"></i></div></div>
- </div></div></div>
+ </div>
 
  <div id="mysteryTrail"></div>
  <div class="annbanner" id="announcementBanner" style="display:none" role="status"><span class="annicon">📣</span><span class="grow"><b>Announcement</b><span class="anntext" id="announcementText" data-no-i18n></span></span></div>
@@ -2303,6 +2310,22 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="muted small">Updates, guides aur naye games ki khabar</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
  </button>
  <div class="trustfoot">🛡️ Official Gold Cash — Telegram Mini App<br><span class="handle" data-no-i18n>@GamingHubOfficialBot</span> • <span class="handle" data-no-i18n>@GamingHubOfficialChannel</span><br>Powered by Telegram Bot API</div>
+ <div class="card homebottominfo" id="homeBottomInfo">
+ <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
+ <button class="heroupd" id="heroUpdateStrip" onclick="heroUpdateTap()" aria-label="Diamond Redeem update">
+  <span class="huicon" id="heroUpdIcon" aria-hidden="true">💎</span>
+  <span class="humain"><span class="hutitle"><span class="hunew">NEW</span><span id="heroUpdTitle">Diamond Redeem update</span></span>
+  <span class="husub" id="heroUpdSub">Coming Soon • Level 50 par khulega</span></span>
+  <span class="huright"><span class="hulevel" id="heroUpdLevel">🔒 Level 50</span>
+  <span class="hudots" id="heroUpdDots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></span>
+  <span class="huchev" aria-hidden="true">›</span>
+ </button>
+ <div class="herometa">
+  <div class="hm"><div class="hmlabel">🔥 Daily Streak</div><div class="hmvalue" id="streak">0 days</div></div>
+  <div class="hm"><div class="hmlabel">⭐ <span id="levelText">Level 1</span></div><div class="hmvalue"><span id="heroXp" data-no-i18n>0 / 1,000 GC</span></div>
+  <div class="progress"><i id="xpBar" style="width:0%"></i></div></div>
+ </div>
+ </div>
 </section>
 
 <!-- FREE FIRE -->
@@ -5629,6 +5652,29 @@ function safeLogoUrl(v){
   if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s) && s.length<=120000) return s;
   return safeHttpsUrl(s);
 }
+function linkGameTotalReward(link, lgTask){
+  // Get pill = us game ke sab tasks ka TOTAL reward (backend total_reward),
+  // sirf ek task ka +30 nahi. Backend na de to task reward / link total.
+  const total = Number(lgTask && lgTask.total_reward)
+    || Number(link && link.total_reward)
+    || Number(lgTask && lgTask.reward) || 30;
+  return total.toLocaleString('en-IN');
+}
+function gameTotalReward(id){
+  // FF/PUBG/BGMI: sab tasks ke reward ka total, backend tasks se asal sum.
+  // Tasks load na hue hon to wahi total jo backend seed karta hai.
+  const sum = a => Array.isArray(a) && a.length
+    ? a.reduce((n,t)=>n+(Number(t&&t.reward)||0),0) : 0;
+  if(id==='freefire') return sum(state.ffTasks) || 170;
+  if(id==='pubg'||id==='bgmi')
+    return sum(state.battleTasks && state.battleTasks[id]) || 120;
+  if(id==='ludo'||id==='snake') return 150;
+  return 0;
+}
+function getPillHtml(total){
+  return '<small>Get</small><span class="gc-coin" aria-hidden="true"></span>'
+    + Number(total||0).toLocaleString('en-IN');
+}
 function makeAdminGameTile(link, variant){
   const tile = document.createElement('div'); tile.className='card sqtile';
   const art = document.createElement('a');
@@ -5665,7 +5711,7 @@ function makeAdminGameTile(link, variant){
   const kholo=document.createElement('a'); kholo.className='btn adminkholo';
   kholo.href=link.url; kholo.target='_blank'; kholo.rel='noopener';
   kholo.className='btn getpill'; kholo.setAttribute('data-no-i18n','');
-  kholo.innerHTML='<small>GET</small><span class="gc-coin" aria-hidden="true"></span>+'+(Number(lgTask&&lgTask.reward)||30)+' GC';
+  kholo.innerHTML='<small>Get</small><span class="gc-coin" aria-hidden="true"></span>'+linkGameTotalReward(link,lgTask);
   kholo.addEventListener('click', e=>{ e.preventDefault();
     if(lgTask) openLinkGameDetail(link.id); else openDownload(link.url); });
   btns.appendChild(kholo);
@@ -6141,9 +6187,13 @@ function setFavOnly(on){
 function updateHomeGameTaskLines(){
   const claimedN=a=>Array.isArray(a)?a.filter(t=>t&&t.claimed).length:0;
   const set=(id,txt)=>{ const el=document.getElementById(id); if(el) el.textContent=txt; };
+  const setPill=(id,game)=>{ const el=document.getElementById(id);
+    if(el) el.innerHTML=getPillHtml(gameTotalReward(game)); };
   const ff=state.ffTasks; set('homeFfTasksLine','Tasks:'+claimedN(ff)+'/'+((ff&&ff.length)||4));
+  setPill('homeFfGetPill','freefire');
   ['pubg','bgmi'].forEach(g=>{ const a=state.battleTasks&&state.battleTasks[g];
-    set(g==='pubg'?'homePubgTasksLine':'homeBgmiTasksLine','Tasks:'+claimedN(a)+'/'+((a&&a.length)||3)); });
+    set(g==='pubg'?'homePubgTasksLine':'homeBgmiTasksLine','Tasks:'+claimedN(a)+'/'+((a&&a.length)||3));
+    setPill(g==='pubg'?'homePubgGetPill':'homeBgmiGetPill',g); });
 }
 function renderGames(){ try{ updateHomeGameTaskLines(); }catch(e){}
   const box = document.getElementById('gamesList'); if(!box) return;
@@ -6188,8 +6238,7 @@ function renderGames(){ try{ updateHomeGameTaskLines(); }catch(e){}
       moregames:L('6 games','6 games')}[id]||'';
   };
   const pill=id=>{
-    if(['freefire','pubg','bgmi'].includes(id)) return '<small>GET</small><span class="gc-coin" aria-hidden="true"></span>+30 GC';
-    if(id==='ludo'||id==='snake') return '<small>GET</small><span class="gc-coin" aria-hidden="true"></span>+150 GC';
+    if(['freefire','pubg','bgmi','ludo','snake'].includes(id)) return getPillHtml(gameTotalReward(id));
     return {teenpatti:'Play',yono:'Play',coincatch:L('Khelo','Play'),moregames:L('Dekho','View')}[id]||'Play';
   };
   box.innerHTML = games.map(g=>`
@@ -6655,12 +6704,12 @@ async function startFFTask(slug){
   } finally { ffBusy = false; }
 }
 async function loadFFTasks(){
-  if (DEMO || !state.uid) { renderFFTasks(); return; }
+  if (DEMO) { renderFFTasks(); return; }
   try{
     const r = await api('/api/freefire/tasks');
     if (Array.isArray(r.tasks)) state.ffTasks = r.tasks;
     if (r.channel_joined) state.channelJoined = true;
-    renderFFTasks();
+    renderFFTasks(); renderGames();
   }catch(e){ /* purana backend ho to teaser list hi dikhegi */ }
 }
 async function claimFFTask(slug){
@@ -6875,7 +6924,7 @@ async function loadBattleTasks(game){
     if (Array.isArray(r.tasks)) state.battleTasks[game] = r.tasks;
     if (r.uid) state.gameUids[game] = r.uid;
     if (r.channel_joined) state.channelJoined = true;
-    renderBattleTasks(game);
+    renderBattleTasks(game); renderGames();
     // Home tile UID status bhi fresh rakho (bina poora render chalaye)
     const home = document.getElementById(game==='pubg' ? 'homePubgUidStatus' : 'homeBgmiUidStatus');
     if (home) home.textContent = battleUid(game) ? '✅ ' + battleUid(game) : L('set nahi hai','not set');
@@ -6966,7 +7015,7 @@ function renderLinkGameTasks(){
       +`<button class="taskwallrow" onclick="show('snake')"><span class="twlogo">🐍</span>
         <span class="grow"><span class="twname">Snake</span>
         <span class="twtasks" style="display:block">${L('Roz 150 GC tak kamao','Earn up to 150 GC daily')}</span></span>
-        <span class="twget"><small>GET</small><span class="gc-coin" aria-hidden="true"></span>+150 GC</span></button>`
+        <span class="twget"><small>Get</small><span class="gc-coin" aria-hidden="true"></span>150</span></button>`
       +'</div>';
     return;
   }
@@ -6977,7 +7026,7 @@ function renderLinkGameTasks(){
       let pill;
       if(t.claimed) pill='<span class="twget grey">✅ Claimed</span>';
       else if(rem!==null && rem>0) pill=`<span class="twget wait" data-linkgame-timer="${Number(t.link_id)}"><small>${L('WAIT','WAIT')}</small>⏳ ${ffFmtTime(rem)}</span>`;
-      else pill=`<span class="twget"><small>GET</small><span class="gc-coin" aria-hidden="true"></span>+${Number(t.reward)||30} GC</span>`;
+      else pill=`<span class="twget"><small>Get</small><span class="gc-coin" aria-hidden="true"></span>${(Number(t.total_reward)||Number(t.reward)||30).toLocaleString('en-IN')}</span>`;
       const lockNote=(channelLocked && !t.claimed)
         ? `<span class="twtasks" style="display:block">🔒 ${L('Channel join karne ke baad active hoga','Active after joining the channel')}</span>`:'';
       return `<button class="taskwallrow${t.claimed?' claimed-card':''}" onclick="openLinkGameDetail(${Number(t.link_id)})" aria-label="${linkGameEsc(t.title)}">
