@@ -1678,6 +1678,37 @@ html[data-theme="light"] .mttile{background:#f7fbf7;border-color:#dde8dc}
 html[data-theme="light"] .progtile{background:#fbfbf7;border-color:#e7e5da}
 html[data-theme="light"] .progbar{background:#eceadf}
 
+
+/* Hero ke andar new update strip: Diamond/UC/Dollar rotating, halka professional */
+.heroupd{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:8px 10px;
+ text-align:left;font:inherit;color:#fff;background:rgba(255,255,255,.16);
+ border:1px solid rgba(255,255,255,.38);border-radius:12px;cursor:pointer;position:relative;z-index:1}
+.heroupd:active{transform:scale(.99)}
+.heroupd .huicon{flex:none;width:30px;height:30px;display:grid;place-items:center;font-size:17px;
+ border-radius:9px;background:rgba(255,255,255,.22)}
+.heroupd .humain{flex:1;min-width:0;transition:opacity .25s ease}
+.heroupd.fading .humain,.heroupd.fading .huicon{opacity:0}
+.heroupd .hutitle{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:850;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heroupd .hunew{flex:none;font-size:8px;font-weight:900;letter-spacing:.5px;color:#422006;
+ background:linear-gradient(90deg,#fde68a,#fbbf24);border-radius:999px;padding:2px 6px}
+.heroupd .husub{display:block;font-size:10.5px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.heroupd .huright{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.heroupd .hulevel{font-size:9.5px;font-weight:850;white-space:nowrap;color:#fff;
+ background:rgba(4,47,32,.38);border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:2px 7px}
+.heroupd .hudots{display:flex;gap:3px}
+.heroupd .hudots i{width:5px;height:5px;border-radius:999px;background:rgba(255,255,255,.45)}
+.heroupd .hudots i.on{background:#fbbf24;width:12px}
+.heroupd .huchev{flex:none;font-size:16px;font-weight:900;opacity:.85}
+html[data-iface-header="minimal"] .heroupd{color:var(--text);background:var(--surface2);border-color:var(--border)}
+html[data-iface-header="minimal"] .heroupd .huicon{background:var(--card)}
+html[data-iface-header="minimal"] .heroupd .husub{color:var(--muted);opacity:1}
+html[data-iface-header="minimal"] .heroupd .hulevel{color:var(--text);background:var(--card);border-color:var(--border)}
+html[data-iface-header="minimal"] .heroupd .hudots i{background:var(--border)}
+html[data-iface-header="minimal"] .heroupd .hudots i.on{background:var(--gold)}
+@media(max-width:360px){.heroupd{gap:6px;padding:7px 8px}.heroupd .hutitle{font-size:11.5px}.heroupd .husub{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){.heroupd .humain{transition:none}}
+
 /* ===== Gold Cash dark glazing (premium glass + mint glow; dark only) ===== */
 @keyframes pmGlazeSheen{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
 html[data-theme="dark"] body{background:
@@ -1847,6 +1878,14 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div id="homeProgress"></div>
  <div class="hero"><div class="small" id="heroTitle" data-no-i18n><span class="gc-word"><span class="gc-gold">Gold</span> <span class="gc-cash">Cash</span></span></div><h1 id="heroTagline">Play games. Earn coins. 🎁</h1>
  <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
+ <button class="heroupd" id="heroUpdateStrip" onclick="heroUpdateTap()" aria-label="Diamond Redeem update">
+  <span class="huicon" id="heroUpdIcon" aria-hidden="true">💎</span>
+  <span class="humain"><span class="hutitle"><span class="hunew">NEW</span><span id="heroUpdTitle">Diamond Redeem update</span></span>
+  <span class="husub" id="heroUpdSub">Coming Soon • Level 50 par khulega</span></span>
+  <span class="huright"><span class="hulevel" id="heroUpdLevel">🔒 Level 50</span>
+  <span class="hudots" id="heroUpdDots" aria-hidden="true"><i class="on"></i><i></i><i></i></span></span>
+  <span class="huchev" aria-hidden="true">›</span>
+ </button>
  <div class="herometa">
   <div class="hm"><div class="hmlabel">🔥 Daily Streak</div><div class="hmvalue" id="streak">0 days</div></div>
   <div class="hm"><div class="hmlabel">⭐ <span id="levelText">Level 1</span></div><div class="hmvalue"><span id="heroXp" data-no-i18n>0 / 1,000 GC</span></div>
@@ -4409,6 +4448,55 @@ function renderBalance(){
   };
   balanceAnim = requestAnimationFrame(step);
 }
+
+// Hero update strip: Diamond / UC / Dollar updates hero box ke andar
+// rotating dikhte hain; tap par wahi page khulta hai. Bell alag hai,
+// use chhua nahi gaya. Koi rate/cash vaada nahi — Coming Soon + level.
+let heroUpdIdx = 0, heroUpdTimer = null;
+function heroUpdates(){
+  const lvl = Math.max(1, Number(state.level)||1);
+  const mk = (view, icon, name, gate) => ({ view, icon, name, gate, open: lvl>=gate, lvl });
+  return [
+    mk('diamond','💎','Diamond Redeem', gateDiamond()),
+    mk('uc','🪖','UC Exchange', gateUc()),
+    mk('exchange','💵','Dollar Exchange', gateDollar())
+  ];
+}
+function renderHeroUpdate(){
+  const strip = document.getElementById('heroUpdateStrip');
+  if (!strip) return;
+  const items = heroUpdates();
+  heroUpdIdx = ((heroUpdIdx % items.length) + items.length) % items.length;
+  const it = items[heroUpdIdx];
+  const set = (id, txt) => { const e=document.getElementById(id); if(e) e.textContent = txt; };
+  set('heroUpdIcon', it.icon);
+  set('heroUpdTitle', it.name + ' ' + L('update','update'));
+  set('heroUpdSub', it.open
+    ? L('Coming Soon • Level poora ho gaya','Coming Soon • Level reached')
+    : L('Coming Soon • Level '+it.gate+' par khulega','Coming Soon • Unlocks at Level '+it.gate));
+  set('heroUpdLevel', it.open ? '💎 Coming Soon'.replace('💎', it.icon)
+    : '🔒 Level ' + it.lvl + '/' + it.gate);
+  strip.setAttribute('aria-label', it.name + ' ' + L('update kholo','open update'));
+  const dots = document.getElementById('heroUpdDots');
+  if (dots) [...dots.children].forEach((d,i)=>d.classList.toggle('on', i===heroUpdIdx));
+  startHeroUpdateRotation();
+}
+function startHeroUpdateRotation(){
+  if (heroUpdTimer) return;
+  try{ if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  heroUpdTimer = setInterval(()=>{
+    const strip = document.getElementById('heroUpdateStrip');
+    const home = document.getElementById('view-home');
+    if (!strip || document.hidden || (home && !home.classList.contains('active'))) return;
+    strip.classList.add('fading');
+    setTimeout(()=>{ heroUpdIdx = (heroUpdIdx + 1) % 3; renderHeroUpdate();
+      strip.classList.remove('fading'); }, 260);
+  }, 4500);
+}
+function heroUpdateTap(){
+  const it = heroUpdates()[heroUpdIdx % 3];
+  if (it) show(it.view);
+}
 function updateLevelUI(){
   const lvl = Math.max(1, Number(state.level)||1);
   const lt=document.getElementById('levelText'); if(lt) lt.textContent='Level '+lvl;
@@ -4477,6 +4565,7 @@ function updateLevelUI(){
     : 'Level '+DOL+' par Dollar Exchange khulega — tumhara level '+lvl+'/'+DOL+'. Roz tasks karke GC kamao, level dheere-dheere badhega.');
   set('exchangeBadge', dolOpen ? '💵 COMING SOON' : '🔒 LEVEL '+DOL);
   bar('exchangeGateBar',DOL);
+  try{ renderHeroUpdate(); }catch(e){}
   set('profileGateText', '💎 Diamond Redeem: Level '+DIA+' par khulega • 🪖 UC Exchange: Level '+UC+' par khulega • 💵 Dollar Exchange: Level '+DOL+' par khulega');
   renderAnnouncement();
   if (updateLevelUI._lvl !== lvl){ updateLevelUI._lvl = lvl; try{ renderGames(); }catch(e){} }
@@ -9101,6 +9190,9 @@ const I18N = [
 ["🆔 UID:","🆔 UID:"],
 ["Game details","Game details"],
 ["Coming Soon","Coming Soon"],
+["NEW","NEW"],
+["Diamond Redeem update","Diamond Redeem update"],
+["Coming Soon • Level 50 par khulega","Coming Soon • Unlocks at Level 50"],
 ["💵 Dollar Exchange","💵 Dollar Exchange"],["Dollar Exchange","Dollar Exchange"],["USD Balance $0.00 • Coming Soon","USD Balance $0.00 • Coming Soon"],["GC balance","GC balance"],
 ["💵 Dollar Exchange — Coming Soon!","💵 Dollar Exchange — Coming Soon!"],
 ["GC points ko dollars mein exchange karna jald aa raha hai","Exchanging GC points for dollars is coming soon"],
@@ -9869,7 +9961,7 @@ function setLang(lang){
    ()=>renderSquad(), ()=>renderGift(), ()=>renderVip(),
    ()=>renderShareCard(), ()=>renderNotifications(), ()=>renderLudo(),
    ()=>renderMoreGames(), ()=>renderBlogList(), ()=>renderAccount(), ()=>renderTour(),
-   ()=>updateExchangeUI(), ()=>renderInstallRow(), ()=>renderPrefs(),
+   ()=>updateExchangeUI(), ()=>renderHeroUpdate(), ()=>renderInstallRow(), ()=>renderPrefs(),
    ()=>applyI18n()].forEach(fn=>{ try{ fn(); }catch(e){} });
 }
 // Translate toast messages too
