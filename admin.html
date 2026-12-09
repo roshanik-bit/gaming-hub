@@ -496,7 +496,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
  <section id="view-games" class="view"><h1>🔗 <span data-i="linksCats">Links / Categories</span></h1>
   <p class="muted" data-i="linksCatsSub">Category chuno, link add karo — app mein usi category ki jagah par button dikhega. Yahan jo change karoge, app mein live badal jayega.</p>
   <div class="card" id="linkFormCard"><h3 id="linkFormTitle" data-i="addDownloadTitle">Link add karo → Download button banao</h3>
-   <p class="muted small" data-i="customizeHint">Neeche har link par ✏️ Customize / Edit, Band/Chalu aur 🗑️ Delete button hai — naam, logo, link, button text, category, order sab badal sakte ho.</p>
+   <p class="muted small" data-i="customizeHint">Neeche har link par ✏️ Customize / Edit, Band/Chalu aur 🗑️ Delete button hai — naam, logo, link, button text, category sab badal sakte ho. Naya link sabse upar aayega — ⬆️ Upar / ⬇️ Niche se order adjust karo.</p>
    <div class="row">
     <div><label data-i="category">Category</label>
      <select id="linkCategory" onchange="linkCatChanged()">
@@ -921,7 +921,7 @@ const STR = {
  logoBad:["Logo sahi nahi hai — photo, https image URL ya emoji do","Invalid logo — give a photo, https image URL or emoji"],
  catWhere:["🎮 Games = Home top 1:1 tile + Games tab top + game page + Tasks mein daily task (5 min khelo, +30 GC) • 📲 Apps = Download App card • 🔗 Social = Settings + Home neeche • 🎁 Offers = Tasks • 📌 Other = Home neeche","🎮 Games = Home top 1:1 tile + Games tab top + game page + daily task in Tasks (play 5 min, +30 GC) • 📲 Apps = Download App card • 🔗 Social = Settings + Home bottom • 🎁 Offers = Tasks • 📌 Other = Home bottom"],
  allCatLinks:["Saare category links — Customize / Edit / Delete","All category links — Customize / Edit / Delete"],
- customizeHint:["Neeche har link par ✏️ Customize / Edit, Band/Chalu aur 🗑️ Delete button hai — naam, logo, link, button text, category, order sab badal sakte ho.","Every link below has ✏️ Customize / Edit, Disable/Enable and 🗑️ Delete buttons — change name, logo, link, button text, category and order."],
+ customizeHint:["Neeche har link par ✏️ Customize / Edit, Band/Chalu aur 🗑️ Delete button hai — naam, logo, link, button text, category sab badal sakte ho. Naya link sabse upar aayega — ⬆️ Upar / ⬇️ Niche se order adjust karo.","Every link below has ✏️ Customize / Edit, Disable/Enable and 🗑️ Delete buttons — change name, logo, link, button text and category. A new link appears at the top — adjust order with ⬆️ Up / ⬇️ Down."],
  saveChanges:["💾 Changes Save Karo — App Mein Live","💾 Save Changes — Live in App"],
  editingNow:["✏️ Customize kar rahe ho — upar form mein sab badlo, phir Save dabao","✏️ Customizing — change everything in the form above, then tap Save"],
  disableLink:["⏸️ Band karo","⏸️ Disable"],
@@ -932,6 +932,8 @@ const STR = {
  linkDeleted:["🗑️ Link delete ho gaya — app se hat gaya","🗑️ Link deleted — removed from the app"],
  linkEnabledMsg:["✅ Link chalu ho gaya — app mein dikhega","✅ Link enabled — visible in the app"],
  confirmDeleteLink:["Ye link delete kar dein? App se turant hat jayega.","Delete this link? It will disappear from the app immediately."],
+ moveUp:["⬆️ Upar","⬆️ Up"], moveDown:["⬇️ Niche","⬇️ Down"],
+ linkMoved:["✅ Order badal gaya — app mein live dikhega","✅ Order changed — now live in the app"],
  editLinkTitle:["💾 Changes Save Karo — App Mein Live","💾 Save Changes — Live in App"],
  allCats:["Saari Categories","All Categories"],
  hiddenPill:["● BAND","● OFF"],
@@ -1713,7 +1715,7 @@ function linkPayload(){
     button_text:$('linkButton').value.trim()||'Download karo',
     url:$('linkUrl').value.trim(),
     logo_url:linkLogoValue(),
-    sort_order:Number($('linkSort').value)||0,
+    ...(editingLinkId ? {sort_order:Number($('linkSort').value)||0} : {}),
     is_enabled:$('linkEnabled').value==='1' };
 }
 async function addLink(){
@@ -1773,6 +1775,13 @@ async function toggleLink(id, on){
     toast(on ? t('linkEnabledMsg') : t('linkDisabled')); loadLiveLinks();
   }catch(e){ toast(t('fail')+e.message); }
 }
+async function moveLink(id, direction){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ const r=await api('/api/admin/links/move',{method:'POST',
+      body:JSON.stringify({id:Number(id), direction})});
+    if(r.moved) toast(t('linkMoved')); loadLiveLinks();
+  }catch(e){ toast(t('fail')+e.message); }
+}
 async function deleteLink(id){
   if(DEMO){ toast(t('demoAction')); return; }
   const l=(lastLinks||[]).find(x=>Number(x.id)===Number(id));
@@ -1806,6 +1815,8 @@ function renderLiveLinks(links){
     <span class="muted">Button: ${esc(l.button_text||'Download karo')}${l.game_slug?' • '+esc(l.game_slug):''} • Order ${esc(l.sort_order??0)}</span><br>
     <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.url)}</a></div>
     <div class="linkactions">
+     <button class="btn secondary" ${(()=>{const c=links.filter(x=>x.category===l.category);return c.findIndex(x=>Number(x.id)===Number(l.id))<=0?'disabled':''})()} onclick="moveLink(${Number(l.id)},'up')">${t('moveUp')}</button>
+     <button class="btn secondary" ${(()=>{const c=links.filter(x=>x.category===l.category);return c.findIndex(x=>Number(x.id)===Number(l.id))>=c.length-1?'disabled':''})()} onclick="moveLink(${Number(l.id)},'down')">${t('moveDown')}</button>
      <button class="btn customize" onclick="editLink(${Number(l.id)})">${t('editLink')}</button>
      ${Number(l.is_enabled)
        ? `<button class="btn secondary" onclick="toggleLink(${Number(l.id)},false)">${t('disableLink')}</button>`
