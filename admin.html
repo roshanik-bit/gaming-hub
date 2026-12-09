@@ -293,6 +293,8 @@ html[data-theme="light"] tbody tr:hover td{background:rgba(124,58,237,.08)}
      <select id="linkGame">
       <option value="">🎮 Saare Games (Games tab)</option>
       <option value="free_fire">🔥 Free Fire</option>
+      <option value="pubg_mobile">🪖 PUBG Mobile</option>
+      <option value="bgmi">🏆 BGMI</option>
       <option value="teen_patti">🃏 Teen Patti</option>
       <option value="yono">🎲 Yono Game</option>
      </select></div>
@@ -305,6 +307,18 @@ html[data-theme="light"] tbody tr:hover td{background:rgba(124,58,237,.08)}
    </div>
    <label data-i="pasteLink">Link paste karo (https://…)</label>
    <input id="linkUrl" inputmode="url" placeholder="https://...">
+   <div id="linkLogoWrap">
+    <label data-i="gameLogo">🎮 Game logo (top tile par dikhega)</label>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+     <div id="linkLogoPreview" aria-hidden="true" style="width:64px;height:64px;border-radius:14px;border:1px solid var(--border,#33335f);display:grid;place-items:center;font-size:30px;overflow:hidden;background:linear-gradient(135deg,#3b0764,#7c3aed);color:#fff;flex:none">🎮</div>
+     <div style="flex:1;min-width:200px">
+      <input type="file" id="linkLogoFile" accept="image/png,image/jpeg,image/webp" onchange="linkLogoFileChanged(this)">
+      <input id="linkLogo" data-ph="gameLogoPh" placeholder="ya logo image URL https://… ya emoji 🎮" oninput="linkLogoTextChanged()" style="margin-top:6px">
+      <button type="button" class="btn sm secondary" id="linkLogoClear" onclick="clearLinkLogo()" style="display:none;margin-top:6px" data-i="removeLogo">Logo hatao</button>
+     </div>
+    </div>
+    <p class="muted small" data-i="gameLogoHint">Photo chuno to khud 256px chhoti ho jayegi. Games category ka link app ke top mein 1:1 tile ban kar logo ke saath dikhega.</p>
+   </div>
    <div class="row">
     <div><label data-i="sortOrder">Order (chhota number pehle)</label>
      <input id="linkSort" inputmode="numeric" value="0"></div>
@@ -514,7 +528,13 @@ const STR = {
  sortOrder:["Order (chhota number pehle)","Order (smaller number first)"],
  liveNow:["● Live (app mein dikhe)","● Live (visible in app)"],
  hiddenNow:["Band (app mein na dikhe)","Off (hidden in app)"],
- catWhere:["🎮 Games = Games tab + game page • 📲 Apps = Download App card • 🔗 Social = Settings + Home neeche • 🎁 Offers = Tasks • 📌 Other = Home neeche","🎮 Games = Games tab + game page • 📲 Apps = Download App card • 🔗 Social = Settings + Home bottom • 🎁 Offers = Tasks • 📌 Other = Home bottom"],
+ gameLogo:["🎮 Game logo (top tile par dikhega)","🎮 Game logo (shown on the top tile)"],
+ gameLogoPh:["ya logo image URL https://… ya emoji 🎮","or logo image URL https://… or emoji 🎮"],
+ gameLogoHint:["Photo chuno to khud 256px chhoti ho jayegi. Games category ka link app ke top mein 1:1 tile ban kar logo ke saath dikhega.","Pick a photo and it auto-resizes to 256px. A Games-category link shows at the top of the app as a 1:1 tile with this logo."],
+ removeLogo:["Logo hatao","Remove logo"],
+ logoTooBig:["Logo photo bahut badi hai — chhoti photo chuno","Logo photo is too large — pick a smaller photo"],
+ logoBad:["Logo sahi nahi hai — photo, https image URL ya emoji do","Invalid logo — give a photo, https image URL or emoji"],
+ catWhere:["🎮 Games = Home top 1:1 tile + Games tab top + game page • 📲 Apps = Download App card • 🔗 Social = Settings + Home neeche • 🎁 Offers = Tasks • 📌 Other = Home neeche","🎮 Games = Home top 1:1 tile + Games tab top + game page • 📲 Apps = Download App card • 🔗 Social = Settings + Home bottom • 🎁 Offers = Tasks • 📌 Other = Home bottom"],
  allCatLinks:["Saare category links","All category links"],
  editLink:["✏️ Edit","✏️ Edit"],
  deleteLink:["🗑️ Delete","🗑️ Delete"],
@@ -941,7 +961,59 @@ async function saveTask(){
 const LINK_CATS = [
   ['games','🎮 Games'],['apps','📲 Apps'],['social','🔗 Social / Channel'],
   ['offers','🎁 Offers'],['other','📌 Other']];
-let linkCatFilter = 'all', editingLinkId = null;
+let linkCatFilter = 'all', editingLinkId = null, uploadedLogo = '';
+function linkLogoValue(){
+  if (uploadedLogo) return uploadedLogo;
+  const v = $('linkLogo').value.trim();
+  if (!v) return null;
+  if (/^https:\/\//i.test(v) || /^data:image\//i.test(v)) return v;
+  return 'emoji:' + v.slice(0,16);
+}
+function paintLogoPreview(val){
+  const box = $('linkLogoPreview'); if(!box) return;
+  box.innerHTML='';
+  const v = String(val||'');
+  if (/^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(v)){
+    const img=document.createElement('img'); img.alt='';
+    img.style.cssText='width:100%;height:100%;object-fit:cover;display:block';
+    img.onerror=()=>{ box.textContent='🎮'; };
+    img.src=v; box.appendChild(img);
+  } else if (v.startsWith('emoji:')) box.textContent = v.slice(6) || '🎮';
+  else box.textContent = v || '🎮';
+  $('linkLogoClear').style.display = (uploadedLogo || $('linkLogo').value.trim()) ? '' : 'none';
+}
+function linkLogoTextChanged(){ uploadedLogo=''; paintLogoPreview(linkLogoValue()); }
+function clearLinkLogo(){
+  uploadedLogo=''; $('linkLogo').value=''; $('linkLogoFile').value='';
+  paintLogoPreview('');
+}
+function linkLogoFileChanged(input){
+  const file = input.files && input.files[0]; if(!file) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)){ toast(t('logoBad')); input.value=''; return; }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    try{
+      // Center-crop square, 256px, quality ghata kar size cap ke andar rakho.
+      let size = 256, quality = 0.82, data = '';
+      for (let attempt=0; attempt<6; attempt++){
+        const c = document.createElement('canvas'); c.width=size; c.height=size;
+        const ctx = c.getContext('2d');
+        const side = Math.min(img.naturalWidth, img.naturalHeight);
+        ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,size,size);
+        data = c.toDataURL('image/jpeg', quality);
+        if (data.length <= 110000) break;
+        quality -= 0.14; if (quality < 0.4){ size = Math.max(128, size-64); quality = 0.7; }
+      }
+      URL.revokeObjectURL(url);
+      if (!data || data.length > 118000){ toast(t('logoTooBig')); input.value=''; return; }
+      uploadedLogo = data; $('linkLogo').value='';
+      paintLogoPreview(uploadedLogo);
+    }catch(e){ URL.revokeObjectURL(url); toast(t('logoBad')); }
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast(t('logoBad')); input.value=''; };
+  img.src = url;
+}
 function linkCatChanged(){
   $('linkGameWrap').style.display = $('linkCategory').value==='games' ? '' : 'none';
 }
@@ -951,6 +1023,7 @@ function linkPayload(){
     title:$('linkTitle').value.trim(),
     button_text:$('linkButton').value.trim()||'Download karo',
     url:$('linkUrl').value.trim(),
+    logo_url:linkLogoValue(),
     sort_order:Number($('linkSort').value)||0,
     is_enabled:$('linkEnabled').value==='1' };
 }
@@ -958,6 +1031,9 @@ async function addLink(){
   const body = linkPayload();
   if(!body.title || !body.url){ toast(t('fillAll')); return; }
   if(!/^https:\/\//i.test(body.url)){ toast(t('validUrl')); return; }
+  if(body.logo_url && !(/^(https:\/\/|emoji:)/i.test(body.logo_url)
+      || (/^data:image\/(png|jpeg|webp);base64,/i.test(body.logo_url) && body.logo_url.length<=120000))){
+    toast(t('logoBad')); return; }
   if(DEMO){ toast(t('demoAction')); return; }
   const btn=$('addLinkBtn'); btn.disabled=true;
   try{
@@ -976,6 +1052,10 @@ function editLink(id){
   $('linkTitle').value = l.title||'';
   $('linkButton').value = l.button_text||'Download karo';
   $('linkUrl').value = l.url||'';
+  uploadedLogo = /^data:image\//i.test(l.logo_url||'') ? l.logo_url : '';
+  $('linkLogo').value = uploadedLogo ? ''
+    : String(l.logo_url||'').replace(/^emoji:/,'');
+  $('linkLogoFile').value=''; paintLogoPreview(l.logo_url||'');
   $('linkSort').value = l.sort_order??0;
   $('linkEnabled').value = Number(l.is_enabled) ? '1' : '0';
   linkCatChanged();
@@ -986,6 +1066,7 @@ function editLink(id){
 function cancelEditLink(){
   editingLinkId = null;
   $('linkTitle').value=''; $('linkUrl').value=''; $('linkButton').value='';
+  clearLinkLogo();
   $('linkSort').value='0'; $('linkEnabled').value='1';
   $('addLinkBtn').textContent = t('addAsDownload');
   $('cancelEditBtn').style.display='none';
@@ -1008,6 +1089,13 @@ async function deleteLink(id){
   }catch(e){ toast(t('fail')+e.message); }
 }
 function setLinkCatFilter(cat){ linkCatFilter = cat; if(lastLinks) renderLiveLinks(lastLinks); }
+function logoThumbHtml(l){
+  const v = String(l.logo_url||'');
+  const style='width:46px;height:46px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:22px;overflow:hidden;background:linear-gradient(135deg,#3b0764,#7c3aed);color:#fff';
+  if (/^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(v))
+    return `<span style="${style}"><img src="${esc(v)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.parentNode.textContent='🎮'"></span>`;
+  return `<span style="${style}">${esc(v.startsWith('emoji:') ? v.slice(6) : '🎮')}</span>`;
+}
 function renderLiveLinks(links){
   lastLinks=links;
   const counts = {}; links.forEach(l=>counts[l.category]=(counts[l.category]||0)+1);
@@ -1018,7 +1106,7 @@ function renderLiveLinks(links){
   const shown = linkCatFilter==='all' ? links : links.filter(l=>l.category===linkCatFilter);
   const catLabel = c => (LINK_CATS.find(x=>x[0]===c)||[c,c])[1];
   $('liveLinks').innerHTML = shown.length ? shown.map(l=>
-   `<div class="linkrow"><div><b>${esc(catLabel(l.category))} • ${esc(l.title)}</b>
+   `<div class="linkrow">${logoThumbHtml(l)}<div><b>${esc(catLabel(l.category))} • ${esc(l.title)}</b>
     <span class="pill ${Number(l.is_enabled)?'live':'pend'}">${Number(l.is_enabled)?t('live'):t('hiddenPill')}</span><br>
     <span class="muted">Button: ${esc(l.button_text||'Download karo')}${l.game_slug?' • '+esc(l.game_slug):''} • Order ${esc(l.sort_order??0)}</span><br>
     <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.url)}</a></div>

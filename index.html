@@ -680,6 +680,14 @@ html[data-theme="light"] .ach{background:#f4f2fd}
 .sqbtns .ffkholo{background:linear-gradient(90deg,#dc2626,#f97316,#ffb020);box-shadow:0 10px 24px #f9731655}
 .sqbtns .pubgkholo{background:linear-gradient(90deg,#92400e,#d97706,#fbbf24);box-shadow:0 10px 24px #d9770655}
 .sqbtns .bgmikholo{background:linear-gradient(90deg,#166534,#1d4ed8,#f97316);box-shadow:0 10px 24px #1d4ed855}
+.admingameart{background:linear-gradient(135deg,#3b0764,#7c3aed 55%,#db2777);padding:0}
+.admingameart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.admingameart .agemoji{font-size:52px;line-height:1;position:relative;z-index:1;filter:drop-shadow(0 4px 8px #00000088)}
+.admingameart .aginitial{font-size:52px;font-weight:900;font-style:italic;color:#fff;position:relative;z-index:1;text-shadow:0 3px 0 #00000088}
+.sqbtns.one{grid-template-columns:1fr}
+.sqbtns .adminkholo{background:linear-gradient(90deg,#7c3aed,#db2777,#f59e0b);box-shadow:0 10px 24px #db277755}
+#adminGameTilesHome,#adminGameTilesGames{display:contents}
+.admingameshead{margin-top:10px}.admingameshead h2{margin:0}
 html[data-theme="light"] .sqtile{color:var(--text)}
 @media(max-width:360px){.sqname{font-size:13px}.sqbtns .btn{font-size:11px}.gamelogo .gtext{font-size:15px}.gamelogo .gicon{font-size:25px}.ludomini{width:48px;height:48px}}
 @media(min-width:1024px){
@@ -886,6 +894,7 @@ html[data-theme="light"] .bottomnav button.active{background:#ede9fe}
    <div class="sqname">Ludo</div><div class="sqsub">2-4 Players • jeet par +50 FC</div>
    <div class="sqbtns"><button class="btn" onclick="show('ludo')">🎲 Khelo</button><button class="btn secondary" onclick="show('ludo')">👥 Room</button></div>
   </div>
+  <div id="adminGameTilesHome"></div>
   </div>
  </div>
  <div class="hero"><div class="small">🎮 GAMING HUB</div><h1>Play games. Earn coins. 🎁</h1>
@@ -1312,8 +1321,9 @@ html[data-theme="light"] .bottomnav button.active{background:#ede9fe}
 <section id="view-games" class="view"><h2>🎮 All Games</h2><p class="muted">Sirf games — khelo aur FC kamao</p>
  <input id="gameSearch" type="search" placeholder="Game dhundho…" aria-label="Game dhundho" oninput="setGameQuery(this.value)" style="margin-top:8px">
  <div class="chiprow"><button class="fchip active" id="favAllChip" onclick="setFavOnly(false)">Saare Games</button><button class="fchip" id="favOnlyChip" onclick="setFavOnly(true)">⭐ Favorites</button></div>
- <div id="gamesList"></div>
- <div class="card catlinkcard" data-cat-card="games"><h3>🎮 Game Downloads</h3><div class="muted small">Admin ke add kiye hue game links</div><div class="dlwrap" data-cat-links="games"></div></div></section>
+ <div class="row between admingameshead" id="adminGamesHead" style="display:none"><h2>🆕 Naye Games</h2><span class="glowbadge" data-no-i18n>🔥 LIVE</span></div>
+ <div class="hometiles" id="adminGamesGrid" style="display:none"><div id="adminGameTilesGames"></div></div>
+ <div id="gamesList"></div></section>
 
 <!-- MORE GAMES (mystery / coming soon; naye games MORE_GAMES array se aate hain) -->
 <section id="view-moregames" class="view"><h2>🎮 More Games</h2><p class="muted">🐍 Snake live hai — khelo, score banao, FC kamao. Baaki games ke naam abhi mystery hain ❓</p>
@@ -2905,6 +2915,7 @@ function renderDownloads(){
   // Category containers (Games tab / Download card / Settings / Tasks / Home)
   document.querySelectorAll('[data-cat-links]').forEach(box=>{
     const cat = box.getAttribute('data-cat-links');
+    if (cat === 'games'){ box.innerHTML=''; return; } // games links top tiles bante hain
     const mine = links.filter(l=>l.category===cat);
     box.innerHTML=''; mine.forEach(l=>box.appendChild(makeDownloadBtn(l)));
     const card = box.closest('[data-cat-card]');
@@ -2923,6 +2934,66 @@ function renderDownloads(){
     const gbox = document.getElementById('dl-games-'+slug);
     if (gbox){ gbox.innerHTML=''; mine.forEach(l=>gbox.appendChild(makeDownloadBtn(l))); }
   });
+  renderAdminGameTiles(links);
+}
+// Admin ke Games-category links: Home top tiles (FF/PUBG/BGMI/Ludo ke baad,
+// phir bhi top section) + Games tab sabse upar, 1:1 square, logo ke saath.
+function safeLogoUrl(v){
+  const s = String(v||'').trim();
+  if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s) && s.length<=120000) return s;
+  return safeHttpsUrl(s);
+}
+function makeAdminGameTile(link){
+  const tile = document.createElement('div'); tile.className='card sqtile';
+  const art = document.createElement('a');
+  art.className='sqart admingameart'; art.href=link.url;
+  art.target='_blank'; art.rel='noopener';
+  art.setAttribute('aria-label', String(link.title||'Game'));
+  const chip=document.createElement('span'); chip.className='statuschip';
+  chip.setAttribute('data-no-i18n',''); chip.textContent='LIVE'; art.appendChild(chip);
+  const logo = safeLogoUrl(link.logo_url);
+  const raw = String(link.logo_url||'');
+  if (logo){
+    const img=document.createElement('img'); img.alt=''; img.loading='lazy';
+    img.onerror=()=>{ img.remove();
+      const f=document.createElement('span'); f.className='agemoji'; f.textContent='🎮'; art.appendChild(f); };
+    img.src=logo; art.appendChild(img);
+  } else {
+    const f=document.createElement('span');
+    if (raw.startsWith('emoji:') && raw.slice(6).trim()){
+      f.className='agemoji'; f.textContent=raw.slice(6).trim().slice(0,16);
+    } else {
+      f.className='aginitial';
+      f.textContent=(String(link.title||'G').trim()[0]||'G').toUpperCase();
+    }
+    art.appendChild(f);
+  }
+  art.addEventListener('click', e=>{ e.preventDefault(); openDownload(link.url); });
+  const name=document.createElement('div'); name.className='sqname';
+  name.setAttribute('data-no-i18n',''); name.textContent=String(link.title||'Game');
+  const sub=document.createElement('div'); sub.className='sqsub';
+  sub.textContent=L('🆕 Naya game — tap karke khelo','🆕 New game — tap to play');
+  const btns=document.createElement('div'); btns.className='sqbtns one';
+  const kholo=document.createElement('a'); kholo.className='btn adminkholo';
+  kholo.href=link.url; kholo.target='_blank'; kholo.rel='noopener';
+  const bt=String(link.button_text||'').trim();
+  kholo.textContent = (bt && bt!=='Download karo') ? bt : L('🎮 Kholo','🎮 Open');
+  if (bt && bt!=='Download karo') kholo.setAttribute('data-no-i18n','');
+  kholo.addEventListener('click', e=>{ e.preventDefault(); openDownload(link.url); });
+  btns.appendChild(kholo);
+  tile.append(art,name,sub,btns);
+  return tile;
+}
+function renderAdminGameTiles(links){
+  const games=(links||[]).filter(l=>l.category==='games' && safeHttpsUrl(l.url));
+  ['adminGameTilesHome','adminGameTilesGames'].forEach(id=>{
+    const box=document.getElementById(id); if(!box) return;
+    box.innerHTML=''; games.forEach(l=>box.appendChild(makeAdminGameTile(l)));
+  });
+  const head=document.getElementById('adminGamesHead');
+  const grid=document.getElementById('adminGamesGrid');
+  if(head) head.style.display=games.length?'':'none';
+  if(grid) grid.style.display=games.length?'':'none';
 }
 async function loadDownloads(){
   if (DEMO) return;
@@ -6166,6 +6237,7 @@ const I18N = [
 ["✅ Sahi jawab! (DEMO — asli coins backend se milenge)","✅ Correct answer! (DEMO — real coins come from the backend)"],
 ["❌ Galat jawab — koi coin nahi mila","❌ Wrong answer — no coins given"],
 ["Aur Games", "More Games"],
+["🆕 Naye Games","🆕 New Games"],
 ["🎮 Kholo", "🎮 Open"],
 ["🔥 Tasks", "🔥 Tasks"],
 ["🪖 Tasks", "🪖 Tasks"],
