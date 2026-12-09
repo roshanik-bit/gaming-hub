@@ -229,10 +229,16 @@ input:disabled,select:disabled,textarea:disabled{opacity:.6;color:var(--mut);cur
 .fchip.active{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff}
 aside nav button.iface-nav{border:1px dashed var(--gold);color:var(--gold);font-weight:900}
 aside nav button.iface-nav.active{color:#fff;border-color:transparent}
-.navarrows{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
-.navarrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--txt);font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+/* Arrows sirf andar wale section mein; Dashboard (main) par hidden, smooth width. */
+.navarrows{display:inline-flex;gap:4px;vertical-align:middle;width:34px;margin-right:6px;opacity:1;transform:translateX(0) scale(1);overflow:hidden;transition:width .24s ease,opacity .18s ease,transform .24s ease,margin-right .24s ease}
+.navarrows.has-next{width:72px}
+.navarrows.nav-hidden{width:0;margin-right:0;opacity:0;transform:translateX(-6px) scale(.92);pointer-events:none}
+.navarrow{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--txt);font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;opacity:1;transform:scale(1);transition:width .24s ease,opacity .18s ease,transform .24s ease,border-color .18s ease}
+.navarrow.nav-next-hidden{width:0;opacity:0;transform:scale(.7);border-color:transparent;pointer-events:none}
 .navarrow:active:not(:disabled){transform:scale(.92)}
 .navarrow:disabled{opacity:.32;cursor:not-allowed;filter:grayscale(1)}
+.navarrow.nav-next-hidden:disabled{opacity:0}
+@media(prefers-reduced-motion:reduce){.navarrows,.navarrow{transition:none}}
 html[data-theme="light"] .tplbtn{color:#fff}
 html[data-theme="light"] .linkrow{background:var(--card2)}
 </style></head><body>
@@ -269,7 +275,7 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
 
 <main>
  <div class="topbar">
-  <div><span class="navarrows"><button class="navarrow" id="navBackBtn" onclick="navBack()" disabled aria-label="Pichhla page (Back)" title="⬅️ Pichhla page (Back)">⬅️</button><button class="navarrow" id="navNextBtn" onclick="navNext()" disabled aria-label="Agla page (Next)" title="➡️ Agla page (Next)">➡️</button></span><button class="btn sm secondary" onclick="location.href='index.html'" data-i="backToApp">‹ App par wapas</button> <span class="title" data-i="adminPanel">Admin Panel</span><div class="muted" id="sysStatus">● …</div></div>
+  <div><span class="navarrows nav-hidden" id="navArrows" aria-hidden="true"><button class="navarrow" id="navBackBtn" onclick="navBack()" disabled tabindex="-1" aria-label="Pichhla page (Back)" title="⬅️ Pichhla page (Back)">⬅️</button><button class="navarrow nav-next-hidden" id="navNextBtn" onclick="navNext()" disabled tabindex="-1" aria-label="Agla page (Next)" title="➡️ Agla page (Next)">➡️</button></span><button class="btn sm secondary" onclick="location.href='index.html'" data-i="backToApp">‹ App par wapas</button> <span class="title" data-i="adminPanel">Admin Panel</span><div class="muted" id="sysStatus">● …</div></div>
  </div>
  <div id="demoBanner" class="banner demo">⚠️ <b>DEMO MODE</b> — <span data-i="demoText">Backend connected nahi hai. Numbers demo hain, asli data nahi.</span></div>
  <div id="errBanner" class="banner err"></div>
@@ -1041,13 +1047,24 @@ function showNoAuth(){
 
 // ===== Back / Next navigation (in-app view history stack, app jaisa) =====
 let navStack=['dashboard'], navIdx=0, navFromHistory=false, navBrowserOk=true;
+// Dashboard main hai — wahan arrow nahi; kisi section ke andar jaane par hi.
+const NAV_MAIN_VIEWS=new Set(['dashboard']);
+function navCurrentView(){ return navStack[navIdx]||'dashboard'; }
+function navInsideView(){ return !NAV_MAIN_VIEWS.has(navCurrentView()); }
 function updateNavArrows(){
-  const back=$('navBackBtn'), next=$('navNextBtn');
+  const wrap=$('navArrows'), back=$('navBackBtn'), next=$('navNextBtn');
   const en=(typeof curLang!=='undefined' && curLang==='en');
-  if (back){ back.disabled=navIdx<=0;
+  const inside=navInsideView(), hasNext=inside && navIdx<navStack.length-1;
+  if (wrap){ wrap.classList.toggle('nav-hidden',!inside);
+    wrap.classList.toggle('has-next',hasNext);
+    wrap.setAttribute('aria-hidden',String(!inside)); }
+  if (back){ back.disabled=!inside;
+    back.tabIndex=inside ? 0 : -1;
     back.title=en?'⬅️ Previous page (Back)':'⬅️ Pichhla page (Back)';
     back.setAttribute('aria-label',en?'Previous page (Back)':'Pichhla page (Back)'); }
-  if (next){ next.disabled=navIdx>=navStack.length-1;
+  if (next){ next.disabled=!hasNext;
+    next.classList.toggle('nav-next-hidden',!hasNext);
+    next.tabIndex=hasNext ? 0 : -1;
     next.title=en?'➡️ Next page':'➡️ Agla page (Next)';
     next.setAttribute('aria-label',en?'Next page':'Agla page (Next)'); }
 }
@@ -1068,7 +1085,14 @@ function navGoTo(idx){
   try{ show(navStack[navIdx]); } finally { navFromHistory=false; }
   updateNavArrows(); navBrowserSync(navStack[navIdx],false);
 }
-function navBack(){ navGoTo(navIdx-1); }
+function navBack(){
+  if (navIdx>0){ navGoTo(navIdx-1); return; }
+  const current=navCurrentView();
+  if (current==='dashboard') return;
+  navStack=['dashboard',current]; navIdx=0; navFromHistory=true;
+  try{ show('dashboard'); } finally { navFromHistory=false; }
+  updateNavArrows(); navBrowserSync('dashboard',false);
+}
 function navNext(){ navGoTo(navIdx+1); }
 try{
   navBrowserSync('dashboard',false);

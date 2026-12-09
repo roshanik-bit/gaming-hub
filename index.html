@@ -911,12 +911,18 @@ html[data-theme="light"] .statuschip.locked{background:#eceaf7;color:var(--muted
 html[data-theme="light"] .badge.grey{background:#eceaf7;color:var(--muted)}
 html[data-theme="light"] .dlrow{background:var(--surface2);border-color:var(--border);color:var(--muted)}
 button:disabled{cursor:not-allowed}
-/* Back / Next arrows (header strip) */
-.navarrows{display:flex;gap:4px;flex:none}
-.navarrow{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+/* Back / Next arrows: sirf andar wale (sub) page par; main tabs par hidden.
+   Width/opacity animate hota hai taaki layout jump na kare. */
+.navarrows{display:flex;gap:4px;flex:none;width:32px;opacity:1;transform:translateX(0) scale(1);overflow:hidden;transition:width .24s ease,opacity .18s ease,transform .24s ease}
+.navarrows.has-next{width:68px}
+.navarrows.nav-hidden{width:0;opacity:0;transform:translateX(-6px) scale(.92);pointer-events:none}
+.navarrow{width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;opacity:1;transform:scale(1);transition:width .24s ease,opacity .18s ease,transform .24s ease,border-color .18s ease}
+.navarrow.nav-next-hidden{width:0;opacity:0;transform:scale(.7);border-color:transparent;pointer-events:none}
 .navarrow:active:not(:disabled){transform:scale(.92)}
 .navarrow:disabled{opacity:.32;cursor:not-allowed;filter:grayscale(1)}
-@media(max-width:430px){.setstrip .setbtn .setlabel{display:none}.navarrow{width:30px;height:30px}}
+.navarrow.nav-next-hidden:disabled{opacity:0}
+@media(max-width:430px){.setstrip .setbtn .setlabel{display:none}.navarrow{width:30px;height:30px}.navarrow.nav-next-hidden{width:0}.navarrows{width:30px}.navarrows.has-next{width:64px}.navarrows.nav-hidden{width:0}}
+@media(prefers-reduced-motion:reduce){.navarrows,.navarrow{transition:none}}
 @media(min-width:1024px){
  .sidebar{background:linear-gradient(180deg,var(--card),var(--bg2))}
  .top{background:color-mix(in srgb,var(--bg2) 88%,transparent)}
@@ -1039,7 +1045,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  </div>
 </header>
  <div class="setstrip topstrip" aria-label="Settings">
-  <div class="navarrows" data-no-i18n><button class="navarrow" id="navBackBtn" onclick="navBack()" disabled aria-label="Pichhla page (Back)" title="⬅️ Pichhla page (Back)">⬅️</button><button class="navarrow" id="navNextBtn" onclick="navNext()" disabled aria-label="Agla page (Next)" title="➡️ Agla page (Next)">➡️</button></div>
+  <div class="navarrows nav-hidden" id="navArrows" data-no-i18n aria-hidden="true"><button class="navarrow" id="navBackBtn" onclick="navBack()" disabled tabindex="-1" aria-label="Pichhla page (Back)" title="⬅️ Pichhla page (Back)">⬅️</button><button class="navarrow nav-next-hidden" id="navNextBtn" onclick="navNext()" disabled tabindex="-1" aria-label="Agla page (Next)" title="➡️ Agla page (Next)">➡️</button></div>
   <button class="setbtn" onclick="openAppSettings()" aria-label="App Settings">⚙️<span class="setlabel">Settings</span></button>
   <button class="setbtn" onclick="show('profilesettings')" aria-label="Profile Settings">👤<span class="setlabel">Profile</span></button>
   <span class="spacer"></span>
@@ -2919,13 +2925,26 @@ setTimeout(()=>{ try{ applyPrefs(); if(prefs.defaultTab && prefs.defaultTab!=='h
 // Naya navigation forward stack saaf kar deta hai (browser jaisa).
 let navStack=['home'], navIdx=0, navFromHistory=false, navBrowserOk=true;
 function navLangEn(){ try{ return localStorage.getItem('gh_lang')==='en'; }catch(e){ return false; } }
+// Main tabs par arrow bilkul nahi; sirf andar wale sub/detail page par.
+const NAV_MAIN_VIEWS=new Set(['home','tasks','wallet','games','profile']);
+const NAV_PARENT_VIEWS={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',referral:'tasks',settings:'profile',profilesettings:'profile',help:'profile',notifications:'home'};
+function navCurrentView(){ return navStack[navIdx]||'home'; }
+function navInsideView(){ return !NAV_MAIN_VIEWS.has(navCurrentView()); }
 function updateNavArrows(){
+  const wrap=document.getElementById('navArrows');
   const back=document.getElementById('navBackBtn'), next=document.getElementById('navNextBtn');
-  const en=navLangEn();
-  if (back){ back.disabled = navIdx<=0;
+  const en=navLangEn(), inside=navInsideView();
+  const hasNext=inside && navIdx<navStack.length-1;
+  if (wrap){ wrap.classList.toggle('nav-hidden',!inside);
+    wrap.classList.toggle('has-next',hasNext);
+    wrap.setAttribute('aria-hidden',String(!inside)); }
+  if (back){ back.disabled = !inside || (navIdx<=0 && !NAV_PARENT_VIEWS[navCurrentView()]);
+    back.tabIndex = inside && !back.disabled ? 0 : -1;
     back.title = en?'⬅️ Previous page (Back)':'⬅️ Pichhla page (Back)';
     back.setAttribute('aria-label', en?'Previous page (Back)':'Pichhla page (Back)'); }
-  if (next){ next.disabled = navIdx>=navStack.length-1;
+  if (next){ next.disabled = !hasNext;
+    next.classList.toggle('nav-next-hidden',!hasNext);
+    next.tabIndex = hasNext ? 0 : -1;
     next.title = en?'➡️ Next page':'➡️ Agla page (Next)';
     next.setAttribute('aria-label', en?'Next page':'Agla page (Next)'); }
 }
@@ -2953,7 +2972,15 @@ function navGoTo(idx){
   updateNavArrows();
   navBrowserSync(navStack[navIdx],false);
 }
-function navBack(){ navGoTo(navIdx-1); }
+function navBack(){
+  if (navIdx>0){ navGoTo(navIdx-1); return; }
+  // Seedha sub-page khula ho to Back uske parent main tab par le jaye.
+  const current=navCurrentView(), parent=NAV_PARENT_VIEWS[current];
+  if (!parent) return;
+  navStack=[parent,current]; navIdx=0; navFromHistory=true;
+  try{ show(parent); } finally { navFromHistory=false; }
+  updateNavArrows(); navBrowserSync(parent,false);
+}
 function navNext(){ navGoTo(navIdx+1); }
 try{
   navBrowserSync('home',false);
