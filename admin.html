@@ -1654,7 +1654,8 @@ async function adjustCoins(){
     user_id:$('coinUserId').value ? Number($('coinUserId').value) : undefined,
     telegram_id:$('coinTgId').value,
     amount:Number($('coinAmount').value),
-    reason:$('coinReason').value})});
+    idempotency_key:(window.__coinKey||(window.__coinKey=Date.now()+'-'+Math.random().toString(36).slice(2))),
+    reason:$('coinReason').value})}); window.__coinKey=null;
     toast(t('coinsDone')); loadAll();
   }catch(e){ toast(t('fail')+e.message); }
 }
@@ -1905,8 +1906,10 @@ async function loadReferrals(){
      || `<tr><td colspan="5" class="muted">${t('noRefs')}</td></tr>`;
   }catch(e){ $('refBody').innerHTML=`<tr><td colspan="5" class="muted">${t('fail')}${esc(e.message)}</td></tr>`; }
 }
+let settingsLoaded=false;
 async function saveSettings(){
   if(DEMO){ toast(t('demoAction')); return; }
+  if(!settingsLoaded){ toast('Settings load nahi hui — dobara kholo'); loadSettings(); return; }
   try{ await api('/api/admin/settings',{method:'POST',body:JSON.stringify({settings:{
     app_name:$('setAppName').value,
     welcome_message:$('setWelcome').value,
@@ -2005,8 +2008,8 @@ async function disablePromo(code){
 async function loadSettings(){
   if(DEMO) return;
   try{ const r=await api('/api/admin/settings'); const st=r.settings||{};
-    if(st.app_name) $('setAppName').value=/^(gaming hub|play mint)$/i.test(st.app_name.trim())?'Mayur Cash':st.app_name;
-    if(st.welcome_message) $('setWelcome').value=/^welcome to (gaming hub|play mint)$/i.test(st.welcome_message.trim())?'Welcome to Mayur Cash':st.welcome_message;
+    if(st.app_name) $('setAppName').value=/^(gaming hub|play mint|gold cash)$/i.test(st.app_name.trim())?'Mayur Cash':st.app_name;
+    if(st.welcome_message) $('setWelcome').value=/^welcome to (gaming hub|play mint|gold cash)$/i.test(st.welcome_message.trim())?'Welcome to Mayur Cash':st.welcome_message;
     if(st.channel_username!==undefined) $('setChannel').value=st.channel_username;
     if(st.support_link!==undefined) $('setSupport').value=st.support_link;
     if(st.referral_reward) $('setRefReward').value=st.referral_reward;
@@ -2022,8 +2025,8 @@ async function loadSettings(){
     if(st.firebase_project_id!==undefined) $('setFbProjectId').value=st.firebase_project_id;
     if(st.firebase_app_id!==undefined) $('setFbAppId').value=st.firebase_app_id;
     $('setMaintenance').checked = st.maintenance_mode==='1';
-    renderMaintBanner(st.maintenance_mode==='1');
-  }catch(e){ showErr(e); }
+    renderMaintBanner(st.maintenance_mode==='1'); settingsLoaded=true;
+  }catch(e){ settingsLoaded=false; showErr(e); }
 }
 
 

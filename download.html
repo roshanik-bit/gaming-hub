@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="utf-8">
+<html lang="hi-Latn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mayur Cash — App Download</title>
 <meta name="description" content="Mayur Cash app download karo. First login par +300 Mayur Coin.">
@@ -25,7 +25,7 @@ h1{margin:16px 0 4px;font-size:42px;letter-spacing:.2px}.green{color:#4ade80}
 <img class="logo" src="mayur-cash-logo.png" alt="Mayur Cash">
 <h1>Mayur <span class="green">Cash</span> 🦚</h1>
 <div class="bonus">🎁 First Login +300 Mayur Coin</div>
-<div class="ref" id="refBox" style="display:none">Referral code auto lag gaya: <b id="refCode"></b></div>
+<div class="ref" id="refBox" style="display:none">Referral code: <b id="refCode"></b><br><span style="font-size:12.5px">Download dabane par code copy hoga — app me login ke baad Refer page par paste kar dena, ya bot se join karo to apne aap lagega.</span></div>
 <a class="btn apk" id="apkBtn" href="MayurCash.apk" download="MayurCash.apk">📲 App Download Karo</a>
 <div class="ver" id="apkVer"></div>
 <a class="btn bot" id="botBtn" href="https://t.me/GamingHubOfficialBot">✈️ Telegram Bot Join Karo</a>
@@ -34,10 +34,10 @@ h1{margin:16px 0 4px;font-size:42px;letter-spacing:.2px}.green{color:#4ade80}
 <a class="btn" href="https://t.me/FreeFCCodes">🎟️ Free Codes +30</a>
 </div>
 <a class="web" id="webBtn" href="./">🌐 Bina Download — Website Par Khelo</a>
-<p class="note">Mayur Coins non-cash promotional points hain.</p>
+<p class="note">Mayur Coins non-cash promotional points hain. <a href="./?view=privacy" style="color:#bbf7d0">Privacy / Terms</a></p>
 <script>
 (function(){
-  var ref=(new URLSearchParams(location.search).get('ref')||'').slice(0,32);
+  var ref=(new URLSearchParams(location.search).get('ref')||'').trim().toUpperCase().slice(0,32);
   if(ref){
     try{localStorage.setItem('gh_pending_ref',ref);}catch(e){}
     document.getElementById('refBox').style.display='block';

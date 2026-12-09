@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mayur Cash — App Install Karo</title>
+<meta name="theme-color" content="#7c3aed">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(700px 420px at 50% -10%,#4c1d95 0,transparent 60%),linear-gradient(180deg,#12122b,#070714);color:#fff;min-height:100vh;padding:22px 14px 40px}
+.wrap{max-width:480px;margin:0 auto}
+.logo{font-size:54px;text-align:center}
+h1{text-align:center;font-size:25px;margin:6px 0 4px}
+.sub{text-align:center;color:#a5a3c7;font-size:13.5px;line-height:1.55;margin:0 0 18px}
+.card{background:linear-gradient(180deg,#1e1e42,#171733);border:1px solid #33335f;border-radius:16px;padding:15px;margin-top:12px}
+.card h2{font-size:15px;margin:0 0 7px}
+.card p,.card li{color:#c7c5e8;font-size:13px;line-height:1.6}
+ol{margin:6px 0;padding-left:20px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:13px;padding:15px 14px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(90deg,#7c3aed,#a855f7,#ec4899);box-shadow:0 12px 28px #7c3aed66;cursor:pointer}
+.btn.secondary{background:#26264d;box-shadow:none;font-size:14px;padding:12px;margin-top:10px}
+.soon{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.4px;padding:2px 8px;border-radius:999px;background:#451a03;color:#fcd34d;border:1px solid #92400e}
+.note{font-size:12px;color:#a5a3c7;text-align:center;line-height:1.6;margin-top:16px}
+.lang{text-align:center;margin-bottom:8px}
+.lang button{border:1px solid #33335f;background:#171733;color:#a5a3c7;border-radius:999px;padding:5px 13px;font-weight:800;cursor:pointer}
+.lang button.on{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border-color:transparent}
+</style></head><body>
+<div class="wrap">
+ <div class="lang"><button id="btnHi" class="on" onclick="setLang('hi')">हिंदी</button>
+ <button id="btnEn" onclick="setLang('en')">EN</button></div>
+ <div class="logo">🎮</div>
+ <h1>Mayur Cash</h1>
+ <p class="sub" data-hi="Play games, tasks karo aur MC coins kamao. Ye file app install karne mein madad karegi — neeche Open dabao, phir apne phone ke steps follow karo."
+    data-en="Play games, complete tasks and earn MC coins. This file helps you install the app — tap Open below, then follow the steps for your phone."></p>
+
+ <a class="btn" id="openBtn" href="https://roshanik-bit.github.io/gaming-hub/">🚀 <span data-hi="Mayur Cash App Kholo" data-en="Open Mayur Cash App"></span></a>
+ <a class="btn secondary" href="https://t.me/GamingHubOfficialBot">🤖 <span data-hi="Telegram Bot mein Kholo" data-en="Open in Telegram Bot"></span></a>
+
+ <div class="card"><h2>🤖 Android (Chrome)</h2>
+  <ol>
+   <li data-hi="Upar wala Open button dabao — app Chrome mein khulega." data-en="Tap the Open button above — the app opens in Chrome."></li>
+   <li data-hi="Upar ⋮ menu dabao." data-en="Tap the ⋮ menu at the top."></li>
+   <li data-hi="“Install app” ya “Add to Home screen” chuno." data-en="Choose “Install app” or “Add to Home screen”."></li>
+   <li data-hi="Home screen par Mayur Cash icon aa jayega — wahi asli app hai." data-en="The Mayur Cash icon appears on your home screen — that is the real app."></li>
+  </ol>
+  <p><span class="soon">COMING SOON</span>
+   <span data-hi="Android APK abhi taiyaar nahi hai. Koi nakli APK download mat karo — upar wala install hi sahi aur safe hai."
+         data-en="The Android APK is not ready yet. Do not download any fake APK — the install above is the correct, safe way."></span></p>
+ </div>
+
+ <div class="card"><h2>🍎 iPhone / iPad (Safari)</h2>
+  <ol>
+   <li data-hi="Upar wala Open button Safari mein kholo." data-en="Open the link above in Safari."></li>
+   <li data-hi="Neeche Share button dabao." data-en="Tap the Share button at the bottom."></li>
+   <li data-hi="“Add to Home Screen” chuno, phir Add dabao." data-en="Choose “Add to Home Screen”, then tap Add."></li>
+  </ol>
+ </div>
+
+ <div class="card"><h2>💻 <span data-hi="Laptop / Desktop" data-en="Laptop / Desktop"></span></h2>
+  <ol>
+   <li data-hi="Upar wala Open button Chrome ya Edge mein kholo." data-en="Open the link above in Chrome or Edge."></li>
+   <li data-hi="Address bar ke install icon par click karo, ya ⋮ menu se “Install Mayur Cash” chuno."
+       data-en="Click the install icon in the address bar, or choose “Install Mayur Cash” from the ⋮ menu."></li>
+  </ol>
+ </div>
+
+ <p class="note" data-hi="MC coins non-cash promotional points hain — cash, deposit, betting ya withdrawal nahi hai. 💎 Diamond Redeem Level 50 par, 💵 Dollar Exchange Level 100 par khulega (Coming Soon)."
+    data-en="MC coins are non-cash promotional points — there is no cash, deposit, betting or withdrawal. 💎 Diamond Redeem unlocks at Level 50, 💵 Dollar Exchange at Level 100 (Coming Soon)."></p>
+</div>
+<script>
+// If this file is opened from the hosted site (not downloaded), Open should
+// go to the same-host app; a downloaded copy (file://) uses the live URL.
+(function(){
+  try{
+    if (/^https?:$/.test(location.protocol) && /GamingHub-Install\.html$/.test(location.pathname)){
+      document.getElementById('openBtn').href =
+        location.href.replace(/GamingHub-Install\.html.*$/, 'index.html');
+    }
+  }catch(e){}
+})();
+function setLang(lang){
+  document.querySelectorAll('[data-hi]').forEach(function(el){
+    el.textContent = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-hi');
+  });
+  document.getElementById('btnHi').classList.toggle('on', lang !== 'en');
+  document.getElementById('btnEn').classList.toggle('on', lang === 'en');
+  document.documentElement.lang = lang === 'en' ? 'en' : 'hi';
+  try{ localStorage.setItem('gh_lang', lang); }catch(e){}
+}
+(function(){
+  var lang = 'hi';
+  try{ lang = localStorage.getItem('gh_lang') || 'hi'; }catch(e){}
+  setLang(lang === 'en' ? 'en' : 'hi');
+})();
+</script></body></html>
