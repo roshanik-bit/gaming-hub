@@ -923,6 +923,74 @@ button:disabled{cursor:not-allowed}
  html[data-theme="light"] .sidebar{background:linear-gradient(180deg,#ffffff,#f3f1ff)}
  html[data-theme="light"] .top{background:#ffffffd9}
 }
+
+/* ===== Full theme templates (admin gallery): gradient/font/styles/glow =====
+   Rang CSS vars se, style variants html[data-iface-*] se aate hain.
+   Dark/light user toggle phir bhi jeet-ta hai (ifaceDerive bg/card/text
+   theme ke hisaab se banata hai, gradient rang safed text ke liye safe). */
+:root{--btn-from:#7c3aed;--btn-to:#db2777;--banner-from:#2e1065;--banner-to:#be185d;
+  --glow:60;--shadow-hero:0 14px 32px #7c3aed44,inset 0 1px 0 #ffffff2e;
+  --font-stack:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{font-family:var(--font-stack)}
+.hero{background:linear-gradient(135deg,var(--banner-from),var(--purple) 55%,var(--banner-to));
+  box-shadow:var(--shadow-hero);color:#fff}
+.custombanner{background:linear-gradient(90deg,var(--banner-from),var(--banner-to))}
+.custombanner .cbtext{color:#fff}
+.btn{background:linear-gradient(90deg,var(--btn-from),var(--btn-to));color:#fff}
+.bottomnav .center span{background:linear-gradient(135deg,var(--btn-from),var(--btn-to))}
+.avatar,.avwrap .avcore{background:linear-gradient(135deg,var(--btn-from),var(--btn-to))}
+.langcorner button.active,.themecorner button.active,.seg button.active,
+.authtabs button.active,.fchip.active{background:linear-gradient(90deg,var(--btn-from),var(--btn-to));color:#fff}
+html[data-iface-font="condensed"] h2,html[data-iface-font="condensed"] h3{letter-spacing:.4px}
+html[data-iface-font="mono"] body{letter-spacing:0}
+/* Header styles */
+html[data-iface-header="solid"] .hero{background:var(--banner-from)}
+html[data-iface-header="glass"] .hero{background:color-mix(in srgb,var(--banner-from) 62%,transparent);
+  backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--banner-to) 55%,transparent)}
+html[data-iface-header="minimal"] .hero{background:var(--card);color:var(--text);border:1px solid var(--border)}
+html[data-iface-header="minimal"] .hero .muted,html[data-iface-header="minimal"] .hero .small,
+html[data-iface-header="minimal"] .heronote{color:var(--muted)}
+html[data-iface-header="minimal"] .herometa .hm{background:var(--surface2);border-color:var(--border)}
+html[data-iface-header="minimal"] .herometa .hmlabel{color:var(--muted)}
+html[data-iface-header="minimal"] .herometa .hmvalue{color:var(--text)}
+html[data-iface-header="minimal"] .herometa .hmvalue .xpsub{color:var(--muted)}
+html[data-iface-header="minimal"] .hero .progress{background:var(--surface2)}
+html[data-iface-header="solid"] .top,html[data-iface-header="glass"] .top{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:8px}
+html[data-iface-header="glass"] .top{background:color-mix(in srgb,var(--surface) 72%,transparent);backdrop-filter:blur(14px)}
+html[data-iface-header="minimal"] .top{border-bottom:1px solid var(--border-soft);padding-bottom:8px}
+/* Nav styles */
+html[data-iface-nav="bar"] .bottomnav{border-radius:0}
+html[data-iface-nav="bar"] .bottomnav button{border-radius:0}
+html[data-iface-nav="bar"] .bottomnav button.active{background:transparent;color:var(--text)}
+html[data-iface-nav="bar"] .bottomnav .center span{border-radius:var(--btn-radius)}
+html[data-iface-nav="floating"] .bottomnav{bottom:calc(8px + env(safe-area-inset-bottom));
+  width:min(452px,calc(100% - 18px));border:1px solid var(--border);border-radius:22px;
+  box-shadow:0 14px 34px #00000055}
+html[data-iface-nav="floating"] .wrap{padding-bottom:88px}
+html[data-iface-nav="minimal"] .bottomnav{background:var(--nav-bg);border-top:0;box-shadow:none}
+html[data-iface-nav="minimal"] .bottomnav button.active{background:transparent;color:var(--purple)}
+html[data-iface-nav="minimal"] .bottomnav button.active:not(.center):before{display:none}
+html[data-iface-nav="minimal"] .bottomnav .center span{box-shadow:none}
+/* Tile styles */
+html[data-iface-tile="gradient"] .sqtile,html[data-iface-tile="gradient"] .gamecard,
+html[data-iface-tile="gradient"] .moregame{
+  background:linear-gradient(150deg,var(--card2),var(--card) 55%,color-mix(in srgb,var(--purple) 26%,var(--card)));
+  border:1px solid color-mix(in srgb,var(--purple) 42%,var(--border))}
+html[data-iface-tile="solid"] .sqtile,html[data-iface-tile="solid"] .gamecard,
+html[data-iface-tile="solid"] .moregame{background:var(--card);border:1px solid var(--border)}
+html[data-iface-tile="outline"] .sqtile,html[data-iface-tile="outline"] .gamecard,
+html[data-iface-tile="outline"] .moregame{background:transparent;
+  border:1.5px solid color-mix(in srgb,var(--purple) 65%,var(--border))}
+html[data-iface-tile="glass"] .sqtile,html[data-iface-tile="glass"] .gamecard,
+html[data-iface-tile="glass"] .moregame{
+  background:color-mix(in srgb,var(--card) 58%,transparent);backdrop-filter:blur(12px);
+  border:1px solid color-mix(in srgb,var(--text) 18%,transparent)}
+@media(min-width:1024px){
+  .sidebar button.active{background:linear-gradient(90deg,var(--btn-from),var(--btn-to));color:#fff}
+  html[data-iface-nav="minimal"] .sidebar button.active{background:transparent;color:var(--purple)}
+  html[data-iface-header="solid"] .top,html[data-iface-header="glass"] .top{padding:10px 12px}
+}
 </style></head><body>
 <div class="wrap">
 <!-- COMBINED LOGIN: website par (Telegram ke bahar) dikhta hai -->
@@ -1800,6 +1868,20 @@ function ifaceMix(a,b,t){ // a*(1-t)+b*t, hex -> hex
   const ch=(sh)=>Math.round(((pa>>sh)&255)*(1-t)+((pb>>sh)&255)*t);
   return '#'+[16,8,0].map(sh=>ch(sh).toString(16).padStart(2,'0')).join('');
 }
+const IFACE_FONTS = {
+  default:'Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',
+  rounded:'ui-rounded,"SF Pro Rounded",system-ui,"Segoe UI",Roboto,sans-serif',
+  condensed:'"Arial Narrow","Roboto Condensed","Segoe UI",system-ui,sans-serif',
+  mono:'ui-monospace,"SF Mono",Consolas,"Roboto Mono",monospace' };
+function ifaceEnum(v, list, dflt){ return list.includes(v) ? v : dflt; }
+function ifaceRelLum(hex){ const n=parseInt(hex.slice(1),16);
+  const f=v=>{ v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); };
+  return 0.2126*f((n>>16)&255)+0.7152*f((n>>8)&255)+0.0722*f(n&255); }
+// Button/banner/hero par safed text hamesha padha jaye (contrast >= ~4.6):
+// zyada halka gradient rang hue rakhe hue gehra kar do.
+function ifaceWhiteSafe(hex){ let c=hex;
+  for (let i=0;i<10 && 1.05/(ifaceRelLum(c)+0.05)<4.6;i++) c=ifaceMix(c,'#000000',0.18);
+  return c; }
 // Admin template ke rang + user ka Dark/Light: accent/primary template se,
 // lekin bg/card/text user ke theme ke hisaab se — Light Clean template dark
 // mode ko light nahi karega, dark template light mode ko unreadable nahi karega.
@@ -1815,7 +1897,28 @@ function ifaceDerive(cfg, theme){
   // Card bg se alag dikhe, aur card par text readable ho — zarurat par adjust
   if (ifaceLuminance(card) > 0.55 !== light)
     card = light ? ifaceMix(card,'#ffffff',0.9) : ifaceMix(card,'#171733',0.9);
+  // Full-theme fields (purane config mein nahi hain to primary/accent/default)
+  const btnFrom=ifaceWhiteSafe(ifaceHex(cfg.btn_from,primary));
+  const btnTo=ifaceWhiteSafe(ifaceHex(cfg.btn_to,accent));
+  const bannerFrom=ifaceWhiteSafe(ifaceHex(cfg.banner_from,primary));
+  const bannerTo=ifaceWhiteSafe(ifaceHex(cfg.banner_to,accent));
+  const glowRaw=Math.floor(Number(cfg.glow));
+  const glow=Number.isFinite(glowRaw)?Math.max(0,Math.min(100,glowRaw)):60;
+  const glowA=Math.round(glow/100*170).toString(16).padStart(2,'0');
+  const glowSoft=Math.round(glow/100*90).toString(16).padStart(2,'0');
   return { primary, accent, bg, card,
+    primary2: ifaceMix(primary,accent,0.45),
+    btnFrom, btnTo, bannerFrom, bannerTo, glow,
+    font: ifaceEnum(cfg.font,Object.keys(IFACE_FONTS),'default'),
+    fontStack: IFACE_FONTS[ifaceEnum(cfg.font,Object.keys(IFACE_FONTS),'default')],
+    headerStyle: ifaceEnum(cfg.header_style,['gradient','solid','glass','minimal'],'gradient'),
+    navStyle: ifaceEnum(cfg.nav_style,['pill','bar','floating','minimal'],'pill'),
+    tileStyle: ifaceEnum(cfg.tile_style,['gradient','solid','outline','glass'],'gradient'),
+    shadowBtn: `0 8px ${8+Math.round(glow/3)}px ${primary}${glowA},inset 0 1px 0 #ffffff33`,
+    shadowCard: light
+      ? `0 6px ${12+Math.round(glow/4)}px ${primary}${glowSoft},inset 0 1px 0 #ffffff`
+      : `0 6px ${12+Math.round(glow/4)}px #00000055,0 0 ${Math.round(glow/3)}px ${primary}${glowSoft},inset 0 1px 0 #ffffff14`,
+    shadowHero: `0 14px ${16+Math.round(glow/2)}px ${primary}${glowA},inset 0 1px 0 #ffffff2e`,
     bg2: light ? ifaceMix(bg,'#ffffff',0.35) : ifaceMix(bg,primary,0.18),
     surface: light ? '#ffffff' : ifaceMix(bg,'#000000',0.25),
     surface2: light ? ifaceMix(card,primary,0.10) : ifaceMix(card,'#ffffff',0.10),
@@ -1839,8 +1942,21 @@ function applyInterfaceConfig(cfg, force){
   const theme = document.documentElement.dataset.theme==='light' ? 'light' : 'dark';
   const d = ifaceDerive(cfg, theme);
   const root=document.documentElement, st=root.style;
-  st.setProperty('--purple',d.primary); st.setProperty('--purple2',d.primary);
+  st.setProperty('--purple',d.primary); st.setProperty('--purple2',d.primary2);
   st.setProperty('--pink',d.accent);
+  st.setProperty('--btn-from',d.btnFrom); st.setProperty('--btn-to',d.btnTo);
+  st.setProperty('--banner-from',d.bannerFrom); st.setProperty('--banner-to',d.bannerTo);
+  st.setProperty('--grad-primary',`linear-gradient(90deg,${d.btnFrom},${d.btnTo})`);
+  st.setProperty('--font-stack',d.fontStack);
+  st.setProperty('--glow',String(d.glow));
+  st.setProperty('--shadow-btn',d.shadowBtn);
+  st.setProperty('--shadow-card',d.shadowCard);
+  st.setProperty('--shadow-hero',d.shadowHero);
+  root.dataset.ifaceFont=d.font;
+  root.dataset.ifaceHeader=d.headerStyle;
+  root.dataset.ifaceNav=d.navStyle;
+  root.dataset.ifaceTile=d.tileStyle;
+  root.dataset.ifaceTemplate=/^[a-z]{3,12}$/.test(String(cfg.template||''))?cfg.template:'custom';
   st.setProperty('--bg',d.bg); st.setProperty('--bg2',d.bg2);
   st.setProperty('--card',d.card); st.setProperty('--card2',d.card);
   st.setProperty('--surface',d.surface); st.setProperty('--surface2',d.surface2);
@@ -1851,6 +1967,8 @@ function applyInterfaceConfig(cfg, force){
   st.colorScheme = theme;
   const radius=Math.max(0,Math.min(28,Math.floor(Number(cfg.radius)||16)));
   st.setProperty('--radius',radius+'px'); st.setProperty('--radius-lg',radius+'px');
+  st.setProperty('--radius-md',Math.max(0,radius-2)+'px');
+  st.setProperty('--radius-sm',Math.max(0,radius-6)+'px');
   st.setProperty('--btn-radius',Math.max(0,radius-3)+'px');
   const tile=Math.max(80,Math.min(120,Math.floor(Number(cfg.tile)||100)));
   st.setProperty('--tile-scale',String(tile/100));

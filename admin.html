@@ -175,10 +175,25 @@ html[data-theme="light"] .btn.deletebtn{background:#fef2f2;color:#b91c1c;border-
 }
 
 /* ===== Interface Customize ===== */
-.tplgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:10px 0}
-.tplbtn{border:2px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;color:#fff;text-align:left;font:inherit;min-height:74px}
-.tplbtn b{display:block;font-size:13px}.tplbtn span{font-size:11px;opacity:.85}
-.tplbtn.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,197,66,.4)}
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:10px 0}
+@media(max-width:520px){.tplgrid{grid-template-columns:repeat(2,1fr)}}
+.tplbtn{border:2px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;color:var(--txt);background:var(--surface);text-align:left;font:inherit;position:relative}
+.tplbtn b{display:block;font-size:13px;margin-top:7px}
+.tplbtn .tplmeta{display:block;font-size:10.5px;color:var(--mut);margin-top:2px;line-height:1.45}
+.tplbtn.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,197,66,.45)}
+.tplsel{position:absolute;top:12px;right:12px;background:var(--gold);color:#231a00;font-size:10px;font-weight:900;border-radius:999px;padding:2px 7px;z-index:2}
+.tplmock{display:block;padding:7px;overflow:hidden}
+.tplhead{display:block;height:12px;border-radius:6px;margin-bottom:6px}
+.tplbanner{display:block;font-size:9.5px;font-weight:800;color:#fff;padding:5px 7px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpltiles{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
+.tpltiles i{display:block;height:30px}
+.tplbtnmock{display:block;height:15px;margin-bottom:6px}
+.tplnav{display:flex;gap:6px;align-items:center;justify-content:center;padding:5px}
+.tplnav i{width:8px;height:8px;border-radius:50%;display:block}
+.tplnav.bar{border-radius:0}.tplnav.pill{border-radius:999px}
+.tplnav.floating{border-radius:12px;margin:0 12px}
+.tplnav.minimal{background:transparent!important}
+.stylerow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .colorrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .colorrow input[type=color]{width:100%;height:46px;padding:3px;cursor:pointer}
 .ifacepreview{max-width:360px;margin:0 auto;border:1px solid var(--line);overflow:hidden}
@@ -191,6 +206,12 @@ html[data-theme="light"] .btn.deletebtn{background:#fef2f2;color:#b91c1c;border-
 .ifacepreview .pvtile{aspect-ratio:1;display:grid;place-items:center;font-weight:900;text-align:center;padding:8px}
 .ifacepreview .pvbtn{display:block;width:100%;border:0;color:#fff;font-weight:900;padding:12px;cursor:pointer;font:inherit}
 .ifacepreview .pvsec{font-size:12px;opacity:.85;margin-top:10px;line-height:1.7}
+.ifacepreview .pvheadbar{height:14px}
+.ifacepreview .pvnav{display:flex;gap:14px;align-items:center;justify-content:center;padding:9px;margin-top:12px}
+.ifacepreview .pvnav i{width:10px;height:10px;border-radius:50%;display:block}
+.ifacepreview .pvnav.pill{border-radius:999px}
+.ifacepreview .pvnav.floating{border-radius:16px;margin:12px 18px 0}
+.ifacepreview .pvnav.minimal{background:transparent!important}
 .secgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
 .secgrid label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer}
 .secgrid input{width:auto;min-height:auto}
@@ -523,8 +544,9 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
  <section id="view-interface" class="view"><h1 data-i="ifaceCustomize">Interface Customize</h1>
   <p class="muted" data-i="ifaceSub">Template chuno ya manually rang, banner, logo aur sections badlo. Save karte hi app mein live apply hoga.</p>
   <p class="muted" data-i="ifaceThemeNote">🌙☀️ Note: Template ke accent rang sab par lagenge, lekin background/card user ke apne Dark/Light choice ke hisaab se adjust honge — Light Clean template dark mode ko light nahi karega, aur dark template light mode ko unreadable nahi karega.</p>
-  <div class="card"><h3 data-i="ifaceTemplates">Templates — ek tap mein apply</h3>
+  <div class="card"><h3 data-i="ifaceTemplates">Theme Templates (14) — ek tap mein pura theme apply</h3>
    <div class="tplgrid" id="ifaceTemplates"></div>
+   <p class="muted" data-i="ifaceCustomNote">Template chunne ke baad koi bhi manual rang/style badloge to template “Custom” ho jayega — tumhare manual badlav hi live honge. Title, tagline, logo aur sections template badalne par waise hi rahenge.</p>
   </div>
   <div class="row">
    <div class="card">
@@ -534,7 +556,35 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
      <div><label data-i="ifaceAccent">Accent rang</label><input type="color" id="ifaceAccent" oninput="ifaceManual()"></div>
      <div><label data-i="ifaceBg">Background rang</label><input type="color" id="ifaceBg" oninput="ifaceManual()"></div>
      <div><label data-i="ifaceCard">Card rang</label><input type="color" id="ifaceCard" oninput="ifaceManual()"></div>
+     <div><label data-i="ifaceBtnFrom">Button gradient shuru</label><input type="color" id="ifaceBtnFrom" oninput="ifaceManual()"></div>
+     <div><label data-i="ifaceBtnTo">Button gradient aakhir</label><input type="color" id="ifaceBtnTo" oninput="ifaceManual()"></div>
+     <div><label data-i="ifaceBannerFrom">Banner gradient shuru</label><input type="color" id="ifaceBannerFrom" oninput="ifaceManual()"></div>
+     <div><label data-i="ifaceBannerTo">Banner gradient aakhir</label><input type="color" id="ifaceBannerTo" oninput="ifaceManual()"></div>
     </div>
+    <div class="stylerow">
+     <div><label data-i="ifaceFont">Font style</label><select id="ifaceFont" onchange="ifaceManual()">
+      <option value="default" data-i="ifaceFontDefault">Default</option>
+      <option value="rounded" data-i="ifaceFontRounded">Rounded (gol)</option>
+      <option value="condensed" data-i="ifaceFontCondensed">Condensed (patla)</option>
+      <option value="mono" data-i="ifaceFontMono">Mono (typewriter)</option></select></div>
+     <div><label data-i="ifaceHeaderStyle">Header style</label><select id="ifaceHeaderStyle" onchange="ifaceManual()">
+      <option value="gradient" data-i="ifaceStyleGradient">Gradient</option>
+      <option value="solid" data-i="ifaceStyleSolid">Solid</option>
+      <option value="glass" data-i="ifaceStyleGlass">Glass</option>
+      <option value="minimal" data-i="ifaceStyleMinimal">Minimal</option></select></div>
+     <div><label data-i="ifaceNavStyle">Neeche wala nav style</label><select id="ifaceNavStyle" onchange="ifaceManual()">
+      <option value="pill" data-i="ifaceNavPill">Pill (gol)</option>
+      <option value="bar" data-i="ifaceNavBar">Bar (chaudi patti)</option>
+      <option value="floating" data-i="ifaceNavFloating">Floating (taira hua)</option>
+      <option value="minimal" data-i="ifaceStyleMinimal">Minimal</option></select></div>
+     <div><label data-i="ifaceTileStyle">Game tile style</label><select id="ifaceTileStyle" onchange="ifaceManual()">
+      <option value="gradient" data-i="ifaceStyleGradient">Gradient</option>
+      <option value="solid" data-i="ifaceStyleSolid">Solid</option>
+      <option value="outline" data-i="ifaceTileOutline">Outline (kinara)</option>
+      <option value="glass" data-i="ifaceStyleGlass">Glass</option></select></div>
+    </div>
+    <label><span data-i="ifaceGlow">Glow / chamak</span>: <b id="ifaceGlowVal">60</b>%</label>
+    <input type="range" id="ifaceGlow" min="0" max="100" step="5" oninput="ifaceManual()">
     <label data-i="ifaceTitle">App title</label><input id="ifaceTitle" maxlength="40" oninput="ifacePreview()">
     <label data-i="ifaceTagline">Tagline</label><input id="ifaceTagline" maxlength="80" oninput="ifacePreview()">
     <label data-i="ifaceBannerText">Banner text</label><input id="ifaceBannerText" maxlength="120" oninput="ifacePreview()">
@@ -545,9 +595,9 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
     <input type="file" id="ifaceLogoFile" accept="image/png,image/jpeg,image/webp" onchange="ifaceImageFile(this,'logo')">
     <input id="ifaceLogoUrl" placeholder="https://… logo image URL (optional)" oninput="ifaceImageUrl('logo')">
     <label><span data-i="ifaceRadius">Button golai</span>: <b id="ifaceRadiusVal">16</b>px</label>
-    <input type="range" id="ifaceRadius" min="0" max="28" step="1" oninput="ifacePreview()">
+    <input type="range" id="ifaceRadius" min="0" max="28" step="1" oninput="ifaceManual()">
     <label><span data-i="ifaceTile">Game tile size</span>: <b id="ifaceTileVal">100</b>%</label>
-    <input type="range" id="ifaceTile" min="80" max="120" step="5" oninput="ifacePreview()">
+    <input type="range" id="ifaceTile" min="80" max="120" step="5" oninput="ifaceManual()">
     <h3 data-i="ifaceSections">Sections dikhao / chhupao</h3>
     <div class="secgrid">
      <label><input type="checkbox" id="ifaceSecMining" onchange="ifacePreview()"> ⛏️ <span data-i="ifaceMining">Mining</span></label>
@@ -889,11 +939,34 @@ const STR = {
  retentionD7:["D7 retention","D7 retention"],
  cohortNote:["pichhle 30 din ke naye users mein se","of new users from the last 30 days"],
  ifaceCustomize:["Interface Customize","Interface Customize"],
- ifaceDashSub:["App ke rang, template, banner, logo aur sections badlo — save karte hi live.","Change app colours, template, banner, logo and sections — live on save."],
+ ifaceDashSub:["14 theme templates, rang, gradient, font, banner, logo aur sections badlo — save karte hi live.","Change 14 theme templates, colours, gradients, font, banner, logo and sections — live on save."],
  ifaceOpen:["🎨 Customize kholo","🎨 Open Customize"],
  ifaceThemeNote:["🌙☀️ Note: Template ke accent rang sab par lagenge, lekin background/card user ke apne Dark/Light choice ke hisaab se adjust honge — Light Clean template dark mode ko light nahi karega, aur dark template light mode ko unreadable nahi karega.","🌙☀️ Note: Template accent colours apply for everyone, but background/card adjust to each user's own Dark/Light choice — the Light Clean template will not force light mode on dark users, and a dark template will not make light mode unreadable."],
- ifaceSub:["Template chuno ya manually rang, banner, logo aur sections badlo. Save karte hi app mein live apply hoga.","Pick a template or manually change colours, banner, logo and sections. Saving applies it live in the app."],
- ifaceTemplates:["Templates — ek tap mein apply","Templates — apply in one tap"],
+ ifaceSub:["14 pure theme templates mein se ek chuno, ya manually rang, gradient, font, header/nav/tile style, glow, banner, logo aur sections badlo. Save karte hi app mein live apply hoga.","Pick one of 14 full theme templates, or manually change colours, gradients, font, header/nav/tile styles, glow, banner, logo and sections. Saving applies it live in the app."],
+ ifaceTemplates:["Theme Templates (14) — ek tap mein pura theme apply","Theme Templates (14) — apply a full theme in one tap"],
+ ifaceCustomNote:["Template chunne ke baad koi bhi manual rang/style badloge to template “Custom” ho jayega — tumhare manual badlav hi live honge. Title, tagline, logo aur sections template badalne par waise hi rahenge.","After picking a template, any manual colour/style change makes it a “Custom” template — your manual changes are what goes live. Title, tagline, logo and sections stay as they are when you switch templates."],
+ ifaceBtnFrom:["Button gradient shuru","Button gradient start"],
+ ifaceBtnTo:["Button gradient aakhir","Button gradient end"],
+ ifaceBannerFrom:["Banner gradient shuru","Banner gradient start"],
+ ifaceBannerTo:["Banner gradient aakhir","Banner gradient end"],
+ ifaceFont:["Font style","Font style"],
+ ifaceFontDefault:["Default","Default"],
+ ifaceFontRounded:["Rounded (gol)","Rounded"],
+ ifaceFontCondensed:["Condensed (patla)","Condensed"],
+ ifaceFontMono:["Mono (typewriter)","Mono"],
+ ifaceHeaderStyle:["Header style","Header style"],
+ ifaceNavStyle:["Neeche wala nav style","Bottom nav style"],
+ ifaceTileStyle:["Game tile style","Game tile style"],
+ ifaceStyleGradient:["Gradient","Gradient"],
+ ifaceStyleSolid:["Solid","Solid"],
+ ifaceStyleGlass:["Glass","Glass"],
+ ifaceStyleMinimal:["Minimal","Minimal"],
+ ifaceNavPill:["Pill (gol)","Pill"],
+ ifaceNavBar:["Bar (chaudi patti)","Bar"],
+ ifaceNavFloating:["Floating (taira hua)","Floating"],
+ ifaceTileOutline:["Outline (kinara)","Outline"],
+ ifaceGlow:["Glow / chamak","Glow intensity"],
+ ifaceSelected:["✓ Chuna hua","✓ Selected"],
  ifaceManual:["Manual Customize","Manual Customize"],
  ifacePrimary:["Primary rang","Primary colour"],
  ifaceAccent:["Accent rang","Accent colour"],
@@ -942,6 +1015,7 @@ function setLang(lang){
   if (lastWeekly) loadWeekly();
   if (lastFlags) loadFlags();
   if (lastEventsPolls) renderEventsPolls(lastEventsPolls);
+  try { ifaceRenderTemplates(); } catch(e) {}
 }
 
 // ---------- API (unchanged endpoints/payloads) ----------
@@ -1485,25 +1559,75 @@ async function loadSettings(){
 
 
 
-// ---------- Interface Customize (templates + manual) ----------
+// ---------- Interface Customize (full theme templates + manual) ----------
+// Har theme PURA theme hai: rang + button/banner gradient + banner text +
+// radius/tile + font + header/nav/tile style + glow. Ek tap = saare theme
+// fields bhar jate hain (title/tagline/logo/banner photo/sections bache
+// rehte hain). Uske baad koi manual theme-field badlav = template 'custom'.
+// Font sirf system font stacks hain — bahar se koi font load nahi hota.
+const IFACE_FONTS = {
+  default:'Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',
+  rounded:'ui-rounded,"SF Pro Rounded",system-ui,"Segoe UI",Roboto,sans-serif',
+  condensed:'"Arial Narrow","Roboto Condensed","Segoe UI",system-ui,sans-serif',
+  mono:'ui-monospace,"SF Mono",Consolas,"Roboto Mono",monospace' };
 const IFACE_TEMPLATES = [
- ['purple','🟣 Purple Neon',{primary:'#7c3aed',accent:'#ec4899',bg:'#070714',card:'#171733'}],
- ['gold','👑 Royal Gold',{primary:'#d97706',accent:'#fbbf24',bg:'#140f02',card:'#241a05'}],
- ['emerald','💚 Emerald',{primary:'#059669',accent:'#34d399',bg:'#02120c',card:'#06231a'}],
- ['sapphire','💙 Sapphire Blue',{primary:'#2563eb',accent:'#38bdf8',bg:'#020617',card:'#0b1e3f'}],
- ['ruby','❤️ Ruby Red',{primary:'#dc2626',accent:'#fb7185',bg:'#160404',card:'#2a0a0a'}],
- ['midnight','🌑 Midnight Black',{primary:'#475569',accent:'#94a3b8',bg:'#000000',card:'#111827'}],
- ['light','☀️ Light Clean',{primary:'#7c3aed',accent:'#ec4899',bg:'#f3f2fa',card:'#ffffff'}],
+ ['purple','🟣 Purple Neon',{primary:'#7c3aed',accent:'#ec4899',bg:'#070714',card:'#171733',btn_from:'#7c3aed',btn_to:'#db2777',banner_from:'#2e1065',banner_to:'#be185d',banner_text:'🟣 Purple Neon — play games, complete tasks, earn coins!',radius:16,tile:100,font:'default',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:60}],
+ ['gold','👑 Royal Gold',{primary:'#d97706',accent:'#fbbf24',bg:'#140f02',card:'#241a05',btn_from:'#92400e',btn_to:'#b45309',banner_from:'#451a03',banner_to:'#92400e',banner_text:'👑 Royal Gold — play games, complete tasks, earn coins!',radius:14,tile:100,font:'condensed',header_style:'solid',nav_style:'bar',tile_style:'solid',glow:40}],
+ ['emerald','💚 Emerald',{primary:'#059669',accent:'#34d399',bg:'#02120c',card:'#06231a',btn_from:'#047857',btn_to:'#059669',banner_from:'#022c22',banner_to:'#047857',banner_text:'💚 Emerald — play games, complete tasks, earn coins!',radius:16,tile:100,font:'rounded',header_style:'glass',nav_style:'pill',tile_style:'glass',glow:45}],
+ ['sapphire','💙 Sapphire Blue',{primary:'#2563eb',accent:'#38bdf8',bg:'#020617',card:'#0b1e3f',btn_from:'#1d4ed8',btn_to:'#0284c7',banner_from:'#172554',banner_to:'#1d4ed8',banner_text:'💙 Sapphire — play games, complete tasks, earn coins!',radius:16,tile:100,font:'default',header_style:'gradient',nav_style:'bar',tile_style:'gradient',glow:50}],
+ ['ruby','❤️ Ruby Red',{primary:'#dc2626',accent:'#fb7185',bg:'#160404',card:'#2a0a0a',btn_from:'#b91c1c',btn_to:'#e11d48',banner_from:'#450a0a',banner_to:'#9f1239',banner_text:'❤️ Ruby Red — play games, complete tasks, earn coins!',radius:14,tile:100,font:'condensed',header_style:'solid',nav_style:'pill',tile_style:'solid',glow:55}],
+ ['midnight','🌑 Midnight Black',{primary:'#475569',accent:'#94a3b8',bg:'#000000',card:'#111827',btn_from:'#334155',btn_to:'#475569',banner_from:'#020617',banner_to:'#1e293b',banner_text:'🌑 Midnight — play games, complete tasks, earn coins!',radius:10,tile:100,font:'mono',header_style:'minimal',nav_style:'minimal',tile_style:'outline',glow:15}],
+ ['light','☀️ Light Clean',{primary:'#7c3aed',accent:'#ec4899',bg:'#f3f2fa',card:'#ffffff',btn_from:'#7c3aed',btn_to:'#db2777',banner_from:'#5b21b6',banner_to:'#be185d',banner_text:'☀️ Light Clean — play games, complete tasks, earn coins!',radius:18,tile:100,font:'rounded',header_style:'minimal',nav_style:'floating',tile_style:'solid',glow:20}],
+ ['cyberpunk','🤖 Cyberpunk',{primary:'#d946ef',accent:'#22d3ee',bg:'#0a0014',card:'#1a0533',btn_from:'#db2777',btn_to:'#7c3aed',banner_from:'#2a0057',banner_to:'#be185d',banner_text:'🤖 Cyberpunk — play games, complete tasks, earn coins!',radius:6,tile:105,font:'mono',header_style:'solid',nav_style:'bar',tile_style:'outline',glow:95}],
+ ['ocean','🌊 Ocean',{primary:'#0284c7',accent:'#2dd4bf',bg:'#02141f',card:'#06283d',btn_from:'#0369a1',btn_to:'#0d9488',banner_from:'#082f49',banner_to:'#0e7490',banner_text:'🌊 Ocean — play games, complete tasks, earn coins!',radius:18,tile:100,font:'rounded',header_style:'glass',nav_style:'floating',tile_style:'glass',glow:45}],
+ ['sunset','🌅 Sunset',{primary:'#ea580c',accent:'#f43f5e',bg:'#1a0a05',card:'#2d1408',btn_from:'#c2410c',btn_to:'#e11d48',banner_from:'#431407',banner_to:'#be123c',banner_text:'🌅 Sunset — play games, complete tasks, earn coins!',radius:20,tile:100,font:'rounded',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:60}],
+ ['forest','🌲 Forest',{primary:'#16a34a',accent:'#a3e635',bg:'#04150a',card:'#0a2a16',btn_from:'#15803d',btn_to:'#65a30d',banner_from:'#052e16',banner_to:'#166534',banner_text:'🌲 Forest — play games, complete tasks, earn coins!',radius:14,tile:100,font:'default',header_style:'solid',nav_style:'bar',tile_style:'solid',glow:30}],
+ ['galaxy','🌌 Galaxy',{primary:'#6366f1',accent:'#e879f9',bg:'#050510',card:'#12122e',btn_from:'#4f46e5',btn_to:'#c026d3',banner_from:'#1e1b4b',banner_to:'#701a75',banner_text:'🌌 Galaxy — play games, complete tasks, earn coins!',radius:18,tile:105,font:'default',header_style:'gradient',nav_style:'floating',tile_style:'glass',glow:85}],
+ ['ice','🧊 Ice',{primary:'#0284c7',accent:'#67e8f9',bg:'#eef7ff',card:'#ffffff',btn_from:'#0369a1',btn_to:'#0891b2',banner_from:'#0c4a6e',banner_to:'#0284c7',banner_text:'🧊 Ice — play games, complete tasks, earn coins!',radius:20,tile:100,font:'rounded',header_style:'glass',nav_style:'floating',tile_style:'glass',glow:25}],
+ ['candy','🍬 Candy',{primary:'#ec4899',accent:'#a855f7',bg:'#fff5fa',card:'#ffffff',btn_from:'#db2777',btn_to:'#9333ea',banner_from:'#9d174d',banner_to:'#7e22ce',banner_text:'🍬 Candy — play games, complete tasks, earn coins!',radius:24,tile:105,font:'rounded',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:55}],
 ];
 const IFACE_DEFAULT = { template:'purple', primary:'#7c3aed', accent:'#ec4899',
-  bg:'#070714', card:'#171733', title:'Gaming Hub', tagline:'Play games. Earn coins. 🎁',
-  banner_text:'', banner_image:'', logo:'', radius:16, tile:100,
+  bg:'#070714', card:'#171733', btn_from:'#7c3aed', btn_to:'#db2777',
+  banner_from:'#2e1065', banner_to:'#be185d', title:'Gaming Hub',
+  tagline:'Play games. Earn coins. 🎁',
+  banner_text:'🟣 Purple Neon — play games, complete tasks, earn coins!',
+  banner_image:'', logo:'', radius:16, tile:100,
+  font:'default', header_style:'gradient', nav_style:'pill',
+  tile_style:'gradient', glow:60,
   sections:{mining:true,leaderboard:true,poll:true,download:true,dollar:true} };
+// Safed text gradient par padha jaye: zyada halka rang app ki tarah gehra karo
+function ifaceMixHex(a,b,t){ const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);
+  const ch=sh=>Math.round(((pa>>sh)&255)*(1-t)+((pb>>sh)&255)*t);
+  return '#'+[16,8,0].map(sh=>ch(sh).toString(16).padStart(2,'0')).join(''); }
+function ifaceWhiteSafe(hex){ let c=/^#[0-9a-fA-F]{6}$/.test(hex||'')?hex:'#7c3aed';
+  const rel=h=>{const n=parseInt(h.slice(1),16);
+    const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};
+    return 0.2126*f((n>>16)&255)+0.7152*f((n>>8)&255)+0.0722*f(n&255);};
+  for(let i=0;i<10 && 1.05/(rel(c)+0.05)<4.6;i++) c=ifaceMixHex(c,'#000000',0.18);
+  return c; }
+function ifaceTileBg(c){ // tile style ka preview rang (gallery + live preview)
+  if(c.tile_style==='outline') return 'transparent';
+  if(c.tile_style==='glass') return c.card+'99';
+  if(c.tile_style==='gradient') return `linear-gradient(135deg,${c.card},${c.primary}66)`;
+  return c.card; }
+function ifaceHeadBg(c){
+  if(c.header_style==='solid') return c.banner_from;
+  if(c.header_style==='glass') return c.banner_from+'80';
+  if(c.header_style==='minimal') return c.card;
+  return `linear-gradient(90deg,${c.banner_from},${c.banner_to})`; }
 let ifaceCfg = JSON.parse(JSON.stringify(IFACE_DEFAULT));
 let ifaceLoaded = false;
 function ifaceCollect(){
   ifaceCfg.primary=$('ifacePrimary').value; ifaceCfg.accent=$('ifaceAccent').value;
   ifaceCfg.bg=$('ifaceBg').value; ifaceCfg.card=$('ifaceCard').value;
+  ifaceCfg.btn_from=$('ifaceBtnFrom').value; ifaceCfg.btn_to=$('ifaceBtnTo').value;
+  ifaceCfg.banner_from=$('ifaceBannerFrom').value;
+  ifaceCfg.banner_to=$('ifaceBannerTo').value;
+  ifaceCfg.font=$('ifaceFont').value;
+  ifaceCfg.header_style=$('ifaceHeaderStyle').value;
+  ifaceCfg.nav_style=$('ifaceNavStyle').value;
+  ifaceCfg.tile_style=$('ifaceTileStyle').value;
+  ifaceCfg.glow=Math.max(0,Math.min(100,Number($('ifaceGlow').value)||0));
   ifaceCfg.title=$('ifaceTitle').value.trim().slice(0,40)||'Gaming Hub';
   ifaceCfg.tagline=$('ifaceTagline').value.trim().slice(0,80);
   ifaceCfg.banner_text=$('ifaceBannerText').value.trim().slice(0,120);
@@ -1517,6 +1641,16 @@ function ifaceCollect(){
 function ifaceFill(){
   $('ifacePrimary').value=ifaceCfg.primary; $('ifaceAccent').value=ifaceCfg.accent;
   $('ifaceBg').value=ifaceCfg.bg; $('ifaceCard').value=ifaceCfg.card;
+  // Purana saved config: naye fields primary/accent se bharo
+  $('ifaceBtnFrom').value=ifaceCfg.btn_from||ifaceCfg.primary;
+  $('ifaceBtnTo').value=ifaceCfg.btn_to||ifaceCfg.accent;
+  $('ifaceBannerFrom').value=ifaceCfg.banner_from||ifaceCfg.primary;
+  $('ifaceBannerTo').value=ifaceCfg.banner_to||ifaceCfg.accent;
+  $('ifaceFont').value=IFACE_FONTS[ifaceCfg.font]?ifaceCfg.font:'default';
+  $('ifaceHeaderStyle').value=['gradient','solid','glass','minimal'].includes(ifaceCfg.header_style)?ifaceCfg.header_style:'gradient';
+  $('ifaceNavStyle').value=['pill','bar','floating','minimal'].includes(ifaceCfg.nav_style)?ifaceCfg.nav_style:'pill';
+  $('ifaceTileStyle').value=['gradient','solid','outline','glass'].includes(ifaceCfg.tile_style)?ifaceCfg.tile_style:'gradient';
+  $('ifaceGlow').value=ifaceCfg.glow??60;
   $('ifaceTitle').value=ifaceCfg.title||''; $('ifaceTagline').value=ifaceCfg.tagline||'';
   $('ifaceBannerText').value=ifaceCfg.banner_text||'';
   $('ifaceBannerUrl').value=/^https:\/\//i.test(ifaceCfg.banner_image||'')?ifaceCfg.banner_image:'';
@@ -1531,10 +1665,29 @@ function ifaceFill(){
   ifacePreview();
 }
 function ifaceRenderTemplates(){
-  $('ifaceTemplates').innerHTML = IFACE_TEMPLATES.map(([id,name,c])=>
-    `<button class="tplbtn ${ifaceCfg.template===id?'on':''}" onclick="applyIfaceTemplate('${id}')"
-      style="background:linear-gradient(135deg,${c.bg},${c.primary} 60%,${c.accent})">
-      <b>${esc(name)}</b><span>${c.primary} • ${c.accent}</span></button>`).join('');
+  const box=$('ifaceTemplates'); if(!box) return;
+  box.innerHTML = IFACE_TEMPLATES.map(([id,name,c])=>{
+    const on=ifaceCfg.template===id, r=Math.min(c.radius,18);
+    const tileBorder=c.tile_style==='outline'?`border:2px solid ${c.primary};`:'';
+    const glowA=Math.round(c.glow/100*170).toString(16).padStart(2,'0');
+    return `<button class="tplbtn ${on?'on':''}" aria-pressed="${on}" onclick="applyIfaceTemplate('${id}')">
+      ${on?`<span class="tplsel">${esc(t('ifaceSelected'))}</span>`:''}
+      <span class="tplmock" style="background:${c.bg};border-radius:${r}px;font-family:${IFACE_FONTS[c.font]||IFACE_FONTS.default}">
+        <span class="tplhead" style="background:${ifaceHeadBg(c)}"></span>
+        <span class="tplbanner" style="background:linear-gradient(90deg,${ifaceWhiteSafe(c.banner_from)},${ifaceWhiteSafe(c.banner_to)});border-radius:${Math.max(0,r-6)}px">${esc(c.banner_text)}</span>
+        <span class="tpltiles">
+          <i style="background:${ifaceTileBg(c)};${tileBorder}border-radius:${Math.max(0,r-4)}px"></i>
+          <i style="background:${ifaceTileBg(c)};${tileBorder}border-radius:${Math.max(0,r-4)}px"></i>
+        </span>
+        <span class="tplbtnmock" style="background:linear-gradient(90deg,${ifaceWhiteSafe(c.btn_from)},${ifaceWhiteSafe(c.btn_to)});border-radius:${Math.max(0,r-5)}px;box-shadow:0 4px ${Math.round(c.glow/4)}px ${c.primary}${glowA}"></span>
+        <span class="tplnav ${c.nav_style}" style="background:${c.card}">
+          <i style="background:${c.primary}"></i><i style="background:${c.accent}"></i>
+          <i style="background:${c.primary}"></i><i style="background:${c.accent}"></i>
+        </span>
+      </span>
+      <b>${esc(name)}</b>
+      <span class="tplmeta">${esc(c.font)} • ${esc(c.header_style)} • ${esc(c.nav_style)} • ${esc(c.tile_style)} • glow ${c.glow}%</span>
+    </button>`; }).join('');
 }
 function applyIfaceTemplate(id){
   const tpl=IFACE_TEMPLATES.find(x=>x[0]===id); if(!tpl) return;
@@ -1546,6 +1699,7 @@ function ifacePreview(){
   ifaceCollect(); ifaceRenderTemplates();
   $('ifaceRadiusVal').textContent=ifaceCfg.radius;
   $('ifaceTileVal').textContent=ifaceCfg.tile;
+  $('ifaceGlowVal').textContent=ifaceCfg.glow;
   const c=ifaceCfg, lum=h=>{const n=parseInt(String(h).slice(1),16);return (0.2126*((n>>16)&255)+0.7152*((n>>8)&255)+0.0722*(n&255))/255;};
   const light=lum(c.bg)>0.55, cardLight=lum(c.card)>0.55;
   const txt=light?'#1b1b33':'#fff', mut=light?'#5b5a7d':'#a5a3c7', cardTxt=cardLight?'#1b1b33':'#fff';
@@ -1553,19 +1707,30 @@ function ifacePreview(){
   const secLine=[sec.mining?'⛏️ Mining':null,sec.leaderboard?'🏆 Leaderboard':null,
     sec.poll?'🗳️ Poll':null,sec.download?'📲 Download':null,sec.dollar?'💵 Dollar':null]
     .filter(Boolean).join(' • ');
-  $('ifacePreviewBox').style.cssText=`background:${c.bg};color:${txt};border-radius:${c.radius}px`;
+  const btnF=ifaceWhiteSafe(c.btn_from||c.primary), btnT=ifaceWhiteSafe(c.btn_to||c.accent);
+  const banF=ifaceWhiteSafe(c.banner_from||c.primary), banT=ifaceWhiteSafe(c.banner_to||c.accent);
+  const glowA=Math.round((c.glow||0)/100*170).toString(16).padStart(2,'0');
+  const tileBorder=c.tile_style==='outline'?`border:2px solid ${c.primary};`:'';
+  $('ifacePreviewBox').style.cssText=`background:${c.bg};color:${txt};border-radius:${c.radius}px;`
+    +`font-family:${IFACE_FONTS[c.font]||IFACE_FONTS.default};`
+    +`box-shadow:0 12px ${Math.round((c.glow||0)/2)}px ${c.primary}${glowA}`;
   $('ifacePreviewBox').innerHTML =
-    (c.banner_image?`<div class="pvbanner"><img alt="" src="${esc(c.banner_image)}"></div>`:'')
-    + (c.banner_text?`<div class="pvbannertext" style="background:${c.card}">${esc(c.banner_text)}</div>`:'')
+    `<div class="pvheadbar" style="background:${ifaceHeadBg(c)}"></div>`
+    + (c.banner_image?`<div class="pvbanner"><img alt="" src="${esc(c.banner_image)}"></div>`:'')
+    + (c.banner_text?`<div class="pvbannertext" style="background:linear-gradient(90deg,${banF},${banT});color:#fff">${esc(c.banner_text)}</div>`:'')
     + `<div class="pvbody"><div class="pvhead">`
     + (c.logo?`<img class="pvlogo" style="display:block" alt="" src="${esc(c.logo)}">`:'')
     + `<div><b>${esc(c.title)}</b><div style="color:${mut};font-size:12px">${esc(c.tagline)}</div></div></div>`
     + `<div class="pvtiles">
-        <div class="pvtile" style="background:${c.card};color:${cardTxt};border-radius:${c.radius}px;font-size:${13*c.tile/100}px">🔥<br>Free Fire</div>
-        <div class="pvtile" style="background:${c.card};color:${cardTxt};border-radius:${c.radius}px;font-size:${13*c.tile/100}px">🪖<br>PUBG</div>
+        <div class="pvtile" style="background:${ifaceTileBg(c)};${tileBorder}color:${cardTxt};border-radius:${c.radius}px;font-size:${13*c.tile/100}px">🔥<br>Free Fire</div>
+        <div class="pvtile" style="background:${ifaceTileBg(c)};${tileBorder}color:${cardTxt};border-radius:${c.radius}px;font-size:${13*c.tile/100}px">🪖<br>PUBG</div>
        </div>`
-    + `<button class="pvbtn" style="background:linear-gradient(90deg,${c.primary},${c.accent});border-radius:${Math.max(0,c.radius-3)}px">🎮 Kholo</button>`
-    + `<div class="pvsec" style="color:${mut}">${esc(secLine)}</div></div>`;
+    + `<button class="pvbtn" style="background:linear-gradient(90deg,${btnF},${btnT});border-radius:${Math.max(0,c.radius-3)}px;box-shadow:0 8px ${Math.round((c.glow||0)/3)}px ${c.primary}${glowA}">🎮 Kholo</button>`
+    + `<div class="pvsec" style="color:${mut}">${esc(secLine)}</div>`
+    + `<div class="pvnav ${c.nav_style||'pill'}" style="background:${c.card}">
+        <i style="background:${c.primary}"></i><i style="background:${mut}"></i>
+        <i style="background:${c.accent}"></i><i style="background:${mut}"></i>
+        <i style="background:${mut}"></i></div></div>`;
 }
 function ifaceImageUrl(kind){
   const v=$(kind==='banner'?'ifaceBannerUrl':'ifaceLogoUrl').value.trim();
@@ -1610,6 +1775,13 @@ async function loadInterface(){
     if(raw){ const parsed=typeof raw==='string'?JSON.parse(raw):raw;
       ifaceCfg={...JSON.parse(JSON.stringify(IFACE_DEFAULT)),...parsed,
         sections:{...IFACE_DEFAULT.sections,...(parsed.sections||{})}};
+      // Purana config (naye fields nahi): gradient primary/accent se,
+      // banner text khaali hi rahe — Purple default zabardasti na lage.
+      if(parsed.btn_from===undefined) ifaceCfg.btn_from=ifaceCfg.primary;
+      if(parsed.btn_to===undefined) ifaceCfg.btn_to=ifaceCfg.accent;
+      if(parsed.banner_from===undefined) ifaceCfg.banner_from=ifaceCfg.primary;
+      if(parsed.banner_to===undefined) ifaceCfg.banner_to=ifaceCfg.accent;
+      if(parsed.banner_text===undefined) ifaceCfg.banner_text='';
       ifaceFill(); }
     ifaceLoaded=true;
   }catch(e){ showErr(e); }
