@@ -461,7 +461,14 @@ html[data-theme="light"] .seg{background:#eceaf7}
 .namerow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
 #tgName{display:inline;white-space:normal;overflow:visible;text-overflow:clip;word-break:break-word;font-size:15px;line-height:1.2}
 .lvlbadge{flex:none}
-.topactions{display:flex;align-items:center;gap:6px;flex:none}
+.topactions{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}
+.topactions .gearbtn{cursor:pointer;color:var(--text);font:inherit;padding:0}
+.topactions .walletbtn{cursor:pointer;color:var(--text);font:inherit;min-height:32px}
+.topactions .gearbtn:hover,.topactions .walletbtn:hover{border-color:var(--accent,#7c3aed)}
+.topactions .gearbtn:active,.topactions .walletbtn:active{transform:scale(.96)}
+.topactions .gearbtn:focus-visible,.topactions .walletbtn:focus-visible{outline:2px solid var(--accent,#7c3aed);outline-offset:2px}
+@media(max-width:380px){.toprow{gap:6px}.topactions{gap:4px}.topactions .walletbtn{padding:4px 7px;gap:3px}.topwelcome{display:none}}
+@media(min-width:1024px){.topactions .walletbtn{padding:6px 12px;font-size:13px}}
 .setstrip{display:flex;align-items:center;gap:6px;margin-top:8px;padding:5px 6px;border:1px solid var(--border,#33335f);border-radius:999px;background:var(--surface,#0b0b1e)}
 .setstrip .setbtn{display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:var(--text);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;padding:5px 8px;border-radius:999px;white-space:nowrap}
 .setstrip .setbtn:active{background:#7c3aed33}
@@ -1223,14 +1230,14 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <span id="avatar" onclick="show('profilesettings')" role="button" aria-label="Profile Settings" style="cursor:pointer"></span>
   <div class="grow"><div class="topwelcome" id="appWelcome">Welcome to Gaming Hub</div><div class="namerow"><b id="tgName" data-no-i18n>Guest Player</b><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
   <div class="topactions">
-   <div class="pill" id="coinPillWrap"><span class="coin">🪙</span><span id="coinPill">0</span></div>
-   <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
+   <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" title="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
+   <button class="iconbtn gearbtn" id="headerSettingsBtn" type="button" aria-label="App Settings" title="Settings" onclick="openAppSettings()">⚙️</button>
+   <button class="pill walletbtn" id="coinPillWrap" type="button" aria-label="Wallet" title="Wallet" onclick="show('wallet')"><span aria-hidden="true">👛</span><span class="coin" aria-hidden="true">🪙</span><span id="coinPill" data-no-i18n>0</span></button>
   </div>
  </div>
 </header>
  <div class="setstrip topstrip" aria-label="Settings">
   <div class="navarrows nav-hidden" id="navArrows" data-no-i18n aria-hidden="true"><button class="navarrow" id="navBackBtn" onclick="navBack()" disabled tabindex="-1" aria-label="Pichhla page (Back)" title="⬅️ Pichhla page (Back)">⬅️</button><button class="navarrow nav-next-hidden" id="navNextBtn" onclick="navNext()" disabled tabindex="-1" aria-label="Agla page (Next)" title="➡️ Agla page (Next)">➡️</button></div>
-  <button class="setbtn" onclick="openAppSettings()" aria-label="App Settings">⚙️<span class="setlabel">Settings</span></button>
   <button class="setbtn" onclick="show('profilesettings')" aria-label="Profile Settings">👤<span class="setlabel">Profile</span></button>
   <span class="spacer"></span>
   <div class="langcorner" data-no-i18n aria-label="Language">
