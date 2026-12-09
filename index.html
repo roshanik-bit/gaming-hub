@@ -1495,6 +1495,34 @@ html[data-theme="light"] .joinmodal{background:rgba(6,17,12,.45)}
 
 
 
+
+/* ===== Level Privilege (photo jaisa, honest Mayur Coin bonus) ===== */
+.lppriv{padding:0;overflow:hidden;border:2px solid #f59e0b}
+.lptop{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:4px;
+ background:linear-gradient(180deg,#fef9c3,#fef3c7);padding:12px 10px}
+.lpbox{background:#fff;border:2px dashed #fb923c;border-radius:14px;text-align:center;padding:9px 4px;color:#14251a}
+.lpbox small{display:block;color:#78716c;font-size:10px;font-weight:800}
+.lpbox b{font-size:19px;color:#16a34a}.lpbox .lpme{font-size:22px}
+.lpbox span{display:block;background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;font-weight:900;
+ font-size:11px;border-radius:9px;padding:5px 2px;margin-top:6px}
+.lpop{width:24px;height:24px;border-radius:50%;background:#2563eb;color:#fff;font-weight:900;
+ display:grid;place-items:center;font-size:14px}
+.lptable{width:100%;border-collapse:collapse;background:#fff;color:#14251a;font-size:13px}
+.lptable th{background:#fef9c3;padding:9px 6px;font-size:12px}
+.lptable td{padding:8px 6px;text-align:center;border-top:1px solid #f1f5f9;font-weight:700}
+.lptable tr.me td{background:#dcfce7}
+.lplv{border-radius:999px;padding:2px 9px;color:#fff;font-size:11.5px;font-weight:900}
+.lpclass{background:linear-gradient(180deg,#f97316,#ea580c);padding:12px 12px 14px;color:#fff}
+.lpclass h3{margin:0;text-align:center;font-size:19px}
+.lpclass p{margin:3px 0 10px;text-align:center;font-size:11.5px;opacity:.95}
+.lprow{display:flex;align-items:center;gap:9px;background:#3f3f46;border-radius:11px;
+ padding:8px 11px;margin-top:6px;font-weight:800;font-size:13px}
+.lprow.open{background:#7c2d12}.lprow .lpcount{margin-left:auto;background:#fff;color:#14251a;
+ border-radius:999px;padding:1px 9px;font-size:12px}
+.lpnote{padding:9px 12px;font-size:11.5px;color:var(--muted);text-align:center}
+.refapply{display:flex;gap:7px;margin-top:10px}.refapply input{flex:1;min-width:0}
+.refapply .btn{width:auto;flex:none}
+
 /* ===== Mayur Cash wallet icon (proper SVG, purse emoji nahi) ===== */
 .wicon{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0;vertical-align:-.18em}
 .wicon svg{width:1.12em;height:1.12em;display:block}
@@ -2884,6 +2912,8 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div id="refProgress"></div>
  </div>
  <div id="growthRefer"></div>
+ <div class="card lppriv" id="levelPrivilege"></div>
+ <div class="card" id="refApplyCard"></div>
  <div id="shareStudio"></div>
  <div class="card refmiles"><div class="row between"><h3 style="margin:0">🎁 Milestones</h3><span class="muted small">1 dost = 100 Mayur Coin</span></div>
   <div id="refTiers"></div></div>
@@ -5069,7 +5099,7 @@ function show(name){
   if (name==='profilesettings') renderProfileSettings();
   if (name==='games') renderGames();
   if (name==='profile') renderAchievements();
-  if (name==='referral'){ renderRefTiers(); renderShareCard(); }
+  if (name==='referral'){ renderRefTiers(); renderLevelPrivilege(); renderShareCard(); }
   if (name==='mining'){ renderMining(); loadMining(); }
   if (name==='wallet'){ renderTxList(); loadShop(); }
   // Visit/open task ka server event: page khulte hi record (din mein ek baar).
@@ -8273,6 +8303,70 @@ async function claimContestPrize(){
   } finally { contestClaimBusy = false; renderGrowth(); }
 }
 
+
+const LP_TABLE=[{level:1,bonus_pct:20,classes:'A'},{level:2,bonus_pct:20,classes:'A'},
+ {level:3,bonus_pct:23,classes:'A'},{level:4,bonus_pct:25,classes:'A+B'},
+ {level:5,bonus_pct:27,classes:'A+B+C'},{level:6,bonus_pct:30,classes:'A+B+C+D'},
+ {level:7,bonus_pct:33,classes:'A+B+C+D+E'}];
+const LP_COLORS=['#d97706','#2563eb','#14b8a6','#f59e0b','#ec4899','#8b5cf6','#dc2626'];
+function renderLevelPrivilege(){
+  const box=document.getElementById('levelPrivilege'); if(!box) return;
+  const priv=state.levelPrivilege||null;
+  const myLv=Math.max(1,Number((priv&&priv.level)||state.level)||1);
+  const mine=LP_TABLE[Math.min(myLv,7)-1];
+  const counts=(priv&&priv.class_counts)||{};
+  const unlocked=mine.classes.split('+');
+  box.innerHTML='<div class="lptop">'
+   +'<div class="lpbox"><small>Min</small><b data-no-i18n>'+mine.bonus_pct+'%</b><span>'+L('Mayur Bonus','Mayur Bonus')+'</span></div><div class="lpop">×</div>'
+   +'<div class="lpbox"><small>'+L('Dost Class','Friend Class')+'</small><b data-no-i18n>'+mine.classes+'</b><span>'+L('Team Class','Team Class')+'</span></div><div class="lpop">=</div>'
+   +'<div class="lpbox"><small>Lv-'+myLv+'</small><b class="lpme">🦚</b><span>'+L('Extra Mayur Coin','Extra Mayur Coin')+'</span></div></div>'
+   +'<table class="lptable"><tr><th>Level</th><th>'+L('Extra Bonus','Extra Bonus')+'</th><th>'+L('Dost Class','Friend Class')+'</th></tr>'
+   +LP_TABLE.map((r,i)=>'<tr'+(r.level===Math.min(myLv,7)?' class="me"':'')+'><td><span class="lplv" style="background:'+LP_COLORS[i]+'" data-no-i18n>Lv-'+r.level+'</span></td><td data-no-i18n>+'+r.bonus_pct+'%</td><td data-no-i18n>'+r.classes+'</td></tr>').join('')
+   +'</table><div class="lpclass"><h3>'+L('Dost Class','Friend Class')+'</h3><p>'
+   +L('Level badhao, zyada class khulegi. Coin sirf direct dost (A) par milta hai.',
+      'Level up to unlock more classes. Coins are only for direct friends (A).')+'</p>'
+   +['A','B','C','D','E'].map((c,i)=>'<div class="lprow'+(unlocked.includes(c)?' open':'')+'"><span data-no-i18n>'+(unlocked.includes(c)?'👥':'🔒')+' '+c+'</span><span>'+(i+1)+L('st dost','st friends')+'</span><span class="lpcount" data-no-i18n>'+(Number(counts[c])||0)+'</span></div>').join('')
+   +'</div><div class="lpnote">'+L('Mayur Coin non-cash hai — paisa, commission ya rebate nahi. B–E sirf team gintee hai.',
+      'Mayur Coin is non-cash — no money, commission or rebate. B–E is team count only.')+'</div>';
+  const ac=document.getElementById('refApplyCard'); if(!ac) return;
+  if(state.myReferral){
+    ac.innerHTML='<b>✅ '+L('Dost ka code lag gaya','Friend code applied')+'</b>'
+     +(state.myReferral.referrer_code?' <span data-no-i18n>('+esc(state.myReferral.referrer_code)+')</span>':'')
+     +'<div class="muted small">'+L('Channel join + verify karte hi dono ko reward milega.','Both get rewarded after channel join + verify.')+'</div>';
+  } else {
+    ac.innerHTML='<b>🎁 '+L('Dost ne bulaya tha?','Invited by a friend?')+'</b>'
+     +'<div class="muted small">'+L('Download ke baad code nahi laga to yahan daal do — reward dono ko milega.',
+        'If the code did not apply after download, enter it here — you both get rewarded.')+'</div>'
+     +'<div class="refapply"><input id="refApplyInput" maxlength="32" placeholder="'+L('Dost ka code','Friend code')+'">'
+     +'<button class="btn" onclick="applyRefCode()">'+L('Lagao','Apply')+'</button></div>';
+    try{ const pend=localStorage.getItem('gh_pending_ref');
+      if(pend) document.getElementById('refApplyInput').value=pend.slice(0,32); }catch(e){}
+  }
+}
+async function applyRefCode(code){
+  const inp=document.getElementById('refApplyInput');
+  const c=String(code||(inp&&inp.value)||'').trim(); if(!c) return false;
+  try{
+    await api('/api/referral/apply',{method:'POST',body:JSON.stringify({code:c})});
+    try{localStorage.removeItem('gh_pending_ref');}catch(e){}
+    toast('✅ '+L('Dost ka code lag gaya!','Friend code applied!'));
+    refreshLive(true); return true;
+  }catch(e){
+    if(e.message==='already_referred'){ try{localStorage.removeItem('gh_pending_ref');}catch(_){} return true; }
+    if(!code) toast(e.message==='invalid_code'?L('Code galat hai','Invalid code')
+      :e.message==='self_referral'?L('Apna code nahi lag sakta','You cannot use your own code')
+      :e.message==='account_too_old'?L('Code sirf naye account par lagta hai','Code works on new accounts only')
+      :L('Code nahi laga — dobara try karo','Could not apply — try again'));
+    return false;
+  }
+}
+let _refAutoTried=false;
+async function autoApplyPendingRef(){
+  if(_refAutoTried||DEMO) return; _refAutoTried=true;
+  let pend=''; try{pend=localStorage.getItem('gh_pending_ref')||'';}catch(e){}
+  if(pend && !state.myReferral) await applyRefCode(pend);
+}
+
 async function claimRefMilestone(n){
   if (refMilestoneBusy) return;
   if (DEMO){ toast(L('DEMO preview hai — asli claim backend par hoga','DEMO preview — real claim happens on the backend')); return; }
@@ -8720,7 +8814,9 @@ async function refreshLive(force){
       state.refHistory = r.history || [];
       state.refProgress = r.progress || null;
       state.refRewards = r.rewards || null;
-      renderRefList();
+      state.levelPrivilege = r.level_privilege || null;
+      state.myReferral = r.my_referral || null;
+      renderRefList(); renderLevelPrivilege(); autoApplyPendingRef();
       state.refInvitedCount = r.progress ? r.progress.invited : r.history.length;
       state.refSuccessCount = r.progress ? r.progress.successful
         : r.history.filter(x=>x.status==='rewarded').length;

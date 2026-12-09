@@ -27,7 +27,7 @@ h1{margin:10px 0 2px;font-size:30px}.green{color:#16a34a}
 <h1>Mayur <span class="green">Cash</span> 🦚</h1>
 <p class="sub">🎁 Dost ne tumhe bulaya hai!<br>App download karo — app me first login par <b>+300 Mayur Coin bonus</b> 🎁<br>Channel join + verify karo — dono ko reward milega.</p>
 <div class="ref" id="refBox" style="display:none">Tumhara referral code auto lag gaya:<br><b id="refCode"></b></div>
-<a class="btn apk" id="apkBtn" href="MayurCash.apk" download="MayurCash.apk">📲 Android App Download Karo — +300 Mayur Coin 🎁</a>
+<a class="btn apk" id="apkBtn" href="MayurCash.apk" download="MayurCash.apk">📲 Android App Download Karo — +300 Mayur Coin 🎁</a><div class="note" id="apkVer"></div>
 <a class="btn bot" id="botBtn" href="https://t.me/GamingHubOfficialBot">✈️ Telegram Bot Join Karo</a>
 <a class="btn chan" href="https://t.me/GamingHubOfficialChannel">📣 Channel Join Karo (+50 Mayur Coin)</a>
 <a class="btn chan" href="https://t.me/FreeFCCodes">🎟️ Free Mayur Coin Codes Channel (+30 Mayur Coin)</a>
@@ -35,7 +35,7 @@ h1{margin:10px 0 2px;font-size:30px}.green{color:#16a34a}
 <div class="steps">
 <b>Kaise shuru karein:</b><br>
 1️⃣ Upar se app download + install karo (unknown app allow karna pad sakta hai)<br>
-2️⃣ App me Email / Google / Telegram code se login karo — <b>first login par +300 Mayur Coin bonus</b> apne aap milega, referral code auto rahega<br>
+2️⃣ App me Email / Google / Telegram code se login karo — <b>first login par +300 Mayur Coin bonus</b> apne aap milega, referral code app me auto lagega, na lage to Refer page par yahi code daal dena<br>
 3️⃣ Channel join karke Verify karo, +50 Mayur Coin milega
 </div>
 <p class="note">Mayur Coins non-cash promotional points hain — asli cash, deposit ya withdrawal nahi hai.</p>
@@ -49,6 +49,15 @@ h1{margin:10px 0 2px;font-size:30px}.green{color:#16a34a}
     document.getElementById('refCode').textContent=ref;
     document.getElementById('botBtn').href='https://t.me/GamingHubOfficialBot?start='+encodeURIComponent(ref);
     document.getElementById('webBtn').href='./?ref='+encodeURIComponent(ref);
+    document.getElementById('apkBtn').addEventListener('click',function(){
+      try{navigator.clipboard&&navigator.clipboard.writeText(ref);}catch(e){} });
   }
+  // Hamesha latest final APK: version file fresh padho, cache purana na mile.
+  fetch('app-version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})
+   .then(function(v){
+     var url=(v.apkUrl||'MayurCash.apk')+'?v='+(v.versionCode||Date.now());
+     document.getElementById('apkBtn').href=url;
+     document.getElementById('apkVer').textContent='Latest version v'+(v.versionName||'')+' — referral code sath rahega';
+   }).catch(function(){});
 })();
 </script></body></html>
