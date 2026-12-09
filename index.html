@@ -3391,11 +3391,19 @@ function togglePref(key){
 function syncReminderPrefs(){
   if(DEMO) return;
   api('/api/reminders',{method:'POST',body:JSON.stringify({
-    mining:!!prefs.miningRemind, streak:!!prefs.streakRemind, promo:!!prefs.promoRemind})})
+    mining:!!prefs.miningRemind, streak:!!prefs.streakRemind, promo:!!prefs.promoRemind,
+    lang:(function(){ try{ return localStorage.getItem('gh_lang')==='en'?'en':'hinglish'; }catch(e){ return 'hinglish'; } })()})})
     .catch(()=>{});
 }
 function applyReminderPrefs(rp){
   if(!rp) return;
+  // Dusre device par rakhi language: local kabhi set na ho to server wali
+  // language apna lo, taaki notification har jagah ek hi language mein aaye.
+  try{
+    if(rp.saved && ['hinglish','en'].includes(rp.lang) &&
+       localStorage.getItem('gh_lang') === null &&
+       typeof setLang === 'function') setLang(rp.lang);
+  }catch(e){}
   if(rp.saved){
     prefs.miningRemind=!!rp.mining; prefs.streakRemind=!!rp.streak; prefs.promoRemind=!!rp.promo;
     savePrefs(); renderPrefs();
@@ -4839,63 +4847,74 @@ async function loadLeaderboard(silent){
 // ===== REAL ACTIVITY POPUP + REAL MEMBER COUNT =====
 // Sirf backend ka asal data: koi fake naam, count ya activity nahi.
 // Activity na ho to popup bilkul nahi aata.
+// Har type ke dono language text: [icon, Hinglish, English] — popup
+// user ki rakhi language mein dikhta hai, mixed nahi.
 const ACTIVITY_TEXT = {
-  daily_checkin: ['✅', 'ne Daily Check-in kiya'],
-  channel_join: ['👋', 'channel join karke Verified User bana'],
-  daily_quiz: ['❓', 'ne Quiz ka sahi jawab diya'],
-  spin: ['🎡', 'ne Spin mein jeete'],
-  mystery_chest: ['🎁', 'ne Mystery Chest khola'],
-  referral: ['👥', 'ko referral bonus mila'],
-  game_activity: ['🎮', 'ne Game Activity complete ki'],
-  promo: ['🎟️', 'ne Promo Code redeem kiya'],
-  ludo_win: ['🎲', 'ne Ludo match jeeta'],
-  ff_uid_bonus: ['🔥', 'ne Free Fire UID Bonus liya'],
-  ff_daily_play: ['🔥', 'ne Free Fire Daily Play task kiya'],
-  ff_booyah: ['🏆', 'ne Booyah Challenge complete kiya'],
-  ff_3matches: ['🔥', 'ne 3 Matches Challenge complete kiya'],
-  pubg_uid_bonus: ['🪖', 'ne PUBG Mobile UID Bonus liya'],
-  pubg_daily_play: ['🪖', 'ne PUBG Mobile Daily Play task kiya'],
-  pubg_chicken: ['🍗', 'ne Chicken Dinner Challenge complete kiya'],
-  bgmi_uid_bonus: ['🏆', 'ne BGMI UID Bonus liya'],
-  bgmi_daily_play: ['🏆', 'ne BGMI Daily Play task kiya'],
-  bgmi_winner: ['🏆', 'ne BGMI Winner Challenge complete kiya'],
-  mining: ['⛏️', 'ne Mining reward claim kiya'],
-  visit_games: ['🎮', 'ne Games Dekho task kiya'],
-  open_ludo: ['🎲', 'ne Ludo Kholo task kiya'],
-  join_codes_channel: ['🎟️', 'Free FC Codes channel join kiya'],
-  share_referral: ['🔗', 'ne Referral Link share kiya'],
-  open_wallet: ['🪙', 'ne Wallet Dekho task kiya'],
-  open_freefire: ['🔥', 'ne Free Fire Page Kholo task kiya'],
-  spin_quiz_combo: ['🏆', 'ne Spin + Quiz Combo complete kiya']
+  daily_checkin: ['✅', 'ne Daily Check-in kiya', 'did the Daily Check-in'],
+  channel_join: ['👋', 'channel join karke Verified User bana', 'joined the channel and became a Verified User'],
+  daily_quiz: ['❓', 'ne Quiz ka sahi jawab diya', 'answered the Quiz correctly'],
+  spin: ['🎡', 'ne Spin mein jeete', 'won in the Spin'],
+  mystery_chest: ['🎁', 'ne Mystery Chest khola', 'opened the Mystery Chest'],
+  referral: ['👥', 'ko referral bonus mila', 'got a referral bonus'],
+  game_activity: ['🎮', 'ne Game Activity complete ki', 'completed a Game Activity'],
+  promo: ['🎟️', 'ne Promo Code redeem kiya', 'redeemed a Promo Code'],
+  ludo_win: ['🎲', 'ne Ludo match jeeta', 'won a Ludo match'],
+  ff_uid_bonus: ['🔥', 'ne Free Fire UID Bonus liya', 'claimed the Free Fire UID Bonus'],
+  ff_daily_play: ['🔥', 'ne Free Fire Daily Play task kiya', 'did the Free Fire Daily Play task'],
+  ff_booyah: ['🏆', 'ne Booyah Challenge complete kiya', 'completed the Booyah Challenge'],
+  ff_3matches: ['🔥', 'ne 3 Matches Challenge complete kiya', 'completed the 3 Matches Challenge'],
+  pubg_uid_bonus: ['🪖', 'ne PUBG Mobile UID Bonus liya', 'claimed the PUBG Mobile UID Bonus'],
+  pubg_daily_play: ['🪖', 'ne PUBG Mobile Daily Play task kiya', 'did the PUBG Mobile Daily Play task'],
+  pubg_chicken: ['🍗', 'ne Chicken Dinner Challenge complete kiya', 'completed the Chicken Dinner Challenge'],
+  bgmi_uid_bonus: ['🏆', 'ne BGMI UID Bonus liya', 'claimed the BGMI UID Bonus'],
+  bgmi_daily_play: ['🏆', 'ne BGMI Daily Play task kiya', 'did the BGMI Daily Play task'],
+  bgmi_winner: ['🏆', 'ne BGMI Winner Challenge complete kiya', 'completed the BGMI Winner Challenge'],
+  mining: ['⛏️', 'ne Mining reward claim kiya', 'claimed the Mining reward'],
+  visit_games: ['🎮', 'ne Games Dekho task kiya', 'completed the View Games task'],
+  open_ludo: ['🎲', 'ne Ludo Kholo task kiya', 'did the Open Ludo task'],
+  join_codes_channel: ['🎟️', 'Free FC Codes channel join kiya', 'joined the Free FC Codes channel'],
+  share_referral: ['🔗', 'ne Referral Link share kiya', 'shared the Referral Link'],
+  open_wallet: ['🪙', 'ne Wallet Dekho task kiya', 'completed the View Wallet task'],
+  open_freefire: ['🔥', 'ne Free Fire Page Kholo task kiya', 'did the Open Free Fire Page task'],
+  spin_quiz_combo: ['🏆', 'ne Spin + Quiz Combo complete kiya', 'completed the Spin + Quiz Combo'],
+  achievement: ['🏅', 'ne Achievement badge claim kiya', 'claimed an Achievement badge'],
+  snake: ['🐍', 'ne Snake game mein jeete', 'won in the Snake game'],
+  season_pass: ['🎫', 'ko Season Pass reward mila', 'got a Season Pass reward'],
+  event_prize: ['🏆', 'ko Event prize mila', 'got an Event prize']
 };
+// Notification center (apne claims): [Hinglish, English]
 const ACTIVITY_TEXT_ME = {
-  daily_checkin: 'Tumne Daily Check-in claim kiya',
-  channel_join: 'Tum channel join karke Verified User bane',
-  daily_quiz: 'Tumne Quiz ka sahi jawab diya',
-  spin: 'Tumne Spin mein jeeta',
-  mystery_chest: 'Tumne Mystery Chest khola',
-  referral: 'Tumhe referral bonus mila',
-  game_activity: 'Tumne Game Activity complete ki',
-  promo: 'Tumne Promo Code redeem kiya',
-  ludo_win: 'Tumne Ludo match jeeta',
-  ff_uid_bonus: 'Tumne Free Fire UID Bonus liya',
-  ff_daily_play: 'Tumne Free Fire Daily Play task kiya',
-  ff_booyah: 'Tumne Booyah Challenge complete kiya',
-  ff_3matches: 'Tumne 3 Matches Challenge complete kiya',
-  pubg_uid_bonus: 'Tumne PUBG Mobile UID Bonus liya',
-  pubg_daily_play: 'Tumne PUBG Mobile Daily Play task kiya',
-  pubg_chicken: 'Tumne Chicken Dinner Challenge complete kiya',
-  bgmi_uid_bonus: 'Tumne BGMI UID Bonus liya',
-  bgmi_daily_play: 'Tumne BGMI Daily Play task kiya',
-  bgmi_winner: 'Tumne BGMI Winner Challenge complete kiya',
-  mining: 'Tumne Mining reward claim kiya',
-  visit_games: 'Tumne Games Dekho task kiya',
-  open_ludo: 'Tumne Ludo Kholo task kiya',
-  join_codes_channel: 'Tum Free FC Codes channel join kiye',
-  share_referral: 'Tumne Referral Link share kiya',
-  open_wallet: 'Tumne Wallet Dekho task kiya',
-  open_freefire: 'Tumne Free Fire Page Kholo task kiya',
-  spin_quiz_combo: 'Tumne Spin + Quiz Combo complete kiya'
+  daily_checkin: ['Tumne Daily Check-in claim kiya', 'You claimed the Daily Check-in'],
+  channel_join: ['Tum channel join karke Verified User bane', 'You joined the channel and became a Verified User'],
+  daily_quiz: ['Tumne Quiz ka sahi jawab diya', 'You answered the Quiz correctly'],
+  spin: ['Tumne Spin mein jeeta', 'You won in the Spin'],
+  mystery_chest: ['Tumne Mystery Chest khola', 'You opened the Mystery Chest'],
+  referral: ['Tumhe referral bonus mila', 'You got a referral bonus'],
+  game_activity: ['Tumne Game Activity complete ki', 'You completed a Game Activity'],
+  promo: ['Tumne Promo Code redeem kiya', 'You redeemed a Promo Code'],
+  ludo_win: ['Tumne Ludo match jeeta', 'You won a Ludo match'],
+  ff_uid_bonus: ['Tumne Free Fire UID Bonus liya', 'You claimed the Free Fire UID Bonus'],
+  ff_daily_play: ['Tumne Free Fire Daily Play task kiya', 'You did the Free Fire Daily Play task'],
+  ff_booyah: ['Tumne Booyah Challenge complete kiya', 'You completed the Booyah Challenge'],
+  ff_3matches: ['Tumne 3 Matches Challenge complete kiya', 'You completed the 3 Matches Challenge'],
+  pubg_uid_bonus: ['Tumne PUBG Mobile UID Bonus liya', 'You claimed the PUBG Mobile UID Bonus'],
+  pubg_daily_play: ['Tumne PUBG Mobile Daily Play task kiya', 'You did the PUBG Mobile Daily Play task'],
+  pubg_chicken: ['Tumne Chicken Dinner Challenge complete kiya', 'You completed the Chicken Dinner Challenge'],
+  bgmi_uid_bonus: ['Tumne BGMI UID Bonus liya', 'You claimed the BGMI UID Bonus'],
+  bgmi_daily_play: ['Tumne BGMI Daily Play task kiya', 'You did the BGMI Daily Play task'],
+  bgmi_winner: ['Tumne BGMI Winner Challenge complete kiya', 'You completed the BGMI Winner Challenge'],
+  mining: ['Tumne Mining reward claim kiya', 'You claimed the Mining reward'],
+  visit_games: ['Tumne Games Dekho task kiya', 'You completed the View Games task'],
+  open_ludo: ['Tumne Ludo Kholo task kiya', 'You did the Open Ludo task'],
+  join_codes_channel: ['Tum Free FC Codes channel join kiye', 'You joined the Free FC Codes channel'],
+  share_referral: ['Tumne Referral Link share kiya', 'You shared the Referral Link'],
+  open_wallet: ['Tumne Wallet Dekho task kiya', 'You completed the View Wallet task'],
+  open_freefire: ['Tumne Free Fire Page Kholo task kiya', 'You did the Open Free Fire Page task'],
+  spin_quiz_combo: ['Tumne Spin + Quiz Combo complete kiya', 'You completed the Spin + Quiz Combo'],
+  achievement: ['Tumne Achievement badge claim kiya', 'You claimed an Achievement badge'],
+  snake: ['Tumne Snake game mein jeeta', 'You won in the Snake game'],
+  season_pass: ['Tumhe Season Pass reward mila', 'You got a Season Pass reward'],
+  event_prize: ['Tumhe Event prize mila', 'You got an Event prize']
 };
 const activitySeen = new Set();
 let activityQueue = [], activityFirstLoad = true, activityLastShown = 0, activityHideTimer = null;
@@ -4911,7 +4930,8 @@ function showActivityPop(ev){
   const icon = document.createElement('span'); icon.textContent = meta[0] + ' ';
   const name = document.createElement('b'); name.setAttribute('data-no-i18n','');
   name.textContent = ev.first_name || 'Player';
-  const action = document.createElement('span'); action.textContent = ' ' + meta[1] + ' ';
+  const action = document.createElement('span');
+  action.textContent = ' ' + L(meta[1], meta[2] || meta[1]) + ' ';
   const amt = document.createElement('b'); amt.setAttribute('data-no-i18n','');
   amt.textContent = '+' + ev.amount + ' FC';
   pop.append(av, icon, name, action, amt);
@@ -4943,12 +4963,13 @@ function timeAgo(created){
   const t = Date.parse(String(created||'').replace(' ','T') + (String(created||'').includes('Z')?'':'Z'));
   if (!Number.isFinite(t)) return '';
   const sec = Math.max(0, Math.floor((Date.now()-t)/1000));
-  if (sec < 60) return 'abhi abhi';
+  if (sec < 60) return L('abhi abhi', 'just now');
   const min = Math.floor(sec/60);
-  if (min < 60) return min + ' min pehle';
+  if (min < 60) return min + L(' min pehle', ' min ago');
   const hr = Math.floor(min/60);
-  if (hr < 24) return hr + ' ghante pehle';
-  return Math.floor(hr/24) + ' din pehle';
+  if (hr < 24) return hr + L(' ghante pehle', hr === 1 ? ' hour ago' : ' hours ago');
+  const days = Math.floor(hr/24);
+  return days + L(' din pehle', days === 1 ? ' day ago' : ' days ago');
 }
 function updateBellBadge(){
   const badge = document.getElementById('bellBadge'); if(!badge) return;
@@ -4962,17 +4983,17 @@ function renderNotifications(){
   box.innerHTML = '';
   if (DEMO){
     const p = document.createElement('p'); p.className='muted small';
-    p.textContent = 'DEMO preview: asli notifications backend live hone ke baad dikhengi.';
+    p.textContent = L('DEMO preview: asli notifications backend live hone ke baad dikhengi.', 'DEMO preview: real notifications will show once the backend is live.');
     box.appendChild(p); return;
   }
   if (!notifLoaded){
     const p = document.createElement('p'); p.className='muted small';
-    p.textContent = 'Notifications load ho rahe hain…';
+    p.textContent = L('Notifications load ho rahe hain…', 'Loading notifications…');
     box.appendChild(p); return;
   }
   if (!notifEvents.length){
     const p = document.createElement('p'); p.className='muted small';
-    p.textContent = 'Abhi tumne koi claim nahi kiya hai. Pehla claim karo!';
+    p.textContent = L('Abhi tumne koi claim nahi kiya hai. Pehla claim karo!', "You haven't claimed anything yet. Make your first claim!");
     box.appendChild(p); return;
   }
   const seen = notifLastSeen();
@@ -4984,7 +5005,8 @@ function renderNotifications(){
       ev.level ?? state.level, ev.frame ?? myFrame(), 'av-sm');
     const main = document.createElement('div'); main.className='nmain';
     const act = document.createElement('span');
-    act.textContent = meta[0] + ' ' + (ACTIVITY_TEXT_ME[ev.type] || 'Tumne claim kiya');
+    const me = ACTIVITY_TEXT_ME[ev.type];
+    act.textContent = meta[0] + ' ' + (me ? L(me[0], me[1]) : L('Tumne claim kiya', 'You made a claim'));
     main.appendChild(act);
     const time = document.createElement('div'); time.className='ntime';
     time.textContent = timeAgo(ev.created_at);
@@ -8069,6 +8091,65 @@ const I18N = [
 ["Tumne Promo Code redeem kiya","You redeemed a Promo Code"],
 ["Tumne Ludo match jeeta","You won a Ludo match"],
 ["abhi abhi","just now"],
+["ne Daily Check-in kiya","did the Daily Check-in"],
+["Tumne Daily Check-in claim kiya","You claimed the Daily Check-in"],
+["channel join karke Verified User bana","joined the channel and became a Verified User"],
+["Tum channel join karke Verified User bane","You joined the channel and became a Verified User"],
+["ne Quiz ka sahi jawab diya","answered the Quiz correctly"],
+["Tumne Quiz ka sahi jawab diya","You answered the Quiz correctly"],
+["ne Spin mein jeete","won in the Spin"],
+["Tumne Spin mein jeeta","You won in the Spin"],
+["ne Mystery Chest khola","opened the Mystery Chest"],
+["Tumne Mystery Chest khola","You opened the Mystery Chest"],
+["ko referral bonus mila","got a referral bonus"],
+["Tumhe referral bonus mila","You got a referral bonus"],
+["ne Game Activity complete ki","completed a Game Activity"],
+["Tumne Game Activity complete ki","You completed a Game Activity"],
+["ne Promo Code redeem kiya","redeemed a Promo Code"],
+["Tumne Promo Code redeem kiya","You redeemed a Promo Code"],
+["ne Ludo match jeeta","won a Ludo match"],
+["Tumne Ludo match jeeta","You won a Ludo match"],
+["ne Free Fire UID Bonus liya","claimed the Free Fire UID Bonus"],
+["Tumne Free Fire UID Bonus liya","You claimed the Free Fire UID Bonus"],
+["ne Free Fire Daily Play task kiya","did the Free Fire Daily Play task"],
+["Tumne Free Fire Daily Play task kiya","You did the Free Fire Daily Play task"],
+["ne Booyah Challenge complete kiya","completed the Booyah Challenge"],
+["Tumne Booyah Challenge complete kiya","You completed the Booyah Challenge"],
+["ne 3 Matches Challenge complete kiya","completed the 3 Matches Challenge"],
+["Tumne 3 Matches Challenge complete kiya","You completed the 3 Matches Challenge"],
+["ne PUBG Mobile UID Bonus liya","claimed the PUBG Mobile UID Bonus"],
+["Tumne PUBG Mobile UID Bonus liya","You claimed the PUBG Mobile UID Bonus"],
+["ne PUBG Mobile Daily Play task kiya","did the PUBG Mobile Daily Play task"],
+["Tumne PUBG Mobile Daily Play task kiya","You did the PUBG Mobile Daily Play task"],
+["ne Chicken Dinner Challenge complete kiya","completed the Chicken Dinner Challenge"],
+["Tumne Chicken Dinner Challenge complete kiya","You completed the Chicken Dinner Challenge"],
+["ne BGMI UID Bonus liya","claimed the BGMI UID Bonus"],
+["Tumne BGMI UID Bonus liya","You claimed the BGMI UID Bonus"],
+["ne BGMI Daily Play task kiya","did the BGMI Daily Play task"],
+["Tumne BGMI Daily Play task kiya","You did the BGMI Daily Play task"],
+["ne BGMI Winner Challenge complete kiya","completed the BGMI Winner Challenge"],
+["Tumne BGMI Winner Challenge complete kiya","You completed the BGMI Winner Challenge"],
+["ne Mining reward claim kiya","claimed the Mining reward"],
+["Tumne Mining reward claim kiya","You claimed the Mining reward"],
+["ne Ludo Kholo task kiya","did the Open Ludo task"],
+["Tumne Ludo Kholo task kiya","You did the Open Ludo task"],
+["Free FC Codes channel join kiya","joined the Free FC Codes channel"],
+["Tum Free FC Codes channel join kiye","You joined the Free FC Codes channel"],
+["ne Referral Link share kiya","shared the Referral Link"],
+["Tumne Referral Link share kiya","You shared the Referral Link"],
+["ne Free Fire Page Kholo task kiya","did the Open Free Fire Page task"],
+["Tumne Free Fire Page Kholo task kiya","You did the Open Free Fire Page task"],
+["ne Spin + Quiz Combo complete kiya","completed the Spin + Quiz Combo"],
+["Tumne Spin + Quiz Combo complete kiya","You completed the Spin + Quiz Combo"],
+["ne Achievement badge claim kiya","claimed an Achievement badge"],
+["Tumne Achievement badge claim kiya","You claimed an Achievement badge"],
+["ne Snake game mein jeete","won in the Snake game"],
+["Tumne Snake game mein jeeta","You won in the Snake game"],
+["ko Season Pass reward mila","got a Season Pass reward"],
+["Tumhe Season Pass reward mila","You got a Season Pass reward"],
+["ko Event prize mila","got an Event prize"],
+["Tumhe Event prize mila","You got an Event prize"],
+["Tumne claim kiya","You made a claim"],
 ["Daily Streak:","Daily Streak:"],
 ["Available Coins","Available Coins"],
 ["Total Earned","Total Earned"],
@@ -8845,6 +8926,16 @@ function setLang(lang){
   document.querySelectorAll('[data-lang-btn]').forEach(b=>
     b.classList.toggle('active', b.dataset.langBtn===lang));
   document.documentElement.dataset.lang = lang;
+  // Language server par bhi save karo — bot reminders/DM isi language
+  // mein aayenge (EN rakha to English, Hinglish rakha to Hinglish).
+  try{
+    if(typeof DEMO !== 'undefined' && !DEMO && typeof api === 'function'){
+      clearTimeout(setLang._syncT);
+      setLang._syncT = setTimeout(()=>{
+        api('/api/reminders',{method:'POST',body:JSON.stringify({lang})}).catch(()=>{});
+      }, 400);
+    }
+  }catch(e){}
   applyI18n();
   try{ updateNavArrows(); }catch(e){}
   // L() se bane hisse nayi language mein dobara render karo (jo reh jaye,
