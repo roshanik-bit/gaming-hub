@@ -1,5 +1,5 @@
 // Gold Cash service worker — app shell cache (mobile + desktop PWA)
-const CACHE = 'gold-cash-v8';
+const CACHE = 'gold-cash-v9';
 const SHELL = [
   './',
   './index.html',
@@ -53,7 +53,8 @@ self.addEventListener('fetch', (e) => {
           }
           return res;
         })
-        .catch(() => isIndex ? caches.match('./index.html') : caches.match(req))
+        .catch(() => caches.match(isIndex ? './index.html' : req)
+            .then((hit) => hit || caches.match('./index.html')))
     );
     return;
   }

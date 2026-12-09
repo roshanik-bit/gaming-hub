@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gold Cash — Admin Panel</title><meta name="theme-color" content="#06110c">
+<title>Gold Cash — Admin Panel</title><meta name="theme-color" content="#06110c"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Gold Cash owner admin panel">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 const COIN_ICON='<span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/></svg></span>';try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content',_t==='light'?'#fffaf0':'#06110c');var _l=localStorage.getItem('gh_lang')==='en'?'en':'hinglish';document.documentElement.dataset.lang=_l;document.documentElement.lang=_l==='en'?'en':'hi-Latn'}catch(e){document.documentElement.dataset.theme='dark'}</script>
@@ -384,6 +384,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
   <div class="navgroup" data-i="navUsers">Users / Coins</div>
   <button data-v="users" onclick="show('users')">👥 <span data-i="users">Users</span></button>
   <button data-v="coins" onclick="show('coins')"><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/></svg></span> <span data-i="coins">Coins</span></button>
+  <button data-v="shop" onclick="show('shop')">🛒 <span data-i="shopPrices">GC Shop Prices</span></button>
   <button data-v="referrals" onclick="show('referrals')">🔗 <span data-i="referrals">Referrals</span></button>
   <button data-v="growth" onclick="show('growth')">🚀 <span data-i="growth">Growth / Followers</span></button>
   <button data-v="weekly" onclick="show('weekly')">🏆 <span data-i="weekly">Weekly Prize</span></button>
@@ -462,6 +463,15 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
    <p class="muted" data-i="coinsNote">Har adjustment reason ke saath audit log mein save hoga. Coins non-cash points hain, cash mein nahi badalte.</p>
    <button class="btn" onclick="confirmCoins()" data-i="apply">Apply karo</button>
   </div>
+ </section>
+
+ <section id="view-shop" class="view"><h1 data-i="shopPrices">GC Shop Prices</h1>
+  <p class="muted" data-i="shopPricesSub">Shop ke saare items, prices aur asli sales — prices server par fixed hain, yahan sirf view hai. GC non-cash points hain.</p>
+  <div class="grid" id="shopStatsGrid"></div>
+  <div class="card tblwrap"><table><thead><tr>
+   <th>Item</th><th data-i="category">Category</th><th>Price (GC)</th><th>Max</th><th data-i="shopPurchases">Purchases</th><th data-i="shopOwners">Owners</th><th data-i="shopSink">GC Sink</th>
+  </tr></thead><tbody id="shopBody"><tr><td colspan="7" class="muted">…</td></tr></tbody></table></div>
+  <p><button class="btn sm secondary" onclick="loadShopAdmin()" data-i="refresh">↻ Refresh</button></p>
  </section>
 
  <section id="view-tasks" class="view"><h1 data-i="tasksMgmt">Tasks Management</h1>
@@ -849,7 +859,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
  </section>
 </main>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal" id="confirmModal"><div class="box">
  <h3 id="confirmTitle" data-i="confirmWord">Confirm</h3><p class="muted" id="confirmText"></p>
  <div class="row"><button class="btn secondary" onclick="closeConfirm()" data-i="cancel">Cancel</button>
@@ -884,6 +894,15 @@ const STR = {
  dashboard:["Dashboard","Dashboard"],
  users:["Users","Users"],
  coins:["Coins","Coins"],
+ shopPrices:["GC Shop Prices","GC Shop Prices"],
+ shopPricesSub:["Shop ke saare items, prices aur asli sales — prices server par fixed hain, yahan sirf view hai. GC non-cash points hain.","All shop items, prices and real sales — prices are fixed on the server, this is a view only. GC are non-cash points."],
+ shopPurchases:["Purchases","Purchases"],
+ shopOwners:["Owners","Owners"],
+ shopSink:["GC Sink","GC Sink"],
+ shopTotalPurchases:["Total Purchases","Total Purchases"],
+ shopTotalSink:["Total GC Sink","Total GC Sink"],
+ shopMysteryOpens:["Mystery Box Opens","Mystery Box Opens"],
+ shopMysteryRewards:["Mystery Rewards Diye","Mystery Rewards Given"],
  tasks:["Tasks","Tasks"],
  downloads:["Downloads","Downloads"],
  linksCats:["Links / Categories","Links / Categories"],
@@ -1382,7 +1401,10 @@ async function api(path, opts={}){
   if(method==='GET' && apiInflight[path]) return apiInflight[path];
   const run=(async()=>{
     for(let attempt=0;;attempt++){
-      const r = await fetch(API_BASE+path,{...opts,headers:authHeaders({'content-type':'application/json'})});
+      const r = await fetch(API_BASE+path,{...opts,
+        signal: opts.signal || (AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined),
+        headers:authHeaders({'content-type':'application/json'})})
+        .catch(()=>{ const e=new Error('network_timeout'); e.status=0; throw e; });
       const d = await r.json().catch(()=>({}));
       if(r.ok) return d;
       // 429 par GET ek baar khud retry (POST dobara nahi — double action na ho)
@@ -1494,6 +1516,7 @@ function show(name){
   if (name==='flags') loadFlags();
   if (name==='referrals') loadReferrals();
   if (name==='growth') loadGrowth();
+  if (name==='shop') loadShopAdmin();
   if (name==='events') loadEventsPolls();
   if (name==='blog') loadBlogAdmin();
   window.scrollTo(0,0);
@@ -2779,6 +2802,26 @@ async function deleteBlogPost(id){
   }catch(e){ toast(t('fail') + e.message); }
 }
 
+async function loadShopAdmin(){
+  if(DEMO) return;
+  try{
+    const r=await api('/api/admin/shop');
+    const cats={}; (r.categories||[]).forEach(c=>cats[c.id]=c.icon+' '+c.name);
+    $('shopStatsGrid').innerHTML=[
+      ['🛒','shopTotalPurchases',r.totals?.purchases||0],
+      [COIN_ICON,'shopTotalSink',(r.totals?.gc_sink||0)+' GC'],
+      ['🎁','shopMysteryOpens',r.mystery?.opens||0],
+      ['🎲','shopMysteryRewards',(r.mystery?.rewards_given||0)+' GC'],
+    ].map(([ic,k,v])=>'<div class="card stat"><div class="muted">'+ic+' '+esc(t(k))+'</div><b>'+esc(v)+'</b></div>').join('');
+    $('shopBody').innerHTML=(r.items||[]).map(it=>
+      '<tr><td>'+esc(it.icon)+' <b>'+esc(it.name)+'</b><div class="muted small">'+esc(it.id)+(it.slot?' • '+esc(it.slot):'')+'</div></td>'
+      +'<td>'+esc(cats[it.category]||it.category||'')+'</td>'
+      +'<td><b>'+esc(it.price)+' GC</b></td><td>'+esc(it.max_owned)+'</td>'
+      +'<td>'+esc(it.purchases)+'</td><td>'+esc(it.owners)+'</td>'
+      +'<td>'+esc(it.gc_sink)+' GC</td></tr>').join('')
+      || '<tr><td colspan="7" class="muted">—</td></tr>';
+  }catch(e){ showErr(e); }
+}
 async function loadAll(){
   if(DEMO) return;
   try{ const r=await api('/api/admin/stats'); renderStats(r.stats);

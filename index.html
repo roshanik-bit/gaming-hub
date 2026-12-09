@@ -4,6 +4,8 @@
 <title>Gold Cash — Khelo, Tasks Karo, GC Coins Kamao</title>
 <meta name="description" content="Gold Cash: Free Fire, PUBG, BGMI, Ludo aur Mining khelo, roz ke tasks se GC coins kamao aur doston ko refer karke milestone bonus pao. GC non-cash promotional points hain.">
 <link rel="canonical" href="https://roshanik-bit.github.io/gaming-hub/">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gold Cash","url":"https://roshanik-bit.github.io/gaming-hub/","applicationCategory":"GameApplication","operatingSystem":"Web, Telegram","description":"Free Fire, PUBG, BGMI, Ludo aur Mining khelo, daily tasks se GC coins kamao. GC non-cash promotional points hain.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gold Cash">
 <meta property="og:title" content="🪙 Gold Cash — Khelo, Tasks Karo, GC Coins Kamao">
@@ -781,7 +783,31 @@ html[data-theme="light"] .sqtile{color:var(--text)}
 }
 /* ===== High features: GC Shop / Weekly leaderboard / VIP ===== */
 .frame-neon{background:conic-gradient(from 0deg,#22d3ee,#a855f7,#ec4899,#f59e0b,#22d3ee);box-shadow:0 0 16px #a855f7bb;animation:frameGlow 2.6s linear infinite}
-@media (prefers-reduced-motion:reduce){.frame-neon{animation:none}}
+.frame-flame{background:conic-gradient(from 210deg,#fef3c7,#f97316,#dc2626,#fbbf24,#fef3c7);box-shadow:0 0 14px #f97316aa;animation:frameGlow 2.4s linear infinite}
+.frame-galaxy{background:conic-gradient(from 0deg,#312e81,#7c3aed,#06b6d4,#ec4899,#312e81);box-shadow:0 0 16px #7c3aedbb;animation:frameGlow 3s linear infinite}
+.frame-crown{background:conic-gradient(from 210deg,#fff7cc,#f59e0b,#fde68a,#b45309,#fff7cc);box-shadow:0 0 18px #f59e0bcc}
+@media (prefers-reduced-motion:reduce){.frame-neon,.frame-flame,.frame-galaxy{animation:none}}
+.shopcats{display:flex;gap:6px;overflow-x:auto;padding:9px 2px 2px;scrollbar-width:none}
+.shopcats::-webkit-scrollbar{display:none}
+.shopcats .fchip{flex:none;cursor:pointer}
+.shopitem.equipped{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.eqpill{font-size:10.5px;font-weight:900;color:#1a1205;background:linear-gradient(90deg,#d97706,#fbbf24);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.name-mint{color:#0aa66e!important}
+.name-gold{color:#d97706!important}
+.name-rainbow{background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e,#06b6d4,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#profileHead{border-radius:18px;padding:16px 10px 10px;margin-bottom:10px;transition:background .3s}
+#profileHead.banner-mint{background:linear-gradient(135deg,#d1fae5,#a7f3d0 55%,#ecfdf5)}
+#profileHead.banner-gold{background:linear-gradient(135deg,#fef3c7,#fde68a 55%,#fffbeb)}
+#profileHead.banner-galaxy{background:linear-gradient(135deg,#312e81,#7c3aed 55%,#06b6d4);color:#fff}
+#profileHead.banner-galaxy .muted{color:#e0e7ff}
+html[data-theme="dark"] #profileHead.banner-mint{background:linear-gradient(135deg,#064e3b,#065f46 55%,#022c22)}
+html[data-theme="dark"] #profileHead.banner-gold{background:linear-gradient(135deg,#451a03,#92400e 55%,#1a1205)}
+.aura-gold .avwrap{box-shadow:0 0 22px 6px #fbbf2488}
+.badgepill{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;color:#1a1205;background:linear-gradient(90deg,#fde68a,#fbbf24)}
+.badgepill.star{background:linear-gradient(90deg,#fde68a,#f59e0b)}
+.badgepill.diamond{background:linear-gradient(90deg,#a5f3fc,#38bdf8);color:#082f49}
+.badgepill.legend{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff}
+.profiletitle{font-weight:900;color:var(--gold);letter-spacing:.4px}
 .shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
 .shopitem{border:1px solid var(--border);border-radius:14px;padding:11px;background:var(--card);display:flex;flex-direction:column;gap:4px}
 .shopitem .sic2{font-size:27px;line-height:1}
@@ -1578,6 +1604,7 @@ html[data-theme="dark"] .toast,html[data-theme="dark"] .activitypop{background:l
 @media (prefers-reduced-motion:reduce){html[data-theme="dark"] .hero::after{animation:none!important}html[data-theme="dark"] .btn{transition:none!important}}
 body.noanim html[data-theme="dark"] .hero::after,body.noanim .hero::after{animation:none!important}
 </style></head><body data-view="home" data-main="1">
+<noscript><p style="padding:16px;font-family:sans-serif">Gold Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Gold Cash.</p></noscript>
 <div class="wrap">
 <!-- COMBINED LOGIN: website par (Telegram ke bahar) dikhta hai -->
 <div class="authgate" id="authGate" role="dialog" aria-modal="true" aria-label="Login">
@@ -1958,7 +1985,8 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div id="giftBox"></div>
  <div class="card shopcard" id="shopCard">
   <div class="row between"><h3 style="margin:0">🛒 GC Shop</h3><span class="glowbadge">SHOP</span></div>
-  <p class="muted small" style="margin:5px 0 0">Apne GC points se app ke items khareedo — Extra Spin, Streak Freeze, Mining Boost, Neon Frame aur VIP Badge. GC non-cash points hain, cash kuch nahi milega.</p>
+  <p class="muted small" style="margin:5px 0 0">Apne GC points se khareedo — Power-Ups, Frames, Badges, DP Pack, Name Color, Profile Banner, VIP cosmetics aur Mystery Box. GC non-cash points hain, cash kuch nahi milega.</p>
+  <div class="shopcats" id="shopCats"></div>
   <div class="muted small" id="shopInventory" style="margin-top:7px"></div>
   <div class="shopgrid" id="shopGrid"><p class="muted small">Shop load ho raha hai…</p></div>
  </div>
@@ -2186,8 +2214,9 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
 
 <!-- PROFILE -->
 <section id="view-profile" class="view"><h2 class="center">Profile</h2>
- <div class="profilepic" id="profilePic"></div><p class="center muted small" id="frameLabel" style="margin:2px 0 0"></p><h3 class="center" id="profileName">Guest Player</h3>
- <p class="center muted small" id="profileMeta">Telegram ID: —</p>
+ <div id="profileHead"><div class="profilepic" id="profilePic"></div><p class="center muted small" id="frameLabel" style="margin:2px 0 0"></p><h3 class="center" id="profileName">Guest Player</h3>
+ <p class="center profiletitle" id="profileTitle" style="display:none;margin:0"></p>
+ <p class="center muted small" id="profileMeta">Telegram ID: —</p></div>
  <div class="card"><div class="grid4 center">
   <div><b class="coinBal">0</b><div class="muted small">Coins</div></div>
   <div><b id="pRefs">0</b><div class="muted small">Referrals</div></div>
@@ -2428,7 +2457,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <button data-nav="referral" onclick="show('referral')"><span>👥</span><em>Refer</em></button>
  <button data-nav="profile" onclick="show('profile')"><span>👤</span><em>Profile</em></button>
 </nav>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="dlmodal" id="installHelpModal" role="dialog" aria-modal="true" aria-label="Download App" onclick="if(event.target===this)closeInstallHelp()">
  <div class="dlbox">
   <h3>📲 Download App</h3>
@@ -2935,7 +2964,11 @@ const FRAMES = [
   {id:'royal',   level:50,  icon:'👑', name:'Royal Frame'},
   {id:'legend',  level:100, icon:'🌈', name:'Legend Frame'},
   {id:'neon',    level:999, icon:'🌈', name:'Neon Frame', shop:true},
+  {id:'flame',   level:999, icon:'🔥', name:'Flame Frame', shop:true},
+  {id:'galaxy',  level:999, icon:'🌌', name:'Galaxy Frame', shop:true},
+  {id:'crown',   level:999, icon:'👑', name:'Crown Frame', shop:true},
 ];
+const SHOP_FRAME_ITEM = {neon:'neon_frame',flame:'flame_frame',galaxy:'galaxy_frame',crown:'crown_frame'};
 state.photo = (tgUser && API_BASE ? API_BASE + '/api/avatar/tg-' + tgUser.id : '')
   || (tgUser && tgUser.photo_url) || '';
 state.myName = tgUser ? ([tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || 'Player') : 'Guest Player';
@@ -2943,14 +2976,14 @@ state.frame = null; state.refHistory = []; state.hasManualAvatar = false;
 try{ state.frame = localStorage.getItem('gh_frame') || null; }catch(e){}
 function frameDef(id){ return FRAMES.find(f=>f.id===id) || null; }
 function frameUnlocked(id, level){ const f=frameDef(id); if(!f) return false;
-  if(f.shop) return !!((state.shopInventory||{}).neon_frame > 0);
+  if(f.shop) return !!((state.shopInventory||{})[SHOP_FRAME_ITEM[id]] > 0);
   return (Number(level)||1) >= f.level; }
 function highestFrame(level){ let b=null; FRAMES.forEach(f=>{ if((Number(level)||1)>=f.level) b=f.id; }); return b; }
 function effectiveFrame(frame, level){
   return frameUnlocked(frame, level) ? frame : highestFrame(level);
 }
 function myFrame(){ return effectiveFrame(state.frame, state.level); }
-function escAttr(v){ return String(v??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function escAttr(v){ return String(v??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function safePhotoUrl(u){
   let v=String(u||'').trim();
   if (v.startsWith('api/avatar/')) v = '/' + v;
@@ -2991,7 +3024,7 @@ function avatarImgError(img){
 // Avatar with premium frame ring + badge. Photo na ho / load fail ho to
 // naam ka pehla akshar (initial-letter) fallback.
 function avatarHTML(name, photo, level, frame, size){
-  const f = frame==='neon' && Number(level)>=999 ? 'neon' : effectiveFrame(frame, level);
+  const f = effectiveFrame(frame, level);
   const def = f ? frameDef(f) : null;
   const initial = escAttr(String(name||'P').trim().charAt(0).toUpperCase() || 'P');
   const url = safePhotoUrl(photo);
@@ -3025,12 +3058,44 @@ function renderMyAvatar(){
   if(fl){
     const def=f?frameDef(f):null;
     fl.textContent = def ? def.icon+' '+def.name : 'Level 5 par pehla premium frame khulega';
-    if((state.badges||[]).includes('vip')){
-      const vb=document.createElement('span'); vb.className='vipbadge'; vb.textContent='👑 VIP';
+    const eqBadge=(state.cosmetics||{}).badge;
+    const badgeDef=BADGE_DEFS[eqBadge]||((state.badges||[]).includes('vip')?BADGE_DEFS.vip_badge:null);
+    if(badgeDef){
+      const vb=document.createElement('span'); vb.className='badgepill '+badgeDef.cls;
+      vb.textContent=badgeDef.icon+' '+badgeDef.label;
       fl.appendChild(vb);
     }
   }
+  applyCosmetics();
   renderFrameGrid();
+}
+const BADGE_DEFS={
+  vip_badge:{icon:'👑',label:'VIP',cls:'vip'},
+  star_badge:{icon:'⭐',label:'STAR',cls:'star'},
+  diamond_badge:{icon:'💎',label:'DIAMOND',cls:'diamond'},
+  legend_badge:{icon:'🏆',label:'LEGEND',cls:'legend'},
+};
+const NAME_COLOR_CLASS={name_mint:'name-mint',name_gold:'name-gold',name_rainbow:'name-rainbow'};
+const BANNER_CLASS={banner_mint:'banner-mint',banner_gold:'banner-gold',banner_galaxy:'banner-galaxy'};
+function applyCosmetics(){
+  const eq=state.cosmetics||{};
+  ['tgName','profileName','psName'].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    el.classList.remove('name-mint','name-gold','name-rainbow');
+    if(NAME_COLOR_CLASS[eq.name_color]) el.classList.add(NAME_COLOR_CLASS[eq.name_color]);
+  });
+  const head=document.getElementById('profileHead');
+  if(head){
+    head.classList.remove('banner-mint','banner-gold','banner-galaxy','aura-gold');
+    if(BANNER_CLASS[eq.banner]) head.classList.add(BANNER_CLASS[eq.banner]);
+    if(eq.aura==='vip_aura') head.classList.add('aura-gold');
+  }
+  const title=document.getElementById('profileTitle');
+  if(title){
+    const showTitle=eq.title==='vip_title';
+    title.style.display=showTitle?'':'none';
+    if(showTitle) title.textContent='👑 Gold VIP';
+  }
 }
 function renderFrameGrid(){
   ['frameGrid','psFrameGrid'].forEach(gid=>{
@@ -3047,7 +3112,7 @@ function renderFrameGrid(){
       + '<div class="fname">'+f.icon+' '+(i+1)+'. '+f.name.replace(' Frame','')+'</div>'
       + '<div class="muted">'+(unlocked ? (cur===f.id?'✅ Laga hai':'Tap karke lagao') : (f.shop?'🛒 GC Shop se lo':'🔒 Level '+f.level))+'</div>';
     if(unlocked) cell.onclick=()=>selectFrame(f.id);
-    else cell.onclick=()=>{ if(f.shop){ show('wallet'); toast('🛒 Neon Frame GC Shop mein milega'); }
+    else cell.onclick=()=>{ if(f.shop){ show('wallet'); toast('🛒 '+f.name+' GC Shop mein milega'); }
       else toast('🔒 '+f.name+' Level '+f.level+' par khulega — tumhara level '+lvl); };
     grid.appendChild(cell);
   });
@@ -3163,12 +3228,17 @@ async function api(path, opts = {}) {
   // Telegram ke andar hamesha initData (auto-login); website par Bearer.
   if (initData) headers['x-telegram-init-data'] = initData;
   else if (sessionToken) headers['authorization'] = 'Bearer ' + sessionToken;
-  let r = await fetch(API_BASE + path, { ...opts, headers });
+  const timedFetch = () => fetch(API_BASE + path, { ...opts, headers,
+    signal: opts.signal || (AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined) })
+    .catch(e => { const err = new Error(
+      e && (e.name === 'TimeoutError' || e.name === 'AbortError')
+        ? 'network_timeout' : 'network_error'); err.status = 0; throw err; });
+  let r = await timedFetch();
   let data = await r.json().catch(() => ({}));
   // 429 par sirf GET ek baar auto-retry; claim/POST dobara kabhi nahi.
   if (r.status === 429 && (!opts.method || opts.method === 'GET')) {
     await new Promise(res => setTimeout(res, 3000));
-    r = await fetch(API_BASE + path, { ...opts, headers });
+    r = await timedFetch();
     data = await r.json().catch(() => ({}));
   }
   if (!r.ok) {
@@ -3216,6 +3286,8 @@ function authErrorText(code){
     invalid_email: L('Sahi email daalo','Enter a valid email'),
     weak_password: L('Password kam se kam 8 characters ka rakho','Password must be at least 8 characters'),
     rate_limited: L('Bahut zyada try ho gaya — kuch der baad try karo','Too many attempts — try again later'),
+    network_timeout: L('Network slow hai — dobara try karo','Network is slow — please try again'),
+    network_error: L('Internet check karke dobara try karo','Check your internet and try again'),
     email_already_linked: L('Email pehle se link hai','Email is already linked'),
     telegram_already_linked: L('Telegram pehle se link hai','Telegram is already linked'),
     invalid_or_expired_link_code: L('Code galat ya expire ho gaya — naya code banao','Code is wrong or expired — make a new code'),
@@ -3240,7 +3312,8 @@ async function authSubmit(ev){
     }
     const r = await fetch(API_BASE + '/api/auth/' + authMode, {
       method:'POST', headers:{'content-type':'application/json'},
-      body: JSON.stringify(body) });
+      signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
+      body: JSON.stringify(body) }).catch(() => { throw new Error('network_timeout'); });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(data.error || 'api_error');
     setSessionToken(data.token);
@@ -3615,8 +3688,8 @@ function onDpPicked(input){
 async function applyPresetDp(n){
   if(dpBusy) return;
   const needLevel = DP_PRESET_LEVELS[n] || 5;
-  if((Number(state.level)||1) < needLevel){
-    toast('🔒 Ye DP Logo Level ' + needLevel + ' par unlock hoga'); renderDpCard(); return; }
+  if((Number(state.level)||1) < needLevel && !((state.shopInventory||{}).dp_all_unlock>0)){
+    toast('🔒 Ye DP Logo Level ' + needLevel + ' par ya GC Shop DP Pack se unlock hoga'); renderDpCard(); return; }
   dpBusy=true; renderDpCard();
   try{
     const res=await fetch('dp'+n+'.jpg');
@@ -6942,19 +7015,37 @@ function downloadInstallFile(){
 // ===== GC SHOP (Wallet category) =====
 // Prices/caps server decide karta hai; ye catalog sirf DEMO preview aur
 // pehle paint ke liye hai, /api/shop aate hi server wala lag jata hai.
+const SHOP_CATEGORIES_DEMO = [
+  {id:'all',icon:'🛒',name:'Sab'},{id:'powerups',icon:'⚡',name:'Power-Ups'},
+  {id:'frames',icon:'🖼️',name:'Frames'},{id:'badges',icon:'🏅',name:'Badges'},
+  {id:'dp',icon:'📸',name:'DP Pack'},{id:'style',icon:'🎨',name:'Name & Banner'},
+  {id:'vip',icon:'👑',name:'VIP Cosmetics'},{id:'mystery',icon:'🎁',name:'Mystery Box'},
+];
 const SHOP_CATALOG_DEMO = [
-  {id:'extra_spin',icon:'🎡',price:200,max_owned:5,consumable:true,name:'Extra Spin Token',
-   desc:'Aaj ka spin ho gaya ho to ek aur spin — prize server decide karega (20–150 GC). Roz max 3 extra spin.'},
-  {id:'streak_freeze',icon:'🧊',price:300,max_owned:3,consumable:true,name:'Streak Freeze',
-   desc:'Ek din miss ho jaye to streak bacha lo — pehle arm karo ya miss ke agle din restore karo.'},
-  {id:'mining_boost',icon:'🚀',price:250,max_owned:3,consumable:true,name:'Mining Boost Token',
-   desc:'Chal rahi mining par lagao — claim par +100 GC extra milega (ek session par ek hi boost).'},
-  {id:'neon_frame',icon:'🌈',price:2000,max_owned:1,consumable:false,name:'Neon Frame',
-   desc:'Special DP frame — level ke bina, shop se hamesha ke liye unlock.'},
-  {id:'vip_badge',icon:'👑',price:1200,max_owned:1,consumable:false,name:'VIP Badge',
-   desc:'Profile par special VIP badge — hamesha ke liye.'},
+  {id:'extra_spin',icon:'🎡',price:200,max_owned:5,consumable:true,category:'powerups',name:'Extra Spin Token',desc:'Aaj ka spin ho gaya ho to ek aur spin — prize server decide karega (20–150 GC). Roz max 3 extra spin.'},
+  {id:'streak_freeze',icon:'🧊',price:300,max_owned:3,consumable:true,category:'powerups',name:'Streak Freeze',desc:'Ek din miss ho jaye to streak bacha lo — pehle arm karo ya miss ke agle din restore karo.'},
+  {id:'mining_boost',icon:'🚀',price:250,max_owned:3,consumable:true,category:'powerups',name:'Mining Boost Token',desc:'Chal rahi mining par lagao — claim par +100 GC extra milega (ek session par ek hi boost).'},
+  {id:'neon_frame',icon:'🌈',price:2000,max_owned:1,consumable:false,category:'frames',slot:'frame',name:'Neon Frame',desc:'Special DP frame — level ke bina, shop se hamesha ke liye unlock.'},
+  {id:'flame_frame',icon:'🔥',price:1500,max_owned:1,consumable:false,category:'frames',slot:'frame',name:'Flame Frame',desc:'Aag wala DP frame — level ke bina, hamesha ke liye unlock.'},
+  {id:'galaxy_frame',icon:'🌌',price:2500,max_owned:1,consumable:false,category:'frames',slot:'frame',name:'Galaxy Frame',desc:'Galaxy glow DP frame — level ke bina, hamesha ke liye unlock.'},
+  {id:'crown_frame',icon:'👑',price:3500,max_owned:1,consumable:false,category:'frames',slot:'frame',name:'Crown Frame',desc:'Sunehra crown DP frame — sabse royal look, hamesha ke liye.'},
+  {id:'star_badge',icon:'⭐',price:800,max_owned:1,consumable:false,category:'badges',slot:'badge',name:'Star Badge',desc:'Profile par chamakta Star badge — hamesha ke liye.'},
+  {id:'diamond_badge',icon:'💎',price:1800,max_owned:1,consumable:false,category:'badges',slot:'badge',name:'Diamond Badge',desc:'Profile par Diamond badge — hamesha ke liye.'},
+  {id:'legend_badge',icon:'🏆',price:3000,max_owned:1,consumable:false,category:'badges',slot:'badge',name:'Legend Badge',desc:'Profile par Legend badge — sabse bada badge, hamesha ke liye.'},
+  {id:'vip_badge',icon:'👑',price:1200,max_owned:1,consumable:false,category:'badges',slot:'badge',name:'VIP Badge',desc:'Profile par special VIP badge — hamesha ke liye.'},
+  {id:'dp_all_unlock',icon:'📸',price:1500,max_owned:1,consumable:false,category:'dp',name:'Premium DP Pack',desc:'Saare 8 premium DP logo bina level ke unlock — Profile Settings se lagao.'},
+  {id:'name_mint',icon:'💚',price:800,max_owned:1,consumable:false,category:'style',slot:'name_color',name:'Mint Name Color',desc:'Tumhara naam mint green rang mein dikhega.'},
+  {id:'name_gold',icon:'🟡',price:1000,max_owned:1,consumable:false,category:'style',slot:'name_color',name:'Gold Name Color',desc:'Tumhara naam sunehre rang mein dikhega.'},
+  {id:'name_rainbow',icon:'🌈',price:2000,max_owned:1,consumable:false,category:'style',slot:'name_color',name:'Rainbow Name Color',desc:'Tumhara naam rang-biranga gradient mein dikhega.'},
+  {id:'banner_mint',icon:'🌿',price:900,max_owned:1,consumable:false,category:'style',slot:'banner',name:'Mint Profile Banner',desc:'Profile ke peeche mint green banner lagega.'},
+  {id:'banner_gold',icon:'✨',price:1200,max_owned:1,consumable:false,category:'style',slot:'banner',name:'Gold Profile Banner',desc:'Profile ke peeche sunehra banner lagega.'},
+  {id:'banner_galaxy',icon:'🌌',price:2200,max_owned:1,consumable:false,category:'style',slot:'banner',name:'Galaxy Profile Banner',desc:'Profile ke peeche galaxy banner lagega.'},
+  {id:'vip_title',icon:'👑',price:2500,max_owned:1,consumable:false,category:'vip',slot:'title',name:'Gold VIP Title',desc:'Naam ke neeche Gold VIP title dikhega — hamesha ke liye.'},
+  {id:'vip_aura',icon:'💫',price:3000,max_owned:1,consumable:false,category:'vip',slot:'aura',name:'VIP Gold Aura',desc:'Profile DP ke chaaron or sunehri aura glow — hamesha ke liye.'},
+  {id:'mystery_box',icon:'🎁',price:300,max_owned:5,consumable:true,category:'mystery',name:'Mystery Box',desc:'Box kholo, 50–600 GC surprise milega. Roz max 5 box. GC points hi milte hain, cash nahi.'},
 ];
 state.shop = null; state.shopInventory = state.shopInventory || {}; state.badges = [];
+state.cosmetics = state.cosmetics || {}; let shopCat = 'all';
 let shopBusy = false;
 function askConfirm(msg, cb){
   try{ msg = trText(String(msg)); }catch(e){}
@@ -6965,6 +7056,7 @@ function applyShop(shop){
   if(!shop) return;
   state.shop = shop;
   state.shopInventory = shop.inventory || {};
+  if(shop.equipped) state.cosmetics = shop.equipped;
   if(shop.wallet){ state.balance=shop.wallet.available_balance; state.earned=shop.wallet.total_earned; }
   renderShop(); updateSpinBtn(); renderMyAvatar();
   try{ renderMining(); }catch(e){}
@@ -6976,11 +7068,26 @@ async function loadShop(silent){
 }
 function renderShop(){
   const grid=document.getElementById('shopGrid'); if(!grid) return;
-  const items=(state.shop&&state.shop.items)||SHOP_CATALOG_DEMO;
+  const allItems=(state.shop&&state.shop.items)||SHOP_CATALOG_DEMO;
+  const cats=[{id:'all',icon:'🛒',name:L('Sab','All')}]
+    .concat((state.shop&&state.shop.categories)||SHOP_CATEGORIES_DEMO.slice(1));
+  const catBox=document.getElementById('shopCats');
+  if(catBox){
+    catBox.innerHTML='';
+    cats.forEach(c=>{
+      const chip=document.createElement('button');
+      chip.className='fchip'+(shopCat===c.id?' active':'');
+      chip.textContent=c.icon+' '+c.name;
+      chip.onclick=()=>{ shopCat=c.id; renderShop(); };
+      catBox.appendChild(chip);
+    });
+  }
+  const items=shopCat==='all' ? allItems : allItems.filter(i=>i.category===shopCat);
   const inv=state.shopInventory||{};
+  const equipped=(state.shop&&state.shop.equipped)||state.cosmetics||{};
   const invBox=document.getElementById('shopInventory');
   if(invBox){
-    const owned=items.filter(i=>(inv[i.id]||0)>0);
+    const owned=allItems.filter(i=>(inv[i.id]||0)>0);
     invBox.textContent = DEMO
       ? L('DEMO preview: asli khareed backend live hone ke baad hogi.','DEMO preview: real purchases need the live backend.')
       : owned.length
@@ -6991,11 +7098,15 @@ function renderShop(){
   items.forEach(it=>{
     const owned=inv[it.id]||0;
     const maxed=owned>=it.max_owned;
-    const card=document.createElement('div'); card.className='shopitem';
+    const isEquipped=!!it.slot && equipped[it.slot]===it.id;
+    const card=document.createElement('div');
+    card.className='shopitem'+(isEquipped?' equipped':'');
     const top=document.createElement('div'); top.className='srow';
     const ic=document.createElement('span'); ic.className='sic2'; ic.textContent=it.icon||'🛒';
-    const pill=document.createElement('span'); pill.className='ownedpill';
-    pill.textContent=owned>0 ? L('Paas hai','Owned')+' ×'+owned : it.price+' GC';
+    const pill=document.createElement('span');
+    pill.className=isEquipped?'eqpill':'ownedpill';
+    pill.textContent=isEquipped ? '✅ '+L('Laga hai','Equipped')
+      : owned>0 ? L('Paas hai','Owned')+' ×'+owned : it.price+' GC';
     top.append(ic,pill);
     const name=document.createElement('b'); name.textContent=it.name;
     const desc=document.createElement('div'); desc.className='sdesc'; desc.textContent=it.desc||'';
@@ -7013,27 +7124,60 @@ function renderShop(){
     buy.onclick=()=>buyShopItem(it);
     row.appendChild(buy);
     card.append(top,name,desc,row);
-    if(owned>0 && it.id!=='vip_badge'){
+    if(owned>0){
       const use=document.createElement('button'); use.className='btn secondary';
       use.disabled=shopBusy;
-      use.textContent = it.id==='extra_spin' ? '🎟️ '+L('Extra Spin Karo','Use Extra Spin')
-        : it.id==='streak_freeze' ? '🧊 '+L('Freeze Lagao','Use Freeze')
-        : it.id==='mining_boost' ? '🚀 '+L('Mining Boost Lagao','Use Mining Boost')
-        : '🌈 '+L('Frame Lagao','Apply Frame');
-      use.onclick=()=>{
-        if(it.id==='extra_spin'){ show('tasks'); setTimeout(()=>spin(),120); }
-        else useShopItem(it.id);
-      };
-      card.appendChild(use);
-    }
-    if(owned>0 && it.id==='vip_badge'){
-      const vb=document.createElement('div'); vb.className='muted small';
-      vb.textContent='👑 '+L('VIP badge profile par laga hai','VIP badge is on your profile');
-      card.appendChild(vb);
+      if(it.slot){
+        use.textContent=isEquipped ? '↩️ '+L('Hatao','Unequip')
+          : '✨ '+L('Lagao','Equip');
+        use.onclick=()=>equipShopItem(it, isEquipped);
+        card.appendChild(use);
+      } else if(it.id==='dp_all_unlock'){
+        use.textContent='📸 '+L('DP Lagao','Set DP');
+        use.onclick=()=>show('profilesettings');
+        card.appendChild(use);
+      } else {
+        use.textContent = it.id==='extra_spin' ? '🎟️ '+L('Extra Spin Karo','Use Extra Spin')
+          : it.id==='streak_freeze' ? '🧊 '+L('Freeze Lagao','Use Freeze')
+          : it.id==='mining_boost' ? '🚀 '+L('Mining Boost Lagao','Use Mining Boost')
+          : it.id==='mystery_box' ? '🎁 '+L('Box Kholo','Open Box')
+            +' ('+(((state.shop&&state.shop.mystery_opens_today)||0))+'/'
+            +(((state.shop&&state.shop.mystery_daily_cap)||5))+')'
+          : '✨ '+L('Use Karo','Use');
+        use.onclick=()=>{
+          if(it.id==='extra_spin'){ show('tasks'); setTimeout(()=>spin(),120); }
+          else useShopItem(it.id);
+        };
+        card.appendChild(use);
+      }
     }
     grid.appendChild(card);
   });
   try{ applyI18n(grid); }catch(e){}
+}
+async function equipShopItem(it, isEquipped){
+  if(DEMO||shopBusy) return;
+  if(!requireChannel()) return;
+  shopBusy=true; renderShop();
+  try{
+    const r=await api('/api/shop/equip',{method:'POST',body:JSON.stringify(
+      isEquipped ? {slot:it.slot,item_id:null} : {item_id:it.id})});
+    if(r.shop) applyShop(r.shop);
+    if(r.cosmetics) state.cosmetics=r.cosmetics;
+    if(r.badges) state.badges=r.badges;
+    if(it.slot==='frame' && !isEquipped){
+      state.frame=it.equip_value||state.frame;
+      try{ localStorage.setItem('gh_frame', state.frame); }catch(e){}
+    }
+    renderMyAvatar();
+    toast(isEquipped ? '↩️ '+it.name+' '+L('hata diya','unequipped')
+      : '✨ '+it.name+' '+L('lag gaya!','equipped!'));
+  }catch(e){
+    toast(e.message==='item_not_owned'
+      ? L('Ye item tumhare paas nahi hai','You do not own this item')
+      : L('Equip nahi hua — dobara try karo','Could not equip — try again'));
+    loadShop(true);
+  }finally{ shopBusy=false; renderShop(); }
 }
 async function buyShopItem(it){
   if(DEMO){ toast(L('DEMO preview: asli khareed backend live hone ke baad hogi.','DEMO preview: real purchases need the live backend.')); return; }
@@ -7046,7 +7190,8 @@ async function buyShopItem(it){
         item_id:it.id,
         idempotency_key:'buy:'+it.id+':'+Date.now()+':'+Math.floor(Math.random()*1e9)})});
       applyShop(r.shop); render();
-      toast('✅ '+it.name+' '+L('mil gaya','added')+' (−'+r.price+' GC)');
+      toast('✅ '+it.name+' '+L('mil gaya','added')+' (−'+r.price+' GC)'
+        +(r.equipped?' • ✨ '+L('lag bhi gaya','equipped too'):''));
       refreshLive(true);
     }catch(e){
       toast(e.message==='insufficient_balance'
@@ -7074,9 +7219,17 @@ async function useShopItem(itemId){
     } else if(itemId==='mining_boost'){
       toast('🚀 '+L('Mining Boost lag gaya — claim par +'+r.bonus+' GC extra','Mining Boost applied — +'+r.bonus+' GC extra on claim'));
       loadMining();
-    } else if(itemId==='neon_frame'){
-      state.frame='neon'; try{ localStorage.setItem('gh_frame','neon'); }catch(e){}
-      renderMyAvatar(); toast('🌈 Neon Frame lag gaya!');
+    } else if(itemId==='mystery_box'){
+      toast('🎁 '+L('Mystery Box se +'+r.reward+' GC mila!','Mystery Box gave +'+r.reward+' GC!'));
+      render();
+    } else if(r.slot){
+      if(r.cosmetics) state.cosmetics=r.cosmetics;
+      if(r.badges) state.badges=r.badges;
+      if(r.slot==='frame'&&r.selected_frame){
+        state.frame=r.selected_frame;
+        try{ localStorage.setItem('gh_frame', state.frame); }catch(e){}
+      }
+      renderMyAvatar(); toast('✨ '+L('Lag gaya!','Equipped!'));
     }
     refreshLive(true);
   }catch(e){
@@ -7089,6 +7242,8 @@ async function useShopItem(itemId){
       boost_already_applied:L('Is mining par boost pehle se laga hai','Boost already applied to this mining'),
       no_mining_boost:L('Mining Boost token nahi hai — GC Shop se lo','No Mining Boost token — get one from the GC Shop'),
       item_not_owned:L('Ye item tumhare paas nahi hai','You do not own this item'),
+      no_mystery_box:L('Mystery Box nahi hai — GC Shop se lo','No Mystery Box — get one from the GC Shop'),
+      mystery_cap_reached:L('Aaj ke 5 Mystery Box khul chuke — kal phir kholo','Today\'s 5 Mystery Boxes are done — open more tomorrow'),
       channel_join_required:'🔒 '+L('Pehle channel join + verify karo','Join + verify the channel first'),
     };
     toast(msgs[e.message]||L('Use nahi hua — dobara try karo','Could not use — try again'));
@@ -7148,11 +7303,7 @@ function applyProfile(r){
   if (r.inventory) state.shopInventory = r.inventory;
   if (r.reminder_prefs) applyReminderPrefs(r.reminder_prefs);
   state.badges = r.badges || state.badges || [];
-  const fl2=document.getElementById('frameLabel');
-  if(fl2 && state.badges.includes('vip') && !fl2.querySelector('.vipbadge')){
-    const vb=document.createElement('span'); vb.className='vipbadge'; vb.textContent='👑 VIP';
-    fl2.appendChild(vb);
-  }
+  if(r.cosmetics) state.cosmetics = r.cosmetics;
   try{ if(state.frame) localStorage.setItem('gh_frame', state.frame); }catch(e){}
   const ab=document.getElementById('adminPanelBtn'); if(ab) ab.style.display = state.isAdmin ? 'block' : 'none';
   applyAppSettings(r.app_settings);
@@ -7189,21 +7340,24 @@ async function refreshLive(force){
   if (!force && Date.now() - rtLast < 5000) return; // focus/visibility throttle
   rtInFlight = true; rtLast = Date.now();
   rtDayRollover();
+  // Tiered polling: core (balance/tasks/wallet/leaderboard/referral/
+  // downloads) har 25s; bhaari secondary har 4th cycle (~100s) ya force
+  // par. Pehle har cycle ~15 API calls jaati thi — battery, D1 aur
+  // rate-limit teeno par bojh. View khulte hi uska data waise bhi load
+  // hota hai (show() handlers), isliye kuch purana nahi dikhega.
+  refreshLive._cycle = (refreshLive._cycle || 0) + 1;
+  const secondary = !!force || refreshLive._cycle % 4 === 1;
   const jobs = [
     api('/api/profile').then(applyProfile),
     api('/api/tasks').then(applyTasks),
     api('/api/wallet').then(r=>{ state.tx=r.transactions||[]; render(); }),
     loadLeaderboard(true),
-    loadActivity(),
     loadDownloads(),
-    loadFFTasks(),
-    loadBattleTasks('pubg'),
-    loadBattleTasks('bgmi'),
-    loadMining(),
-    loadShop(true),
-    loadAchievements(),
-    loadMediumLow(),
-    loadGrowth(),
+    ...(secondary ? [
+      loadActivity(), loadFFTasks(), loadBattleTasks('pubg'),
+      loadBattleTasks('bgmi'), loadMining(), loadShop(true),
+      loadAchievements(), loadMediumLow(), loadGrowth(),
+    ] : []),
     api('/api/referral').then(r=>{
       setRefCode(r.referral_code);
       state.refHistory = r.history || [];
@@ -7248,6 +7402,11 @@ function startRealtime(){
   window.addEventListener('online', ()=>refreshLive(true));
 }
 if (!DEMO) startRealtime();
+// Deep link: ?view=tasks|wallet|games|referral|profile|home (PWA
+// shortcuts + share links). Sirf main views, baaki ignore.
+try{ const _v=new URLSearchParams(location.search).get('view');
+  if(_v && ['home','games','tasks','wallet','referral','profile'].includes(_v)
+     && typeof show==='function') show(_v); }catch(e){}
 
 // ===== MEDIUM+LOW: Tour / Events / Season / Squad / Poll / Gift / VIP / Snake =====
 state.ml = null; state.vip = state.vip || null;
@@ -8366,7 +8525,7 @@ const I18N = [
 ["Aaj ke GC","Today's GC"],
 ["Coins non-cash promotional points hain — cash/deposit/withdrawal nahi. Dost ko app ke andar GC gift kar sakte ho.","Coins are non-cash promotional points — no cash/deposit/withdrawal. You can gift GC to a friend inside the app."],
 ["🛒 GC Shop","🛒 GC Shop"],
-["Apne GC points se app ke items khareedo — Extra Spin, Streak Freeze, Mining Boost, Neon Frame aur VIP Badge. GC non-cash points hain, cash kuch nahi milega.","Buy app items with your GC points — Extra Spin, Streak Freeze, Mining Boost, Neon Frame and VIP Badge. GC are non-cash points; no cash is paid out."],
+["Apne GC points se khareedo — Power-Ups, Frames, Badges, DP Pack, Name Color, Profile Banner, VIP cosmetics aur Mystery Box. GC non-cash points hain, cash kuch nahi milega.","Buy with your GC points — Power-Ups, Frames, Badges, DP Pack, Name Color, Profile Banner, VIP cosmetics and Mystery Box. GC are non-cash points; no cash is paid out."],
 ["Shop load ho raha hai…","Loading shop…"],
 ["All-Time","All-Time"],
 ["📅 Weekly","📅 Weekly"],
@@ -8975,6 +9134,8 @@ const I18N = [
 ["✅ UID save ho gaya","✅ UID saved"],
 ["Referral link copy ho gaya","Referral link copied"],
 ["Backend se connect nahi ho paya","Could not connect to the backend"],
+["🌈 Neon Frame lag gaya!","🌈 Neon Frame applied!"],
+["Gold Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Gold Cash.","Please enable JavaScript to use Gold Cash."],
 ["🎲 Ludo Multiplayer","🎲 Ludo Multiplayer"],
 ["2-4 players ek saath khelo. Jeetne par GC points milenge — koi entry fee nahi, haarne par kuch nahi katega.","2-4 players play together. The winner gets GC points — no entry fee, and losers lose nothing."],
 ["Kitne players?","How many players?"],
@@ -9264,6 +9425,8 @@ const I18N = [
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, english]
 const I18N_PATTERNS = [
+ [/^🛒 (.+) GC Shop mein milega$/,"🛒 $1 GC Shop mein milega","🛒 $1 is available in the GC Shop"],
+ [/^🔒 Ye DP Logo Level (\d+) par ya GC Shop DP Pack se unlock hoga$/,"🔒 Ye DP Logo Level $1 par ya GC Shop DP Pack se unlock hoga","🔒 This DP Logo unlocks at Level $1 or with the GC Shop DP Pack"],
  [/^Har logo apne level par khulta hai — tumhara level (\d+)\. Apni photo abhi bhi laga sakte ho\.$/,"Har logo apne level par khulta hai — tumhara level $1. Apni photo abhi bhi laga sakte ho.","Each logo unlocks at its own level — your level is $1. You can still set your own photo."],
  [/^🔒 Ye DP Logo Level (\d+) par unlock hoga$/,"🔒 Ye DP Logo Level $1 par unlock hoga","🔒 This DP Logo unlocks at Level $1"],
  [/^🔒 Premium DP Logo Level 5 par unlock hoga — tumhara level (\d+)\/5\. Apni photo abhi bhi laga sakte ho\.$/,"🔒 Premium DP Logo Level 5 par unlock hoga — tumhara level $1/5. Apni photo abhi bhi laga sakte ho.","🔒 Premium DP Logo unlocks at Level 5 — your level is $1/5. You can still set your own photo."],
@@ -9440,7 +9603,10 @@ function applyI18n(root){
     const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(n=>{ const t=trText(n.nodeValue); if(t!==n.nodeValue) n.nodeValue=t; });
     const scope = (root && root.querySelectorAll) ? root : document;
-    scope.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{
+    const attrEls = [...scope.querySelectorAll('[placeholder],[title],[aria-label]')];
+    if (root && root.nodeType===1 && root.matches &&
+        root.matches('[placeholder],[title],[aria-label]')) attrEls.unshift(root);
+    attrEls.forEach(el=>{
       if(el.closest && el.closest('[data-no-i18n]')) return;
       ['placeholder','title','aria-label'].forEach(attr=>{
         const v=el.getAttribute(attr); if(!v) return;
@@ -9489,11 +9655,25 @@ function setLang(lang){
 const _toastOrig = toast;
 toast = function(msg){ _toastOrig(trText(String(msg))); try{ buzz(15); }catch(e){} };
 // Re-translate dynamically rendered content (tasks, wallet, quiz, etc.)
-let i18nTimer = null;
-new MutationObserver(()=>{
+let i18nTimer = null; const i18nPending = new Set();
+// Pehle har mutation (1s countdown timers samet) par poora DOM walk hota
+// tha. Ab sirf naye jude nodes translate hote hain — badi screen par bhi
+// halka. textContent badalna childList mutation hi deta hai.
+new MutationObserver(muts=>{
   if(i18nApplying) return;
-  clearTimeout(i18nTimer); i18nTimer = setTimeout(()=>applyI18n(), 30);
- }).observe(document.body, {childList:true, subtree:true, characterData:true,
+  muts.forEach(m=>{ m.addedNodes.forEach(n=>i18nPending.add(n));
+    if(m.type==='attributes' && m.target.nodeType===1) i18nPending.add(m.target); });
+  if(!i18nPending.size) return;
+  clearTimeout(i18nTimer); i18nTimer = setTimeout(()=>{
+    const nodes=[...i18nPending]; i18nPending.clear();
+    nodes.forEach(n=>{
+      if(!n.isConnected) return;
+      if(n.nodeType===3){ const t=trText(n.nodeValue);
+        if(t!==n.nodeValue && !(n.parentElement && n.parentElement.closest('[data-no-i18n]'))) n.nodeValue=t; }
+      else if(n.nodeType===1) applyI18n(n);
+    });
+  }, 30);
+ }).observe(document.body, {childList:true, subtree:true,
   attributes:true, attributeFilter:['placeholder','title','aria-label']});
 setLang(curLang);
 // ===== THEME (Dark default / Light, corner toggle, shared gh_theme) =====
