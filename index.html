@@ -1,7 +1,22 @@
 <!DOCTYPE html>
 <html lang="hi-Latn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gaming Hub</title>
+<title>Gaming Hub — Khelo, Tasks Karo, FC Coins Kamao</title>
+<meta name="description" content="Gaming Hub: Free Fire, PUBG, BGMI, Ludo aur Mining khelo, roz ke tasks se FC coins kamao aur doston ko refer karke milestone bonus pao. FC non-cash promotional points hain.">
+<link rel="canonical" href="https://roshanik-bit.github.io/gaming-hub/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gaming Hub">
+<meta property="og:title" content="👑 Gaming Hub — Khelo, Tasks Karo, FC Coins Kamao">
+<meta property="og:description" content="Free Fire, PUBG, BGMI, Ludo aur Mining — roz ke rewards, mystery chest aur referral milestone bonus. Dost ke link se join karo, dono ko reward milega!">
+<meta property="og:url" content="https://roshanik-bit.github.io/gaming-hub/">
+<meta property="og:image" content="https://roshanik-bit.github.io/gaming-hub/share-banner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gaming Hub — crown aur controller ke saath premium gaming banner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="👑 Gaming Hub — Khelo, Tasks Karo, FC Coins Kamao">
+<meta name="twitter:description" content="Roz ke tasks, mystery chest, mining aur referral milestone bonus — FC coins kamao. FC non-cash promotional points hain.">
+<meta name="twitter:image" content="https://roshanik-bit.github.io/gaming-hub/share-banner.png">
 <meta name="theme-color" content="#7c3aed">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -532,6 +547,37 @@ body[data-main="0"] .topstrip .langcorner,body[data-main="0"] .topstrip .themeco
 .miningtime{font-variant-numeric:tabular-nums;font-weight:900;color:var(--gold)}
 html[data-theme="light"] .miningbar{background:#00000014}
 @media (prefers-reduced-motion:reduce){.miningcard,.miningicon,.miningpick,.miningcoin,.miningspark,.miningclaimbtn,.miningbar i::after{animation:none!important}}
+/* Clean/compact: Refer milestones + Mining page (kachda kam, sirf kaam ki cheez) */
+#view-referral>h2,#view-mining>h2{margin-top:6px}
+#view-referral>p.muted{margin:2px 0 0}
+.msnote{margin:5px 0 2px;color:var(--muted);font-size:11px;line-height:1.45}
+.msrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--border-soft,#26264d)}
+.msrow:last-child{border-bottom:0;padding-bottom:2px}
+.mschip{flex:none;min-width:82px;text-align:center;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text);white-space:nowrap}
+.msmid{min-width:0}.msreward{font-size:13px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.2}
+.msrow .gatebar{height:5px;margin:4px 0 0}
+.msrow.claimed{opacity:.6}.msrow.claimed .msreward{color:var(--muted)}
+.msclaim{width:auto;padding:7px 13px;white-space:nowrap}
+.refstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.refstat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:7px 10px;text-align:center}
+.refstat b{font-size:16px;color:var(--blue);font-variant-numeric:tabular-nums}
+.refprog{margin-top:8px;text-align:center}
+.mininghero{text-align:center;padding:16px 12px 12px}
+.mininghero .miningiconwrap{width:116px;height:116px;margin:0 auto}
+.mininghero .miningicon{width:96px;height:96px}
+.mininghero .miningpick{font-size:56px}
+.mininghero .miningcoin{font-size:32px;right:2px}
+.mininghero .miningrock{font-size:24px;left:4px}
+.miningreward{font-size:22px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.15;margin-top:2px}
+.miningchips{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.miningchip{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.miningchips.left{justify-content:flex-start;margin-top:5px}
+.miningsub{margin-top:7px}
+.miningcard .btn{margin-top:9px}
+.mininghero .miningbar{height:8px;margin:11px 0 2px}
+.mininghow{display:flex;gap:6px;margin-top:8px}
+.mininghow span{flex:1;text-align:center;font-size:11px;font-weight:800;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:7px 4px;white-space:nowrap}
+@media(min-width:1024px){#view-mining>#miningPage{grid-column:1/-1;width:min(640px,100%);margin:0 auto}#view-mining>.mininghow{grid-column:1/-1;width:min(640px,100%);margin:0 auto}}
 
 /* ===== DESKTOP LAYOUT (laptop/PC >=1024px; mobile unchanged) ===== */
 .sidebar{display:none}
@@ -784,6 +830,14 @@ html[data-theme="light"] .shopitem{background:#f4f2fd;border-color:var(--border-
 .sharecard .scstats{display:flex;justify-content:center;gap:16px;margin-top:11px;flex-wrap:wrap}
 .sharecard .scstats div b{display:block;font-size:16px}
 .sharecard .scstats div span{font-size:10.5px;opacity:.85}
+.shareCanvasPreview{width:min(320px,100%);aspect-ratio:4/5;display:block;margin:4px auto 10px;border-radius:18px;border:2px solid var(--gold,#fbbf24);box-shadow:0 16px 38px rgba(124,58,237,.45);background:#171733}
+.shareTextBox{background:var(--card,#171733);border:1px dashed var(--purple2,#a855f7);border-radius:14px;padding:10px;margin:10px 0}
+.shareTextPreview{margin:7px 0 0;font-size:12.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.sharegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sharegrid .sharebtn{margin:0;padding:11px 8px}
+.btn.sharebtn.wa{background:linear-gradient(90deg,#128c4a,#25d366);box-shadow:0 10px 24px rgba(37,211,102,.35)}
+.btn.sharebtn.tg{background:linear-gradient(90deg,#1d7fc4,#38bdf8);box-shadow:0 10px 24px rgba(56,189,248,.35)}
+.btn.sharebtn.gold{background:linear-gradient(90deg,#d97706,#fbbf24);color:#451a03;box-shadow:0 10px 24px rgba(251,191,36,.4)}
 #snakeCanvas{width:100%;max-width:340px;aspect-ratio:1;display:block;margin:8px auto;border-radius:14px;border:1px solid var(--border);background:#0b1020;touch-action:none}
 .snakepad{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center;margin:10px auto 2px}
 .snakepad button{height:50px;border-radius:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:19px;cursor:pointer}
@@ -1755,10 +1809,9 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
 
 <!-- MINING (bottom menu category; Blog ab sirf Settings/Home footer mein) -->
 <section id="view-mining" class="view">
- <h2>⛏️ Mining</h2><p class="muted">Mining shuru karo — 3 ghante baad 200–300 FC claim milega. Roz mining karke level bhi badhao.</p>
+ <h2>⛏️ Mining</h2>
  <div id="miningPage"></div>
- <div class="card"><h3>⛏️ Mining kaise kaam karti hai?</h3>
-  <p class="muted small" style="margin:0">1. Mining Shuru Karo dabao, 3 ghante ka timer chalega.<br>2. Timer poora hone par Claim button khulega — 200–300 FC auto milega.<br>3. Claim ke baad dobara mining shuru kar sakte ho. Channel join + verify zaroori hai.</p></div>
+ <div class="mininghow"><span>▶️ Shuru karo</span><span>⏱️ 3 ghante wait</span><span>🎁 200–300 FC</span></div>
 </section>
 
 <!-- REFERRAL (inside profile flow, also reachable) -->
@@ -1767,13 +1820,13 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="card"><h3>Invite Friends</h3><p class="muted small">Tumhara referral code: <b id="refCode">—</b></p>
  <div class="linkrow"><input id="refLink" readonly value=""><button class="btn smallbtn" onclick="copyRef()">Copy</button></div>
  <button class="btn" style="margin-top:10px" onclick="invite()">Invite Friend</button>
- <div class="grid2" style="margin-top:12px"><div class="card stat"><div class="muted">Invited</div><b id="refInvited">0</b></div>
- <div class="card stat"><div class="muted">Successful</div><b id="refSuccess">0</b></div></div>
- <div id="refProgress" style="margin-top:10px"></div></div>
- <div class="card"><h3>🎁 Referral Milestone Rewards</h3>
-  <p class="muted small" style="margin:0 0 4px"><b>1 dost = 100 FC, 2 dost = 300 FC</b> — jitne zyada dost, utna bada bonus! Milestone sirf <b>qualified</b> doston par khulta hai (dost channel join + verify kare tabhi gintee badhti hai). Har milestone ek baar claim hoga, base referral reward ke upar.</p>
-  <div id="refTiers"></div>
-  <p class="muted small">Self-referral aur duplicate rewards blocked hain.</p></div>
+ <div class="refstats"><div class="refstat"><div class="muted">Invited</div><b id="refInvited">0</b></div>
+ <div class="refstat"><div class="muted">Successful</div><b id="refSuccess">0</b></div></div>
+ <div id="refProgress"></div></div>
+ <div id="shareStudio"></div>
+ <div class="card"><h3 style="margin:0">🎁 Referral Milestone Rewards</h3>
+  <p class="msnote"><b>1 dost = 100 FC, 2 dost = 300 FC</b> — qualified dost = channel join + verify. Har milestone ek baar claim.</p>
+  <div id="refTiers"></div></div>
  <div class="card"><h3>👥 Mere Invited Dost</h3><div id="refList"><p class="muted small">Abhi koi dost invite nahi hua hai.</p></div></div></section>
 
 <!-- PROFILE -->
@@ -2052,6 +2105,8 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
 // Khali rakha to app DEMO mode mein chalegi (design preview, asli coins nahi).
 const API_BASE = "https://gaming-hub-api.roshanik-gaminghub.workers.dev";
 const BOT_USERNAME = "GamingHubOfficialBot";
+try{ const _pr = new URLSearchParams(location.search).get('ref');
+  if (_pr) localStorage.setItem('gh_pending_ref', _pr.slice(0,32)); }catch(e){}
 const CHANNEL_LINK = "https://t.me/GamingHubOfficialChannel";
 const PROMO_CHANNEL_LINK = "https://t.me/FreeFCCodes";
 
@@ -2671,7 +2726,8 @@ function showAuthGate(){
   gate.classList.toggle('show', showGate);
   if (showGate) {
     try{
-      const ref = new URLSearchParams(location.search).get('ref');
+      const ref = new URLSearchParams(location.search).get('ref')
+        || localStorage.getItem('gh_pending_ref') || '';
       if (ref) document.getElementById('authRef').value = ref.slice(0,32);
     }catch(e){}
   }
@@ -2736,7 +2792,13 @@ async function authSubmit(ev){
   }finally{ btn.disabled = false; }
   return false;
 }
-function continueWithTelegram(){ openExternal('https://t.me/' + BOT_USERNAME, {telegram:true}); }
+function continueWithTelegram(){
+  let ref = '';
+  try{ ref = (new URLSearchParams(location.search).get('ref')
+    || localStorage.getItem('gh_pending_ref') || '').slice(0,32); }catch(e){}
+  openExternal('https://t.me/' + BOT_USERNAME + (ref ? '?start=' + encodeURIComponent(ref) : ''),
+    {telegram:true});
+}
 function toggleAuthPassword(){
   const inp=document.getElementById('authPassword'), eye=document.getElementById('authPassEye');
   if(!inp) return;
@@ -3219,27 +3281,28 @@ async function redeemPromo(){
 
 // ===== ⛏️ MINING: 3 ghante timer, phir 200-300 FC claim =====
 let miningState = null, miningTimerInt = null, miningBusy = false;
-function miningCardHtml(){
+function miningCardHtml(big){
   const m = miningState;
   let sub, btn;
   if (DEMO){
-    sub = 'DEMO preview: asli mining backend live hone ke baad chalegi — 3 ghante mein 200–300 FC.';
-    btn = '<button class="btn" style="margin-top:9px" disabled>⛏️ Mining Shuru Karo</button>';
+    sub = L('DEMO preview — backend live hone par chalegi.','DEMO preview — runs once the backend is live.');
+    btn = '<button class="btn" disabled>⛏️ Mining Shuru Karo</button>';
   } else if (!state.channelJoined){
     sub = 'Channel join + verify karne ke baad mining khulegi 🔒';
-    btn = '<button class="btn" style="margin-top:9px" onclick="event.stopPropagation();show(\'tasks\')">🔒 Pehle Channel Join Karo</button>';
+    btn = '<button class="btn" onclick="event.stopPropagation();show(\'tasks\')">🔒 Pehle Channel Join Karo</button>';
   } else if (!m){
     sub = 'Mining load ho rahi hai…';
-    btn = '<button class="btn" style="margin-top:9px" disabled>⛏️ Mining Shuru Karo</button>';
+    btn = '<button class="btn" disabled>⛏️ Mining Shuru Karo</button>';
   } else if (m.status === 'idle'){
-    sub = 'Mining shuru karo — 3 ghante baad 200–300 FC claim milega.';
-    btn = '<button class="btn" style="margin-top:9px" onclick="event.stopPropagation();startMining()">⛏️ Mining Shuru Karo</button>';
+    sub = '';
+    btn = '<button class="btn" onclick="event.stopPropagation();startMining()">⛏️ Mining Shuru Karo</button>';
   } else if (m.status === 'mining'){
     sub = '<span data-mining-count data-no-i18n></span>';
-    btn = '<button class="btn claimed" style="margin-top:9px" disabled aria-disabled="true" data-mining-btn>⏳ Mining chal rahi hai…</button>';
+    btn = '<button class="btn claimed" disabled aria-disabled="true">⛏️ '
+      + L('Mining chal rahi hai…','Mining in progress…') + '</button>';
   } else {
-    sub = '🎉 Mining poori ho gayi — apna reward claim karo!';
-    btn = '<button class="btn miningclaimbtn" style="margin-top:9px;background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899)" onclick="event.stopPropagation();claimMining()">🎁 Claim Karo (200–300 FC)</button>';
+    sub = L('🎉 Ready hai — reward claim karo!','🎉 Ready — claim your reward!');
+    btn = '<button class="btn miningclaimbtn" style="background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899)" onclick="event.stopPropagation();claimMining()">🎁 Claim Karo (200–300 FC)</button>';
   }
   const mstate = DEMO || !state.channelJoined || !m ? 'mining-locked'
     : m.status === 'mining' ? 'mining-active' : m.status === 'ready' ? 'mining-ready' : 'mining-idle';
@@ -3248,14 +3311,21 @@ function miningCardHtml(){
   if(boostTokens>0 && m && (m.status==='mining'||m.status==='ready'))
     btn += '<button class="btn secondary" style="margin-top:7px" onclick="event.stopPropagation();useShopItem(\'mining_boost\')">🚀 Mining Boost Lagao (+100 FC, Token: '+boostTokens+')</button>';
   if (miningBusy) // start/claim chal raha hai — button disabled dikhe, double-tap na ho
-    btn = '<button class="btn" style="margin-top:9px" disabled aria-disabled="true" aria-busy="true">⏳ …</button>';
-  return '<div class="card miningcard ' + mstate + '" role="button" tabindex="0" style="cursor:pointer" onclick="tapMining()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();tapMining()}"><div class="row">'
-    + '<div class="miningiconwrap" aria-hidden="true"><span class="miningspark s1">✨</span><span class="miningspark s2">⭐</span><span class="miningspark s3">✨</span><div class="miningicon"><span class="miningpick">⛏️</span></div><span class="miningrock">🪨</span><span class="miningcoin">🪙</span></div>'
-    + '<div class="grow"><span class="glowbadge">⛏️ MINING • 3 GHANTE</span>'
-    + '<h3 style="margin-top:4px">Mining — 200–300 FC</h3>'
-    + '<div class="muted small">' + sub + '</div></div></div>'
-    + '<div class="miningbar"><i data-mining-bar style="width:' + pct + '%"></i></div>'
-    + btn + '</div>';
+    btn = '<button class="btn" disabled aria-disabled="true" aria-busy="true">⏳ …</button>';
+  const icon = '<div class="miningiconwrap" aria-hidden="true"><span class="miningspark s1">✨</span><span class="miningspark s2">⭐</span><span class="miningspark s3">✨</span><div class="miningicon"><span class="miningpick">⛏️</span></div><span class="miningrock">🪨</span><span class="miningcoin">🪙</span></div>';
+  const chips = '<div class="miningchips' + (big ? '' : ' left') + '"><span class="miningchip">⏱️ '
+    + L('3 ghante','3 hours') + '</span><span class="miningchip">'
+    + (big ? '🔁 ' + L('Claim ke baad dobara','Again after claim') : '🎁 200–300 FC')
+    + '</span></div>';
+  const bar = '<div class="miningbar"><i data-mining-bar style="width:' + pct + '%"></i></div>';
+  const subHtml = sub ? '<div class="muted small miningsub">' + sub + '</div>' : '';
+  const head = big
+    ? icon + '<div class="miningreward" data-no-i18n>🪙 200–300 FC</div>' + chips + subHtml
+    : '<div class="row">' + icon + '<div class="grow"><h3 style="margin:0">⛏️ Mining</h3>'
+      + chips + subHtml + '</div></div>';
+  return '<div class="card miningcard ' + mstate + (big ? ' mininghero' : '')
+    + '" role="button" tabindex="0" style="cursor:pointer" onclick="tapMining()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();tapMining()}">'
+    + head + bar + btn + '</div>';
 }
 function paintMiningTimes(){
   const m = miningState; if (!m || m.status !== 'mining') return;
@@ -3265,15 +3335,13 @@ function paintMiningTimes(){
   if (left <= 0){ m.status = 'ready'; m.progress_percent = 100; renderMining();
     try{ if(prefs.miningRemind) toast('⛏️ Mining ready hai — 200–300 FC claim karo!'); }catch(e){} return; }
   document.querySelectorAll('[data-mining-count]').forEach(el=>{
-    el.innerHTML = '⛏️ Mining chal rahi hai — claim <span class="miningtime">'
-      + fmtCountdown(left) + '</span> mein khulega'; });
+    el.innerHTML = '⏳ <span class="miningtime">' + fmtCountdown(left) + '</span> '
+      + L('baaki','left'); });
   document.querySelectorAll('[data-mining-bar]').forEach(el=>{ el.style.width = pct + '%'; });
-  document.querySelectorAll('[data-mining-btn]').forEach(el=>{
-    el.textContent = '⏳ ' + fmtCountdown(left) + ' baaki'; });
 }
 function renderMining(){
-  ['miningHome','miningTasks','miningPage'].forEach(id=>{
-    const el = document.getElementById(id); if (el) el.innerHTML = miningCardHtml(); });
+  [['miningHome',false],['miningTasks',false],['miningPage',true]].forEach(([id,big])=>{
+    const el = document.getElementById(id); if (el) el.innerHTML = miningCardHtml(big); });
   try{ applyI18n(document.getElementById('view-home')); applyI18n(document.getElementById('view-tasks')); applyI18n(document.getElementById('view-mining')); }catch(e){}
   paintMiningTimes();
   clearInterval(miningTimerInt); miningTimerInt = null;
@@ -3434,7 +3502,7 @@ function show(name){
   if (name==='profilesettings') renderProfileSettings();
   if (name==='games') renderGames();
   if (name==='profile') renderAchievements();
-  if (name==='referral') renderRefTiers();
+  if (name==='referral'){ renderRefTiers(); renderShareCard(); }
   if (name==='mining'){ renderMining(); loadMining(); }
   if (name==='wallet'){ renderTxList(); loadShop(); }
   // Visit/open task ka server event: page khulte hi record (din mein ek baar).
@@ -3960,7 +4028,7 @@ function render(){ try{ renderDpCard(); }catch(e){}
   const _psrc=document.getElementById('psRefCode'); if(_psrc) _psrc.value=state.refCode;
   const _psui=document.getElementById('psUidInput');
   if(_psui && document.activeElement!==_psui) _psui.value=state.uid||'';
-  document.getElementById('refLink').value = 'https://t.me/' + BOT_USERNAME + '?start=' + state.refCode;
+  document.getElementById('refLink').value = shareWebLink();
   renderTxList();
   renderDailyMissions();
   renderRefTiers();
@@ -5437,15 +5505,9 @@ async function claimBattleTask(game, slug){
     battleErrorToast(game, e);
   } finally { battleBusy = false; }
 }
-function copyRef(){ const v=document.getElementById('refLink').value;
-  copyText(v);
-  recordEvent('share_referral');
-  toast('Referral link copy ho gaya'); }
-function invite(){ recordEvent('share_referral');
-  const link=document.getElementById('refLink').value;
-  const share='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Gaming Hub join karo aur coins kamao!');
-  openExternal(share, {telegram:true}); }
-function shareApp(){ invite(); }
+function copyRef(){ copyShareLink(); }
+function invite(){ shareTelegram(); }
+function shareApp(){ shareNative(); }
 
 
 // ===== LUDO MULTIPLAYER =====
@@ -5926,8 +5988,8 @@ function renderRefTiers(){
   const rw = state.refRewards || null;
   const line=document.getElementById('refRewardLine');
   if(line && rw) line.innerHTML = L(
-    'Dost ko invite karo — dost channel join + verify kare to <b>dono ko</b> reward milega: tumhe <b>+'+rw.referrer+' FC</b>, dost ko <b>+'+rw.new_user+' FC</b>. Upar se milestone bonus: <b>1 dost = 100 FC, 2 dost = 300 FC</b> aur aage aur bada!',
-    'Invite a friend — when they join + verify the channel, <b>both of you</b> get rewarded: you <b>+'+rw.referrer+' FC</b>, your friend <b>+'+rw.new_user+' FC</b>. Plus milestone bonuses: <b>1 friend = 100 FC, 2 friends = 300 FC</b> and bigger after that!');
+    'Dost channel join + verify kare to <b>dono ko</b> reward: tumhe <b>+'+rw.referrer+' FC</b>, dost ko <b>+'+rw.new_user+' FC</b>.',
+    'When a friend joins + verifies the channel, <b>both of you</b> get rewarded: you <b>+'+rw.referrer+' FC</b>, your friend <b>+'+rw.new_user+' FC</b>.');
   const serverMs = (prog && Array.isArray(prog.milestones)) ? prog.milestones : null;
   const milestones = REF_MILESTONES.map(m=>{
     const sm = serverMs ? serverMs.find(x=>Number(x.n)===m.n) : null;
@@ -5940,16 +6002,12 @@ function renderRefTiers(){
   const pbox=document.getElementById('refProgress');
   if(pbox && prog){
     const nextMs = milestones.find(m=>!m.claimed) || null;
-    const pct = nextMs ? Math.min(100, Math.round(success/nextMs.n*100)) : 100;
-    pbox.innerHTML = '<div class="row between"><b>🎯 '+L('Referral Progress','Referral Progress')+'</b>'
-      + '<span class="badge" data-no-i18n>'+success+' '+L('successful','successful')+'</span></div>'
-      + '<div class="gatebar" style="margin:7px 0"><i style="width:'+pct+'%"></i></div>'
-      + '<div class="muted small">'
-      + L('Invited: ','Invited: ')+prog.invited+' • '+L('Pending: ','Pending: ')+prog.pending
-      +' • '+L('Referral se kamaye: ','Earned from referrals: ')+prog.earned_fc+' FC'
-      + (nextMs ? ' • '+L('Agla milestone: '+nextMs.n+' dost = '+nextMs.reward+' FC (aur '+Math.max(0,nextMs.n-success)+' dost)',
-                           'Next milestone: '+nextMs.n+' friends = '+nextMs.reward+' FC ('+Math.max(0,nextMs.n-success)+' more friend(s))')
-                : ' • 🎉 '+L('Saare milestones poore!','All milestones complete!'))
+    pbox.innerHTML = '<div class="muted small refprog">⏳ '
+      + L('Pending: ','Pending: ') + prog.pending
+      + ' • 🪙 ' + L('Kamaye: ','Earned: ') + prog.earned_fc + ' FC'
+      + (nextMs ? ' • 🎯 ' + L('Agla: '+nextMs.n+' dost = '+nextMs.reward+' FC',
+                                 'Next: '+nextMs.n+' friends = '+nextMs.reward+' FC')
+                : ' • 🎉 ' + L('Saare milestones poore!','All milestones complete!'))
       + '</div>';
   }
   box.innerHTML = milestones.map(m=>{
@@ -5957,20 +6015,17 @@ function renderRefTiers(){
     const right = m.claimed
       ? '<span class="badge green">✅ '+L('Claimed','Claimed')+'</span>'
       : m.claimable
-        ? '<button class="btn smallbtn" style="width:auto;padding:7px 14px" '
+        ? '<button class="btn smallbtn msclaim" '
           + (refMilestoneBusy===m.n ? 'disabled aria-busy="true"' : '')
           + ' onclick="claimRefMilestone('+m.n+')">🎁 '
-          + (refMilestoneBusy===m.n ? '…' : L('Claim Karo','Claim')+' +'+m.reward+' FC') + '</button>'
-        : '<span class="badge" data-no-i18n>'+success+'/'+m.n+'</span>';
-    return '<div class="tierrow"><div class="row between"><b>'+m.icon+' '
-      + m.n + ' ' + L('dost','friend(s)') + ' = <span data-no-i18n>'+m.reward+' FC</span></b>'
-      + right + '</div>'
-      + '<div class="gatebar"><i style="width:'+pct+'%"></i></div>'
-      + '<div class="muted small">'
-      + (m.claimed ? L('Milestone bonus mil gaya ✅','Milestone bonus received ✅')
-         : m.claimable ? L('Milestone khul gaya — Claim dabao, '+m.reward+' FC milega!','Milestone unlocked — tap Claim to get '+m.reward+' FC!')
-         : L('Aur '+(m.n-success)+' qualified dost chahiye (channel join + verify)','Need '+(m.n-success)+' more qualified friend(s) (channel join + verify)'))
-      + '</div></div>';
+          + (refMilestoneBusy===m.n ? '…' : L('Claim Karo','Claim')) + '</button>'
+        : '<span class="badge grey" data-no-i18n>🔒 '+success+'/'+m.n+'</span>';
+    return '<div class="msrow' + (m.claimed ? ' claimed' : '') + '">'
+      + '<span class="mschip">' + m.icon + ' 👥 ' + m.n + ' '
+      + L('dost', m.n===1 ? 'friend' : 'friends') + '</span>'
+      + '<div class="msmid"><div class="msreward" data-no-i18n>+' + m.reward + ' FC</div>'
+      + '<div class="gatebar"><i style="width:'+pct+'%"></i></div></div>'
+      + right + '</div>';
   }).join('');
 }
 async function claimRefMilestone(n){
@@ -6690,44 +6745,454 @@ function renderVip(){
       +'<div class="muted small" data-no-i18n>🎁 '+t.gift_cap+'/day</div></div>').join('')
     +'</div></div>';
 }
-// ----- Profile share card -----
-function shareCardText(){
-  const vip=state.vip || (state.ml && state.ml.vip);
-  const tier=vip ? vip.icon+' '+(VIP_NAMES[vip.tier]||[vip.tier])[0]+' VIP' : '';
-  return '🎮 Gaming Hub — '+(state.myName||'Player')+'\n'
-    +'⭐ Level '+state.level+(tier?' • '+tier:'')+'\n'
-    +'🪙 '+L('Kul kamai','Total earned')+': '+state.earned+' FC\n'
-    +'👥 '+L('Mera referral code','My referral code')+': '+state.refCode+'\n'
-    +'https://t.me/'+BOT_USERNAME+'?start='+state.refCode;
+// ----- Premium sharing: personalized card image + rotating texts -----
+// Website link (?ref=) WhatsApp/Telegram par OG banner preview deta hai;
+// bot link (?start=) Telegram ke andar seedha referral lagata hai.
+const SITE_URL = 'https://roshanik-bit.github.io/gaming-hub/';
+function shareWebLink(){ return SITE_URL + '?ref=' + encodeURIComponent(state.refCode || ''); }
+function shareBotLink(){ return 'https://t.me/' + BOT_USERNAME + '?start=' + encodeURIComponent(state.refCode || ''); }
+let _shareVariant = 0;
+try{ _shareVariant = Number(localStorage.getItem('gh_share_variant') || 0) || 0; }catch(e){}
+function shareTextVariants(){
+  const name = state.myName || 'Player', lvl = state.level || 1;
+  const hing = [
+    '👑 ' + name + ' ne tumhe Gaming Hub mein bulaya hai! Main Level ' + lvl + ' par hoon 🎮 Khelo, tasks karo, FC coins kamao. Mere link se join karke channel verify karo — dono ko reward milega! (FC non-cash points hain)',
+    '🎮 Bhai, Gaming Hub try kar! Main ' + name + ', Level ' + lvl + ' — roz check-in, spin, mystery chest aur mining se FC kama raha hoon. Mere referral se join kar, verify karte hi dono ko bonus milega 🔥',
+    '🪙 Free FC chahiye? Gaming Hub mein roz ke tasks se coins milte hain. Main Level ' + lvl + ' tak pahunch gaya hoon — tu bhi mere link se aa, 1 dost join+verify = 100 FC milestone bhi khulta hai! (FC non-cash hai)',
+    '🏆 Level race shuru! ' + name + ' (Level ' + lvl + ') tumhe challenge karta hai — Free Fire, PUBG, BGMI, Ludo khelo aur leaderboard par chadho. Mere link se join karo, dono ko referral reward milega 👥',
+    '🎁 Mystery chest, secret tasks aur roz ke rewards — Gaming Hub mein sab hai! Main ' + name + ', Level ' + lvl + '. Mere link se join karke channel verify karo, reward dono ko milega ✨',
+    '⛏️ Mining, Ludo room, quiz aur spin — Gaming Hub mein roz kuch naya hai. ' + name + ' Level ' + lvl + ' par hai, tum kab aa rahe ho? Mere referral link se join karo 👑'
+  ];
+  const en = [
+    '👑 ' + name + ' invited you to Gaming Hub! I am at Level ' + lvl + ' 🎮 Play, complete tasks and earn FC coins. Join with my link and verify the channel — we both get a reward! (FC are non-cash points)',
+    '🎮 Try Gaming Hub! I am ' + name + ', Level ' + lvl + ' — earning FC daily from check-in, spin, mystery chest and mining. Join with my referral and we both get a bonus on verify 🔥',
+    '🪙 Want free FC? Gaming Hub gives coins for daily tasks. I have reached Level ' + lvl + ' — join with my link, and 1 friend joining + verifying also unlocks a 100 FC milestone! (FC is non-cash)',
+    '🏆 Level race is on! ' + name + ' (Level ' + lvl + ') challenges you — play Free Fire, PUBG, BGMI and Ludo and climb the leaderboard. Join with my link and we both earn a referral reward 👥',
+    '🎁 Mystery chest, secret tasks and daily rewards — Gaming Hub has it all! I am ' + name + ', Level ' + lvl + '. Join with my link, verify the channel, and we both get rewarded ✨',
+    '⛏️ Mining, Ludo rooms, quiz and spin — something new every day on Gaming Hub. ' + name + ' is at Level ' + lvl + ', when are you joining? Use my referral link 👑'
+  ];
+  let lang = 'hinglish';
+  try{ lang = localStorage.getItem('gh_lang') || 'hinglish'; }catch(e){}
+  return lang === 'en' ? en : hing;
 }
+function shareTextCurrent(){
+  const v = shareTextVariants();
+  return v[Math.abs(_shareVariant) % v.length];
+}
+function shareTextAdvance(){
+  _shareVariant++;
+  try{ localStorage.setItem('gh_share_variant', String(_shareVariant)); }catch(e){}
+  document.querySelectorAll('.shareTextPreview').forEach(el => { el.textContent = shareTextCurrent(); });
+}
+function shuffleShareText(){ shareTextAdvance(); }
+function shareCardText(){
+  const vip = state.vip || (state.ml && state.ml.vip);
+  const tier = vip ? vip.icon + ' ' + (VIP_NAMES[vip.tier] || [vip.tier])[0] + ' VIP' : '';
+  return '🎮 Gaming Hub — ' + (state.myName || 'Player') + '\n'
+    + '⭐ Level ' + state.level + (tier ? ' • ' + tier : '') + '\n'
+    + '🪙 ' + L('Kul kamai', 'Total earned') + ': ' + state.earned + ' FC\n'
+    + '👥 ' + L('Mera referral code', 'My referral code') + ': ' + state.refCode + '\n'
+    + shareWebLink();
+}
+function shareButtonsHTML(){
+  return '<div class="sharegrid">'
+    + '<button class="btn sharebtn wa" onclick="shareWhatsApp()">🟢 WhatsApp</button>'
+    + '<button class="btn sharebtn tg" onclick="shareTelegram()">✈️ Telegram</button>'
+    + '<button class="btn sharebtn" onclick="shareNative()">📤 ' + L('Share Karo', 'Share') + '</button>'
+    + '<button class="btn secondary sharebtn" onclick="copyShareLink()">📋 ' + L('Link Copy', 'Copy Link') + '</button>'
+    + '<button class="btn sharebtn gold" onclick="shareCardImage()">🖼️ ' + L('Card Share Karo', 'Share Card') + '</button>'
+    + '<button class="btn secondary sharebtn" onclick="downloadShareCard()">⬇️ ' + L('Card Download', 'Download Card') + '</button>'
+    + '</div>';
+}
+function shareStudioHTML(withPreview){
+  return '<div class="card shareStudioCard"><h3>👑 ' + L('Mera Premium Share Card', 'My Premium Share Card') + '</h3>'
+    + '<p class="muted small" style="margin:0 0 8px">' + L('Tumhare naam, level aur referral code ke saath unique card — doston ko bhejo, har baar naya text milega.',
+        'A unique card with your name, level and referral code — send it to friends, with a fresh message every time.') + '</p>'
+    + (withPreview ? '<canvas class="shareCanvasPreview" width="1080" height="1350" aria-label="Share card preview"></canvas>' : '')
+    + '<div class="shareTextBox"><div class="row between"><b class="small">💬 ' + L('Share Text', 'Share Text') + '</b>'
+    + '<button class="btn secondary smallbtn" onclick="shuffleShareText()">🔀 ' + L('Naya Text', 'New Text') + '</button></div>'
+    + '<p class="shareTextPreview"></p></div>'
+    + shareButtonsHTML() + '</div>';
+}
+let _shareSig = '';
 function renderShareCard(){
-  const box=document.getElementById('shareBox'); if(!box) return;
-  const vip=state.vip || (state.ml && state.ml.vip);
-  box.innerHTML='<div class="card"><h3>📇 '+L('Mera Profile Card','My Profile Card')+'</h3>'
-    +'<div class="sharecard"><div style="font-size:30px">🎮</div>'
-    +'<div class="scname">'+escAttr(state.myName||'Player')+'</div>'
-    +'<div class="small" data-no-i18n>⭐ LV '+state.level
-    +(vip?' • '+vip.icon+' '+escAttr((VIP_NAMES[vip.tier]||[vip.tier])[0])+' VIP':'')+'</div>'
-    +'<div class="scstats"><div><b data-no-i18n>'+state.earned+'</b><span>'+L('Kul kamai FC','Total earned FC')+'</span></div>'
-    +'<div><b data-no-i18n>'+state.balance+'</b><span>'+L('Balance FC','Balance FC')+'</span></div>'
-    +'<div><b data-no-i18n>'+escAttr(state.refCode||'—')+'</b><span>'+L('Referral code','Referral code')+'</span></div></div></div>'
-    +'<div class="stepbtns" style="margin-top:10px">'
-    +'<button class="btn secondary" onclick="copyShareCard()">📋 '+L('Card Copy Karo','Copy Card')+'</button>'
-    +'<button class="btn" onclick="shareProfileCard()">📤 '+L('Share Karo','Share')+'</button></div></div>';
+  const sig = [state.myName, state.level, state.earned, state.balance, state.refCode,
+    state.photo, state.refSuccessCount || 0,
+    (() => { try{ return localStorage.getItem('gh_lang') || ''; }catch(e){ return ''; } })(),
+    (state.vip || (state.ml && state.ml.vip) || {}).tier || ''].join('|');
+  const box = document.getElementById('shareBox');
+  const studio = document.getElementById('shareStudio');
+  if (sig === _shareSig && box && box.innerHTML && studio && studio.innerHTML) return;
+  _shareSig = sig;
+  if (studio) studio.innerHTML = shareStudioHTML(true);
+  if (box){
+    const vip = state.vip || (state.ml && state.ml.vip);
+    box.innerHTML = '<div class="card"><h3>📇 ' + L('Mera Profile Card', 'My Profile Card') + '</h3>'
+      + '<div class="sharecard"><div style="font-size:30px">👑</div>'
+      + '<div class="scname">' + escAttr(state.myName || 'Player') + '</div>'
+      + '<div class="small" data-no-i18n>⭐ LV ' + state.level
+      + (vip ? ' • ' + vip.icon + ' ' + escAttr((VIP_NAMES[vip.tier] || [vip.tier])[0]) + ' VIP' : '') + '</div>'
+      + '<div class="scstats"><div><b data-no-i18n>' + state.earned + '</b><span>' + L('Kul kamai FC', 'Total earned FC') + '</span></div>'
+      + '<div><b data-no-i18n>' + state.balance + '</b><span>' + L('Balance FC', 'Balance FC') + '</span></div>'
+      + '<div><b data-no-i18n>' + escAttr(state.refCode || '—') + '</b><span>' + L('Referral code', 'Referral code') + '</span></div></div></div>'
+      + '<div class="shareTextBox"><div class="row between"><b class="small">💬 ' + L('Share Text', 'Share Text') + '</b>'
+      + '<button class="btn secondary smallbtn" onclick="shuffleShareText()">🔀 ' + L('Naya Text', 'New Text') + '</button></div>'
+      + '<p class="shareTextPreview"></p></div>'
+      + shareButtonsHTML() + '</div>';
+  }
+  document.querySelectorAll('.shareTextPreview').forEach(el => { el.textContent = shareTextCurrent(); });
+  document.querySelectorAll('.shareCanvasPreview').forEach(cv => { drawShareCardPreview(cv); });
 }
 function copyShareCard(){
-  recordEvent('share_referral'); // card mein referral code/link hai
-  const text=shareCardText();
-  copyText(text);
-  toast('📋 '+L('Profile card copy ho gaya','Profile card copied'));
-}
-function shareProfileCard(){
   recordEvent('share_referral');
-  const text=shareCardText();
-  const link='https://t.me/'+BOT_USERNAME+'?start='+state.refCode;
-  if(navigator.share){ navigator.share({title:'Gaming Hub',text,url:link}).catch(()=>{}); return; }
-  const share='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(text);
-  openExternal(share, {telegram:true});
+  copyText(shareCardText());
+  toast('📋 ' + L('Profile card copy ho gaya', 'Profile card copied'));
+}
+function copyShareLink(){
+  recordEvent('share_referral');
+  copyText(shareWebLink());
+  toast('📋 ' + L('Referral link copy ho gaya — preview ke saath jayega', 'Referral link copied — it will show a preview'));
+  shareTextAdvance();
+}
+function shareWhatsApp(){
+  recordEvent('share_referral');
+  const text = shareTextCurrent() + '\n\n👉 ' + shareWebLink();
+  shareTextAdvance();
+  openExternal('https://wa.me/?text=' + encodeURIComponent(text));
+}
+function shareTelegram(){
+  recordEvent('share_referral');
+  const text = shareTextCurrent();
+  shareTextAdvance();
+  openExternal('https://t.me/share/url?url=' + encodeURIComponent(shareBotLink())
+    + '&text=' + encodeURIComponent(text), {telegram: true});
+}
+function shareNative(){
+  recordEvent('share_referral');
+  const text = shareTextCurrent(), link = shareWebLink();
+  shareTextAdvance();
+  if (navigator.share){
+    navigator.share({title: 'Gaming Hub', text: text + '\n\n👉 ' + link}).catch(() => {});
+    return;
+  }
+  copyText(text + '\n\n👉 ' + link);
+  toast('📋 ' + L('Share text + link copy ho gaya', 'Share text + link copied'));
+}
+function shareProfileCard(){ shareNative(); }
+
+// ----- Personalized card image (canvas, no external assets) -----
+let _sharePhotoCache = {url: '', img: null, ok: false};
+function loadSharePhoto(){
+  const url = state.photo || '';
+  if (!url) return Promise.resolve(null);
+  if (_sharePhotoCache.url === url)
+    return Promise.resolve(_sharePhotoCache.ok ? _sharePhotoCache.img : null);
+  return new Promise(resolve => {
+    const img = new Image();
+    let done = false;
+    const finish = ok => { if (done) return; done = true;
+      _sharePhotoCache = {url, img: ok ? img : null, ok};
+      resolve(ok ? img : null); };
+    if (!url.startsWith('data:')) img.crossOrigin = 'anonymous';
+    img.onload = () => finish(true);
+    img.onerror = () => finish(false);
+    setTimeout(() => finish(false), 3000);
+    img.src = url;
+  });
+}
+function drawShareCrown(ctx, cx, cy, w){
+  const h = w * 0.62;
+  const pts = [[cx-w/2, cy+h/2], [cx-w/2-w*0.09, cy-h/2+h*0.08], [cx-w/4, cy+h*0.08],
+    [cx, cy-h/2-h*0.18], [cx+w/4, cy+h*0.08], [cx+w/2+w*0.09, cy-h/2+h*0.08], [cx+w/2, cy+h/2]];
+  ctx.save();
+  ctx.shadowColor = 'rgba(251,191,36,.75)'; ctx.shadowBlur = 34;
+  const g = ctx.createLinearGradient(0, cy-h/2, 0, cy+h/2);
+  g.addColorStop(0, '#fef08a'); g.addColorStop(0.55, '#fbbf24'); g.addColorStop(1, '#d97706');
+  ctx.beginPath();
+  pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+  ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+  ctx.shadowBlur = 0; ctx.lineWidth = 4; ctx.strokeStyle = '#92400e'; ctx.stroke();
+  ctx.fillStyle = '#b45309';
+  roundRectPath(ctx, cx-w/2, cy+h/2-h*0.2, w, h*0.24, 10); ctx.fill();
+  [[cx-w/4, '#38bdf8'], [cx, '#ec4899'], [cx+w/4, '#38bdf8']].forEach(([jx, jc]) => {
+    ctx.beginPath(); ctx.arc(jx, cy+h/2-h*0.08, w*0.055, 0, 7);
+    ctx.fillStyle = jc; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); });
+  [[cx-w/2-w*0.09, cy-h/2], [cx, cy-h/2-h*0.22], [cx+w/2+w*0.09, cy-h/2]].forEach(([tx, ty]) => {
+    ctx.beginPath(); ctx.arc(tx, ty, w*0.062, 0, 7);
+    ctx.fillStyle = '#fde047'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#92400e'; ctx.stroke(); });
+  ctx.restore();
+}
+function roundRectPath(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
+}
+function drawShareCard(ctx, W, H, photo){
+  const name = state.myName || 'Player', lvl = state.level || 1;
+  const vip = state.vip || (state.ml && state.ml.vip);
+  const tierName = vip ? (VIP_NAMES[vip.tier] || [vip.tier])[0] + ' VIP' : '';
+  // background
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0a0826'); bg.addColorStop(0.5, '#4c1d95'); bg.addColorStop(1, '#831861');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  [[170, 120, 330, 'rgba(124,58,237,.55)'], [950, 180, 300, 'rgba(219,39,119,.45)'],
+   [540, 1330, 420, 'rgba(245,158,11,.28)']].forEach(([x, y, r, col]) => {
+    const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg; ctx.fillRect(x-r, y-r, r*2, r*2); });
+  ctx.fillStyle = 'rgba(255,255,255,.14)';
+  for (let gx = 46; gx < W; gx += 52) for (let gy = 42; gy < H; gy += 52){
+    ctx.beginPath(); ctx.arc(gx, gy, 2.4, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(251,191,36,.85)'; ctx.lineWidth = 4;
+  roundRectPath(ctx, 18, 18, W-36, H-36, 34); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  drawShareCrown(ctx, W/2, 118, 168);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 84px system-ui, sans-serif';
+  ctx.shadowColor = 'rgba(46,16,101,.9)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 5;
+  ctx.fillText('GAMING HUB', W/2, 228);
+  ctx.shadowOffsetY = 0;
+  ctx.fillStyle = '#fbbf24';
+  roundRectPath(ctx, W/2-150, 272, 300, 9, 5); ctx.fill();
+  // DP circle with gold ring
+  const dcx = W/2, dcy = 452, dr = 128;
+  ctx.save();
+  ctx.shadowColor = 'rgba(251,191,36,.8)'; ctx.shadowBlur = 44;
+  ctx.beginPath(); ctx.arc(dcx, dcy, dr+8, 0, 7); ctx.fillStyle = '#fbbf24'; ctx.fill();
+  ctx.restore();
+  ctx.save();
+  ctx.beginPath(); ctx.arc(dcx, dcy, dr, 0, 7); ctx.clip();
+  if (photo){
+    const s = Math.max((dr*2)/photo.naturalWidth, (dr*2)/photo.naturalHeight);
+    const w = photo.naturalWidth*s, h = photo.naturalHeight*s;
+    ctx.drawImage(photo, dcx-w/2, dcy-h/2, w, h);
+  } else {
+    const pg = ctx.createLinearGradient(dcx-dr, dcy-dr, dcx+dr, dcy+dr);
+    pg.addColorStop(0, '#7c3aed'); pg.addColorStop(1, '#ec4899');
+    ctx.fillStyle = pg; ctx.fillRect(dcx-dr, dcy-dr, dr*2, dr*2);
+    ctx.fillStyle = '#fff'; ctx.font = '900 118px system-ui, sans-serif';
+    ctx.fillText((name.trim()[0] || 'G').toUpperCase(), dcx, dcy+6);
+  }
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(dcx, dcy, dr+8, 0, 7);
+  ctx.lineWidth = 5; ctx.strokeStyle = '#92400e'; ctx.stroke();
+  // level pill
+  const pill = '⭐ LEVEL ' + lvl + (tierName ? '  •  ' + tierName : '');
+  ctx.font = '900 37px system-ui, sans-serif';
+  const pw = ctx.measureText(pill).width + 64;
+  const pg2 = ctx.createLinearGradient(dcx-pw/2, 0, dcx+pw/2, 0);
+  pg2.addColorStop(0, '#d97706'); pg2.addColorStop(0.5, '#fbbf24'); pg2.addColorStop(1, '#d97706');
+  ctx.fillStyle = pg2; roundRectPath(ctx, dcx-pw/2, dcy+dr-30, pw, 62, 31); ctx.fill();
+  ctx.fillStyle = '#451a03'; ctx.fillText(pill, dcx, dcy+dr+2);
+  // name (shrink to fit)
+  let nfs = 66;
+  ctx.font = '900 ' + nfs + 'px system-ui, sans-serif';
+  while (ctx.measureText(name).width > W-170 && nfs > 34){
+    nfs -= 4; ctx.font = '900 ' + nfs + 'px system-ui, sans-serif'; }
+  ctx.fillStyle = '#ffffff'; ctx.fillText(name, W/2, 688);
+  ctx.font = '700 33px system-ui, sans-serif'; ctx.fillStyle = '#c4b5fd';
+  ctx.fillText(L('Gaming Hub Player — mere saath khelo!', 'Gaming Hub Player — come play with me!'), W/2, 742);
+  // stats boxes
+  const stats = [[String(state.earned || 0), L('Kul Kamai FC', 'Total Earned FC')],
+    [String(state.balance || 0), L('Balance FC', 'Balance FC')],
+    [String(state.refSuccessCount || 0), L('Dost Join Hue', 'Friends Joined')]];
+  stats.forEach(([v, lab], i) => {
+    const bw = 292, bh = 128, x = 66 + i*(bw+24), y = 786;
+    ctx.fillStyle = 'rgba(255,255,255,.10)';
+    roundRectPath(ctx, x, y, bw, bh, 24); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fbbf24'; ctx.font = '900 52px system-ui, sans-serif';
+    ctx.fillText(v, x+bw/2, y+46);
+    ctx.fillStyle = '#e9d5ff'; ctx.font = '700 27px system-ui, sans-serif';
+    ctx.fillText(lab, x+bw/2, y+94);
+  });
+  ctx.fillStyle = '#ffffff'; ctx.font = '800 36px system-ui, sans-serif';
+  ctx.fillText(L('Mere link se join karo — dono ko reward milega!',
+                 'Join with my link — we both get a reward!'), W/2, 968);
+  // referral code + link (left) and QR (right)
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#c4b5fd'; ctx.font = '700 28px system-ui, sans-serif';
+  ctx.fillText(L('Mera Referral Code', 'My Referral Code'), 70, 1032);
+  ctx.fillStyle = '#fbbf24'; ctx.font = '900 58px system-ui, sans-serif';
+  ctx.fillText(state.refCode || '—', 70, 1092);
+  ctx.fillStyle = '#ffffff'; ctx.font = '700 29px system-ui, sans-serif';
+  ctx.fillText('roshanik-bit.github.io/gaming-hub', 70, 1152);
+  ctx.fillStyle = '#c4b5fd'; ctx.font = '600 27px system-ui, sans-serif';
+  ctx.fillText('?ref=' + (state.refCode || ''), 70, 1194);
+  ctx.fillText('@' + BOT_USERNAME, 70, 1252);
+  const qr = ghQrMatrix(shareWebLink());
+  if (qr){
+    const box = 256, qx = W-70-box, qy = 1006;
+    ctx.fillStyle = '#ffffff'; roundRectPath(ctx, qx, qy, box, box, 26); ctx.fill();
+    const quiet = 2, cell = box/(qr.size+quiet*2);
+    ctx.fillStyle = '#14102e';
+    for (let r = 0; r < qr.size; r++) for (let c = 0; c < qr.size; c++)
+      if (qr.modules[r*qr.size+c])
+        ctx.fillRect(qx+(c+quiet)*cell, qy+(r+quiet)*cell, cell+0.6, cell+0.6);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff';
+    ctx.font = '800 27px system-ui, sans-serif';
+    ctx.fillText(L('Scan karke join karo', 'Scan to join'), qx+box/2, qy+box+34);
+  }
+  ctx.textAlign = 'center';
+}
+async function makeShareCardCanvas(){
+  const photo = await loadSharePhoto();
+  const cv = document.createElement('canvas');
+  cv.width = 1080; cv.height = 1350;
+  drawShareCard(cv.getContext('2d'), 1080, 1350, photo);
+  return cv;
+}
+async function drawShareCardPreview(cv){
+  try{
+    const photo = await loadSharePhoto();
+    drawShareCard(cv.getContext('2d'), cv.width, cv.height, photo);
+  }catch(e){}
+}
+function canvasToBlob(cv){
+  return new Promise(resolve => {
+    try{ cv.toBlob(b => resolve(b), 'image/png'); }
+    catch(e){ resolve(null); }
+  });
+}
+async function shareCardBlob(){
+  let blob = await canvasToBlob(await makeShareCardCanvas());
+  if (!blob){ // DP ne canvas taint kiya ho to bina photo ke dobara banao
+    _sharePhotoCache = {url: state.photo || '', img: null, ok: false};
+    const cv = document.createElement('canvas');
+    cv.width = 1080; cv.height = 1350;
+    drawShareCard(cv.getContext('2d'), 1080, 1350, null);
+    blob = await canvasToBlob(cv);
+  }
+  return blob;
+}
+async function downloadShareCard(){
+  recordEvent('share_referral');
+  const blob = await shareCardBlob();
+  if (!blob){ toast(L('Card nahi ban paya — dobara try karo', 'Card could not be created — try again')); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gaming-hub-' + (state.refCode || 'card') + '.png';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('⬇️ ' + L('Card download ho gaya — doston ko bhejo!', 'Card downloaded — send it to friends!'));
+}
+async function shareCardImage(){
+  recordEvent('share_referral');
+  const blob = await shareCardBlob();
+  if (!blob){ toast(L('Card nahi ban paya — dobara try karo', 'Card could not be created — try again')); return; }
+  const file = new File([blob], 'gaming-hub-' + (state.refCode || 'card') + '.png',
+    {type: 'image/png'});
+  const text = shareTextCurrent() + '\n\n👉 ' + shareWebLink();
+  if (navigator.canShare && navigator.canShare({files: [file]})){
+    shareTextAdvance();
+    try{ await navigator.share({title: 'Gaming Hub', text, files: [file]}); return; }
+    catch(e){ if (e && e.name === 'AbortError') return; }
+  }
+  // Image share support nahi — download + text copy fallback
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  copyText(text);
+  shareTextAdvance();
+  toast('🖼️ ' + L('Card download ho gaya aur text copy ho gaya — dono dost ko bhejo!',
+                  'Card downloaded and text copied — send both to your friend!'));
+}
+
+// Compact QR encoder: byte mode, ECC level M, versions 1-7 (equal blocks).
+// Returns {size, modules:Uint8Array row-major 1=dark} or null if too long.
+function ghQrMatrix(text){
+  const bytes=[...new TextEncoder().encode(text)];
+  // [totalCodewords, ecPerBlock, numBlocks, alignmentCenters, remainderBits]
+  const T={1:[26,10,1,[],0],2:[44,16,1,[6,18],7],3:[70,26,1,[6,22],7],
+    4:[100,18,2,[6,26],7],5:[134,24,2,[6,30],7],6:[172,16,4,[6,34],7],
+    7:[196,18,4,[6,22,38],0]};
+  let ver=0,dataCw=0;
+  for(let v=1;v<=7;v++){ const [tot,ec,nb]=T[v]; const dc=tot-ec*nb;
+    const cap=Math.floor((dc*8-4-(v<10?8:16))/8);
+    if(bytes.length<=cap){ ver=v; dataCw=dc; break; } }
+  if(!ver) return null;
+  const [tot,ecLen,nb,align,remBits]=T[ver];
+  // bit stream
+  const bits=[];
+  const push=(val,len)=>{ for(let i=len-1;i>=0;i--) bits.push((val>>>i)&1); };
+  push(0b0100,4); push(bytes.length,8);
+  bytes.forEach(b=>push(b,8));
+  const capBits=dataCw*8;
+  push(0,Math.min(4,capBits-bits.length));
+  while(bits.length%8) bits.push(0);
+  const data=[]; for(let i=0;i<bits.length;i+=8){
+    let b=0; for(let j=0;j<8;j++) b=(b<<1)|bits[i+j]; data.push(b); }
+  for(let p=0;data.length<dataCw;p++) data.push(p%2?0x11:0xEC);
+  // GF(256) tables, primitive 0x11D
+  const EXP=new Uint8Array(512),LOG=new Uint8Array(256);
+  let x=1; for(let i=0;i<255;i++){ EXP[i]=x; LOG[x]=i; x<<=1; if(x&0x100)x^=0x11D; }
+  for(let i=255;i<512;i++) EXP[i]=EXP[i-255];
+  const gmul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+  // RS generator
+  let gen=[1];
+  for(let i=0;i<ecLen;i++){ const ng=new Array(gen.length+1).fill(0);
+    for(let j=0;j<gen.length;j++){ ng[j]^=gmul(gen[j],EXP[i]); ng[j+1]^=gen[j]; }
+    gen=ng; } // coefficients ascending? verified against segno in tests
+  const rsEc=(msg)=>{ const res=new Array(ecLen).fill(0);
+    for(const b of msg){ const f=b^res.shift(); res.push(0);
+      // gen ascending: gen[k] multiplies x^k; divisor coeffs for x^(ecLen-1..0)
+      for(let i=0;i<ecLen;i++) res[i]^=gmul(gen[ecLen-1-i],f); }
+    return res; };
+  const per=dataCw/nb, blocks=[],ecs=[];
+  for(let i=0;i<nb;i++){ const blk=data.slice(i*per,(i+1)*per);
+    blocks.push(blk); ecs.push(rsEc(blk)); }
+  const final=[];
+  for(let i=0;i<per;i++) for(let b=0;b<nb;b++) final.push(blocks[b][i]);
+  for(let i=0;i<ecLen;i++) for(let b=0;b<nb;b++) final.push(ecs[b][i]);
+  const fb=[]; final.forEach(b=>push2(fb,b)); for(let i=0;i<remBits;i++) fb.push(0);
+  function push2(a,b){ for(let i=7;i>=0;i--) a.push((b>>>i)&1); }
+  const size=ver*4+17;
+  const m=new Int8Array(size*size).fill(-1); // -1 empty, 0 light, 1 dark
+  const fn=new Uint8Array(size*size);
+  const set=(r,c,v)=>{ m[r*size+c]=v; fn[r*size+c]=1; };
+  const finder=(r0,c0)=>{ for(let dr=-1;dr<=7;dr++) for(let dc=-1;dc<=7;dc++){
+    const r=r0+dr,c=c0+dc; if(r<0||c<0||r>=size||c>=size) continue;
+    const dark=(dr>=0&&dr<=6&&(dc===0||dc===6))||(dc>=0&&dc<=6&&(dr===0||dr===6))
+      ||(dr>=2&&dr<=4&&dc>=2&&dc<=4);
+    set(r,c,dark?1:0); } };
+  finder(0,0); finder(0,size-7); finder(size-7,0);
+  for(let i=8;i<size-8;i++){ set(6,i,i%2?0:1); set(i,6,i%2?0:1); }
+  align.forEach((r,i)=>align.forEach((c,j)=>{
+    if((i===0&&j===0)||(i===0&&j===align.length-1)||(i===align.length-1&&j===0)) return;
+    for(let dr=-2;dr<=2;dr++) for(let dc=-2;dc<=2;dc++)
+      set(r+dr,c+dc,(Math.max(Math.abs(dr),Math.abs(dc))!==1)?1:0); }));
+  set(size-8,8,1); // dark module
+  // reserve format info areas
+  for(let i=0;i<9;i++){ if(!fn[8*size+i]) set(8,i,0); if(!fn[i*size+8]) set(i,8,0); }
+  for(let i=0;i<8;i++){ set(8,size-1-i,0); set(size-1-i,8,0); }
+  set(size-8,8,1);
+  // version info (v>=7)
+  if(ver>=7){ let rem=ver; for(let i=0;i<12;i++) rem=(rem<<1)^(((rem>>11)&1)?0x1F25:0);
+    const vbits=(ver<<12)|(rem&0xFFF);
+    for(let i=0;i<18;i++){ const bit=(vbits>>>i)&1;
+      set(Math.floor(i/3),size-11+(i%3),bit); set(size-11+(i%3),Math.floor(i/3),bit); } }
+  // data placement, mask 0 applied later per-module (mask fixed = 0 is valid)
+  let bi=0,up=true;
+  for(let col=size-1;col>0;col-=2){ if(col===6) col--;
+    for(let i=0;i<size;i++){ const r=up?size-1-i:i;
+      for(const c of [col,col-1]){ if(fn[r*size+c]) continue;
+        let bit=bi<fb.length?fb[bi++]:0;
+        if((r+c)%2===0) bit^=1; // mask 0
+        m[r*size+c]=bit; } }
+    up=!up; }
+  // format info: ECC M indicator = 00, mask = 000
+  const fdata=(0b00<<3)|0; let frem=fdata;
+  for(let i=0;i<10;i++) frem=(frem<<1)^(((frem>>9)&1)?0x537:0);
+  const fbits=((fdata<<10)|(frem&0x3FF))^0x5412;
+  const fbit=i=>(fbits>>>i)&1;
+  for(let i=0;i<6;i++) m[i*size+8]=fbit(i);
+  m[7*size+8]=fbit(6); m[8*size+8]=fbit(7); m[8*size+7]=fbit(8);
+  for(let i=9;i<15;i++) m[8*size+(14-i)]=fbit(i);
+  for(let i=0;i<8;i++) m[8*size+(size-1-i)]=fbit(i);
+  for(let i=8;i<15;i++) m[(size-15+i)*size+8]=fbit(i);
+  m[(size-8)*size+8]=1;
+  return {size,modules:m,version:ver};
 }
 // ----- Welcome tour (first open, skip, once) -----
 const TOUR_STEPS=[
@@ -6915,6 +7380,7 @@ document.addEventListener('keydown',e=>{
 // ===== LANGUAGE (Hinglish / English) =====
 // Dictionary keyed by the original Hinglish string: [hinglish, english]
 const I18N = [
+["Gaming Hub — Khelo, Tasks Karo, FC Coins Kamao","Gaming Hub — Play, Complete Tasks, Earn FC Coins"],
 ["Telegram ya Email — ek hi account, ek hi balance","Telegram or Email — one account, one balance"],
 ["Browser ho ya Telegram — ek hi account, ek hi balance, saare games aur rewards dono jagah same.","Browser or Telegram — one account, one balance, all games and rewards the same in both places."],
 ["🎮 Free Fire, PUBG, BGMI, Ludo aur Snake","🎮 Free Fire, PUBG, BGMI, Ludo and Snake"],
@@ -7012,11 +7478,7 @@ const I18N = [
 ["Home ya Settings mein Download App dabao. Android APK abhi Coming Soon hai — abhi phone/laptop par install wala tareeka hi asli hai.","Tap Download App on Home or in Settings. The Android APK is Coming Soon — installing on your phone/laptop is the real way for now."],
 ["Free Fire page par naya sahi UID daal kar phir se Save dabao, purana badal jayega.","Enter the correct UID on the Free Fire page and tap Save again; the old one will be replaced."],
 ["🔒 Premium DP Logo Level 5 par unlock hoga","🔒 Premium DP Logo unlocks at Level 5"],
-["⛏️ MINING • 3 GHANTE","⛏️ MINING • 3 HOURS"],
-["Mining — 200–300 FC","Mining — 200–300 FC"],
-["Mining shuru karo — 3 ghante baad 200–300 FC claim milega.","Start mining — claim 200–300 FC after 3 hours."],
 ["⛏️ Mining Shuru Karo","⛏️ Start Mining"],
-["🎉 Mining poori ho gayi — apna reward claim karo!","🎉 Mining complete — claim your reward!"],
 ["🎁 Claim Karo (200–300 FC)","🎁 Claim (200–300 FC)"],
 ["Mining load ho rahi hai…","Loading mining…"],
 ["Channel join + verify karne ke baad mining khulegi 🔒","Mining unlocks after joining + verifying the channel 🔒"],
@@ -7609,16 +8071,12 @@ const I18N = [
 ["Level 100 par Dollar Exchange khulega — roz tasks karke XP kamao, level dheere-dheere badhega.","Dollar Exchange unlocks at Level 100 — earn XP from daily tasks; your level rises slowly."],
 ["• Computer se jeet:","• Win vs Computer:"],
 ["• Roz zyada se zyada 3 jeet par reward","• Rewards on up to 3 wins per day"],
-["Self-referral aur duplicate rewards blocked hain.","Self-referral and duplicate rewards are blocked."],
-["Mining shuru karo — 3 ghante baad 200–300 FC claim milega. Roz mining karke level bhi badhao.","Start mining — claim 200–300 FC after 3 hours. Mine daily to raise your level too."],
-["⛏️ Mining kaise kaam karti hai?","⛏️ How does mining work?"],
 ["🎁 Referral Milestone Rewards","🎁 Referral Milestone Rewards"],
-["1. Mining Shuru Karo dabao, 3 ghante ka timer chalega.","1. Tap Start Mining; a 3-hour timer will run."],
-["2. Timer poora hone par Claim button khulega — 200–300 FC auto milega.","2. When the timer finishes, the Claim button unlocks — you get 200–300 FC automatically."],
-["3. Claim ke baad dobara mining shuru kar sakte ho. Channel join + verify zaroori hai.","3. After claiming, you can start mining again. Channel join + verify is required."],
+["— qualified dost = channel join + verify. Har milestone ek baar claim.","— qualified friend = channel join + verify. Each milestone claims once."],
+["▶️ Shuru karo","▶️ Start it"],
+["⏱️ 3 ghante wait","⏱️ Wait 3 hours"],
+["🎁 200–300 FC","🎁 200–300 FC"],
 ["1 dost = 100 FC, 2 dost = 300 FC","1 friend = 100 FC, 2 friends = 300 FC"],
-["— jitne zyada dost, utna bada bonus! Milestone sirf","— the more friends, the bigger the bonus! Milestones unlock only on"],
-["doston par khulta hai (dost channel join + verify kare tabhi gintee badhti hai). Har milestone ek baar claim hoga, base referral reward ke upar.","friends (the count rises only when a friend joins + verifies the channel). Each milestone can be claimed once, on top of the base referral reward."],
 ["DEMO: Asli FC backend live hone par milega","DEMO: Real FC will be given once the backend is live"],
 ["DEMO: Asli FC backend live hone par milega — abhi fake coin nahi hoga","DEMO: Real FC will be given once the backend is live — no fake coins now"],
 ["✅ Ye task aaj ho gaya hai","✅ This task is done for today"],

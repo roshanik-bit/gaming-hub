@@ -1,5 +1,5 @@
 // Gaming Hub service worker — app shell cache (mobile + desktop PWA)
-const CACHE = 'gaming-hub-v4';
+const CACHE = 'gaming-hub-v5';
 const SHELL = [
   './',
   './index.html',
