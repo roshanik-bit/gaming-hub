@@ -1850,6 +1850,40 @@ html[data-theme="light"] .card,html[data-theme="light"] .sqtile,html[data-theme=
 @media(max-width:360px){.hometiles,.homeaurgrid{gap:8px}.sqname{font-size:11.5px}}
 @media(min-width:640px) and (max-width:1023px){.hometiles,.homeaurgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1024px){.hometiles,.homeaurgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}}
+
+/* ===== Photo list: Games/Tasks dark fresh green section, safed bade cards ===== */
+#view-games{background:linear-gradient(180deg,#20713a,#14532d);border-radius:22px;padding:6px 12px 16px;margin-top:8px}
+html[data-theme="dark"] #view-games{background:linear-gradient(180deg,rgba(22,101,52,.88),rgba(10,46,26,.94))}
+#view-games>h2{color:#ffffff}
+#view-games>p{color:#d9f2df}
+#view-games .admingameshead h2{color:#ffffff}
+#view-games #gameSearch{background:#ffffff;color:#17251b;border:0}
+#adminGamesGrid{grid-template-columns:1fr;gap:10px}
+#adminGamesGrid .sqtile{display:grid;grid-template-columns:72px minmax(0,1fr) auto;column-gap:12px;align-items:center;background:#ffffff;color:#17251b;border:0;border-radius:18px;padding:12px;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#adminGamesGrid .sqart{grid-row:1/3;width:72px;height:72px;aspect-ratio:1/1;border-radius:14px}
+#adminGamesGrid .sqname{font-size:16px;font-weight:900;color:#17251b;margin:0;align-self:end;text-align:left}
+#adminGamesGrid .sqsub{display:block;align-self:start;color:#6b7a6e;font-size:12.5px;font-weight:700;margin-top:2px}
+#adminGamesGrid .sqbtns{grid-row:1/3;margin:0}
+#gamesList>.card{background:#ffffff;color:#17251b;border:0;border-radius:18px;padding:12px;margin-top:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#gamesList .task{gap:12px}
+#gamesList .task .ic{width:72px;height:72px;aspect-ratio:1/1;border-radius:14px;flex:none}
+#gamesList .task b{font-size:16px;font-weight:900;color:#17251b}
+#gamesList .task .small{font-size:12.5px;color:#6b7a6e;font-weight:700}
+#gamesList .starbtn{color:#94a39a;flex:none}
+.gameactions{display:flex;flex-direction:column;gap:6px;align-items:stretch;flex:none;margin-left:auto}
+.getpill{background:linear-gradient(90deg,#12c07f,#0aa66e)!important;color:#ffffff!important;border:0;border-radius:999px;min-width:88px;min-height:44px;padding:7px 16px;font-weight:900;font-size:13.5px;line-height:1.2;text-align:center;box-shadow:0 6px 16px rgba(10,166,110,.35);cursor:pointer}
+.getpill small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.6px;opacity:.92}
+.gameactions .kholo{background:transparent;border:0;color:#0a7a52;font-weight:850;font-size:11.5px;text-align:center;text-decoration:none;cursor:pointer;padding:2px}
+.photolist{background:linear-gradient(180deg,#20713a,#14532d)!important;border:0!important;color:#ffffff;padding:14px 12px;border-radius:20px}
+html[data-theme="dark"] .photolist{background:linear-gradient(180deg,rgba(22,101,52,.88),rgba(10,46,26,.94))!important}
+.photolist .taskwallhead h3{color:#ffffff;font-size:16px;font-weight:900}
+.photolist .taskwallrow{background:#ffffff;color:#17251b;border:0;border-radius:18px;padding:12px;margin-top:10px;gap:12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.photolist .taskwallrow .twlogo{width:72px;height:72px;aspect-ratio:1/1;border-radius:14px;border:0;font-size:34px}
+.photolist .taskwallrow .twname{font-size:16px;font-weight:900;color:#17251b}
+.photolist .taskwallrow .twtasks{font-size:12.5px;color:#6b7a6e;font-weight:700}
+.photolist .twget{min-width:88px;padding:9px 16px;font-size:13.5px}
+@media(max-width:380px){#adminGamesGrid .sqtile{grid-template-columns:62px minmax(0,1fr) auto}#adminGamesGrid .sqart{width:62px;height:62px}.photolist .taskwallrow .twlogo{width:62px;height:62px}#gamesList .task .ic{width:62px;height:62px}.getpill,.photolist .twget{min-width:78px;padding:8px 12px}}
+@media(min-width:640px){#adminGamesGrid{grid-template-columns:1fr 1fr}#gamesList{display:grid;grid-template-columns:1fr 1fr;gap:12px}#gamesList>.card{margin-top:0}}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Gold Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Gold Cash.</p></noscript>
 <div class="wrap">
@@ -5361,7 +5395,7 @@ function safeLogoUrl(v){
   if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s) && s.length<=120000) return s;
   return safeHttpsUrl(s);
 }
-function makeAdminGameTile(link){
+function makeAdminGameTile(link, variant){
   const tile = document.createElement('div'); tile.className='card sqtile';
   const art = document.createElement('a');
   art.className='sqart admingameart'; art.href=link.url;
@@ -5390,14 +5424,20 @@ function makeAdminGameTile(link){
   const name=document.createElement('div'); name.className='sqname';
   name.setAttribute('data-no-i18n',''); name.textContent=String(link.title||'Game');
   const sub=document.createElement('div'); sub.className='sqsub';
-  sub.textContent=L('🆕 Naya game — tap karke khelo','🆕 New game — tap to play');
+  const lgTask=(state.linkGameTasks||[]).find(t=>Number(t.link_id)===Number(link.id));
+  if(variant==='games'){ sub.setAttribute('data-no-i18n','');
+    sub.textContent='Tasks:'+(lgTask?linkGameStepsDone(lgTask):0)+'/3'; }
+  else sub.textContent=L('🆕 Naya game — tap karke khelo','🆕 New game — tap to play');
   const btns=document.createElement('div'); btns.className='sqbtns one';
   const kholo=document.createElement('a'); kholo.className='btn adminkholo';
   kholo.href=link.url; kholo.target='_blank'; kholo.rel='noopener';
   const bt=String(link.button_text||'').trim();
-  kholo.textContent = (bt && bt!=='Download karo') ? bt : L('🎮 Kholo','🎮 Open');
-  if (bt && bt!=='Download karo') kholo.setAttribute('data-no-i18n','');
-  kholo.addEventListener('click', e=>{ e.preventDefault(); openDownload(link.url); });
+  if(variant==='games'){ kholo.className='btn getpill'; kholo.setAttribute('data-no-i18n','');
+    kholo.innerHTML='<small>GET</small>+'+(Number(lgTask&&lgTask.reward)||30)+' GC'; }
+  else { kholo.textContent = (bt && bt!=='Download karo') ? bt : L('🎮 Kholo','🎮 Open');
+    if (bt && bt!=='Download karo') kholo.setAttribute('data-no-i18n',''); }
+  kholo.addEventListener('click', e=>{ e.preventDefault();
+    if(variant==='games' && lgTask) openLinkGameDetail(link.id); else openDownload(link.url); });
   btns.appendChild(kholo);
   tile.append(art,name,sub,btns);
   return tile;
@@ -5409,9 +5449,9 @@ function renderAdminGameTiles(links){
       if(cb!==ca) return cb-ca;
       return (Number(b.id)||0)-(Number(a.id)||0);
     });
-  ['adminGameTilesHome','adminGameTilesGames'].forEach(id=>{
+  [['adminGameTilesHome','home'],['adminGameTilesGames','games']].forEach(([id,variant])=>{
     const box=document.getElementById(id); if(!box) return;
-    box.innerHTML=''; games.forEach(l=>box.appendChild(makeAdminGameTile(l)));
+    box.innerHTML=''; games.forEach(l=>box.appendChild(makeAdminGameTile(l, variant)));
   });
   const head=document.getElementById('adminGamesHead');
   const grid=document.getElementById('adminGamesGrid');
@@ -5898,11 +5938,26 @@ function renderGames(){
       + '</div>';
     return;
   }
+  const claimedN=a=>Array.isArray(a)?a.filter(t=>t&&t.claimed).length:0;
+  const taskLine=id=>{
+    if(id==='freefire'){ const a=state.ffTasks; return 'Tasks:'+claimedN(a)+'/'+((a&&a.length)||4); }
+    if(id==='pubg'||id==='bgmi'){ const a=state.battleTasks&&state.battleTasks[id];
+      return 'Tasks:'+claimedN(a)+'/'+((a&&a.length)||3); }
+    return {ludo:L('Jeet par +150 GC','Win +150 GC'),teenpatti:L('Free practice','Free practice'),
+      yono:(dl.yono&&dl.yono.length)?L('Download ready','Download ready'):L('Jald aa raha hai','Coming soon'),
+      snake:L('Roz +150 GC tak','Up to +150 GC daily'),coincatch:L('Score banao','Build your score'),
+      moregames:L('6 games','6 games')}[id]||'';
+  };
+  const pill=id=>{
+    if(['freefire','pubg','bgmi'].includes(id)) return '<small>GET</small>+30 GC';
+    if(id==='ludo'||id==='snake') return '<small>GET</small>+150 GC';
+    return {teenpatti:'Play',yono:'Play',coincatch:L('Khelo','Play'),moregames:L('Dekho','View')}[id]||'Play';
+  };
   box.innerHTML = games.map(g=>`
-   <div class="card"><div class="task"><div class="ic" style="font-size:30px">${g[0]==='FFLOGO'?FF_LOGO_SM:g[0]==='PUBGLOGO'?PUBG_LOGO_SM:g[0]==='BGMILOGO'?BGMI_LOGO_SM:g[0]}</div>
-   <div class="grow"><b>${g[1]}</b><div class="muted small">${g[2]}</div></div>
+   <div class="card"><div class="task"><div class="ic" style="font-size:34px">${g[0]==='FFLOGO'?FF_LOGO_SM:g[0]==='PUBGLOGO'?PUBG_LOGO_SM:g[0]==='BGMILOGO'?BGMI_LOGO_SM:g[0]}</div>
+   <div class="grow"><b>${g[1]}</b><div class="muted small" data-no-i18n>${taskLine(g[3])}</div></div>
    <button class="starbtn${favs.includes(g[3])?' fav':''}" aria-label="Favorite" aria-pressed="${favs.includes(g[3])}" onclick="toggleFav('${g[3]}')">${favs.includes(g[3])?'★':'☆'}</button>
-   <button class="btn smallbtn" onclick="${g[3]==='coincatch'?'openCoinCatch()':`show('${g[3]}')`}">${g[5]||'Play'}</button>${['freefire','pubg','bgmi'].includes(g[3])?`<a class="btn smallbtn" href="${g[3]==='bgmi'?'https://in-url.globh.com/url/noD8edmL5CsKnD':g[3]==='pubg'?'https://play.google.com/store/apps/details?id=com.tencent.ig':'https://play.google.com/store/apps/details?id=com.dts.freefiremax'}" target="_blank" rel="noopener" onclick="return openGameDirect(event,'${g[3]}')">🎮 Kholo</a>`:''}</div>
+   <span class="gameactions"><button class="getpill" data-no-i18n onclick="${g[3]==='coincatch'?'openCoinCatch()':`show('${g[3]}')`}">${pill(g[3])}</button>${['freefire','pubg','bgmi'].includes(g[3])?`<a class="kholo" href="${g[3]==='bgmi'?'https://in-url.globh.com/url/noD8edmL5CsKnD':g[3]==='pubg'?'https://play.google.com/store/apps/details?id=com.tencent.ig':'https://play.google.com/store/apps/details?id=com.dts.freefiremax'}" target="_blank" rel="noopener" onclick="return openGameDirect(event,'${g[3]}')">🎮 Kholo</a>`:''}</span></div>
    ${g[4]?`<div class="dlwrap" id="dl-games-${g[4]}"></div>`:''}</div>`).join('');
   renderDownloads(); // per-game + category buttons fresh bhar do
 }
@@ -6658,12 +6713,9 @@ function dailyResetCountdown(){
 function renderLinkGameTasks(){
   const box=document.getElementById('linkGameTasks'); if(!box) return;
   const tasks=state.linkGameTasks;
-  const head='<div class="card mystery"><div class="taskwallhead"><span aria-hidden="true">✅</span><h3>'
+  const head='<div class="card photolist"><div class="taskwallhead"><span aria-hidden="true">✅</span><h3>'
     +L('Tasks poore karo, rewards claim karo','Complete tasks to claim rewards')+'</h3>'
-    +'<span class="glowbadge" style="margin-left:auto">DAILY</span></div>'
-    +'<p class="muted small" style="margin:4px 0 2px">'
-    +L('Game kholo, 5 minute khelo, phir GC claim karo. Roz har game ka ek task milega. Card par tap karo, poori detail khulegi.',
-      'Open the game, play 5 minutes, then claim GC. One task per game daily. Tap a card for full details.')+'</p>';
+    +'<span class="glowbadge" style="margin-left:auto">DAILY</span></div>';
   if(!tasks || !tasks.length){
     // Admin game na ho to bhi wall khali nahi: apne live games dikhao
     // (Coin Catch score-only hai, GC ka vaada nahi; Snake ka GC server deta hai).
@@ -6692,7 +6744,7 @@ function renderLinkGameTasks(){
       return `<button class="taskwallrow${t.claimed?' claimed-card':''}" onclick="openLinkGameDetail(${Number(t.link_id)})" aria-label="${linkGameEsc(t.title)}">
        <span class="twlogo">${linkGameLogoHtml(t)}</span>
        <span class="grow"><span class="twname" data-no-i18n>${linkGameEsc(t.title)}</span>
-       <span class="twtasks" style="display:block" data-no-i18n>Tasks: ${done}/3</span>${lockNote}</span>
+       <span class="twtasks" style="display:block" data-no-i18n>Tasks:${done}/3</span>${lockNote}</span>
        ${pill}</button>`;
     }).join('')+'</div>';
   if(linkGameTimerInt) clearInterval(linkGameTimerInt);
@@ -6772,12 +6824,12 @@ function renderLinkGameDetail(){
 async function loadLinkGameTasks(){
   if(DEMO){ state.linkGameTasks=(state.appLinks||[]).filter(l=>l.category==='games')
     .map(l=>({link_id:l.id,title:l.title,logo_url:l.logo_url,reward:30,play_min_seconds:300,claimed:false,play_started_at:null}));
-    renderLinkGameTasks(); return; }
+    renderLinkGameTasks(); if(state.appLinks) renderAdminGameTiles(state.appLinks); return; }
   try{
     const r=await api('/api/link-games/tasks');
     if(Array.isArray(r.tasks)) state.linkGameTasks=r.tasks;
     if(r.channel_joined) state.channelJoined=true;
-    renderLinkGameTasks();
+    renderLinkGameTasks(); if(state.appLinks) renderAdminGameTiles(state.appLinks);
   }catch(e){ /* purana backend: section chhupa rahega */ }
 }
 function linkGameError(e){
