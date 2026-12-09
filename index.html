@@ -845,7 +845,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--purple2)
 .seasonlvl.claimed .srew{color:var(--muted)}
 .seasonlvl .btn{min-height:32px;width:100%;padding:5px 4px;font-size:10.5px}
 .seasontrack{scrollbar-color:var(--purple2) transparent}
-.bottomnav button{border-radius:12px;transition:background .15s,color .15s}
+.bottomnav{grid-template-columns:repeat(6,minmax(0,1fr))}
+.bottomnav button{border-radius:12px;transition:background .15s,color .15s;min-width:0;padding-left:1px;padding-right:1px}
+.bottomnav button em{display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+@media(max-width:360px){.bottomnav{padding-left:2px;padding-right:2px}.bottomnav button{font-size:8.5px}.bottomnav button span{font-size:14px}}
 .bottomnav button.active{background:#7c3aed2b;font-weight:800}
 html[data-theme="light"] .bottomnav button.active{background:#ede9fe}
 .toast{text-align:center;box-shadow:0 14px 34px #00000066;line-height:1.45}
@@ -1983,22 +1986,22 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
 <aside class="sidebar" aria-label="Gaming Hub">
  <div class="sidebrand"><span class="sidelogo">🎮</span>Gaming Hub</div>
  <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span>Home</button>
- <button data-nav="tasks" onclick="show('tasks')"><span>✅</span>Tasks</button>
- <button data-nav="wallet" onclick="show('wallet')"><span>⭐</span>Wallet</button>
  <button data-nav="games" onclick="show('games')"><span>🎮</span>Games</button>
+ <button data-nav="tasks" onclick="show('tasks')"><span>✅</span>Tasks</button>
+ <button data-nav="blog" onclick="show('blog')"><span>📰</span>Blog</button>
+ <button data-nav="referral" onclick="show('referral')"><span>👥</span>Refer</button>
  <button data-nav="profile" onclick="show('profile')"><span>👤</span>Profile</button>
  <div class="sidedivider"></div>
- <button onclick="show('referral')"><span>👥</span>Refer &amp; Earn</button>
- <button data-nav="blog" onclick="show('blog')"><span>📰</span>Blog</button>
  <button onclick="openAppSettings()"><span>⚙️</span>Settings</button>
  <div class="sidefoot">Play games. Earn coins. 🎁<br>🛡️ Official Gaming Hub — Telegram Mini App<br><span data-no-i18n>@GamingHubOfficialBot</span><br>Powered by Telegram Bot API</div>
 </aside>
-<nav class="bottomnav">
- <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span>Home</button>
- <button data-nav="tasks" onclick="show('tasks')"><span>✅</span>Tasks</button>
- <button data-nav="wallet" class="center" onclick="show('wallet')"><span>⭐</span>Wallet</button>
- <button data-nav="games" onclick="show('games')"><span>🎮</span>Games</button>
- <button data-nav="profile" onclick="show('profile')"><span>👤</span>Profile</button>
+<nav class="bottomnav" aria-label="Gaming Hub">
+ <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span><em>Home</em></button>
+ <button data-nav="games" onclick="show('games')"><span>🎮</span><em>Games</em></button>
+ <button data-nav="tasks" onclick="show('tasks')"><span>✅</span><em>Tasks</em></button>
+ <button data-nav="blog" onclick="show('blog')"><span>📰</span><em>Blog</em></button>
+ <button data-nav="referral" onclick="show('referral')"><span>👥</span><em>Refer</em></button>
+ <button data-nav="profile" onclick="show('profile')"><span>👤</span><em>Profile</em></button>
 </nav>
 <div class="toast" id="toast"></div>
 <div class="dlmodal" id="installHelpModal" role="dialog" aria-modal="true" aria-label="Download App" onclick="if(event.target===this)closeInstallHelp()">
@@ -3243,8 +3246,8 @@ setTimeout(()=>{ try{ applyPrefs(); if(prefs.defaultTab && prefs.defaultTab!=='h
 let navStack=['home'], navIdx=0, navFromHistory=false, navBrowserOk=true;
 function navLangEn(){ try{ return localStorage.getItem('gh_lang')==='en'; }catch(e){ return false; } }
 // Main tabs par arrow bilkul nahi; sirf andar wale sub/detail page par.
-const NAV_MAIN_VIEWS=new Set(['home','tasks','wallet','games','profile']);
-const NAV_PARENT_VIEWS={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',referral:'tasks',settings:'profile',profilesettings:'profile',help:'profile',notifications:'home',blog:'home',blogpost:'blog'};
+const NAV_MAIN_VIEWS=new Set(['home','games','tasks','blog','referral','profile','wallet']);
+const NAV_PARENT_VIEWS={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',settings:'profile',profilesettings:'profile',help:'profile',notifications:'home',blogpost:'blog'};
 function navCurrentView(){ return navStack[navIdx]||'home'; }
 function navInsideView(){ return !NAV_MAIN_VIEWS.has(navCurrentView()); }
 function updateNavArrows(){
@@ -7616,7 +7619,7 @@ const I18N = [
 ["Favorite", "Favorite"],
 ["Dark theme", "Dark theme"],
 ["Light theme", "Light theme"],
-["Blog","Blog"],
+["Blog","Blog"],["Refer","Refer"],
 ["BLOG","BLOG"],
 ["📰 Blog","📰 Blog"],
 ["📰 Gaming Hub Blog","📰 Gaming Hub Blog"],
