@@ -615,6 +615,9 @@ html[data-theme="light"] .dlrow .soon{background:#fef3c7;color:#92400e}
 .dlstep .sic{font-size:20px;flex:none}
 html[data-theme="light"] .dlmodal{background:#1b1b3366}
 html[data-theme="light"] .dlstep{border-top-color:#00000012}
+.ffchoice{display:block;text-decoration:none;text-align:center;margin-top:10px;font-size:16px;padding:15px 14px;border-radius:14px}
+.ffchoice small{display:block;font-size:11.5px;font-weight:700;opacity:.85;margin-top:3px}
+
 @media(min-width:1024px){.view.active>.dlcard{grid-column:1/-1}.dlrows{grid-template-columns:1fr 1fr}}
 
 /* ===== Achievements / missions / filters / FAQ / maintenance ===== */
@@ -1233,6 +1236,17 @@ html[data-theme="light"] .ach{background:#f4f2fd}
   <a class="btn secondary dlfilebtn" href="GamingHub-Install.html" download="GamingHub-Install.html">⬇️ Install File Download Karo</a>
   <p class="muted small" style="margin:8px 0 0">🤖 Android APK — Coming Soon. Abhi asli APK nahi hai, upar wala install hi sahi tareeka hai.</p>
   <button class="btn" style="margin-top:12px" onclick="closeInstallHelp()">Samajh Gaya</button>
+ </div>
+</div>
+<div class="dlmodal" id="ffOpenModal" role="dialog" aria-modal="true" aria-label="Free Fire Kholo" onclick="if(event.target===this)closeFFOpen()">
+ <div class="dlbox">
+  <h3>🔥 Free Fire Kholo</h3>
+  <p class="muted small" style="margin:0 0 6px">Jo game tumhare phone mein installed hai, wahi wala button dabao:</p>
+  <a class="btn ffchoice" href="intent://#Intent;package=com.dts.freefiremax;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end" onclick="ffChoiceTap()">🎮 Free Fire MAX Kholo<small>Phone mein Free Fire MAX installed hai to ye dabao</small></a>
+  <a class="btn ffchoice" href="intent://#Intent;package=com.dts.freefireth;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end" onclick="ffChoiceTap()">🔥 Free Fire Kholo<small>Phone mein normal Free Fire installed hai to ye dabao</small></a>
+  <a class="btn secondary ffchoice" href="https://play.google.com/store/apps/details?id=com.dts.freefiremax" target="_blank" rel="noopener" onclick="return ffPlayStoreTap(event)">▶️ Play Store se Kholo<small>Agar direct na khule to ye dabao, wahan Open milega</small></a>
+  <p class="muted small" style="margin:10px 0 0">Agar direct na khule to Play Store wala dabao, wahan Open milega.</p>
+  <button class="btn secondary" style="margin-top:12px" onclick="closeFFOpen()">Band Karo</button>
  </div>
 </div>
 <div class="activitypop" id="activityPop" aria-live="polite"></div>
@@ -2999,67 +3013,35 @@ function openFFPlayStore(){
   const w = window.open(FF_PLAY_STORE, '_blank');
   if (!w) window.location.href = FF_PLAY_STORE; // popup blocked = dead tap nahi
 }
-function openFreeFire(fromTask){
-  const failMsg = fromTask
-    ? 'Free Fire nahi khula — Play Store se Open karo, timer chal raha hai ⏳'
-    : 'Free Fire nahi khula — Play Store se install / Open karo ⬇️';
-  // Dobara tap dead nahi: busy ho to bhi toast se jawab do
-  if (Date.now() < ffOpenBusyUntil){ toast('⏳ Free Fire khul raha hai, thoda ruko...'); return; }
-  toast('🎮 Free Fire khol raha hoon...');
+function closeFFOpen(){ const m=document.getElementById('ffOpenModal'); if(m) m.classList.remove('show'); }
+function ffChoiceTap(){
+  // Real anchor tap hai — preventDefault NAHI, warna Telegram WebView intent block kar deta hai.
   try{ if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); }catch(e){}
-  if (!/Android/i.test(navigator.userAgent || '')){
-    // Desktop / iOS par Android intent kaam nahi karega — seedha Play Store MAX fallback
-    toast(failMsg);
-    openFFPlayStore();
-    return;
-  }
-  ffOpenBusyUntil = Date.now() + 8000;
-  let opened = false, finished = false;
-  const markOpened = ()=>{ if (document.hidden) opened = true; };
-  const markPageHide = ()=>{ opened = true; };
-  document.addEventListener('visibilitychange', markOpened);
-  window.addEventListener('pagehide', markPageHide);
-  const cleanup = ()=>{
-    document.removeEventListener('visibilitychange', markOpened);
-    window.removeEventListener('pagehide', markPageHide);
-    ffOpenBusyUntil = 0;
-  };
-  // Launcher intent: package ka MAIN/LAUNCHER activity kholta hai.
-  // browser_fallback_url sirf LAST (MAX) intent par hai — pehle (freefireth) par
-  // lagaya to MAX installed hone par bhi seedha Play Store chala jayega.
-  const intentUrl = (pkg, withFallback)=> 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=' + pkg
-    + (withFallback ? ';S.browser_fallback_url=' + encodeURIComponent(FF_PLAY_STORE) : '') + ';end';
-  // Anchor click (user gesture ke andar) Telegram WebView mein location.href se
-  // zyada reliable hai; dono try karte hain. tg.openLink intent:// ke liye nahi hai
-  // (woh http/https links ke liye hai) — isliye woh step hata diya.
-  const anchorGo = (url)=>{
-    try{
-      const a=document.createElement('a');
-      a.href=url; a.style.display='none';
-      document.body.appendChild(a); a.click(); a.remove();
-    }catch(e){}
-  };
-  const steps = [
-    ()=> anchorGo(intentUrl('com.dts.freefireth', false)),                 // 1. Free Fire (th)
-    ()=>{ try{ window.location.href = intentUrl('com.dts.freefireth', false); }catch(e){} },
-    ()=> anchorGo(intentUrl('com.dts.freefiremax', true)),                 // 2. Free Fire MAX
-    ()=>{ try{ window.location.href = intentUrl('com.dts.freefiremax', true); }catch(e){} },
-    ()=> anchorGo('market://details?id=com.dts.freefiremax'),              // 3. Play Store app
-  ];
-  let i = 0;
-  const next = ()=>{
-    if (finished) return;
-    if (opened || document.hidden){ finished = true; cleanup(); return; } // game khul gaya
-    if (i >= steps.length){
-      finished = true; cleanup();
-      toast(failMsg);
-      openFFPlayStore(); // 4. Final fallback: Play Store MAX (https) — kabhi dead tap nahi
-      return;
+  toast('🎮 Free Fire khul raha hai... agar direct na khule to Play Store wala dabao, wahan Open milega');
+}
+function ffPlayStoreTap(event){
+  // https link Telegram openLink se bahar kholo; na ho to anchor ka default kaam karega.
+  try{
+    if (tg && tg.openLink){
+      if (event) event.preventDefault();
+      closeFFOpen();
+      openFFPlayStore();
+      return false;
     }
-    steps[i++]();
-    setTimeout(next, 1100);
-  };
-  next();
+  }catch(e){}
+  toast('▶️ Play Store khul raha hai — wahan Open dabao');
+  return true;
+}
+function openFreeFire(fromTask){
+  // Telegram WebView JS redirect / synthetic click se intent:// aksar block karta hai,
+  // isliye chooser modal mein REAL anchor links hain — user khud tap karta hai.
+  try{ if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); }catch(e){}
+  const m=document.getElementById('ffOpenModal');
+  if (m){ m.classList.add('show'); }
+  else { openFFPlayStore(); return; }
+  toast(fromTask
+    ? '▶ Timer start! Neeche se Free Fire wala button dabao — agar direct na khule to Play Store wala dabao, wahan Open milega'
+    : 'Jo game installed hai wahi dabao — agar direct na khule to Play Store wala dabao, wahan Open milega');
 }
 async function startFFTask(slug){
   if (ffBusy) return;
@@ -4145,6 +4127,19 @@ const I18N = [
 ["ne 3 Matches Challenge complete kiya","completed the 3 Matches Challenge"],
 ["▶ Khelo","▶ Play"],
 ["🎮 Free Fire Kholo","🎮 Open Free Fire"],
+["🔥 Free Fire Kholo","🔥 Open Free Fire"],
+["Jo game tumhare phone mein installed hai, wahi wala button dabao:","Tap the button for the game installed on your phone:"],
+["🎮 Free Fire MAX Kholo","🎮 Open Free Fire MAX"],
+["Phone mein Free Fire MAX installed hai to ye dabao","Tap this if Free Fire MAX is installed on your phone"],
+["Phone mein normal Free Fire installed hai to ye dabao","Tap this if the normal Free Fire is installed on your phone"],
+["▶️ Play Store se Kholo","▶️ Open from Play Store"],
+["Agar direct na khule to ye dabao, wahan Open milega","If it does not open directly, tap this — you will find Open there"],
+["Agar direct na khule to Play Store wala dabao, wahan Open milega.","If it does not open directly, tap the Play Store option — you will find Open there."],
+["Band Karo","Close"],
+["🎮 Free Fire khul raha hai... agar direct na khule to Play Store wala dabao, wahan Open milega","🎮 Opening Free Fire... if it does not open directly, tap the Play Store option — you will find Open there"],
+["▶️ Play Store khul raha hai — wahan Open dabao","▶️ Opening Play Store — tap Open there"],
+["Jo game installed hai wahi dabao — agar direct na khule to Play Store wala dabao, wahan Open milega","Tap the game you have installed — if it does not open directly, tap the Play Store option, you will find Open there"],
+["▶ Timer start! Neeche se Free Fire wala button dabao — agar direct na khule to Play Store wala dabao, wahan Open milega","▶ Timer started! Tap the Free Fire button below — if it does not open directly, tap the Play Store option, you will find Open there"],
 ["🎮 Free Fire khol raha hoon...","🎮 Opening Free Fire..."],
 ["Mobile mein installed Free Fire / Free Fire MAX khul jayega","The Free Fire / Free Fire MAX installed on your mobile will open"],
 ["⬇️ Game nahi hai? Play Store se download karo","⬇️ Don't have the game? Download from Play Store"],
