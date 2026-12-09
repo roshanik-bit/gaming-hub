@@ -2,7 +2,7 @@
 <html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaming Hub — Admin Panel</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('gh_theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#070714;--bg2:#0d0d24;--card:#141432;--card2:#1b1b40;--line:#2a2a55;--purp:#7c3aed;--pink:#ec4899;--gold:#fbbf24;--txt:#fff;--mut:#a5a3c7;--ok:#34d399;--bad:#f87171}
@@ -195,6 +195,25 @@ html[data-theme="light"] .btn.deletebtn{background:#fef2f2;color:#b91c1c;border-
 .secgrid label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer}
 .secgrid input{width:auto;min-height:auto}
 input[type=range]{width:100%}
+
+/* Dark/Light sahi fix (admin): token surfaces + nav arrows + customize highlight */
+:root{color-scheme:dark;--surface:#0b0b1e;--surface2:#26264d}
+html[data-theme="light"]{color-scheme:light;--surface:#ffffff;--surface2:#eceaf7}
+html{background:var(--bg)}
+input,select,textarea{background:var(--surface);color:var(--txt);border-color:var(--line)}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.85}
+input:disabled,select:disabled,textarea:disabled{opacity:.6;color:var(--mut);cursor:not-allowed}
+.btn.secondary{background:var(--surface2);color:var(--txt)}
+.fchip{background:var(--surface2);color:var(--mut)}
+.fchip.active{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff}
+aside nav button.iface-nav{border:1px dashed var(--gold);color:var(--gold);font-weight:900}
+aside nav button.iface-nav.active{color:#fff;border-color:transparent}
+.navarrows{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
+.navarrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--txt);font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+.navarrow:active:not(:disabled){transform:scale(.92)}
+.navarrow:disabled{opacity:.32;cursor:not-allowed;filter:grayscale(1)}
+html[data-theme="light"] .tplbtn{color:#fff}
+html[data-theme="light"] .linkrow{background:var(--card2)}
 </style></head><body>
 <div class="lang" aria-label="Language">
  <button data-lang-btn="hinglish" onclick="setLang('hinglish')">Hinglish</button>
@@ -208,6 +227,7 @@ input[type=range]{width:100%}
  <div class="logo">🎮 GAMING HUB</div><p class="sub" data-i="adminPanel">Admin Panel</p>
  <nav>
   <button data-v="dashboard" class="active" onclick="show('dashboard')">📊 <span data-i="dashboard">Dashboard</span></button>
+  <button data-v="interface" class="iface-nav" onclick="show('interface')">🎨 <span data-i="ifaceCustomize">Interface Customize</span></button>
   <button data-v="users" onclick="show('users')">👥 <span data-i="users">Users</span></button>
   <button data-v="coins" onclick="show('coins')">🪙 <span data-i="coins">Coins</span></button>
   <button data-v="tasks" onclick="show('tasks')">✅ <span data-i="tasks">Tasks</span></button>
@@ -221,7 +241,6 @@ input[type=range]{width:100%}
   <button data-v="weekly" onclick="show('weekly')">🏆 <span data-i="weekly">Weekly Prize</span></button>
   <button data-v="flags" onclick="show('flags')">🛡️ <span data-i="flags">Anti-Fraud</span></button>
   <button data-v="events" onclick="show('events')">🏆 <span data-i="eventsPolls">Events / Polls</span></button>
-  <button data-v="interface" onclick="show('interface')">🎨 <span data-i="ifaceCustomize">Interface Customize</span></button>
   <button data-v="settings" onclick="show('settings')">⚙️ <span data-i="settings">Settings</span></button>
  </nav>
  <div class="ownerbadge">👑 <b data-i="ownerOnly">Owner only</b><br><span data-i="backendVerified">Backend verified</span></div>
@@ -229,7 +248,7 @@ input[type=range]{width:100%}
 
 <main>
  <div class="topbar">
-  <div><button class="btn sm secondary" onclick="location.href='index.html'" data-i="backToApp">‹ App par wapas</button> <span class="title" data-i="adminPanel">Admin Panel</span><div class="muted" id="sysStatus">● …</div></div>
+  <div><span class="navarrows"><button class="navarrow" id="navBackBtn" onclick="navBack()" disabled aria-label="Pichhla page (Back)" title="⬅️ Pichhla page (Back)">⬅️</button><button class="navarrow" id="navNextBtn" onclick="navNext()" disabled aria-label="Agla page (Next)" title="➡️ Agla page (Next)">➡️</button></span><button class="btn sm secondary" onclick="location.href='index.html'" data-i="backToApp">‹ App par wapas</button> <span class="title" data-i="adminPanel">Admin Panel</span><div class="muted" id="sysStatus">● …</div></div>
  </div>
  <div id="demoBanner" class="banner demo">⚠️ <b>DEMO MODE</b> — <span data-i="demoText">Backend connected nahi hai. Numbers demo hain, asli data nahi.</span></div>
  <div id="errBanner" class="banner err"></div>
@@ -257,6 +276,9 @@ input[type=range]{width:100%}
    <div class="card"><h3>🔗 <span data-i="downloadMgmt">Download Links</span></h3>
     <p class="muted" data-i="downloadMgmtSub">Link add karo, users ke liye Download button ban jayega.</p>
     <button class="btn sm gold" onclick="show('games')" data-i="addDownload">Download add karo</button></div>
+   <div class="card"><h3>🎨 <span data-i="ifaceCustomize">Interface Customize</span></h3>
+    <p class="muted" data-i="ifaceDashSub">App ke rang, template, banner, logo aur sections badlo — save karte hi live.</p>
+    <button class="btn sm gold" onclick="show('interface')" data-i="ifaceOpen">🎨 Customize kholo</button></div>
   </div>
   <div class="card"><h3 data-i="status">Status</h3><p class="muted" id="activity">…</p>
    <button class="btn sm secondary" onclick="loadAll()" data-i="refresh">↻ Refresh</button></div>
@@ -500,6 +522,7 @@ input[type=range]{width:100%}
 
  <section id="view-interface" class="view"><h1 data-i="ifaceCustomize">Interface Customize</h1>
   <p class="muted" data-i="ifaceSub">Template chuno ya manually rang, banner, logo aur sections badlo. Save karte hi app mein live apply hoga.</p>
+  <p class="muted" data-i="ifaceThemeNote">🌙☀️ Note: Template ke accent rang sab par lagenge, lekin background/card user ke apne Dark/Light choice ke hisaab se adjust honge — Light Clean template dark mode ko light nahi karega, aur dark template light mode ko unreadable nahi karega.</p>
   <div class="card"><h3 data-i="ifaceTemplates">Templates — ek tap mein apply</h3>
    <div class="tplgrid" id="ifaceTemplates"></div>
   </div>
@@ -866,6 +889,9 @@ const STR = {
  retentionD7:["D7 retention","D7 retention"],
  cohortNote:["pichhle 30 din ke naye users mein se","of new users from the last 30 days"],
  ifaceCustomize:["Interface Customize","Interface Customize"],
+ ifaceDashSub:["App ke rang, template, banner, logo aur sections badlo — save karte hi live.","Change app colours, template, banner, logo and sections — live on save."],
+ ifaceOpen:["🎨 Customize kholo","🎨 Open Customize"],
+ ifaceThemeNote:["🌙☀️ Note: Template ke accent rang sab par lagenge, lekin background/card user ke apne Dark/Light choice ke hisaab se adjust honge — Light Clean template dark mode ko light nahi karega, aur dark template light mode ko unreadable nahi karega.","🌙☀️ Note: Template accent colours apply for everyone, but background/card adjust to each user's own Dark/Light choice — the Light Clean template will not force light mode on dark users, and a dark template will not make light mode unreadable."],
  ifaceSub:["Template chuno ya manually rang, banner, logo aur sections badlo. Save karte hi app mein live apply hoga.","Pick a template or manually change colours, banner, logo and sections. Saving applies it live in the app."],
  ifaceTemplates:["Templates — ek tap mein apply","Templates — apply in one tap"],
  ifaceManual:["Manual Customize","Manual Customize"],
@@ -907,6 +933,7 @@ function setLang(lang){
   document.querySelectorAll('[data-lang-btn]').forEach(b => b.classList.toggle('on', b.dataset.langBtn === curLang));
   document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
   document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph); });
+  try { updateNavArrows(); } catch(e) {}
   $('sysStatus').textContent = DEMO ? t('demoMode') : t('online');
   if (lastStats) renderStats(lastStats);
   if (lastLinks) renderLiveLinks(lastLinks);
@@ -937,9 +964,54 @@ function showNoAuth(){
   const d=$('view-dashboard'); if(d) d.style.display='none';
   document.querySelectorAll('aside nav button').forEach(b=>b.disabled=true);
 }
+
+// ===== Back / Next navigation (in-app view history stack, app jaisa) =====
+let navStack=['dashboard'], navIdx=0, navFromHistory=false, navBrowserOk=true;
+function updateNavArrows(){
+  const back=$('navBackBtn'), next=$('navNextBtn');
+  const en=(typeof curLang!=='undefined' && curLang==='en');
+  if (back){ back.disabled=navIdx<=0;
+    back.title=en?'⬅️ Previous page (Back)':'⬅️ Pichhla page (Back)';
+    back.setAttribute('aria-label',en?'Previous page (Back)':'Pichhla page (Back)'); }
+  if (next){ next.disabled=navIdx>=navStack.length-1;
+    next.title=en?'➡️ Next page':'➡️ Agla page (Next)';
+    next.setAttribute('aria-label',en?'Next page':'Agla page (Next)'); }
+}
+function navBrowserSync(name,push){
+  if (!navBrowserOk) return;
+  try{ if (push) history.pushState({ghView:name},''); else history.replaceState({ghView:name},''); }
+  catch(e){ navBrowserOk=false; }
+}
+function navRecord(name){
+  if (navStack[navIdx]===name){ updateNavArrows(); return; }
+  navStack=navStack.slice(0,navIdx+1); navStack.push(name);
+  if (navStack.length>60) navStack.shift();
+  navIdx=navStack.length-1; updateNavArrows(); navBrowserSync(name,true);
+}
+function navGoTo(idx){
+  if (idx<0||idx>=navStack.length||idx===navIdx) return;
+  navIdx=idx; navFromHistory=true;
+  try{ show(navStack[navIdx]); } finally { navFromHistory=false; }
+  updateNavArrows(); navBrowserSync(navStack[navIdx],false);
+}
+function navBack(){ navGoTo(navIdx-1); }
+function navNext(){ navGoTo(navIdx+1); }
+try{
+  navBrowserSync('dashboard',false);
+  window.addEventListener('popstate',function(e){
+    const v=e&&e.state&&e.state.ghView;
+    if (!v||v===navStack[navIdx]) return;
+    if (v===navStack[navIdx-1]) navGoTo(navIdx-1);
+    else if (v===navStack[navIdx+1]) navGoTo(navIdx+1);
+    else if ($('view-'+v)){ navStack=[v]; navIdx=0; navFromHistory=true;
+      try{ show(v); } finally { navFromHistory=false; } updateNavArrows(); }
+  });
+}catch(e){ navBrowserOk=false; }
 function show(name){
+  const _view=$('view-'+name); if(!_view) return;
+  if (!navFromHistory) navRecord(name); else updateNavArrows();
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  $('view-'+name).classList.add('active');
+  _view.classList.add('active');
   document.querySelectorAll('aside nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===name));
   if (name==='users' && !usersLoaded) loadUsers();
   if (name==='games') loadLiveLinks();
@@ -1474,8 +1546,9 @@ function ifacePreview(){
   ifaceCollect(); ifaceRenderTemplates();
   $('ifaceRadiusVal').textContent=ifaceCfg.radius;
   $('ifaceTileVal').textContent=ifaceCfg.tile;
-  const c=ifaceCfg, light=/^#f/i.test(c.bg);
-  const txt=light?'#1b1b33':'#fff', mut=light?'#5b5a7d':'#a5a3c7';
+  const c=ifaceCfg, lum=h=>{const n=parseInt(String(h).slice(1),16);return (0.2126*((n>>16)&255)+0.7152*((n>>8)&255)+0.0722*(n&255))/255;};
+  const light=lum(c.bg)>0.55, cardLight=lum(c.card)>0.55;
+  const txt=light?'#1b1b33':'#fff', mut=light?'#5b5a7d':'#a5a3c7', cardTxt=cardLight?'#1b1b33':'#fff';
   const sec=c.sections;
   const secLine=[sec.mining?'⛏️ Mining':null,sec.leaderboard?'🏆 Leaderboard':null,
     sec.poll?'🗳️ Poll':null,sec.download?'📲 Download':null,sec.dollar?'💵 Dollar':null]
@@ -1488,8 +1561,8 @@ function ifacePreview(){
     + (c.logo?`<img class="pvlogo" style="display:block" alt="" src="${esc(c.logo)}">`:'')
     + `<div><b>${esc(c.title)}</b><div style="color:${mut};font-size:12px">${esc(c.tagline)}</div></div></div>`
     + `<div class="pvtiles">
-        <div class="pvtile" style="background:${c.card};border-radius:${c.radius}px;font-size:${13*c.tile/100}px">🔥<br>Free Fire</div>
-        <div class="pvtile" style="background:${c.card};border-radius:${c.radius}px;font-size:${13*c.tile/100}px">🪖<br>PUBG</div>
+        <div class="pvtile" style="background:${c.card};color:${cardTxt};border-radius:${c.radius}px;font-size:${13*c.tile/100}px">🔥<br>Free Fire</div>
+        <div class="pvtile" style="background:${c.card};color:${cardTxt};border-radius:${c.radius}px;font-size:${13*c.tile/100}px">🪖<br>PUBG</div>
        </div>`
     + `<button class="pvbtn" style="background:linear-gradient(90deg,${c.primary},${c.accent});border-radius:${Math.max(0,c.radius-3)}px">🎮 Kholo</button>`
     + `<div class="pvsec" style="color:${mut}">${esc(secLine)}</div></div>`;
@@ -1809,6 +1882,8 @@ function setTheme(theme){
       ? 'Dark theme'
       : 'Light theme');
   });
+  document.documentElement.style.colorScheme = curTheme;
+  try { updateNavArrows(); } catch(e) {}
 }
 setTheme(curTheme);
 if (!initData && !sessionToken && !DEMO) showNoAuth(); else loadAll();

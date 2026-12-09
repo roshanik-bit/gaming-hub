@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('gh_theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#070714;--bg2:#12122b;--card:#171733;--card2:#1e1e42;--purple:#7c3aed;--purple2:#a855f7;--pink:#ec4899;--blue:#38bdf8;--gold:#fbbf24;--text:#fff;--muted:#a5a3c7;--green:#22c55e;--radius:16px}
@@ -874,6 +874,55 @@ body{background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--
 .custombanner .cbtext{padding:10px 12px;font-weight:850;font-size:14px}
 .applogo{display:none;width:38px;height:38px;border-radius:11px;object-fit:cover;flex:none;border:1px solid var(--border)}
 .applogo.show{display:block}
+
+/* ===== Dark/Light sahi fix: token-based surfaces (template + toggle dono) =====
+   Hardcoded dark rangon ko var par lao taaki Light mode aur admin template
+   dono mein text hamesha readable rahe. */
+:root{color-scheme:dark;--surface:#0b0b1e;--surface2:#26264d;--input-bg:#0b0b1e;--nav-bg:#0c0c22f5}
+html[data-theme="light"]{color-scheme:light;--surface:#ffffff;--surface2:#eceaf7;--input-bg:#ffffff;--nav-bg:#fffffff5}
+html{background:var(--bg)}
+input,select,textarea{background:var(--input-bg);color:var(--text);border:1px solid var(--border)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
+input:disabled,select:disabled,textarea:disabled{opacity:.6;color:var(--muted);cursor:not-allowed}
+.pill,.iconbtn,.exbox,.linkcode,.authtabs,.setstrip{background:var(--surface);border-color:var(--border);color:var(--text)}
+.btn.secondary,.task .ic,.tier,.lbmedal,.ludoplayer,.exchip,.fchip,.framecell,.srcrow .sic2,.notifrow .nic,.dlrow .soon{background:var(--surface2);color:var(--text)}
+.btn.secondary{border:1px solid var(--border)}
+.exchip{border-color:var(--border)}
+.exchip.active{background:linear-gradient(90deg,#92400e,var(--gold));color:#2a1503;border-color:var(--gold)}
+.fchip{border-color:var(--border);color:var(--muted)}
+.fchip.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;border-color:transparent}
+.ach,.shopitem{background:var(--surface);border-color:var(--border)}
+.gamecard,.moregame,.membercount b{color:var(--text)}
+.moregame .thumb{background:linear-gradient(135deg,var(--surface2),var(--card2));border:1px dashed var(--purple2)}
+.bottomnav{background:var(--nav-bg);border-top-color:var(--border)}
+.bottomnav button.active{color:var(--text)}
+html[data-theme="light"] .bottomnav button.active{color:var(--purple)}
+.toast,.activitypop{background:var(--surface2);color:var(--text);border-color:var(--border)}
+html[data-theme="light"] .toast,html[data-theme="light"] .activitypop{background:#1b1b33;color:#fff}
+.langcorner,.themecorner{background:var(--surface);border-color:var(--border)}
+.seg{background:var(--surface2)}
+.btn.claimed{background:var(--surface2)!important;color:var(--muted)!important}
+.card.claimed-card{background:linear-gradient(180deg,var(--card),var(--surface))!important;border-color:var(--border)!important}
+.claimed-card .glowbadge{background:var(--surface2);color:var(--muted)}
+.streak .sday.claimed{background:var(--surface);border-color:var(--border)}
+html[data-theme="light"] .autherr{background:#fef2f2;color:#b91c1c}
+html[data-theme="light"] .exhint{background:#fffbeb;color:#92400e}
+html[data-theme="light"] .statuschip.locked{background:#eceaf7;color:var(--muted)}
+html[data-theme="light"] .badge.grey{background:#eceaf7;color:var(--muted)}
+html[data-theme="light"] .dlrow{background:var(--surface2);border-color:var(--border);color:var(--muted)}
+button:disabled{cursor:not-allowed}
+/* Back / Next arrows (header strip) */
+.navarrows{display:flex;gap:4px;flex:none}
+.navarrow{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+.navarrow:active:not(:disabled){transform:scale(.92)}
+.navarrow:disabled{opacity:.32;cursor:not-allowed;filter:grayscale(1)}
+@media(max-width:430px){.setstrip .setbtn .setlabel{display:none}.navarrow{width:30px;height:30px}}
+@media(min-width:1024px){
+ .sidebar{background:linear-gradient(180deg,var(--card),var(--bg2))}
+ .top{background:color-mix(in srgb,var(--bg2) 88%,transparent)}
+ html[data-theme="light"] .sidebar{background:linear-gradient(180deg,#ffffff,#f3f1ff)}
+ html[data-theme="light"] .top{background:#ffffffd9}
+}
 </style></head><body>
 <div class="wrap">
 <!-- COMBINED LOGIN: website par (Telegram ke bahar) dikhta hai -->
@@ -922,6 +971,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  </div>
 </header>
  <div class="setstrip topstrip" aria-label="Settings">
+  <div class="navarrows" data-no-i18n><button class="navarrow" id="navBackBtn" onclick="navBack()" disabled aria-label="Pichhla page (Back)" title="⬅️ Pichhla page (Back)">⬅️</button><button class="navarrow" id="navNextBtn" onclick="navNext()" disabled aria-label="Agla page (Next)" title="➡️ Agla page (Next)">➡️</button></div>
   <button class="setbtn" onclick="openAppSettings()" aria-label="App Settings">⚙️<span class="setlabel">Settings</span></button>
   <button class="setbtn" onclick="show('profilesettings')" aria-label="Profile Settings">👤<span class="setlabel">Profile</span></button>
   <span class="spacer"></span>
@@ -1006,7 +1056,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="lbme" id="lbMe" style="display:none"></div>
  </div>
 
- <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('moregames')">
+ <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:var(--text)" onclick="show('moregames')">
   <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#26264d,#3b0764);border:1px dashed var(--gold)">❓</div>
   <div class="grow"><span class="glowbadge">🐍 SNAKE LIVE</span>
   <h3 style="margin-top:4px">🎮 More Games</h3>
@@ -1199,7 +1249,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <button class="btn" id="spinBtn" onclick="spin()">Spin now</button>
  <div class="muted small" id="spinTokenInfo" style="margin-top:7px"></div></div>
  <div class="card catlinkcard" data-cat-card="offers"><h3>🎁 Offers</h3><div class="muted small">Admin ke diye hue khaas offers</div><div class="dlwrap" data-cat-links="offers"></div></div>
- <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('referral')">
+ <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:var(--text)" onclick="show('referral')">
   <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#14532d,#7c3aed)">👥</div>
   <div class="grow"><span class="glowbadge">REFER &amp; EARN</span>
   <h3 style="margin-top:4px">Dost ko invite karo, FC kamao</h3>
@@ -1745,24 +1795,60 @@ function ifaceImg(v){ const raw=String(v||'').trim();
 function ifaceLuminance(hex){ const n=parseInt(hex.slice(1),16);
   const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
   return (0.2126*r+0.7152*g+0.0722*b)/255; }
-function applyInterfaceConfig(cfg){
+function ifaceMix(a,b,t){ // a*(1-t)+b*t, hex -> hex
+  const pa=parseInt(a.slice(1),16), pb=parseInt(b.slice(1),16);
+  const ch=(sh)=>Math.round(((pa>>sh)&255)*(1-t)+((pb>>sh)&255)*t);
+  return '#'+[16,8,0].map(sh=>ch(sh).toString(16).padStart(2,'0')).join('');
+}
+// Admin template ke rang + user ka Dark/Light: accent/primary template se,
+// lekin bg/card/text user ke theme ke hisaab se — Light Clean template dark
+// mode ko light nahi karega, dark template light mode ko unreadable nahi karega.
+function ifaceDerive(cfg, theme){
+  const primary=ifaceHex(cfg.primary,'#7c3aed'), accent=ifaceHex(cfg.accent,'#ec4899');
+  const tBg=ifaceHex(cfg.bg,'#070714'), tCard=ifaceHex(cfg.card,'#171733');
+  const light = theme==='light';
+  const tplLight = ifaceLuminance(tBg) > 0.55;
+  let bg, card;
+  if (light === tplLight){ bg=tBg; card=tCard; }
+  else if (light){ bg=ifaceMix(tBg,'#f3f2fa',0.9); card=ifaceMix(tCard,'#ffffff',0.93); }
+  else { bg=ifaceMix(tBg,'#070714',0.88); card=ifaceMix(tCard,'#171733',0.85); }
+  // Card bg se alag dikhe, aur card par text readable ho — zarurat par adjust
+  if (ifaceLuminance(card) > 0.55 !== light)
+    card = light ? ifaceMix(card,'#ffffff',0.9) : ifaceMix(card,'#171733',0.9);
+  return { primary, accent, bg, card,
+    bg2: light ? ifaceMix(bg,'#ffffff',0.35) : ifaceMix(bg,primary,0.18),
+    surface: light ? '#ffffff' : ifaceMix(bg,'#000000',0.25),
+    surface2: light ? ifaceMix(card,primary,0.10) : ifaceMix(card,'#ffffff',0.10),
+    inputBg: light ? '#ffffff' : ifaceMix(bg,'#000000',0.3),
+    navBg: light ? '#fffffff5' : ifaceMix(bg,'#000000',0.2)+'f5',
+    text: light ? '#1b1b33' : '#ffffff',
+    muted: light ? '#5b5a7d' : '#a5a3c7',
+    border: light ? '#d8d5ef' : ifaceMix(card,'#ffffff',0.22),
+    borderSoft: light ? '#e7e5f6' : ifaceMix(card,'#ffffff',0.12),
+    gold: light ? '#b45309' : '#fbbf24',
+    blue: light ? '#0284c7' : '#38bdf8',
+    green: light ? '#16a34a' : '#22c55e' };
+}
+function applyInterfaceConfig(cfg, force){
   if (!cfg || typeof cfg!=='object') return;
   const sig = JSON.stringify(cfg);
-  if (sig === state.interfaceSig) return;
+  if (sig === state.interfaceSig && !force) return;
   state.interfaceSig = sig;
+  state.interfaceCfg = cfg;
   try{ localStorage.setItem('gh_interface', sig); }catch(e){}
-  const primary=ifaceHex(cfg.primary,'#7c3aed'), accent=ifaceHex(cfg.accent,'#ec4899');
-  const bg=ifaceHex(cfg.bg,'#070714'), card=ifaceHex(cfg.card,'#171733');
+  const theme = document.documentElement.dataset.theme==='light' ? 'light' : 'dark';
+  const d = ifaceDerive(cfg, theme);
   const root=document.documentElement, st=root.style;
-  const light = ifaceLuminance(bg) > 0.55;
-  st.setProperty('--purple',primary); st.setProperty('--purple2',primary);
-  st.setProperty('--pink',accent);
-  st.setProperty('--bg',bg); st.setProperty('--bg2',bg);
-  st.setProperty('--card',card); st.setProperty('--card2',card); st.setProperty('--surface',card);
-  st.setProperty('--text', light ? '#1b1b33' : '#ffffff');
-  st.setProperty('--muted', light ? '#5b5a7d' : '#a5a3c7');
-  st.setProperty('--border', light ? '#d8d5ef' : '#33335f');
-  st.setProperty('--border-soft', light ? '#e7e5f6' : '#26264d');
+  st.setProperty('--purple',d.primary); st.setProperty('--purple2',d.primary);
+  st.setProperty('--pink',d.accent);
+  st.setProperty('--bg',d.bg); st.setProperty('--bg2',d.bg2);
+  st.setProperty('--card',d.card); st.setProperty('--card2',d.card);
+  st.setProperty('--surface',d.surface); st.setProperty('--surface2',d.surface2);
+  st.setProperty('--input-bg',d.inputBg); st.setProperty('--nav-bg',d.navBg);
+  st.setProperty('--text',d.text); st.setProperty('--muted',d.muted);
+  st.setProperty('--border',d.border); st.setProperty('--border-soft',d.borderSoft);
+  st.setProperty('--gold',d.gold); st.setProperty('--blue',d.blue); st.setProperty('--green',d.green);
+  st.colorScheme = theme;
   const radius=Math.max(0,Math.min(28,Math.floor(Number(cfg.radius)||16)));
   st.setProperty('--radius',radius+'px'); st.setProperty('--radius-lg',radius+'px');
   st.setProperty('--btn-radius',Math.max(0,radius-3)+'px');
@@ -2279,7 +2365,7 @@ function beep(){ if(!prefs.sound) return;
     g.gain.exponentialRampToValueAtTime(.001,_audioCtx.currentTime+.18);
     o.connect(g); g.connect(_audioCtx.destination); o.start(); o.stop(_audioCtx.currentTime+.2); }catch(e){} }
 function setDefaultTab(tab){ prefs.defaultTab=tab; savePrefs(); renderPrefs(); toast('Default tab set ho gaya'); }
-function clearAppCache(){ try{ ['gh_prefs','gh_lang','gh_theme','gh_dp_preset','gh_notif_seen_me','gh_promo_until','gh_fav_games'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
+function clearAppCache(){ try{ ['gh_prefs','gh_lang','gh_theme','gh_interface','gh_dp_preset','gh_notif_seen_me','gh_promo_until','gh_fav_games'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
   prefs={popup:true,vibe:true,miningRemind:true,streakRemind:true,promoRemind:true,sound:true,compact:false,anim:true,defaultTab:'home'};
   applyPrefs(); renderPrefs(); toast('🧹 Cache clear ho gaya — settings reset'); }
 // ===== PWA INSTALL (mobile + desktop) =====
@@ -2709,8 +2795,62 @@ async function claimMining(){
 }
 setTimeout(()=>{ renderMining(); loadMining(); }, 80);
 setTimeout(()=>{ try{ applyPrefs(); if(prefs.defaultTab && prefs.defaultTab!=='home') show(prefs.defaultTab); }catch(e){} }, 120);
+
+// ===== Back / Next navigation (in-app view history stack) =====
+// show() central hook: har naya view stack mein, Back/Next usi stack par.
+// Naya navigation forward stack saaf kar deta hai (browser jaisa).
+let navStack=['home'], navIdx=0, navFromHistory=false, navBrowserOk=true;
+function navLangEn(){ try{ return localStorage.getItem('gh_lang')==='en'; }catch(e){ return false; } }
+function updateNavArrows(){
+  const back=document.getElementById('navBackBtn'), next=document.getElementById('navNextBtn');
+  const en=navLangEn();
+  if (back){ back.disabled = navIdx<=0;
+    back.title = en?'⬅️ Previous page (Back)':'⬅️ Pichhla page (Back)';
+    back.setAttribute('aria-label', en?'Previous page (Back)':'Pichhla page (Back)'); }
+  if (next){ next.disabled = navIdx>=navStack.length-1;
+    next.title = en?'➡️ Next page':'➡️ Agla page (Next)';
+    next.setAttribute('aria-label', en?'Next page':'Agla page (Next)'); }
+}
+function navBrowserSync(name, push){
+  if (!navBrowserOk) return;
+  try{
+    if (push) history.pushState({ghView:name},'');
+    else history.replaceState({ghView:name},'');
+  }catch(e){ navBrowserOk=false; } // Telegram/file:// par fail ho to sirf in-app stack
+}
+function navRecord(name){
+  if (navStack[navIdx]===name){ updateNavArrows(); return; }
+  navStack=navStack.slice(0,navIdx+1); // forward history saaf
+  navStack.push(name);
+  if (navStack.length>60) navStack.shift();
+  navIdx=navStack.length-1;
+  updateNavArrows();
+  navBrowserSync(name,true);
+}
+function navGoTo(idx){
+  if (idx<0 || idx>=navStack.length || idx===navIdx) return;
+  navIdx=idx;
+  navFromHistory=true;
+  try{ show(navStack[navIdx]); } finally { navFromHistory=false; }
+  updateNavArrows();
+  navBrowserSync(navStack[navIdx],false);
+}
+function navBack(){ navGoTo(navIdx-1); }
+function navNext(){ navGoTo(navIdx+1); }
+try{
+  navBrowserSync('home',false);
+  window.addEventListener('popstate',function(e){
+    const v=e && e.state && e.state.ghView;
+    if (!v || v===navStack[navIdx]) return; // apna hi sync — loop nahi
+    if (v===navStack[navIdx-1]) navGoTo(navIdx-1);
+    else if (v===navStack[navIdx+1]) navGoTo(navIdx+1);
+    else if (document.getElementById('view-'+v)){ navStack=[v]; navIdx=0;
+      navFromHistory=true; try{ show(v); } finally { navFromHistory=false; } updateNavArrows(); }
+  });
+}catch(e){ navBrowserOk=false; }
 function show(name){
   const view=document.getElementById('view-'+name); if(!view) return;
+  if (!navFromHistory) navRecord(name); else updateNavArrows();
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   view.classList.add('active');
   const NAVMAP={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',referral:'tasks',settings:'profile',profilesettings:'profile',help:'profile'};
@@ -3918,7 +4058,7 @@ async function loadQuiz(){
     renderQuizOptions(['20','50','100','200'],(i,b)=>{
       document.querySelectorAll('#quizOpts button').forEach(x=>x.disabled=true);
       const ok = i===1;
-      b.style.background = ok ? '#14532d' : '#7f1d1d';
+      b.style.background = ok ? '#14532d' : '#7f1d1d'; b.style.color='#fff';
       markClaimed('daily_quiz'); renderTasks();
       toast(ok?'✅ Sahi jawab! (DEMO — asli coins backend se milenge)':'❌ Galat jawab — koi coin nahi mila');
     });
@@ -3940,9 +4080,9 @@ async function answerQuiz(i, btnEl){
   optBtns.forEach(b=>b.disabled=true);
   try{ const r=await api('/api/quiz/answer',{method:'POST',body:JSON.stringify({question_id:quizId,answer_index:i})});
     // Galat jawab par backend reward 0 deta hai — yahan koi coin add nahi hota.
-    if (btnEl) btnEl.style.background = r.correct ? '#14532d' : '#7f1d1d';
+    if (btnEl){ btnEl.style.background = r.correct ? '#14532d' : '#7f1d1d'; btnEl.style.color='#fff'; }
     if (!r.correct && r.correct_index!=null && optBtns[r.correct_index])
-      optBtns[r.correct_index].style.background='#14532d';
+      { optBtns[r.correct_index].style.background='#14532d'; optBtns[r.correct_index].style.color='#fff'; }
     markClaimed('daily_quiz');
     if(r.correct && !state.doneSlugs.includes('daily_quiz')) state.doneSlugs.push('daily_quiz');
     if(r.wallet){state.balance=r.wallet.available_balance;state.earned=r.wallet.total_earned;render();}
@@ -6843,6 +6983,7 @@ function setLang(lang){
   document.querySelectorAll('[data-lang-btn]').forEach(b=>
     b.classList.toggle('active', b.dataset.langBtn===lang));
   applyI18n();
+  try{ updateNavArrows(); }catch(e){}
   try{ renderDailyMissions(); renderAchievements(); renderGames(); renderTxList(); renderRefTiers(); renderFFTasks(); renderBattleTasks('pubg'); renderBattleTasks('bgmi'); renderShop(); setLbPeriod(lbPeriod); updateSpinBtn(); renderMediumLow(); renderSnakeHud(); }catch(e){}
 }
 // Translate toast messages too
@@ -6868,7 +7009,14 @@ function setTheme(theme){
       ? 'Dark theme'
       : 'Light theme');
   });
+  document.documentElement.style.colorScheme = curTheme;
+  // Admin template ko naye theme ke hisaab se dobara derive karo (inline vars
+  // purane theme par atke na rahein) — yahi dark/light tootne ki asal wajah thi.
+  try{ if (typeof state!=='undefined' && state.interfaceCfg) applyInterfaceConfig(state.interfaceCfg, true); }catch(e){}
+  try{ const m=document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', curTheme==='light' ? '#e9e7f7' : '#12122b'); }catch(e){}
   try{ if (tg && tg.setHeaderColor) tg.setHeaderColor(curTheme==='light' ? '#e9e7f7' : '#12122b'); }catch(e){}
+  try{ updateNavArrows(); }catch(e){}
 }
 setTheme(curTheme);
 </script></body></html>
