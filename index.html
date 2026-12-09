@@ -1475,6 +1475,57 @@ html[data-theme="light"] .usdbal{color:#047857}
 @media(max-width:360px){.wsconvert{font-size:9.5px;padding:4px 7px}.convertopt b{font-size:12px}}
 @media(min-width:1024px){#view-wallet>.convertcard{grid-column:1/-1}.walletstrip{grid-column:1/-1}}
 
+
+/* ===== Play Mint dark glazing (premium glass + mint glow; dark only) ===== */
+@keyframes pmGlazeSheen{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
+html[data-theme="dark"] body{background:
+ radial-gradient(760px 420px at 50% -8%,rgba(16,217,138,.20) 0,transparent 62%),
+ radial-gradient(520px 360px at 105% 32%,rgba(10,166,110,.13) 0,transparent 65%),
+ radial-gradient(460px 340px at -10% 68%,rgba(56,189,248,.07) 0,transparent 65%),
+ linear-gradient(180deg,var(--bg2),var(--bg))}
+html[data-theme="dark"] .card,html[data-theme="dark"] .gamecard,html[data-theme="dark"] .moregame,html[data-theme="dark"] .sqtile,html[data-theme="dark"] .dlcard{
+ background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.018) 38%,transparent 62%),linear-gradient(160deg,color-mix(in srgb,var(--card2) 90%,transparent),color-mix(in srgb,var(--card) 94%,transparent));
+ border:1px solid color-mix(in srgb,var(--purple2) 30%,var(--border));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(16,217,138,.05),0 14px 34px rgba(0,0,0,.42),0 0 22px rgba(16,217,138,.10);
+ backdrop-filter:blur(14px) saturate(145%);-webkit-backdrop-filter:blur(14px) saturate(145%)}
+html[data-theme="dark"] .hero{
+ background:radial-gradient(320px 150px at 88% -20%,rgba(255,255,255,.34),transparent 62%),linear-gradient(135deg,#065f46,#0aa66e 52%,#10d98a);
+ border:1px solid rgba(167,243,208,.55);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -18px 34px rgba(4,47,32,.28),0 20px 46px rgba(10,166,110,.34),0 0 34px rgba(16,217,138,.28)}
+html[data-theme="dark"] .hero::after{content:"";position:absolute;top:0;bottom:0;width:42%;left:0;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.20),transparent);animation:pmGlazeSheen 5.5s ease-in-out infinite}
+html[data-theme="dark"] .btn:not(.secondary):not(.claimed):not(:disabled){
+ background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 46%),linear-gradient(90deg,var(--purple),var(--purple2),var(--pink));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -8px 16px rgba(4,47,32,.22),0 12px 28px rgba(10,166,110,.36),0 0 20px rgba(16,217,138,.24);
+ transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+html[data-theme="dark"] .btn:not(.secondary):not(.claimed):not(:disabled):active{transform:translateY(1px) scale(.995);filter:brightness(1.06)}
+html[data-theme="dark"] .btn.secondary{background:linear-gradient(145deg,rgba(255,255,255,.08),transparent 55%),var(--surface2);
+ border:1px solid color-mix(in srgb,var(--purple2) 26%,var(--border));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 20px rgba(0,0,0,.30)}
+html[data-theme="dark"] .bottomnav{background:linear-gradient(180deg,rgba(24,54,40,.66),rgba(6,17,12,.82));
+ border-top:1px solid rgba(16,217,138,.38);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 -12px 34px rgba(0,0,0,.48),0 -2px 24px rgba(16,217,138,.16)}
+html[data-theme="dark"] .bottomnav button.active{color:#a7f3d0;text-shadow:0 0 12px rgba(16,217,138,.75)}
+html[data-theme="dark"] .bottomnav button.active span{filter:drop-shadow(0 0 7px rgba(16,217,138,.85))}
+html[data-theme="dark"] .bottomnav .center span{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px rgba(10,166,110,.45),0 0 24px rgba(16,217,138,.45)}
+html[data-theme="dark"] .top,html[data-theme="dark"] .sidebar{background:linear-gradient(145deg,rgba(255,255,255,.07),transparent 55%),rgba(8,23,15,.72);
+ border-color:rgba(16,217,138,.30);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px rgba(0,0,0,.36),0 0 22px rgba(16,217,138,.10)}
+html[data-theme="dark"] .pill,html[data-theme="dark"] .iconbtn,html[data-theme="dark"] .langcorner,html[data-theme="dark"] .themecorner{
+ background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.02)),rgba(14,36,25,.78);
+ border:1px solid rgba(16,217,138,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(0,0,0,.32),0 0 14px rgba(16,217,138,.12);
+ backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{
+ background:linear-gradient(180deg,rgba(255,255,255,.05),transparent),var(--input-bg);border-color:color-mix(in srgb,var(--purple2) 28%,var(--border));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 2px 8px rgba(0,0,0,.28)}
+html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{outline:none;border-color:var(--purple2);
+ box-shadow:0 0 0 3px rgba(16,217,138,.20),0 0 18px rgba(16,217,138,.22),inset 0 1px 0 rgba(255,255,255,.10)}
+html[data-theme="dark"] .gamecard .thumb,html[data-theme="dark"] .moregame .thumb{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -14px 24px rgba(0,0,0,.24),0 10px 22px rgba(0,0,0,.34)}
+html[data-theme="dark"] .badge{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 12px rgba(16,217,138,.18)}
+html[data-theme="dark"] .toast,html[data-theme="dark"] .activitypop{background:linear-gradient(145deg,rgba(255,255,255,.09),transparent 55%),rgba(10,29,20,.92);
+ border:1px solid rgba(16,217,138,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 38px rgba(0,0,0,.5),0 0 26px rgba(16,217,138,.22);
+ backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+@media (prefers-reduced-motion:reduce){html[data-theme="dark"] .hero::after{animation:none!important}html[data-theme="dark"] .btn{transition:none!important}}
+body.noanim html[data-theme="dark"] .hero::after,body.noanim .hero::after{animation:none!important}
 </style></head><body data-view="home" data-main="1">
 <div class="wrap">
 <!-- COMBINED LOGIN: website par (Telegram ke bahar) dikhta hai -->
