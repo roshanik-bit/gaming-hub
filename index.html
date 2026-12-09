@@ -2068,6 +2068,21 @@ h3{font-size:12.5px;margin:0 0 4px}
 .herosharehead{margin:9px 2px 0;font-size:9.5px;font-weight:600}
 .heroshareRow{gap:6px;margin-top:7px}
 .heroshareRow .btn{min-height:38px;font-size:12px;font-weight:600;padding:7px 4px}
+
+/* ===== Round share icons (photo jaisa) ===== */
+.roundshare{display:flex!important;align-items:center;gap:10px}
+.roundshare .wapill{flex:1 1 auto;width:auto;margin:0;min-height:46px;border-radius:999px;display:flex;align-items:center;gap:9px;padding:5px 16px 5px 6px;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#fff;font-size:14px;font-weight:600;border:2px solid rgba(255,255,255,.65);box-shadow:0 6px 16px rgba(245,158,11,.35);white-space:nowrap}
+.roundshare .waicon{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 34px}
+.roundshare .waicon svg{width:21px;height:21px;fill:#25d366}
+.roundshare .circle{flex:0 0 46px;width:46px;height:46px;min-height:46px;border-radius:50%;border:0;margin:0;padding:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.roundshare .circle svg{width:24px;height:24px;fill:#fff}
+.roundshare .circle.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.roundshare .circle.fb{background:#1877f2}
+.roundshare .circle.tgc{background:#229ed9}
+.roundshare .circle.more{background:#fff7e0}
+.roundshare .circle.more svg{fill:#7c2d12}
+.roundshare .circle:active,.roundshare .wapill:active{transform:scale(.96)}
+@media(max-width:380px){.roundshare{gap:7px}.roundshare .circle{flex-basis:42px;width:42px;height:42px;min-height:42px}.roundshare .wapill{font-size:13px;padding-right:10px}}
 .herobelow{padding:1px 10px 10px}
 .hero .heronote{font-size:10.5px;margin-top:7px}
 .hero .heroupd{margin-top:7px;padding:7px 9px}
@@ -2299,7 +2314,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="heroorange">
   <div id="homeMileStrip"></div>
   <div class="herosharehead"><span>Doston ke saath share karo</span><span id="heroShareGc" data-no-i18n>+50 GC</span></div>
-  <div class="heroshareRow"><button class="btn sharebtn wa" type="button" onclick="shareWhatsApp()">🟢 WhatsApp</button><button class="btn sharebtn tg" type="button" onclick="shareTelegram()">✈️ Telegram</button><button class="btn secondary" type="button" onclick="shareNative()">📤 More Share</button></div>
+  <div class="heroshareRow roundshare"><button class="wapill" type="button" onclick="shareWhatsApp()" aria-label="WhatsApp par share karo"><span class="waicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></span>WhatsApp</button><button class="circle ig" type="button" onclick="shareInstagram()" aria-label="Instagram par share karo" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></button><button class="circle fb" type="button" onclick="shareFacebook()" aria-label="Facebook par share karo" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.7v8h3.4z"/></svg></button><button class="circle tgc" type="button" onclick="shareTelegram()" aria-label="Telegram par share karo" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.3 13.3 2.8 11.9c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3.9z"/></svg></button><button class="circle more" type="button" onclick="shareNative()" aria-label="More Share" title="More Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
  </div>
  </div>
 
@@ -2796,7 +2811,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="refcoderow"><span class="refcodelabel">Code</span><b id="refCode" data-no-i18n>—</b><button class="btn secondary smallbtn" onclick="copyRefCode()">Copy code</button><a href="#" id="refWebLink" class="refweblink" onclick="return copyWebRef(event)">🌐 Browser link</a></div>
   <p class="refstate" id="refLinkState">⏳ Link ban raha hai…</p>
   <div class="sharewithhead">Doston ke saath share karo</div>
-  <div class="refactions"><button class="btn sharebtn wa" onclick="shareWhatsApp()">🟢 WhatsApp</button><button class="btn sharebtn tg" onclick="shareTelegram()">✈️ Telegram</button><button class="btn secondary" onclick="shareNative()">📤 More Share</button></div>
+  <div class="refactions roundshare"><button class="wapill" type="button" onclick="shareWhatsApp()" aria-label="WhatsApp par share karo"><span class="waicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></span>WhatsApp</button><button class="circle ig" type="button" onclick="shareInstagram()" aria-label="Instagram par share karo" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></button><button class="circle fb" type="button" onclick="shareFacebook()" aria-label="Facebook par share karo" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.7v8h3.4z"/></svg></button><button class="circle tgc" type="button" onclick="shareTelegram()" aria-label="Telegram par share karo" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.3 13.3 2.8 11.9c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3.9z"/></svg></button><button class="circle more" type="button" onclick="shareNative()" aria-label="More Share" title="More Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
   <div id="refMileStrip"></div>
   <div class="refstats"><div class="refstat"><b id="refInvited">0</b><span>Invited</span></div><div class="refstat"><b id="refSuccess">0</b><span>Successful</span></div><div class="refstat"><b id="refEarned">0</b><span>Earned GC</span></div></div>
   <div id="refProgress"></div>
@@ -2906,7 +2921,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <a class="btn secondary dlfilebtn" href="GamingHub-Install.html" download="GamingHub-Install.html">⬇️ Install File Download Karo</a>
   <div class="dlwrap" data-cat-links="apps"></div>
  <div class="dlrows">
-  <a class="dlrow" href="GoldCash.apk" download="GoldCash.apk" style="text-decoration:none;color:inherit"><span>🤖 Android APK — Gold Cash v1.0</span><span class="soon">DOWNLOAD</span></a>
+  <a class="dlrow" href="GoldCash.apk" download="GoldCash.apk" style="text-decoration:none;color:inherit"><span>🤖 Android APK — Gold Cash v1.1</span><span class="soon">DOWNLOAD</span></a>
   <div class="dlrow" aria-disabled="true"><span>🍎 iOS App — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
  </div>
  </div>
@@ -3062,7 +3077,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="dlstep"><span class="sic">💻</span><div><b>Laptop / Desktop (Chrome ya Edge)</b><div class="muted small">Address bar ke install icon par click karo, ya ⋮ menu se "Install Gold Cash" chuno</div></div></div>
   <div class="dlstep"><span class="sic">✈️</span><div><b>Telegram ke andar ho?</b><div class="muted small">Pehle ye page Chrome/Safari browser mein kholo, phir upar wale steps follow karo</div></div></div>
   <a class="btn secondary dlfilebtn" href="GamingHub-Install.html" download="GamingHub-Install.html">⬇️ Install File Download Karo</a>
-  <a class="btn dlfilebtn" href="GoldCash.apk" download="GoldCash.apk">🤖 Android APK Download Karo (v1.0)</a>
+  <a class="btn dlfilebtn" href="GoldCash.apk" download="GoldCash.apk">🤖 Android APK Download Karo (v1.1)</a>
   <button class="btn" style="margin-top:12px" onclick="closeInstallHelp()">Samajh Gaya</button>
  </div>
 </div>
@@ -8158,7 +8173,10 @@ setTimeout(()=>{ renderShop(); loadShop(true); updateSpinBtn(); }, 150);
 // failure with backoff, so admin changes (coins, download links) and
 // rewards from elsewhere appear without reload.
 let rtInFlight = false, rtQueued = false, rtFails = 0, rtTimer = null, rtLast = 0, rtDay = claimDayKey();
+// App mode: public APK (app=public) me admin entry hidden, Admin APK (app=admin) me dikhega.
+const GC_APP_MODE=(()=>{try{const q=new URLSearchParams(location.search).get('app');let m=q==='admin'?'admin':(q==='public'||q==='android')?'public':'';if(m)localStorage.setItem('gc_app_mode',m);else m=localStorage.getItem('gc_app_mode')||'';if(/GoldCashAdminApp/.test(navigator.userAgent))m='admin';else if(/GoldCashApp/.test(navigator.userAgent)&&m!=='admin')m='public';return m;}catch(e){return '';}})();
 function openAdmin(){
+  if(GC_APP_MODE==='public') return;
   try { if (initData) sessionStorage.setItem('gh_initdata', initData); } catch(e) {}
   location.href = 'admin.html?v=20261209c';
 }
@@ -8204,7 +8222,7 @@ function applyProfile(r){
   state.badges = r.badges || state.badges || [];
   if(r.cosmetics) state.cosmetics = r.cosmetics;
   try{ if(state.frame) localStorage.setItem('gh_frame', state.frame); }catch(e){}
-  const ab=document.getElementById('adminPanelBtn'); if(ab) ab.style.display = state.isAdmin ? 'block' : 'none';
+  const ab=document.getElementById('adminPanelBtn'); if(ab) ab.style.display = (state.isAdmin && GC_APP_MODE!=='public') ? 'block' : 'none';
   applyAppSettings(r.app_settings);
   applyClaimedFromApi(r.claimed_today);
   if (r.vip) state.vip = r.vip;
@@ -8792,6 +8810,24 @@ function shareTelegram(){
   shareTextAdvance();
   openExternal('https://t.me/share/url?url=' + encodeURIComponent(shareBotLink())
     + '&text=' + encodeURIComponent(text), {telegram: true});
+}
+
+function shareFacebook(){
+  if(!needRefCode()) return;
+  recordEvent('share_referral');
+  const text = shareTextCurrent();
+  shareTextAdvance();
+  openExternal('https://www.facebook.com/sharer/sharer.php?u='
+    + encodeURIComponent(shareBotLink()) + '&quote=' + encodeURIComponent(text));
+}
+function shareInstagram(){
+  if(!needRefCode()) return;
+  recordEvent('share_referral');
+  const full = shareTextCurrent() + '\n\n👉 ' + shareBotLink();
+  shareTextAdvance();
+  copyText(full);
+  toast('📸 ' + L('Text copy ho gaya — Instagram mein paste karo', 'Text copied — paste it in Instagram'));
+  openExternal('https://www.instagram.com/');
 }
 let _shareChooser = {text:'', url:''};
 function closeShareChooser(){
@@ -9463,7 +9499,7 @@ const I18N = [
 ["reward milega: tumhe bhi, dost ko bhi. Sirf ek baar, server verify karega.","get rewarded: you and your friend. Once only, server-verified."],
 ["App mein sudhaar chal raha hai. Kuch der ke liye claims band hain, balance aur history dikh raha hai. Thodi der baad phir try karo.","The app is being improved. Claims are paused for a while; your balance and history are still visible. Please try again shortly."],
 ["⬇️ Install File Download Karo","⬇️ Download Install File"],
-["🤖 Android APK Download Karo (v1.0)","🤖 Download Android APK (v1.0)"],
+["🤖 Android APK Download Karo (v1.1)","🤖 Download Android APK (v1.1)"],
 ["Game dhundho…","Search games…"],
 ["Saare Games","All Games"],
 ["⭐ Favorites","⭐ Favorites"],
@@ -9626,7 +9662,7 @@ const I18N = [
 ["📲 Download App","📲 Download App"],
 ["Gold Cash app phone ya laptop par install karo — home screen se seedha kholo, bina browser khole","Install the Gold Cash app on your phone or laptop — open it straight from your home screen, no browser needed"],
 ["📲 Download / Install Karo","📲 Download / Install"],
-["🤖 Android APK — Gold Cash v1.0","🤖 Android APK — Gold Cash v1.0"],
+["🤖 Android APK — Gold Cash v1.1","🤖 Android APK — Gold Cash v1.1"],
 ["🍎 iOS App — Coming Soon 🔒","🍎 iOS App — Coming Soon 🔒"],
 ["Install ka direct option is browser mein nahi mila — neeche wale steps se Gold Cash app install karo:","No direct install option in this browser — install the Gold Cash app with the steps below:"],
 ["Android (Chrome)","Android (Chrome)"],
