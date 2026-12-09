@@ -1622,6 +1622,40 @@ html[data-theme="light"] .mttile{background:#f7fbf7;border-color:#dde8dc}
 @media(min-width:1024px){.hometiles{gap:12px}.sqart .fflogo.lg .fftext{font-size:21px}}
 @media(max-width:360px){.wrap{padding-left:10px;padding-right:10px}.sqtile{padding:8px}}
 
+/* Game icon chota compact square: Home/Games 4 tile ek row, logo 1:1 square hi */
+.hometiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.sqtile{padding:6px;border-radius:13px}
+.sqart{aspect-ratio:1/1;border-radius:10px;min-height:0}
+.sqart .statuschip{top:3px;right:3px;font-size:6.5px;padding:1px 4px;letter-spacing:.3px}
+.sqart .fflogo.lg{gap:3px;padding:3px 5px 3px 4px}
+.sqart .fflogo.lg svg{width:13px;height:15px}
+.sqart .fflogo.lg .fftext{font-size:9.5px}
+.gamelogo{padding:4px 5px;border-radius:8px;gap:1px}
+.gamelogo .gicon{font-size:18px}
+.gamelogo .gtext{font-size:9px;letter-spacing:.2px}
+.gamelogo .gsub{font-size:5.5px;letter-spacing:1px}
+.snakeart .snakeemoji{font-size:34px}
+.admingameart .agemoji,.admingameart .aginitial{font-size:34px}
+.sqname{font-size:11px;font-weight:800;margin-top:5px;text-align:center}
+.sqsub{font-size:8.5px;margin-top:1px;text-align:center}
+.sqbtns{grid-template-columns:1fr;gap:4px;margin-top:5px}
+.sqbtns .btn{padding:4px 2px;font-size:10px;min-height:27px;border-radius:8px}
+.homeaurgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.homeaurgrid .gamecard{padding:6px;border-radius:13px}
+.homeaurgrid .gamecard .thumb{aspect-ratio:1/1;border-radius:10px;font-size:30px;margin-bottom:4px}
+.homeaurgrid .gamecard b{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.homeaurgrid .gamecard .small{font-size:8.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gamesList>.card{padding:8px 10px;margin-top:8px}
+#gamesList .task{gap:8px}
+#gamesList .task .ic{width:44px;height:44px;aspect-ratio:1/1;border-radius:11px;font-size:22px!important}
+#gamesList .task .ic .gamelogo.sm,#gamesList .task .ic .fflogo.sm{transform:scale(.62)}
+#gamesList .task b{font-size:12.5px}
+#gamesList .task .small{font-size:10.5px}
+#gamesList .btn.smallbtn{min-height:30px;padding:5px 8px;font-size:11px}
+@media(max-width:360px){.hometiles,.homeaurgrid{gap:6px}.sqtile{padding:5px}.sqname{font-size:10px}.sqsub{display:none}.sqbtns .btn{font-size:9.5px;min-height:25px}}
+@media(min-width:640px) and (max-width:1023px){.hometiles,.homeaurgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1024px){.hometiles,.homeaurgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.sqname{font-size:12px}.sqbtns{grid-template-columns:1fr 1fr}.sqbtns .btn{font-size:10.5px;min-height:30px}.sqart .fflogo.lg .fftext{font-size:12px}.gamelogo .gicon{font-size:22px}.gamelogo .gtext{font-size:11px}}
+
 
 /* Home progress: aaj/level/next reward/shop/convert — saaf goal card */
 .progresscard{padding:12px}
