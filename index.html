@@ -2128,6 +2128,47 @@ input,select,textarea{padding:8px 10px;font-size:12.5px}
  .herologo{width:40px;height:40px}
  .hero .tms .tmscoins{font-size:18px}
 }
+
+/* ===== Home section gap: sections ke beech aadha inch (~48px), sata hua nahi ===== */
+@media(max-width:1023px){
+ #view-home.active{gap:0}
+ #view-home>*{margin-top:48px}
+ #view-home>#customBanner{margin-top:0}
+ #view-home>.hero{margin-top:12px}
+ #view-home>.homeaursub{margin-top:4px}
+ #view-home>.homeaurgrid{margin-top:10px}
+ #view-home>#announcementBanner{margin-top:48px}
+ #view-home>.trustfoot{margin-top:48px}
+ #view-home>#homeBottomInfo{margin-top:48px}
+ #growthHome>.card,#homeProgress>.card,#mysteryTrail>.card,#miningHome>.card,#pollHome>.card{margin-top:0}
+ .hometileshead{margin-top:0;margin-bottom:10px}
+}
+@media(min-width:1024px){#view-home.active{gap:18px}#view-home>*{margin-top:0}}
+/* Andar cards halka saaf gap, compact fresh */
+.wrap{padding-left:10px;padding-right:10px}
+#view-home .card{padding:10px}
+#view-home .hometiles .sqtile,#view-home .homeaurgrid .gamecard{padding:8px}
+.hometiles,#adminGameTilesHome,.homeaurgrid{gap:9px}
+.proggrid{gap:9px;margin-top:9px}
+.progtile{padding:9px 10px}
+.mtgrid,.mtgates{gap:8px}
+.mtgates{margin-top:8px}
+.mysterytrail{padding:11px 12px}
+.growthcard{padding:11px 12px}
+.contestrow{margin-top:6px;padding:8px 7px}
+.herometa{gap:8px}
+
+/* Home zyada likha nahi: heading + number + button, fresh */
+#view-home .mthint{display:none}
+#view-home #lbSub{display:none}
+#view-home .homeaursub{display:none}
+#view-home .growthstep .muted.small{display:none}
+#view-home #dollarBanner .nsub{display:none}
+#view-home .card.mystery .muted.small{display:none}
+#view-home #downloadCardHome .muted.small{display:none}
+#view-home .trustfoot{font-size:10px;line-height:1.5;padding:2px 8px}
+#view-home .contestrow .muted.small{display:block}
+#view-home .progtile .psub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Gold Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Gold Cash.</p></noscript>
 <div class="wrap">
@@ -5192,9 +5233,9 @@ function renderHomeProgress(){
       .sort((a,b)=>a.price-b.price);
     const afford=items.find(i=>bal>=i.price), soon=items[0];
     if(afford) shopHtml='<div class="pvalue">'+afford.icon+' '+escAttr(afford.name)+'</div>'
-      +'<div class="psub">'+L('Abhi kharid sakte ho','You can buy this now')+' • '+fmtCount(afford.price)+' GC</div>';
+      +'<div class="psub">'+L('Abhi milega','Available now')+' • '+fmtCount(afford.price)+' GC</div>';
     else if(soon) shopHtml='<div class="pvalue">'+soon.icon+' '+escAttr(soon.name)+'</div>'
-      +'<div class="psub">'+L('Sirf ','Just ')+fmtCount(soon.price-bal)+' GC '+L('aur, phir kharid sakte ho','more, then you can buy it')+' • '+fmtCount(soon.price)+' GC</div>';
+      +'<div class="psub">'+L('Sirf ','Just ')+fmtCount(soon.price-bal)+' GC '+L('aur chahiye','more needed')+' • '+fmtCount(soon.price)+' GC</div>';
   }catch(e){}
   if(!shopHtml) shopHtml='<div class="pvalue">🛒 '+L('GC Shop','GC Shop')+'</div><div class="psub">'
     +L('Frame, badge, boost kharido','Buy frames, badges, boosts')+'</div>';
@@ -5206,9 +5247,8 @@ function renderHomeProgress(){
     +'<b data-no-i18n>'+fmtCount(earned)+' / '+fmtCount(target)+' GC</b></div>'
     +'<div class="progbar" aria-hidden="true"><i style="width:'+todayPct+'%"></i></div>'
     +'<div class="muted small">'+(leftToday>0
-        ? L('Target tak aur ','')+fmtCount(leftToday)+' GC '+L('baaki hai — tasks karke kamao','to go — complete tasks to earn')
-        : L('🎉 Aaj ka target poora ho gaya!','🎉 Today\'s target is complete!'))
-    +' '+L('(luck wala reward pakka nahi)','(luck rewards are not guaranteed)')+'</div></div>'
+        ? L('Aur ','')+fmtCount(leftToday)+' GC '+L('baaki','to go')
+        : L('🎉 Target poora!','🎉 Target complete!'))+'</div></div>'
     +'<div class="proggrid">'
     +'<button class="progtile" onclick="show(\'profile\')"><div class="plabel">⭐ '+L('Level Progress','Level Progress')+'</div>'
     +'<div class="pvalue">'+L('Level','Level')+' '+lvl+'</div>'
@@ -5223,7 +5263,7 @@ function renderHomeProgress(){
     +'<div class="pvalue">'+L('Dollar Exchange','Dollar Exchange')+' • '+L('Coming Soon','Coming Soon')+'</div>'
     +'<div class="psub">'+(dolLeft>0?L('Level ','Level ')+lvl+'/'+dol+' — '+dolLeft+' '+L('level aur','levels to go')
         :L('Level poora — launch ka intezaar karo','Level complete — waiting for launch'))
-    +'. '+L('Rate launch par batayenge, cash ka vaada nahi.','Rate at launch, no cash promise.')+'</div></button>'
+    +''+'</div></button>'
     +'</div></div>';
   if(box._html!==html){box._html=html;box.innerHTML=html;}
 }
@@ -7778,11 +7818,9 @@ function renderGrowth(){
     + L('Weekly Invite Contest','Weekly Invite Contest') + '</h3><span class="glowbadge">'
     + L('HAR HAFTE','EVERY WEEK') + '</span></div>'
     + '<p class="muted small" style="margin:6px 0 4px">'
-    + L('Is hafte sabse zyada qualified dost invite karne wale top 3 ko bonus GC: ',
-        'Top 3 inviters with the most qualified friends this week win bonus GC: ')
+    + L('Top 3 prize: ','Top 3 prizes: ')
     + '<b data-no-i18n>🥇 '+Number(ct.prizes[0]).toLocaleString('en-IN')+' • 🥈 '+Number(ct.prizes[1]).toLocaleString('en-IN')+' • 🥉 '+Number(ct.prizes[2]).toLocaleString('en-IN')+' GC</b>. '
-    + L('Sirf asli dost gintee mein — dost channel join + verify kare tabhi count hoga.',
-        'Only real friends count — they must join the channel and verify.')
+    + ''
     + (ct.week ? ' <span data-no-i18n>(' + ct.week.start + ' → ' + ct.week.end + ')</span>' : '')
     + '</p>'
     + '<div class="refnext">🎯 ' + L('Tum: '+(ct.me.qualified||0)+' qualified dost'+(ct.me.rank?' • Rank #'+ct.me.rank:''),
