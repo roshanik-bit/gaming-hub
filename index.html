@@ -648,7 +648,7 @@ html[data-theme="light"] .ach{background:#f4f2fd}
 @media(min-width:1024px){.achgrid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:360px){.achgrid{grid-template-columns:1fr}}
 
-/* ===== Home square game tiles: FF+PUBG row, BGMI+Ludo row (1:1) ===== */
+/* ===== Home square game tiles: FF+PUBG row, BGMI+admin game (ya Snake) row (1:1). Ludo Home par nahi — sirf Games tab mein. ===== */
 .hometileshead{margin-top:10px}.hometileshead h2{margin:0}
 .hometiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .sqtile{aspect-ratio:1/1;display:flex;flex-direction:column;padding:8px;margin-top:0;overflow:hidden;position:relative;text-align:left}
@@ -661,6 +661,8 @@ html[data-theme="light"] .ach{background:#f4f2fd}
 .pubgart{background:linear-gradient(135deg,#44403c,#78350f 55%,#d97706)}
 .bgmiart{background:linear-gradient(180deg,#b45309 0,#14532d 34%,#1e3a8a 72%,#111827)}
 .ludoart{background:linear-gradient(135deg,#14532d,#065f46 45%,#7c3aed)}
+.snakeart{background:linear-gradient(135deg,#052e16,#166534 50%,#65a30d)}
+.snakeart .snakeemoji{font-size:56px;line-height:1;position:relative;z-index:1;filter:drop-shadow(0 6px 14px #00000088)}
 .gamelogo{display:inline-flex;flex-direction:column;align-items:center;gap:2px;position:relative;z-index:1;background:#00000055;border:1px solid #ffffff55;border-radius:12px;padding:7px 12px;box-shadow:0 6px 18px #00000066,inset 0 1px 0 #ffffff33;white-space:nowrap}
 .gamelogo .gicon{font-size:30px;line-height:1;filter:drop-shadow(0 3px 5px #00000088)}
 .gamelogo .gtext{font-weight:900;font-style:italic;font-size:17px;letter-spacing:.6px;color:#fff;line-height:1;text-shadow:0 2px 0 #00000088}
@@ -1082,12 +1084,12 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
    <div class="sqname">BGMI</div><div class="sqsub">🆔 UID: <b id="homeBgmiUidStatus">set nahi hai</b></div>
    <div class="sqbtns"><a class="btn bgmikholo" href="https://in-url.globh.com/url/noD8edmL5CsKnD" target="_blank" rel="noopener" onclick="return openGameDirect(event,'bgmi')">🎮 Kholo</a><button class="btn secondary" onclick="show('bgmi')">🏆 Tasks</button></div>
   </div>
-  <div class="card sqtile">
-   <button class="sqart ludoart" onclick="show('ludo')" aria-label="Ludo"><span class="statuschip" data-no-i18n>LIVE</span><span class="ludomini" data-no-i18n aria-hidden="true"><i>🔴</i><i>🟢</i><i>🟡</i><i>🔵</i></span></button>
-   <div class="sqname">Ludo</div><div class="sqsub">2-4 Players • jeet par +50 FC</div>
-   <div class="sqbtns"><button class="btn" onclick="show('ludo')">🎲 Khelo</button><button class="btn secondary" onclick="show('ludo')">👥 Room</button></div>
-  </div>
   <div id="adminGameTilesHome"></div>
+  <div class="card sqtile" id="homeFallbackTile">
+   <button class="sqart snakeart" onclick="show('snake')" aria-label="Snake"><span class="statuschip" data-no-i18n>LIVE</span><span class="snakeemoji" data-no-i18n aria-hidden="true">🐍</span></button>
+   <div class="sqname">Snake</div><div class="sqsub">Roz 50 FC tak kamao</div>
+   <div class="sqbtns"><button class="btn" onclick="show('snake')">🐍 Khelo</button><button class="btn secondary" onclick="show('moregames')">🎮 Aur Games</button></div>
+  </div>
   </div>
  </div>
  <div class="hero"><div class="small" id="heroTitle" data-no-i18n>🎮 GAMING HUB</div><h1 id="heroTagline">Play games. Earn coins. 🎁</h1>
@@ -1762,7 +1764,6 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <button data-nav="games" onclick="show('games')"><span>🎮</span>Games</button>
  <button data-nav="profile" onclick="show('profile')"><span>👤</span>Profile</button>
  <div class="sidedivider"></div>
- <button onclick="show('ludo')"><span>🎲</span>Ludo</button>
  <button onclick="show('referral')"><span>👥</span>Refer &amp; Earn</button>
  <button onclick="openAppSettings()"><span>⚙️</span>Settings</button>
  <div class="sidefoot">Play games. Earn coins. 🎁</div>
@@ -3595,8 +3596,10 @@ function renderDownloads(){
   });
   renderAdminGameTiles(links);
 }
-// Admin ke Games-category links: Home top tiles (FF/PUBG/BGMI/Ludo ke baad,
-// phir bhi top section) + Games tab sabse upar, 1:1 square, logo ke saath.
+// Admin ke Games-category links: Home top tiles mein BGMI ke turant baad
+// (Ludo wali jagah — owner ne Ludo Home se hataya, woh sirf Games tab mein hai)
+// + Games tab sabse upar, 1:1 square, logo ke saath. Admin game na ho to
+// Home par Snake fallback tile dikhta hai; admin link aate hi woh hat jata hai.
 function safeLogoUrl(v){
   const s = String(v||'').trim();
   if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s) && s.length<=120000) return s;
@@ -3653,7 +3656,20 @@ function renderAdminGameTiles(links){
   const grid=document.getElementById('adminGamesGrid');
   if(head) head.style.display=games.length?'':'none';
   if(grid) grid.style.display=games.length?'':'none';
+  const fallback=document.getElementById('homeFallbackTile');
+  if(fallback) fallback.style.display=games.length?'none':'';
 }
+// Cache se turant render: app khulte hi admin game tile top slot mein dikhe,
+// network polling ka intezaar na karna pade. Fresh data aate hi update ho jata hai.
+(function(){
+  try{
+    const cached=JSON.parse(localStorage.getItem('gh_app_links')||'[]');
+    if(Array.isArray(cached) && cached.length){
+      state.appLinks=cached.filter(l=>l && safeHttpsUrl(l.url));
+      renderAdminGameTiles(state.appLinks);
+    }
+  }catch(e){}
+})();
 async function loadDownloads(){
   if (DEMO) return;
   try{
@@ -3662,10 +3678,14 @@ async function loadDownloads(){
     const sig = JSON.stringify(links);
     if (sig !== loadDownloads._sig){
       loadDownloads._sig = sig; state.appLinks = links;
+      try{ localStorage.setItem('gh_app_links', sig); }catch(e){}
       renderDownloads(); renderGames();
     }
   }catch(e){ /* purana backend ho to chup raho, baaki app chalta rahega */ }
 }
+// Admin panel se naya game link add ho to Home top tile bina reopen kiye
+// jaldi aa jaye — isliye links ka alag halka poll (baaki polling 25s par hai).
+setInterval(()=>{ if(!document.hidden && !DEMO && isAuthed()) loadDownloads(); }, 10000);
 let lbPeriod = 'all';
 function setLbPeriod(period){
   lbPeriod = period==='weekly' ? 'weekly' : 'all';
@@ -6940,6 +6960,9 @@ const I18N = [
 ["🪖 Tasks", "🪖 Tasks"],
 ["🏆 Tasks", "🏆 Tasks"],
 ["🎲 Khelo", "🎲 Play"],
+["🐍 Khelo", "🐍 Play"],
+["🎮 Aur Games", "🎮 More Games"],
+["Roz 50 FC tak kamao", "Earn up to 50 FC daily"],
 ["👥 Room", "👥 Room"],
 ["2-4 Players • jeet par +50 FC", "2-4 Players • +50 FC for a win"],
 ["UID save karo, daily tasks karo", "Save your UID, do daily tasks"],
