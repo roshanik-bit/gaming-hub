@@ -752,6 +752,87 @@ html[data-theme="light"] .shopitem{background:#f4f2fd;border-color:var(--border-
 @media(min-width:1024px){#view-tasks>#eventsBox,#view-tasks>#seasonBox,#view-tasks>#squadBox,#view-home>#pollHome{grid-column:1/-1}}
 
 @media(max-width:360px){.shopgrid{grid-template-columns:1fr}}
+/* ===== Professional polish pass: design tokens / hierarchy / states =====
+   CSS-only layer on top of existing styles. Dark + light dono ke liye;
+   koi feature/layout structure change nahi — spacing, typography, button
+   hierarchy, claimed/locked/disabled states aur focus states consistent. */
+:root{--border:#33335f;--border-soft:#26264d;--surface:#14142c;
+  --radius-sm:11px;--radius-lg:18px;--space:10px;--space-lg:14px;
+  --focus:#38bdf8;--shadow-card:0 10px 26px #00000038,inset 0 1px 0 #ffffff10;
+  --shadow-btn:0 10px 24px #7c3aed55,inset 0 1px 0 #ffffff38;
+  --ease:cubic-bezier(.2,.8,.25,1)}
+html[data-theme="light"]{--surface:#ffffff}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{padding-left:12px;padding-right:12px}
+h2{font-size:17px;font-weight:900;letter-spacing:.1px;line-height:1.2}
+h3{font-size:14.5px;font-weight:850;line-height:1.25}
+.view>h2{position:relative;padding-left:13px;margin-top:16px}
+.view>h2::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:4px;
+  border-radius:99px;background:linear-gradient(180deg,var(--purple2),var(--pink))}
+.view>h2.center{padding-left:0}
+.view>h2.center::before{display:none}
+.view>p.muted{margin:3px 0 2px;line-height:1.5}
+.card{border-color:var(--border);border-radius:var(--radius-lg);
+  padding:13px;margin-top:var(--space);box-shadow:var(--shadow-card)}
+.card>h3:first-child,.card>.row:first-child h3{letter-spacing:.1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:42px;border-radius:13px;letter-spacing:.1px;line-height:1.2;
+  box-shadow:var(--shadow-btn);transition:transform .13s var(--ease),filter .13s,opacity .13s}
+.btn.smallbtn{min-height:36px;border-radius:11px}
+.btn.secondary{border:1px solid var(--border)}
+.btn:hover:not(:disabled){filter:brightness(1.07)}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;filter:saturate(.55)}
+.btn.claimed{opacity:.72;filter:grayscale(.35)}
+.btn.lockedbtn{border:1px dashed var(--border)!important}
+.btn.busy{opacity:.7;pointer-events:none}
+[aria-disabled="true"]{cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--focus);outline-offset:2px}
+input,select,textarea{min-height:44px;border-radius:var(--radius-sm);font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--purple2);
+  box-shadow:0 0 0 3px #a855f733}
+.task{gap:11px}
+.task .ic{border:1px solid var(--border-soft)}
+.reward{background:#fbbf2417;border:1px solid #fbbf2433;border-radius:999px;
+  padding:2px 8px;font-size:12px}
+.claimed-card .reward{background:transparent;border-color:transparent}
+.badge{font-weight:800;letter-spacing:.2px}
+.glowbadge{letter-spacing:.6px}
+.sqtile{aspect-ratio:1/1;border-radius:var(--radius-lg)}
+.sqart{border-radius:13px}
+.sqart:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.gamecard{transition:transform .15s var(--ease),box-shadow .15s}
+.gamecard .thumb{height:auto;aspect-ratio:16/10;border-radius:13px;
+  box-shadow:inset 0 1px 0 #ffffff30,inset 0 -12px 20px #00000030}
+.gamecard:active{transform:scale(.98)}
+.emptystate{border:1px dashed var(--border);border-radius:var(--radius-lg);
+  background:var(--surface);padding:20px 14px;line-height:1.55}
+.skelrow{min-height:30px}
+.skel{border-radius:9px}
+.shopitem,.ach,.seasonlvl,.viptier{border-radius:14px}
+.shopitem{transition:border-color .15s,transform .15s var(--ease)}
+.ach.claimed .aic{filter:grayscale(.7);opacity:.7}
+.seasonlvl.claimed .srew{color:var(--muted)}
+.seasonlvl .btn{min-height:32px;width:100%;padding:5px 4px;font-size:10.5px}
+.seasontrack{scrollbar-color:var(--purple2) transparent}
+.bottomnav button{border-radius:12px;transition:background .15s,color .15s}
+.bottomnav button.active{background:#7c3aed2b;font-weight:800}
+html[data-theme="light"] .bottomnav button.active{background:#ede9fe}
+.toast{text-align:center;box-shadow:0 14px 34px #00000066;line-height:1.45}
+.missionrow{min-height:40px}
+.lbrow,.tx,.evleader,.sqmember{min-height:38px}
+@media(min-width:1024px){
+  .card{padding:17px}
+  .view>h2{font-size:22px;padding-left:15px}
+  .btn{min-height:44px}
+  .sidebar button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .gamecard:hover,.shopitem:hover{transform:translateY(-2px)}
+}
+@media(max-width:360px){
+  .wrap{padding-left:9px;padding-right:9px}
+  .card{padding:11px}
+  .btn.smallbtn{padding:7px 9px}
+}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -993,7 +1074,7 @@ html[data-theme="light"] .shopitem{background:#f4f2fd;border-color:var(--border-
  <div class="card mystery"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE FC</span></div>
   <p class="muted small" style="margin:4px 0 8px">Channel par mile promo code yahan daalo — 20/30/50/100 FC tak mil sakta hai. Har ghante channel par naya code post hota hai, jaldi redeem karo!</p>
   <div id="promoTimer" data-no-i18n style="display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px"></div>
-  <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off"><button class="btn smallbtn" id="promoBtn" onclick="redeemPromo()">Redeem</button></div>
+  <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off" oninput="validatePromoBtn()"><button class="btn smallbtn claimed lockedbtn" id="promoBtn" onclick="redeemPromo()" disabled aria-disabled="true">Redeem</button></div>
   <button class="btn" style="width:100%;margin:10px 0 2px;padding:13px 12px;font-size:14px;background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899);box-shadow:0 10px 24px #f9731666" onclick="openPromoChannel()">🎟️ Get Promo Code — Channel se lao</button></div>
  <div id="dailyTargetTasks"></div>
  <div id="dailyMissionsTasks"></div>
@@ -1789,6 +1870,36 @@ function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg
   try{ if(typeof beep==='function' && /\+\d+ FC|claim/i.test(msg)) beep(); }catch(e){}
   setTimeout(()=>t.style.display='none',3200); }
 
+// ===== Server action events (POST /api/events) =====
+// Backend inhi events se verify karta hai ki visit/open/share wala kaam
+// sach mein aaj hua hai; bina event ke /api/tasks/action 403
+// action_not_done (share_referral par referral_required) deta hai.
+// Ek event din mein ek hi baar bhejte hain (promise cache) — show() wala
+// fire-and-forget call aur actionTask ka await ek hi promise share karte
+// hain, isliye claim hamesha event record hone ke BAAD hi jaata hai.
+// Fail ho to cache saaf, taaki agla try dobara record kar sake.
+const VIEW_EVENTS = { games:'visit_games', ludo:'open_ludo',
+  wallet:'open_wallet', freefire:'open_freefire' };
+const TASK_EVENTS = { visit_games:'visit_games', open_ludo:'open_ludo',
+  open_wallet:'open_wallet', open_freefire:'open_freefire',
+  share_referral:'share_referral' };
+const _eventDay = {}; // event -> {day, promise}
+function recordEvent(event){
+  if (DEMO || !initData || !event) return Promise.resolve(false);
+  const day = claimDayKey();
+  const cur = _eventDay[event];
+  if (cur && cur.day === day) return cur.promise;
+  const promise = api('/api/events', {method:'POST', body:JSON.stringify({event})})
+    .then(()=>true)
+    .catch(e=>{ const c=_eventDay[event];
+      if (c && c.promise===promise) delete _eventDay[event];
+      throw e; });
+  _eventDay[event] = {day, promise};
+  promise.catch(()=>{}); // show()/share wale caller await nahi karte — unhandled rejection na ho; actionTask isi promise ko await karke fail dekh lega
+  return promise;
+}
+function forgetEvent(event){ if (event) delete _eventDay[event]; }
+
 function openPromoChannel(){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(PROMO_CHANNEL_LINK); else if(tg&&tg.openLink) tg.openLink(PROMO_CHANNEL_LINK); else window.open(PROMO_CHANNEL_LINK,'_blank'); }
 // ===== SETTINGS: App Settings alag, Profile Settings alag =====
 let prefs = { popup:true, vibe:true, miningRemind:true, streakRemind:true, promoRemind:true, sound:true, compact:false, anim:true, defaultTab:'home' };
@@ -2024,6 +2135,7 @@ function saveUidFromProfile(){
 }
 function copyRefCode(){ const v=state.refCode||'';
   if(navigator.clipboard) navigator.clipboard.writeText(v);
+  recordEvent('share_referral'); // share/copy ka server event (claim se pehle)
   toast('Referral code copy ho gaya'); }
 function openPromo(){ show('tasks'); setTimeout(()=>{ const i=document.getElementById('promoCode'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); i.focus(); } },80); }
 
@@ -2058,7 +2170,7 @@ function startPromoTimer(until){
       box.textContent = trText('🎟️ Naya code channel par aa gaya hoga — check karo!');
       try{ if(prefs.promoRemind) toast('🎟️ Naya promo code channel par aa gaya — Get Promo dabao!'); }catch(e){}
       if (inp) inp.disabled = false;
-      if (btn){ btn.disabled = false; btn.textContent = trText('Redeem'); }
+      if (btn){ btn.textContent = trText('Redeem'); validatePromoBtn(); }
       return;
     }
     const txt = '✅ Claimed — agla promo code channel par ' + fmtCountdown(left) + ' mein post hoga';
@@ -2078,6 +2190,18 @@ function initPromoTimer(){
 }
 setTimeout(initPromoTimer, 60);
 let promoBusy = false;
+// Code khaali ho to Redeem disabled (grey) — claimed timer chale to wahi
+// state rahega, ye use override nahi karega.
+function validatePromoBtn(){
+  const inp = document.getElementById('promoCode'),
+        btn = document.getElementById('promoBtn');
+  if (!inp || !btn || promoTimerInt || promoBusy) return;
+  const has = !!(inp.value || '').trim();
+  btn.disabled = !has;
+  btn.classList.toggle('claimed', !has);
+  btn.classList.toggle('lockedbtn', !has);
+  btn.setAttribute('aria-disabled', has ? 'false' : 'true');
+}
 async function redeemPromo(){
   if (promoBusy) return;
   const inp = document.getElementById('promoCode'), btn = document.getElementById('promoBtn');
@@ -2104,7 +2228,7 @@ async function redeemPromo(){
     };
     toast(msgs[e.message] || 'Promo fail: '+e.message);
     if (e.message==='already_redeemed') startPromoTimer(nextPromoPostTs());
-  } finally { promoBusy=false; if(!promoTimerInt){ btn.disabled=false; btn.textContent=old; } }
+  } finally { promoBusy=false; if(!promoTimerInt){ btn.textContent=old; validatePromoBtn(); } }
 }
 
 // ===== ⛏️ MINING: 3 ghante timer, phir 200-300 FC claim =====
@@ -2126,7 +2250,7 @@ function miningCardHtml(){
     btn = '<button class="btn" style="margin-top:9px" onclick="event.stopPropagation();startMining()">⛏️ Mining Shuru Karo</button>';
   } else if (m.status === 'mining'){
     sub = '<span data-mining-count data-no-i18n></span>';
-    btn = '<button class="btn" style="margin-top:9px" disabled data-mining-btn>⏳ Mining chal rahi hai…</button>';
+    btn = '<button class="btn claimed" style="margin-top:9px" disabled aria-disabled="true" data-mining-btn>⏳ Mining chal rahi hai…</button>';
   } else {
     sub = '🎉 Mining poori ho gayi — apna reward claim karo!';
     btn = '<button class="btn miningclaimbtn" style="margin-top:9px;background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899)" onclick="event.stopPropagation();claimMining()">🎁 Claim Karo (200–300 FC)</button>';
@@ -2137,6 +2261,8 @@ function miningCardHtml(){
   const boostTokens=(state.shopInventory||{}).mining_boost||0;
   if(boostTokens>0 && m && (m.status==='mining'||m.status==='ready'))
     btn += '<button class="btn secondary" style="margin-top:7px" onclick="event.stopPropagation();useShopItem(\'mining_boost\')">🚀 Mining Boost Lagao (+50 FC, Token: '+boostTokens+')</button>';
+  if (miningBusy) // start/claim chal raha hai — button disabled dikhe, double-tap na ho
+    btn = '<button class="btn" style="margin-top:9px" disabled aria-disabled="true" aria-busy="true">⏳ …</button>';
   return '<div class="card miningcard ' + mstate + '" role="button" tabindex="0" style="cursor:pointer" onclick="tapMining()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();tapMining()}"><div class="row">'
     + '<div class="miningiconwrap" aria-hidden="true"><span class="miningspark s1">✨</span><span class="miningspark s2">⭐</span><span class="miningspark s3">✨</span><div class="miningicon"><span class="miningpick">⛏️</span></div><span class="miningrock">🪨</span><span class="miningcoin">🪙</span></div>'
     + '<div class="grow"><span class="glowbadge">⛏️ MINING • 3 GHANTE</span>'
@@ -2186,7 +2312,7 @@ async function loadMining(){
 async function startMining(){
   if (miningBusy) return;
   if (!requireChannel()) return;
-  miningBusy = true;
+  miningBusy = true; renderMining();
   try{
     const r = await api('/api/mining/start',{method:'POST',body:'{}'});
     miningState = r.mining; renderMining(); buzz(20);
@@ -2196,12 +2322,12 @@ async function startMining(){
       ? '🔒 Pehle Telegram channel join + verify karo, phir mining chalegi'
       : 'Mining start nahi hui — dobara try karo');
     loadMining();
-  } finally { miningBusy = false; }
+  } finally { miningBusy = false; renderMining(); }
 }
 async function claimMining(){
   if (miningBusy) return;
   if (!requireChannel()) return;
-  miningBusy = true;
+  miningBusy = true; renderMining();
   try{
     const r = await api('/api/mining/claim',{method:'POST',body:'{}'});
     miningState = r.mining;
@@ -2215,7 +2341,7 @@ async function claimMining(){
     else if (e.message === 'channel_join_required') toast('🔒 Pehle Telegram channel join + verify karo');
     else toast('Claim nahi hua — dobara try karo');
     loadMining();
-  } finally { miningBusy = false; }
+  } finally { miningBusy = false; renderMining(); }
 }
 setTimeout(()=>{ renderMining(); loadMining(); }, 80);
 setTimeout(()=>{ try{ applyPrefs(); if(prefs.defaultTab && prefs.defaultTab!=='home') show(prefs.defaultTab); }catch(e){} }, 120);
@@ -2240,6 +2366,9 @@ function show(name){
   if (name==='profile') renderAchievements();
   if (name==='referral') renderRefTiers();
   if (name==='wallet'){ renderTxList(); loadShop(); }
+  // Visit/open task ka server event: page khulte hi record (din mein ek baar).
+  const _ev = VIEW_EVENTS[name];
+  if (_ev) recordEvent(_ev);
 }
 function goTaskSection(id){ show('tasks'); setTimeout(()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
 function setExchangeAmount(amount){
@@ -2584,6 +2713,8 @@ function render(){ try{ renderDpCard(); }catch(e){}
     ? 'Sirf <b style="color:var(--gold)">' + vaultLeft + ' FC</b> aur, phir Vault khulega! (' + state.balance + '/' + vaultTarget + ' FC)'
     : '🎉 Vault khulne ke liye coins poore hain — andar ka reward backend/Admin activate karega.';
   applyClaimedUI();
+  try{ renderShop(); }catch(e){}
+  try{ validateGift(); }catch(e){}
   renderFFTasks();
   try{ renderBattleTasks('pubg'); renderBattleTasks('bgmi'); }catch(e){}
   renderDailyTarget();
@@ -2597,32 +2728,69 @@ const TASKS = [
  {slug:'daily_quiz',icon:'❓',name:'Daily Quiz',desc:'Aaj ka quiz sahi jawab do',reward:10,action:"show('tasks');loadQuiz()",btn:'Start'},
  {slug:'game_activity',icon:'🎮',name:'Verified Game Activity',desc:'Verified activity complete karo',reward:15,action:"toast('Ye task backend verification se complete hoga')",btn:'Start'},
  {slug:'referral',icon:'👥',name:'Referral Completed',desc:'Dost qualifying task kare',reward:20,action:"show('referral')",btn:'Invite'},
- {slug:'visit_games',icon:'🎮',name:'Games Dekho',desc:'Aaj Games tab kholo',reward:5,action:"actionTask('visit_games',()=>show('games'))",btn:'Karo'},
- {slug:'open_ludo',icon:'🎲',name:'Ludo Kholo',desc:'Aaj Ludo game kholo',reward:5,action:"actionTask('open_ludo',()=>show('ludo'))",btn:'Karo'},
+ {slug:'visit_games',icon:'🎮',name:'Games Dekho',desc:'Aaj Games tab kholo',reward:5,action:"actionTask('visit_games',()=>show('games'),this)",btn:'Karo'},
+ {slug:'open_ludo',icon:'🎲',name:'Ludo Kholo',desc:'Aaj Ludo game kholo',reward:5,action:"actionTask('open_ludo',()=>show('ludo'),this)",btn:'Karo'},
  {slug:'join_codes_channel',icon:'🎟️',name:'Free FC Codes Join Karo',desc:'Codes channel join karke verify karo',reward:10,action:"codesChannelTask()",btn:'Verify'},
- {slug:'share_referral',icon:'🔗',name:'Referral Link Share Karo',desc:'Aaj apna referral link share/copy karo',reward:10,action:"shareReferralTask()",btn:'Share'},
- {slug:'open_wallet',icon:'👛',name:'Wallet Dekho',desc:'Aaj apna Wallet kholo',reward:5,action:"actionTask('open_wallet',()=>show('wallet'))",btn:'Karo'},
- {slug:'open_freefire',icon:'🔥',name:'Free Fire Page Kholo',desc:'Aaj Free Fire page kholo',reward:5,action:"actionTask('open_freefire',()=>show('freefire'))",btn:'Karo'},
- {slug:'spin_quiz_combo',icon:'🏆',name:'Spin + Quiz Combo',desc:'Aaj spin aur quiz dono karo, phir claim',reward:15,action:"actionTask('spin_quiz_combo')",btn:'Claim'},
+ {slug:'share_referral',icon:'👥',name:'Dost ko Refer Karo',desc:'Link share karo, dost join kare tab +10 FC claim hoga',reward:10,action:"shareReferralTask(this)",btn:'Share'},
+ {slug:'open_wallet',icon:'👛',name:'Wallet Dekho',desc:'Aaj apna Wallet kholo',reward:5,action:"actionTask('open_wallet',()=>show('wallet'),this)",btn:'Karo'},
+ {slug:'open_freefire',icon:'🔥',name:'Free Fire Page Kholo',desc:'Aaj Free Fire page kholo',reward:5,action:"actionTask('open_freefire',()=>show('freefire'),this)",btn:'Karo'},
+ {slug:'spin_quiz_combo',icon:'🏆',name:'Spin + Quiz Combo',desc:'Aaj spin aur quiz dono karo, phir claim',reward:15,action:"actionTask('spin_quiz_combo',null,this)",btn:'Claim'},
 ];
-async function actionTask(slug, fn){
-  if(!requireChannel()) return;
-  if(fn) fn();
-  if(DEMO){ toast('DEMO: Asli FC backend live hone par milega'); return; }
+const _actionBusy = {};
+async function actionTask(slug, fn, btn){
+  if (_actionBusy[slug]) return; // double-tap par ek hi claim jaayega
+  if (!requireChannel()) return;
+  if (isClaimed(slug)){ toast('✅ Ye task aaj ho gaya hai'); renderTasks(); return; }
+  _actionBusy[slug] = true;
+  const oldBtnText = btn ? btn.textContent : null;
+  if (btn){ btn.disabled = true; btn.classList.add('busy');
+    btn.setAttribute('aria-busy','true'); btn.textContent = '…'; }
   try{
-    const r=await api('/api/tasks/action',{method:'POST',body:JSON.stringify({slug})});
-    if(r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+    if (fn) fn(); // 1) pehle asli kaam: page kholo / link share-copy karo
+    // 2) phir server event record (show()/share ne shuru kiya ho to wahi
+    //    promise await hoga) — claim iske baad hi jaayega.
+    const ev = TASK_EVENTS[slug];
+    if (ev && !DEMO){
+      try{ await recordEvent(ev); }
+      catch(e){
+        toast(L('Task record nahi hua — internet check karke dobara try karo',
+                'Could not record the task — check your connection and try again'));
+        return;
+      }
+    }
+    if (DEMO){ toast('DEMO: Asli FC backend live hone par milega'); return; }
+    // 3) ab claim — claimed state sirf server ke ok par hi lagega.
+    const r = await api('/api/tasks/action',{method:'POST',body:JSON.stringify({slug})});
+    if (r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
     markClaimed(slug); if(!state.doneSlugs.includes(slug)) state.doneSlugs.push(slug);
     render(); renderTasks(); toast('🎉 Task complete, +'+r.reward+' FC mil gaye!'); refreshLive(true);
   }catch(e){
-    if(e.message==='already_completed'){ markClaimed(slug); renderTasks(); toast('✅ Ye task aaj ho gaya hai'); }
-    else if(e.message==='combo_incomplete') toast('Pehle aaj ka Spin aur Quiz dono karo, phir claim karo');
-    else if(e.message==='not_member') toast('Pehle Free FC Codes channel join karo, phir verify karo');
+    // 403 par claimed mark NAHI hoga — button wapas active rahega.
+    if (e.message==='already_completed'){ markClaimed(slug); renderTasks(); toast('✅ Ye task aaj ho gaya hai'); }
+    else if (e.message==='referral_required')
+      toast(L('Abhi koi dost refer nahi hua — dost join kare tab claim hoga',
+              'No friend has joined through your referral yet — claim after a friend joins'));
+    else if (e.message==='action_not_done'){
+      forgetEvent(TASK_EVENTS[slug]); // agla try event dobara record kare
+      toast(L('Pehle task wala kaam karo, phir claim hoga',
+              'Do the task action first, then you can claim'));
+    }
+    else if (e.message==='combo_incomplete') toast('Pehle aaj ka Spin aur Quiz dono karo, phir claim karo');
+    else if (e.message==='not_member') toast('Pehle Free FC Codes channel join karo, phir verify karo');
     else toast('Task fail: '+e.message);
+  }finally{
+    delete _actionBusy[slug];
+    if (btn && document.contains(btn) && !isClaimed(slug)){
+      btn.disabled = false; btn.classList.remove('busy');
+      btn.removeAttribute('aria-busy'); btn.textContent = oldBtnText;
+    }
   }
 }
 function codesChannelTask(){ openPromoChannel(); toast('Channel join karke wapas aao, phir dobara Verify dabao'); setTimeout(()=>actionTask('join_codes_channel'),1200); }
-function shareReferralTask(){ try{ copyRefCode(); }catch(e){} actionTask('share_referral'); }
+// Share/copy pehle (copyRefCode share_referral event record karta hai),
+// phir actionTask usi event ko await karke claim bhejta hai. Dost join na
+// hua ho to server 403 referral_required dega — claimed nahi lagega.
+function shareReferralTask(btn){ try{ copyRefCode(); }catch(e){} actionTask('share_referral', null, btn); }
 function renderTasks(doneSlugs){
   if (doneSlugs) state.doneSlugs = doneSlugs;
   const done = state.doneSlugs || [];
@@ -2637,14 +2805,24 @@ function renderTasks(doneSlugs){
        desc: si.claimed_today ? 'Day '+si.today_day+' claimed — kal Day '+si.next_day
              : 'Aaj Day '+si.today_day+' ka claim hai' };
    }
+   // Spin+Quiz combo tab tak locked/disabled jab tak dono aaj na ho jaayein
+   // (server bhi combo_incomplete deta hai — UI pehle se sach dikhaye).
+   const comboLocked = t.slug==='spin_quiz_combo' && !isDone
+     && !(isClaimed('spin') && isClaimed('daily_quiz'));
+   if (t.slug==='spin_quiz_combo' && !isDone)
+     t = { ...t, desc: 'Spin '+(isClaimed('spin')?'✅':'⏳')
+       +' • Quiz '+(isClaimed('daily_quiz')?'✅':'⏳')
+       +' — dono poore karke claim karo' };
    const doneLabel = t.slug==='channel_join' ? '✅ Verified User' : '✅ Claimed';
    const inner = `<div class="card task${isDone?' claimed-card':''}"><div class="ic">${t.icon}</div>
     <div class="grow"><b>${t.name}</b><div class="muted small">${t.desc}</div>
     ${isDone?`<span class="badge grey">${doneLabel}</span>`:''}</div>
     <div><div class="reward">${t.reward==='?'?'? Mystery':'+'+t.reward+' 🪙'}</div>
     ${isDone
-      ? `<button class="btn smallbtn claimed" style="margin-top:6px" disabled>${doneLabel}</button>`
-      : `<button class="btn smallbtn" style="margin-top:6px" onclick="${t.action}">${t.btn}</button>`}</div></div>`;
+      ? `<button class="btn smallbtn claimed" style="margin-top:6px" disabled aria-disabled="true">${doneLabel}</button>`
+      : comboLocked
+        ? `<button class="btn smallbtn claimed lockedbtn" style="margin-top:6px" disabled aria-disabled="true">🔒 Spin + Quiz pehle</button>`
+        : `<button class="btn smallbtn" style="margin-top:6px" onclick="${t.action}">${t.btn}</button>`}</div></div>`;
    return locked
      ? `<div class="lockedwrap"><div class="lockedinner">${inner}</div><div class="tasklock"><div><div class="lock">🔒</div><b class="small">${t.name}</b><div class="muted small">Channel join karne ke baad active hoga</div></div></div></div>`
      : inner;
@@ -3407,12 +3585,12 @@ function ffFmtTime(sec){
 }
 function ffTaskButton(t, claimed){
   if (claimed)
-    return '<button class="btn smallbtn claimed" style="margin-top:6px" disabled>✅ Claimed</button>';
+    return '<button class="btn smallbtn claimed" style="margin-top:6px" disabled aria-disabled="true">✅ Claimed</button>';
   const remaining = ffRemaining(t);
   if (remaining === null)
     return `<button class="btn smallbtn" style="margin-top:6px" onclick="startFFTask('${t.slug}')">▶ Khelo</button>`;
   if (remaining > 0)
-    return `<button class="btn smallbtn claimed" style="margin-top:6px" disabled data-ff-timer="${t.slug}">⏳ ${ffFmtTime(remaining)} baaki</button>`;
+    return `<button class="btn smallbtn claimed lockedbtn" style="margin-top:6px" disabled aria-disabled="true" data-ff-timer="${t.slug}">⏳ ${ffFmtTime(remaining)} baaki</button>`;
   return `<button class="btn smallbtn" style="margin-top:6px" onclick="claimFFTask('${t.slug}')">Claim</button>`;
 }
 let ffTimerInt = null;
@@ -3734,12 +3912,12 @@ function battleRemaining(game, t){
 }
 function battleTaskButton(game, t, claimed){
   if (claimed)
-    return '<button class="btn smallbtn claimed" style="margin-top:6px" disabled>✅ Claimed</button>';
+    return '<button class="btn smallbtn claimed" style="margin-top:6px" disabled aria-disabled="true">✅ Claimed</button>';
   const remaining = battleRemaining(game, t);
   if (remaining === null)
     return `<button class="btn smallbtn" style="margin-top:6px" onclick="startBattleTask('${game}','${t.slug}')">${L('▶ Khelo','▶ Play')}</button>`;
   if (remaining > 0)
-    return `<button class="btn smallbtn claimed" style="margin-top:6px" disabled data-battle-timer="${game}:${t.slug}">⏳ ${ffFmtTime(remaining)} ${L('baaki','left')}</button>`;
+    return `<button class="btn smallbtn claimed lockedbtn" style="margin-top:6px" disabled aria-disabled="true" data-battle-timer="${game}:${t.slug}">⏳ ${ffFmtTime(remaining)} ${L('baaki','left')}</button>`;
   return `<button class="btn smallbtn" style="margin-top:6px" onclick="claimBattleTask('${game}','${t.slug}')">Claim</button>`;
 }
 function renderBattleTasks(game){
@@ -3893,8 +4071,11 @@ async function claimBattleTask(game, slug){
   } finally { battleBusy = false; }
 }
 function copyRef(){ const v=document.getElementById('refLink').value;
-  if(navigator.clipboard) navigator.clipboard.writeText(v); toast('Referral link copy ho gaya'); }
-function invite(){ const link=document.getElementById('refLink').value;
+  if(navigator.clipboard) navigator.clipboard.writeText(v);
+  recordEvent('share_referral');
+  toast('Referral link copy ho gaya'); }
+function invite(){ recordEvent('share_referral');
+  const link=document.getElementById('refLink').value;
   const share='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Gaming Hub join karo aur coins kamao!');
   if(tg&&tg.openTelegramLink) tg.openTelegramLink(share); else window.open(share,'_blank'); }
 function shareApp(){ invite(); }
@@ -4255,11 +4436,11 @@ function renderAchievements(){
     const d = ACH_DEFS.find(x=>x.id===a.id) || {icon:'🏅',hing:a.id,en:a.id,dhing:'',den:''};
     const pct = a.target ? Math.min(100, Math.round((a.progress||0)/a.target*100)) : 0;
     const btn = a.claimed
-      ? '<button class="btn smallbtn claimed" disabled>✅ Claimed</button>'
+      ? '<button class="btn smallbtn claimed" disabled aria-disabled="true">✅ Claimed</button>'
       : a.unlocked
         ? '<button class="btn smallbtn" onclick="claimAchievement(\''+a.id+'\',this)">'
           + L('Claim karo','Claim') + ' +'+a.reward+' FC</button>'
-        : '<button class="btn smallbtn claimed" disabled>🔒 ' + L('Locked','Locked') + '</button>';
+        : '<button class="btn smallbtn claimed lockedbtn" disabled aria-disabled="true">🔒 ' + L('Locked','Locked') + '</button>';
     return '<div class="ach'+(a.claimed?' claimed':a.unlocked?' unlocked':'')+'">'
       + '<span class="aic">'+d.icon+'</span><b>'+L(d.hing,d.en)+'</b>'
       + '<div class="muted small">'+L(d.dhing,d.den)+'</div>'
@@ -4492,8 +4673,12 @@ function renderShop(){
     const price=document.createElement('b'); price.className='coin'; price.textContent='🪙 '+it.price+' FC';
     row.appendChild(price);
     const buy=document.createElement('button'); buy.className='btn';
-    buy.disabled=shopBusy||maxed;
+    const afford=(Number(state.balance)||0)>=(Number(it.price)||0);
+    buy.disabled=shopBusy||maxed||!afford;
+    if (!afford && !maxed) buy.classList.add('claimed','lockedbtn');
+    buy.setAttribute('aria-disabled', buy.disabled ? 'true' : 'false');
     buy.textContent=maxed ? (it.consumable?L('Max ho gaya','Max owned'):'✅ '+L('Unlock hai','Unlocked'))
+      : !afford ? L('FC kam hai','Not enough FC')
       : L('Khareedo','Buy');
     buy.onclick=()=>buyShopItem(it);
     row.appendChild(buy);
@@ -4796,8 +4981,13 @@ function renderEvents(){
       +(ev.joined
         ? '<div class="small">✅ '+L('Tum event mein ho','You are in')
           +(ev.my_rank?' • '+L('Rank','Rank')+' #'+ev.my_rank+' • '+(ev.my_earned||0)+' FC':'')+'</div>'
-        : ended ? '' : '<button class="btn smallbtn" style="margin-top:6px" onclick="joinEvent('+ev.id+')">🏆 '
-          +L('Event Join Karo','Join Event')+'</button>')
+          +'<button class="btn smallbtn claimed" style="margin-top:6px" disabled aria-disabled="true">✅ '
+          +L('Joined','Joined')+'</button>'
+        : ended
+          ? '<button class="btn smallbtn claimed lockedbtn" style="margin-top:6px" disabled aria-disabled="true">⌛ '
+            +L('Event khatm','Event ended')+'</button>'
+          : '<button class="btn smallbtn" style="margin-top:6px" onclick="joinEvent('+ev.id+',this)">🏆 '
+            +L('Event Join Karo','Join Event')+'</button>')
       +(ev.leaders && ev.leaders.length
         ? '<div style="margin-top:7px">'+ev.leaders.map(l=>'<div class="evleader'+(l.is_me?' me':'')+'">'
           +'<b style="width:26px" data-no-i18n>#'+l.rank+'</b>'
@@ -4810,14 +5000,18 @@ function renderEvents(){
   }).join('');
   box.innerHTML=html+'</div>';
 }
-async function joinEvent(id){
-  if (DEMO) return;
+let _joinEventBusy = false;
+async function joinEvent(id, btn){
+  if (DEMO || _joinEventBusy) return;
   if(!requireChannel()) return;
+  _joinEventBusy = true;
+  if (btn){ btn.disabled = true; btn.classList.add('busy'); btn.textContent = '…'; }
   try{
     const r=await api('/api/events/join',{method:'POST',body:JSON.stringify({event_id:id})});
     if(state.ml) state.ml.events=r.events;
     renderEvents(); toast('🏆 '+L('Event join ho gaya — ab FC kamao!','Joined the event — now earn FC!'));
-  }catch(e){ mlErr(e); }
+  }catch(e){ mlErr(e); renderEvents(); }
+  finally{ _joinEventBusy = false; }
 }
 // ----- Season Pass (Tasks, free 30 levels) -----
 function renderSeason(){
@@ -4841,16 +5035,20 @@ function renderSeason(){
         +(l.claimed?' claimed':l.unlocked?' unlocked':'')+'">'
         +'<div class="slvl">LV '+l.level+'</div><div class="srew" data-no-i18n>'+l.reward+' FC</div>'
         +'<div class="sneed" data-no-i18n>'+l.need+' FC</div>'
-        +(l.claimed?'<div class="small" style="color:var(--muted);font-weight:900;margin-top:5px">✅ '+L('Claimed','Claimed')+'</div>'
-          : l.unlocked?'<button class="btn" onclick="claimSeason('+l.level+')">'+L('Claim','Claim')+'</button>'
-          :'<div class="small" style="margin-top:5px">🔒</div>')
+        +(l.claimed?'<button class="btn claimed" disabled aria-disabled="true">✅ '+L('Claimed','Claimed')+'</button>'
+          : l.unlocked?'<button class="btn" data-season-claim onclick="claimSeason('+l.level+',this)">'+L('Claim','Claim')+'</button>'
+          :'<button class="btn claimed lockedbtn" disabled aria-disabled="true">🔒 '+L('Locked','Locked')+'</button>')
         +'</div>').join('')+'</div>';
   }
   box.innerHTML=html+'</div>';
 }
-async function claimSeason(level){
-  if (DEMO) return;
+let _seasonBusy = false;
+async function claimSeason(level, btn){
+  if (DEMO || _seasonBusy) return;
   if(!requireChannel()) return;
+  _seasonBusy = true;
+  document.querySelectorAll('[data-season-claim]').forEach(b=>{ b.disabled = true; });
+  if (btn) btn.textContent = '…';
   try{
     const r=await api('/api/season/claim',{method:'POST',body:JSON.stringify({level})});
     if(state.ml) state.ml.season=r.season;
@@ -4858,7 +5056,8 @@ async function claimSeason(level){
     render(); renderSeason();
     toast('🎫 '+L('Season Level','Season Level')+' '+level+': +'+r.reward+' FC');
     refreshLive(true);
-  }catch(e){ mlErr(e); loadMediumLow().catch(()=>{}); }
+  }catch(e){ mlErr(e); loadMediumLow().catch(()=>{}); renderSeason(); }
+  finally{ _seasonBusy = false; }
 }
 // ----- Squad (Tasks) -----
 function renderSquad(){
@@ -4955,14 +5154,40 @@ function renderGift(){
         +': <b data-no-i18n>'+g.sent_today+'/'+g.daily_cap+' FC</b> • '+L('Bacha','Left')
         +': <b data-no-i18n>'+g.remaining_today+' FC</b></div>'
         +'<input id="giftTo" style="margin-top:9px" placeholder="'
-        +L('Referral code / @username / internal ID','Referral code / @username / internal ID')+'" autocomplete="off">'
+        +L('Referral code / @username / internal ID','Referral code / @username / internal ID')+'" autocomplete="off" oninput="validateGift()">'
         +'<div class="linkrow" style="margin-top:8px"><input id="giftAmount" type="number" inputmode="numeric" min="10" max="100" placeholder="'
-        +L('FC amount (10–100)','FC amount (10–100)')+'">'
-        +'<button class="btn smallbtn" onclick="sendGift()">🎁 '+L('Gift Bhejo','Send Gift')+'</button></div>')
+        +L('FC amount (10–100)','FC amount (10–100)')+'" oninput="validateGift()">'
+        +'<button class="btn smallbtn claimed lockedbtn" id="giftSendBtn" onclick="sendGift()" disabled aria-disabled="true">🎁 '+L('Gift Bhejo','Send Gift')+'</button></div>'
+        +'<div class="muted small" id="giftHint" style="margin-top:6px;display:none"></div>')
     +'</div>';
   const tEl=document.getElementById('giftTo'), aEl=document.getElementById('giftAmount');
   if(tEl && prevTo) tEl.value=prevTo;
   if(aEl && prevAmt) aEl.value=prevAmt;
+  validateGift();
+}
+// Gift button tabhi active jab dost + 10–100 FC + balance + aaj ki limit
+// sab sahi hon; warna disabled (grey) + wajah hint mein.
+function validateGift(){
+  const btn=document.getElementById('giftSendBtn');
+  if(!btn) return;
+  const to=((document.getElementById('giftTo')||{}).value||'').trim();
+  const amount=Math.floor(Number((document.getElementById('giftAmount')||{}).value)||0);
+  const g=state.ml && state.ml.gift;
+  let msg='';
+  if(!to) msg=L('Dost ka code/username/ID daalo','Enter your friend’s code/username/ID');
+  else if(!(amount>=10&&amount<=100)) msg=L('Gift 10–100 FC ke beech rakho','Keep the gift between 10–100 FC');
+  else if(amount>(Number(state.balance)||0)) msg=L('Balance kam hai — itna FC gift nahi ho payega','Not enough balance for this gift');
+  else if(g && g.remaining_today!=null && amount>g.remaining_today)
+    msg=L('Aaj ki gift limit se zyada hai — sirf '+g.remaining_today+' FC bacha hai',
+          'More than today’s remaining gift limit — only '+g.remaining_today+' FC left');
+  btn.disabled=!!msg;
+  btn.classList.toggle('claimed',!!msg);
+  btn.classList.toggle('lockedbtn',!!msg);
+  btn.setAttribute('aria-disabled', msg ? 'true' : 'false');
+  const hint=document.getElementById('giftHint');
+  const started=!!to || !!String((document.getElementById('giftAmount')||{}).value||'').trim();
+  if(hint){ hint.textContent=msg;
+    hint.style.display=(msg&&started)?'block':'none'; }
 }
 async function sendGift(){
   if (DEMO) return;
@@ -4971,6 +5196,10 @@ async function sendGift(){
   const amount=Math.floor(Number((document.getElementById('giftAmount')||{}).value)||0);
   if(!to){ toast(L('Dost ka code/username/ID daalo','Enter your friend’s code/username/ID')); return; }
   if(!(amount>=10&&amount<=100)){ toast(L('Gift 10–100 FC ke beech rakho','Keep the gift between 10–100 FC')); return; }
+  if(amount>(Number(state.balance)||0)){ toast(L('Balance kam hai','Not enough balance')); return; }
+  const _g=state.ml && state.ml.gift;
+  if(_g && _g.remaining_today!=null && amount>_g.remaining_today){
+    toast(L('Aaj ki gift limit poori ho gayi','Today’s gift limit is reached')); return; }
   askConfirm('🎁 '+amount+' FC '+L('dost ko bhejein? Koi fee nahi kategi.','to your friend? No fee will be charged.'), async ()=>{
     try{
       const r=await api('/api/wallet/gift',{method:'POST',body:JSON.stringify({
@@ -5061,11 +5290,13 @@ function renderShareCard(){
     +'<button class="btn" onclick="shareProfileCard()">📤 '+L('Share Karo','Share')+'</button></div></div>';
 }
 function copyShareCard(){
+  recordEvent('share_referral'); // card mein referral code/link hai
   const text=shareCardText();
   if(navigator.clipboard) navigator.clipboard.writeText(text);
   toast('📋 '+L('Profile card copy ho gaya','Profile card copied'));
 }
 function shareProfileCard(){
+  recordEvent('share_referral');
   const text=shareCardText();
   const link='https://t.me/'+BOT_USERNAME+'?start='+state.refCode;
   if(navigator.share){ navigator.share({title:'Gaming Hub',text,url:link}).catch(()=>{}); return; }
@@ -5345,8 +5576,14 @@ const I18N = [
 ["Aaj Ludo game kholo","Open the Ludo game today"],
 ["Free FC Codes Join Karo","Join Free FC Codes"],
 ["Codes channel join karke verify karo","Join the codes channel and verify"],
-["Referral Link Share Karo","Share Referral Link"],
-["Aaj apna referral link share/copy karo","Share/copy your referral link today"],
+["Dost ko Refer Karo","Refer a Friend"],
+["Link share karo, dost join kare tab +10 FC claim hoga","Share the link — claim +10 FC after your friend joins"],
+["Abhi koi dost refer nahi hua — dost join kare tab claim hoga","No friend has joined through your referral yet — claim after a friend joins"],
+["Pehle task wala kaam karo, phir claim hoga","Do the task action first, then you can claim"],
+["Task record nahi hua — internet check karke dobara try karo","Could not record the task — check your connection and try again"],
+["🔒 Spin + Quiz pehle","🔒 Spin + Quiz first"],
+["FC kam hai","Not enough FC"],
+["Event khatm","Event ended"],
 ["Wallet Dekho","Open Wallet"],
 ["Aaj apna Wallet kholo","Open your Wallet today"],
 ["Free Fire Page Kholo","Open Free Fire Page"],
@@ -6088,7 +6325,9 @@ const I18N_PATTERNS = [
  [/^🎉 Aaj ka (\d+) FC target poora ho gaya!$/,"🎉 Aaj ka $1 FC target poora ho gaya!","🎉 Today's $1 FC target is complete!"],
  [/^Sab claim karne par (\d+) FC tak \(ya zyada\) ho sakta hai — chest aur spin ka reward luck par hai, pakka vaada nahi\.$/,"Sab claim karne par $1 FC tak (ya zyada) ho sakta hai — chest aur spin ka reward luck par hai, pakka vaada nahi.","Claiming everything can get you up to $1 FC (or more) — chest and spin rewards depend on luck, no guarantee."],
  [/^DEMO spin: (\d+) par ruka — asli coins backend se milenge$/,"DEMO spin: $1 par ruka — asli coins backend se milenge","DEMO spin: stopped on $1 — real coins come from the backend"],
- [/^DEMO spin: stopped on (\d+) — real coins come from the backend$/,"DEMO spin: $1 par ruka — asli coins backend se milenge","DEMO spin: stopped on $1 — real coins come from the backend"]
+ [/^DEMO spin: stopped on (\d+) — real coins come from the backend$/,"DEMO spin: $1 par ruka — asli coins backend se milenge","DEMO spin: stopped on $1 — real coins come from the backend"],
+ [/^Spin (✅|⏳) • Quiz (✅|⏳) — dono poore karke claim karo$/,"Spin $1 • Quiz $2 — dono poore karke claim karo","Spin $1 • Quiz $2 — finish both, then claim"],
+ [/^Spin (✅|⏳) • Quiz (✅|⏳) — finish both, then claim$/,"Spin $1 • Quiz $2 — dono poore karke claim karo","Spin $1 • Quiz $2 — finish both, then claim"]
 ];const I18N_MAP = {}, I18N_REV = {};
 I18N.forEach(([h,en])=>{ I18N_MAP[h]={hinglish:h,en:en};
   if(en && en!==h && !I18N_REV[en]) I18N_REV[en]=h; });
