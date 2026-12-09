@@ -8,7 +8,13 @@
 :root{--bg:#07130e;--bg2:#0c1f16;--card:#0f2119;--card2:#143025;--line:#1f4032;--purp:#0aa66e;--pink:#10d98a;--gold:#fbbf24;--txt:#fff;--mut:#a7c4b5;--ok:#10d98a;--bad:#f87171}
 body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#0a3d2a 0,var(--bg) 55%);color:var(--txt);display:flex;min-height:100vh;font-size:14px}
 aside{width:224px;background:rgba(10,26,19,.92);border-right:1px solid var(--line);padding:18px 12px;flex:none;position:sticky;top:0;height:100vh}
-.logo{font-size:19px;font-weight:900;margin:2px 8px;background:linear-gradient(90deg,#a7f3d0,#10d98a,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{font-size:19px;font-weight:900;margin:2px 8px;color:var(--txt)}
+/* ===== Play Mint wordmark: Play dark navy / Mint mint-green (logo style) ===== */
+.pm-word{font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.pm-play{color:#ffffff}.pm-mint{color:#10d98a}
+html[data-theme="light"] .pm-play{color:#101828}
+html[data-theme="light"] .pm-mint{color:#00a86b}
+
 .sub{color:var(--mut);font-size:12px;margin:2px 8px 16px}
 aside nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#c7c5e8;padding:11px 12px;border-radius:12px;cursor:pointer;font-size:14px;margin:2px 0}
 aside nav button.active{background:linear-gradient(90deg,var(--purp),var(--pink));color:#fff;font-weight:800;box-shadow:0 4px 18px rgba(168,85,247,.35)}
@@ -27,11 +33,11 @@ h1{font-size:22px;margin:16px 0 4px}h3{margin:0 0 10px;font-size:15px}
 .stat .lbl{color:var(--mut);font-size:12px}.stat.gold b{color:var(--gold)}
 .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--purp),var(--pink));cursor:pointer;font-size:13.5px}
-.btn.secondary{background:#26264d}.btn.gold{background:linear-gradient(90deg,#d97706,var(--gold));color:#1a1205}
+.btn.secondary{background:var(--surface2)}.btn.gold{background:linear-gradient(90deg,#d97706,var(--gold));color:#1a1205}
 .btn.danger{background:#3b1220;color:#fca5a5;border:1px solid #7f1d2d}.btn.sm{padding:7px 11px;font-size:12.5px}
 .btn:disabled{opacity:.5;cursor:default}
 label{display:block;color:var(--mut);font-size:12px;margin:10px 0 4px;font-weight:700}
-input,select,textarea{width:100%;padding:11px;border-radius:11px;border:1px solid #33335f;background:#0b0b1e;color:#fff;font-size:14px}
+input,select,textarea{width:100%;padding:11px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:#fff;font-size:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
@@ -47,13 +53,13 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:rgba(124,58,237,.12
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#1e1e42;border:1px solid var(--purp);padding:11px 15px;border-radius:12px;font-size:13px;display:none;z-index:50;max-width:92%;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
 .modal .box{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:380px;width:100%}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:#c4b5fd;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--pink);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .chiprow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .fchip{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:6px 11px;font-weight:800;font-size:11.5px;cursor:pointer}
-.fchip.active{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border-color:transparent}
+.fchip.active{background:linear-gradient(90deg,var(--purp),var(--pink));color:#fff;border-color:transparent}
 .linkrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.linkrow a{color:#c4b5fd;word-break:break-all;font-size:12.5px}
+.linkrow a{color:var(--pink);word-break:break-all;font-size:12.5px}
 @media(max-width:760px){
  body{flex-direction:column}
  aside{width:100%;height:auto;position:sticky;top:0;z-index:40;padding:10px 10px 6px;border-right:0;border-bottom:1px solid var(--line)}
@@ -75,14 +81,13 @@ html[data-theme="light"] body{background:radial-gradient(900px 500px at 80% -10%
 html[data-theme="light"] aside{background:rgba(255,255,255,.94)}
 html[data-theme="light"] aside nav button{color:#3d3c5e}
 html[data-theme="light"] aside nav button.active{color:#fff}
-html[data-theme="light"] .logo{background:linear-gradient(90deg,#047857,#0aa66e,#d97706);-webkit-background-clip:text;background-clip:text}
 html[data-theme="light"] .ownerbadge{background:#fffbeb;border-color:#fcd34d;color:#92400e}
 html[data-theme="light"] .stat b{color:var(--txt)}
 html[data-theme="light"] .stat.gold b{color:var(--gold)}
-html[data-theme="light"] .btn.secondary{background:#eceaf7;color:var(--txt)}
+html[data-theme="light"] .btn.secondary{background:#e6f5ec;color:var(--txt)}
 html[data-theme="light"] .btn.danger{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
 html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#ffffff;color:var(--txt);border-color:var(--line)}
-html[data-theme="light"] input::placeholder,html[data-theme="light"] textarea::placeholder{color:#8a89a8}
+html[data-theme="light"] input::placeholder,html[data-theme="light"] textarea::placeholder{color:var(--mut)}
 html[data-theme="light"] .banner.demo{background:#fffbeb;color:#92400e}
 html[data-theme="light"] .banner.err{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
 html[data-theme="light"] .banner.okb{background:#f0fdf4;color:#15803d;border-color:#bbf7d0}
@@ -130,7 +135,7 @@ label{letter-spacing:.2px}
 input,select,textarea{min-height:42px;border-radius:var(--radius-sm);font:inherit;
   transition:border-color .13s,box-shadow .13s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--purp);
-  box-shadow:0 0 0 3px #a855f733}
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 20%,transparent)}
 aside nav button{transition:background .15s,color .15s,transform .15s;font-weight:700}
 aside nav button:hover{background:rgba(124,58,237,.16);color:var(--txt)}
 .tblwrap{border:1px solid var(--line);border-radius:14px;overflow-x:auto}
@@ -218,15 +223,15 @@ html[data-theme="light"] .btn.deletebtn{background:#fef2f2;color:#b91c1c;border-
 input[type=range]{width:100%}
 
 /* Dark/Light sahi fix (admin): token surfaces + nav arrows + customize highlight */
-:root{color-scheme:dark;--surface:#0b0b1e;--surface2:#26264d}
-html[data-theme="light"]{color-scheme:light;--surface:#ffffff;--surface2:#eceaf7}
+:root{color-scheme:dark;--surface:#0c1f16;--surface2:#143025}
+html[data-theme="light"]{color-scheme:light;--surface:#ffffff;--surface2:#e6f5ec}
 html{background:var(--bg)}
 input,select,textarea{background:var(--surface);color:var(--txt);border-color:var(--line)}
 input::placeholder,textarea::placeholder{color:var(--mut);opacity:.85}
 input:disabled,select:disabled,textarea:disabled{opacity:.6;color:var(--mut);cursor:not-allowed}
 .btn.secondary{background:var(--surface2);color:var(--txt)}
 .fchip{background:var(--surface2);color:var(--mut)}
-.fchip.active{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff}
+.fchip.active{background:linear-gradient(90deg,var(--purp),var(--pink));color:#fff}
 aside nav button.iface-nav{border:1px dashed var(--gold);color:var(--gold);font-weight:900}
 aside nav button.iface-nav.active{color:#fff;border-color:transparent}
 /* Arrows sirf andar wale section mein; Dashboard (main) par hidden, smooth width. */
@@ -272,7 +277,7 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
  <button data-theme-btn="light" onclick="setTheme('light')" aria-label="Light theme">☀️</button>
 </div>
 <aside>
- <div class="logo"><img src="play-mint-logo.png" alt="" data-no-i18n style="width:26px;height:26px;border-radius:8px;object-fit:cover;vertical-align:-7px;margin-right:6px">PLAY MINT</div><p class="sub" data-i="adminPanel">Admin Panel</p>
+ <div class="logo"><span class="pm-word"><span class="pm-play">Play</span> <span class="pm-mint">Mint</span></span></div><p class="sub" data-i="adminPanel">Admin Panel</p>
  <nav>
   <div class="navgroup" data-i="navOverview">Overview</div>
   <button data-v="dashboard" class="active" onclick="show('dashboard')">📊 <span data-i="dashboard">Dashboard</span></button>
@@ -421,7 +426,7 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
    <div id="linkLogoWrap">
     <label data-i="gameLogo">🎮 Game logo (top tile par dikhega)</label>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-     <div id="linkLogoPreview" aria-hidden="true" style="width:64px;height:64px;border-radius:14px;border:1px solid var(--border,#33335f);display:grid;place-items:center;font-size:30px;overflow:hidden;background:linear-gradient(135deg,#3b0764,#7c3aed);color:#fff;flex:none">🎮</div>
+     <div id="linkLogoPreview" aria-hidden="true" style="width:64px;height:64px;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;font-size:30px;overflow:hidden;background:linear-gradient(135deg,#065f46,#0aa66e);color:#fff;flex:none">🎮</div>
      <div style="flex:1;min-width:200px">
       <input type="file" id="linkLogoFile" accept="image/png,image/jpeg,image/webp" onchange="linkLogoFileChanged(this)">
       <input id="linkLogo" data-ph="gameLogoPh" placeholder="ya logo image URL https://… ya emoji 🎮" oninput="linkLogoTextChanged()" style="margin-top:6px">
@@ -1631,7 +1636,7 @@ async function deleteLink(id){
 function setLinkCatFilter(cat){ linkCatFilter = cat; if(lastLinks) renderLiveLinks(lastLinks); }
 function logoThumbHtml(l){
   const v = String(l.logo_url||'');
-  const style='width:46px;height:46px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:22px;overflow:hidden;background:linear-gradient(135deg,#3b0764,#7c3aed);color:#fff';
+  const style='width:46px;height:46px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:22px;overflow:hidden;background:linear-gradient(135deg,#065f46,#0aa66e);color:#fff';
   if (/^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(v))
     return `<span style="${style}"><img src="${esc(v)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.parentNode.textContent='🎮'"></span>`;
   return `<span style="${style}">${esc(v.startsWith('emoji:') ? v.slice(6) : '🎮')}</span>`;
@@ -1956,7 +1961,7 @@ const IFACE_TEMPLATES = [
  ['ice','🧊 Ice',{primary:'#0284c7',accent:'#67e8f9',bg:'#eef7ff',card:'#ffffff',btn_from:'#0369a1',btn_to:'#0891b2',banner_from:'#0c4a6e',banner_to:'#0284c7',radius:20,tile:100,font:'rounded',header_style:'glass',nav_style:'floating',tile_style:'glass',glow:25}],
  ['candy','🍬 Candy',{primary:'#ec4899',accent:'#a855f7',bg:'#fff5fa',card:'#ffffff',btn_from:'#db2777',btn_to:'#9333ea',banner_from:'#9d174d',banner_to:'#7e22ce',radius:24,tile:105,font:'rounded',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:55}],
 ];
-const IFACE_DEFAULT = { template:'playmint', primary:'#0aa66e', accent:'#10d98a',
+const IFACE_DEFAULT = { theme_v:2, template:'playmint', primary:'#0aa66e', accent:'#10d98a',
   bg:'#f4fbf7', card:'#ffffff', btn_from:'#047857', btn_to:'#0aa66e',
   banner_from:'#065f46', banner_to:'#0aa66e', title:'Play Mint',
   tagline:'Play games. Earn coins. 🎁',
@@ -1973,7 +1978,7 @@ function ifaceCleanBannerText(v){ const s=String(v||'').trim().slice(0,120);
 function ifaceMixHex(a,b,t){ const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);
   const ch=sh=>Math.round(((pa>>sh)&255)*(1-t)+((pb>>sh)&255)*t);
   return '#'+[16,8,0].map(sh=>ch(sh).toString(16).padStart(2,'0')).join(''); }
-function ifaceWhiteSafe(hex){ let c=/^#[0-9a-fA-F]{6}$/.test(hex||'')?hex:'#7c3aed';
+function ifaceWhiteSafe(hex){ let c=/^#[0-9a-fA-F]{6}$/.test(hex||'')?hex:'#0aa66e';
   const rel=h=>{const n=parseInt(h.slice(1),16);
     const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};
     return 0.2126*f((n>>16)&255)+0.7152*f((n>>8)&255)+0.0722*f(n&255);};
@@ -1992,6 +1997,7 @@ function ifaceHeadBg(c){
 let ifaceCfg = JSON.parse(JSON.stringify(IFACE_DEFAULT));
 let ifaceLoaded = false;
 function ifaceCollect(){
+  ifaceCfg.theme_v=2; // admin ka chuna template ab barkarar rahega
   ifaceCfg.primary=$('ifacePrimary').value; ifaceCfg.accent=$('ifaceAccent').value;
   ifaceCfg.bg=$('ifaceBg').value; ifaceCfg.card=$('ifaceCard').value;
   ifaceCfg.btn_from=$('ifaceBtnFrom').value; ifaceCfg.btn_to=$('ifaceBtnTo').value;
@@ -2071,6 +2077,12 @@ function applyIfaceTemplate(id){
   ifaceFill();
 }
 function ifaceManual(){ ifaceCfg.template='custom'; ifacePreview(); }
+// Preview title: "Play Mint" two-tone wordmark, custom title plain (esc)
+function brandTitleHtml(title,light){
+  const t=String(title||'Play Mint');
+  if(!/^play mint$/i.test(t.trim())) return esc(t);
+  return `<span class="pm-word"><span style="color:${light?'#101828':'#ffffff'}">Play</span> <span style="color:${light?'#00a86b':'#10d98a'}">Mint</span></span>`;
+}
 function ifacePreview(){
   ifaceCollect(); ifaceRenderTemplates();
   $('ifaceRadiusVal').textContent=ifaceCfg.radius;
@@ -2095,8 +2107,7 @@ function ifacePreview(){
     + (c.banner_image?`<div class="pvbanner"><img alt="" src="${esc(c.banner_image)}"></div>`:'')
     + (c.banner_text?`<div class="pvbannertext" style="background:linear-gradient(90deg,${banF},${banT});color:#fff">${esc(c.banner_text)}</div>`:'')
     + `<div class="pvbody"><div class="pvhead">`
-    + (c.logo?`<img class="pvlogo" style="display:block" alt="" src="${esc(c.logo)}">`:'')
-    + `<div><b>${esc(c.title)}</b><div style="color:${mut};font-size:12px">${esc(c.tagline)}</div></div></div>`
+        + `<div><b>${brandTitleHtml(c.title,light)}</b><div style="color:${mut};font-size:12px">${esc(c.tagline)}</div></div></div>`
     + `<div class="pvtiles">
         <div class="pvtile" style="background:${ifaceTileBg(c)};${tileBorder}color:${cardTxt};border-radius:${c.radius}px;font-size:${13*c.tile/100}px">🔥<br>Free Fire</div>
         <div class="pvtile" style="background:${ifaceTileBg(c)};${tileBorder}color:${cardTxt};border-radius:${c.radius}px;font-size:${13*c.tile/100}px">🪖<br>PUBG</div>
@@ -2159,15 +2170,12 @@ async function loadInterface(){
       if(parsed.banner_to===undefined) ifaceCfg.banner_to=ifaceCfg.accent;
       ifaceCfg.banner_text=ifaceCleanBannerText(parsed.banner_text);
       if(/^gaming hub$/i.test(String(ifaceCfg.title||'').trim())) ifaceCfg.title='Play Mint'; // legacy rebrand
-      // Untouched purana default (Purple Neon + Gaming Hub title) -> Play Mint theme;
-      // admin ka saved custom template/title/logo/banner barkarar rehta hai.
-      if(parsed.template==='purple' && /^gaming hub$/i.test(String(parsed.title||'').trim())
-        && !parsed.logo && !parsed.banner_image && !ifaceCleanBannerText(parsed.banner_text)
-        && String(parsed.primary||'').toLowerCase()==='#7c3aed'
-        && String(parsed.accent||'').toLowerCase()==='#ec4899'
-        && String(parsed.bg||'').toLowerCase()==='#070714'
-        && String(parsed.card||'').toLowerCase()==='#171733'){
-        const keep={title:ifaceCfg.title,tagline:ifaceCfg.tagline,sections:ifaceCfg.sections};
+      // Play Mint full theme migration: theme_v 2 se purana saved config
+      // mint/white theme par; title/tagline/banner/sections barkarar.
+      if(parsed.theme_v!==2){
+        const keep={title:ifaceCfg.title,tagline:ifaceCfg.tagline,
+          banner_text:ifaceCfg.banner_text,banner_image:ifaceCfg.banner_image,
+          logo:ifaceCfg.logo,sections:ifaceCfg.sections};
         ifaceCfg={...JSON.parse(JSON.stringify(IFACE_DEFAULT)),...keep}; }
       ifaceFill(); }
     ifaceLoaded=true;
