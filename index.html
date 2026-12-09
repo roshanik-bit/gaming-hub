@@ -56,7 +56,7 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .bottomnav .center span{width:42px;height:42px;margin:-18px auto 1px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:19px;box-shadow:0 8px 18px color-mix(in srgb,var(--purple) 53%,transparent);color:#fff}
 .streak{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.streak div{background:color-mix(in srgb,var(--purple) 38%,#000);border-radius:10px;padding:6px 2px;text-align:center;font-size:10px}.streak .day7{background:linear-gradient(135deg,#451a03,#7c2d12);border:1px solid var(--gold);animation:pulseGlow 1.6s infinite}
 .wheelwrap{text-align:center}.wheel{width:190px;height:190px;margin:8px auto;border-radius:50%;position:relative;transition:transform 4s cubic-bezier(.12,.8,.16,1);background:conic-gradient(#0aa66e 0 45deg,#065f46 45deg 90deg,#10d98a 90deg 135deg,#047857 135deg 180deg,#0aa66e 180deg 225deg,#065f46 225deg 270deg,#10d98a 270deg 315deg,#047857 315deg 360deg);border:6px solid #065f46;box-shadow:0 0 40px color-mix(in srgb,var(--purple) 47%,transparent)}
-.wheel:after{content:"🪙";position:absolute;inset:0;display:grid;place-items:center;font-size:26px}
+.wheel:after{content:"◆";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#047857;background:radial-gradient(circle at 34% 28%,#fff7cc,#ffd54d 42%,#f6b81f 72%,#b45309);border:3px solid #b45309;box-shadow:inset 0 0 0 3px #fff0b3,0 4px 14px #00000055;text-shadow:0 1px 0 #a7f3d0}
 .wheel span{position:absolute;left:50%;top:50%;font-weight:900;transform-origin:0 0}
 .pointer{font-size:20px;color:var(--gold);margin-bottom:-6px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;background:#10231a;border:1px solid var(--purple2);padding:10px 13px;border-radius:12px;font-size:12.5px;display:none;z-index:20;max-width:90%}
@@ -1470,6 +1470,31 @@ html[data-theme="dark"] .wicon .wcard{fill:#fbbf24}
 .tx .wicon svg{width:19px;height:19px}
 .task .ic .wicon svg,.tic2 .wicon svg{width:27px;height:27px}
 
+/* ===== Play Mint premium FC coin (gold + mint gem, boring emoji nahi) ===== */
+.cicon{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0;vertical-align:-.2em}
+.cicon svg{width:1.18em;height:1.18em;display:block;filter:drop-shadow(0 2px 3px #b4530955)}
+.cicon .cbody{fill:#f6b81f;stroke:#b45309;stroke-width:1.3}
+.cicon .cring{fill:#ffd54d;stroke:#fff0b3;stroke-width:1}
+.cicon .cgem{fill:#0aa66e;stroke:#065f46;stroke-width:.8;stroke-linejoin:round}
+.cicon .cgemtop{fill:#6ee7b7}
+.cicon .cgembot{fill:#047857;opacity:.55}
+.cicon .cshine{fill:#fff;opacity:.6}
+.cicon .cspark{fill:#fff7cc;stroke:#f59e0b;stroke-width:.4}
+html[data-theme="dark"] .cicon svg{filter:drop-shadow(0 0 6px #fbbf2466)}
+html[data-theme="dark"] .cicon .cbody{fill:#fbbf24}
+html[data-theme="dark"] .cicon .cgem{fill:#10d98a}
+.walletbtn .cicon svg{width:20px;height:20px}
+.miningcoin .cicon svg{width:27px;height:27px}
+.mininghero .miningcoin .cicon svg{width:35px;height:35px}
+.miningreward .cicon svg{width:19px;height:19px}
+.reward .cicon svg{width:1.05em;height:1.05em}
+.eic .cicon svg{width:42px;height:42px}
+.reflinkicon .cicon svg{width:21px;height:21px}
+@keyframes coinFlip{0%,100%{transform:perspective(120px) rotateY(0)}50%{transform:perspective(120px) rotateY(38deg) scale(1.06)}}
+.cicon.anim svg{animation:coinFlip 2.6s ease-in-out infinite}
+.walletbtn:hover .cicon svg{animation:coinFlip .9s ease-in-out}
+@media (prefers-reduced-motion:reduce){.cicon.anim svg,.walletbtn:hover .cicon svg{animation:none!important}}
+
 /* ===== Wallet menu + Convert Coming Soon + Home strip ===== */
 .walletstrip{display:flex;align-items:center;gap:9px;width:100%;margin-top:9px;padding:9px 12px;cursor:pointer;
   text-align:left;font:inherit;color:var(--text);border-radius:15px;border:1px solid var(--border);
@@ -1612,7 +1637,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="topactions">
    <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" title="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
    <button class="iconbtn gearbtn" id="headerSettingsBtn" type="button" aria-label="App Settings" title="Settings" onclick="openAppSettings()">⚙️</button>
-   <button class="pill walletbtn" id="coinPillWrap" type="button" aria-label="Wallet" title="Wallet" onclick="show('wallet')"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span><span class="coin" aria-hidden="true">🪙</span><span id="coinPill" data-no-i18n>0</span></button>
+   <button class="pill walletbtn" id="coinPillWrap" type="button" aria-label="Wallet" title="Wallet" onclick="show('wallet')"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span><span class="cicon anim" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><path class="cgembot" d="M12 10v7.9L8.1 10Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span><span id="coinPill" data-no-i18n>0</span></button>
   </div>
  </div>
 </header>
@@ -1801,7 +1826,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="gatebar"><i id="diamondGateBar" style="width:2%"></i></div>
  <div class="gatelock" id="diamondGateText">Level 50 par Diamond Redeem khulega — roz tasks karke FC kamao, level dheere-dheere badhega.</div></div>
  <div class="card mystery"><span class="glowbadge" id="diamondBadge">🔒 LEVEL 50</span>
-  <div class="row between" style="margin-top:8px"><span class="muted">Tumhara balance</span><b class="coin" data-no-i18n>🪙 <span class="coinBal">0 FC</span></b></div>
+  <div class="row between" style="margin-top:8px"><span class="muted">Tumhara balance</span><b class="coin" data-no-i18n><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><path class="cgembot" d="M12 10v7.9L8.1 10Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span> <span class="coinBal">0 FC</span></b></div>
   <div class="exbox">
    <div class="muted small">Redeem karne ke liye FC amount</div>
    <div class="row"><input id="diaAmount" type="number" inputmode="numeric" min="0" step="1" placeholder="FC amount daalo" oninput="validateDiamond()"><b class="coin">FC</b></div>
@@ -1839,7 +1864,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div id="miningTasks"></div>
  <div class="card joincard" id="joinCard">
   <span class="glowbadge">📣 SABSE PEHLE YE KARO</span>
-  <h3 style="margin-top:5px">Pehle Channel Join Karo <span class="reward">+50 🪙</span></h3>
+  <h3 style="margin-top:5px">Pehle Channel Join Karo <span class="reward">+50 <span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><path class="cgembot" d="M12 10v7.9L8.1 10Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span></span></h3>
   <div class="muted small" id="joinStatus">Channel join + verify karte hi baaki saare tasks active ho jayenge. Bina join kiye tasks locked rahenge 🔒</div>
   <div class="stepbtns">
    <button class="btn" id="joinBtn" onclick="joinChannel()"><span class="stepnum">1</span>Join Channel</button>
@@ -1867,14 +1892,14 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="chestbox" id="chestBox">🎁<b>?</b></div>
   <div class="grow"><span class="glowbadge">DAILY MYSTERY</span>
   <h3 style="margin-top:4px">Aaj ka Mystery Chest</h3>
-  <div class="muted small" id="chestText">Band chest ke andar kya hai? Khol kar dekho — andar ka reward sirf khulne par dikhega.</div></div>
+  <div class="muted small" id="chestText"><span class="cicon anim" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><path class="cgembot" d="M12 10v7.9L8.1 10Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span> Band chest ke andar kya hai? Khol kar dekho — andar ka reward sirf khulne par dikhega.</div></div>
  </div>
  <button class="btn" style="margin-top:9px" id="chestBtn" onclick="openChest()">🔓 Chest Kholna Hai</button>
  <div class="muted small" id="chestResult" style="margin-top:6px"></div></div>
 
  <div class="grid2">
   <div class="card secretcard">
-   <div class="blurred"><h3>🕵️ Secret Drop</h3><div class="reward">+??? 🪙</div>
+   <div class="blurred"><h3>🕵️ Secret Drop</h3><div class="reward">+??? <span class="cicon anim" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><path class="cgembot" d="M12 10v7.9L8.1 10Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span></div>
    <div class="muted small">Chhupa hua bonus task yahan hai…</div></div>
    <div class="lockoverlay" id="secretOverlay"><div><div class="lock" id="secretLock">🔒</div>
    <b class="small">Aaj ka Secret Task</b>
@@ -1924,7 +1949,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   </div>
  </div>
  <div class="grid2">
-  <div class="card stat gold"><div class="muted">Available Balance</div><b class="coinBal">0 FC</b></div>
+  <div class="card stat gold"><div class="muted">Available Balance</div><b><span class="cicon anim" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><path class="cgembot" d="M12 10v7.9L8.1 10Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span> <span class="coinBal">0 FC</span></b></div>
   <div class="card stat"><div class="muted">Total Earned</div><b id="wEarned">0 FC</b></div>
   <div class="card stat"><div class="muted">Total Redeemed</div><b id="wRedeemed">0 FC</b></div>
   <div class="card stat"><div class="muted">Transactions</div><b id="wTxCount">0</b></div>
@@ -1982,7 +2007,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="gatebar"><i id="exchangeGateBar" style="width:1%"></i></div>
  <div class="gatelock" id="exchangeGateText">Level 100 par Dollar Exchange khulega — roz tasks karke FC kamao, level dheere-dheere badhega.</div></div>
  <div class="card mystery"><span class="glowbadge" id="exchangeBadge">🔒 LEVEL 100</span>
-  <div class="row between" style="margin-top:8px"><span class="muted">Tumhara balance</span><b class="coin" data-no-i18n>🪙 <span class="coinBal">0 FC</span></b></div>
+  <div class="row between" style="margin-top:8px"><span class="muted">Tumhara balance</span><b class="coin" data-no-i18n><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><path class="cgembot" d="M12 10v7.9L8.1 10Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span> <span class="coinBal">0 FC</span></b></div>
   <div class="exbox">
    <div class="muted small">Exchange karne ke liye FC amount</div>
    <div class="row"><input id="exAmount" type="number" inputmode="numeric" min="0" step="1" placeholder="FC amount daalo" oninput="validateExchange()"><b class="coin">FC</b></div>
@@ -2016,7 +2041,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="gatebar"><i id="ucGateBar" style="width:2%"></i></div>
  <div class="gatelock" id="ucGateText">Level 50 par UC Exchange khulega — roz tasks karke FC kamao, level dheere-dheere badhega.</div></div>
  <div class="card mystery"><span class="glowbadge" id="ucBadge">🔒 LEVEL 50</span>
-  <div class="row between" style="margin-top:8px"><span class="muted">Tumhara balance</span><b class="coin" data-no-i18n>🪙 <span class="coinBal">0 FC</span></b></div>
+  <div class="row between" style="margin-top:8px"><span class="muted">Tumhara balance</span><b class="coin" data-no-i18n><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><path class="cgembot" d="M12 10v7.9L8.1 10Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span> <span class="coinBal">0 FC</span></b></div>
   <div class="exbox">
    <div class="muted small">Kis game ke liye UC chahiye?</div>
    <div class="exchips">
@@ -2144,7 +2169,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="refhead"><div><h2>Refer &amp; Earn</h2><p class="refsub" id="refRewardLine">Dost join + verify kare, dono ko reward.</p></div><span class="refrewardchip" id="refRewardChip">🎁 +50 FC</span></div>
  <div class="card refinvite">
   <div class="refbrand"><span class="pm-word" data-no-i18n><span class="pm-play">Play</span> <span class="pm-mint">Mint</span></span><span class="refbrandsub">Invite link</span></div>
-  <div class="reflinkbox"><span class="reflinkicon" aria-hidden="true">🪙</span><span class="reflinktext" id="refLinkDisplay">Play Mint invite</span><button class="btn smallbtn refcopybtn" id="refCopyBtn" onclick="copyRef()">📋 Copy</button></div>
+  <div class="reflinkbox"><span class="reflinkicon" aria-hidden="true"><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><path class="cgembot" d="M12 10v7.9L8.1 10Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span></span><span class="reflinktext" id="refLinkDisplay">Play Mint invite</span><button class="btn smallbtn refcopybtn" id="refCopyBtn" onclick="copyRef()">📋 Copy</button></div>
   <input id="refLink" readonly value="" tabindex="-1" aria-hidden="true" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
   <div class="refcoderow"><span class="refcodelabel">Code</span><b id="refCode" data-no-i18n>—</b><button class="btn secondary smallbtn" onclick="copyRefCode()">Copy code</button><a href="#" id="refWebLink" class="refweblink" onclick="return copyWebRef(event)">🌐 Browser link</a></div>
   <p class="refstate" id="refLinkState">⏳ Link ban raha hai…</p>
@@ -3770,7 +3795,7 @@ function miningCardHtml(big){
     btn += '<button class="btn secondary" style="margin-top:7px" onclick="event.stopPropagation();useShopItem(\'mining_boost\')">🚀 Mining Boost Lagao (+100 FC, Token: '+boostTokens+')</button>';
   if (miningBusy) // start/claim chal raha hai — button disabled dikhe, double-tap na ho
     btn = '<button class="btn" disabled aria-disabled="true" aria-busy="true">⏳ …</button>';
-  const icon = '<div class="miningiconwrap" aria-hidden="true"><span class="miningspark s1">✨</span><span class="miningspark s2">⭐</span><span class="miningspark s3">✨</span><div class="miningicon"><span class="miningpick">⛏️</span></div><span class="miningrock">🪨</span><span class="miningcoin">🪙</span></div>';
+  const icon = '<div class="miningiconwrap" aria-hidden="true"><span class="miningspark s1">✨</span><span class="miningspark s2">⭐</span><span class="miningspark s3">✨</span><div class="miningicon"><span class="miningpick">⛏️</span></div><span class="miningrock">🪨</span><span class="miningcoin">'+COIN_ICON_ANIM+'</span></div>';
   const chips = '<div class="miningchips' + (big ? '' : ' left') + '"><span class="miningchip">⏱️ '
     + L('3 ghante','3 hours') + '</span><span class="miningchip">'
     + (big ? '🔁 ' + L('Claim ke baad dobara','Again after claim') : '🎁 200–300 FC')
@@ -3778,7 +3803,7 @@ function miningCardHtml(big){
   const bar = '<div class="miningbar"><i data-mining-bar style="width:' + pct + '%"></i></div>';
   const subHtml = sub ? '<div class="muted small miningsub">' + sub + '</div>' : '';
   const head = big
-    ? icon + '<div class="miningreward" data-no-i18n>🪙 200–300 FC</div>' + chips + subHtml
+    ? icon + '<div class="miningreward" data-no-i18n>'+COIN_ICON+' 200–300 FC</div>' + chips + subHtml
     : '<div class="row">' + icon + '<div class="grow"><h3 style="margin:0">⛏️ Mining</h3>'
       + chips + subHtml + '</div></div>';
   return '<div class="card miningcard ' + mstate + (big ? ' mininghero' : '')
@@ -4513,6 +4538,8 @@ function render(){ try{ renderDpCard(); }catch(e){}
   validateUc();
 }
 const WALLET_ICON = '<span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span>';
+const COIN_ICON = '<span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><path class="cgembot" d="M12 10v7.9L8.1 10Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span>';
+const COIN_ICON_ANIM = '<span class="cicon anim" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><path class="cgembot" d="M12 10v7.9L8.1 10Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span>';
 const TASKS = [
  {slug:'daily_checkin',icon:'📅',name:'Daily Check-in',desc:'Roz check-in karo',reward:30,action:'checkin()',btn:'Claim'},
  {slug:'channel_join',icon:'📣',name:'Join Our Telegram Channel',desc:'Channel join karo aur Verify Join dabao',reward:50,action:'channelTask()',btn:'Verify Join'},
@@ -4609,7 +4636,7 @@ function renderTasks(doneSlugs){
    const inner = `<div class="card task${isDone?' claimed-card':''}"><div class="ic">${t.icon}</div>
     <div class="grow"><b>${t.name}</b><div class="muted small">${t.desc}</div>
     ${isDone?`<span class="badge grey">${doneLabel}</span>`:''}</div>
-    <div><div class="reward">${t.reward==='?'?'? Mystery':'+'+t.reward+' 🪙'}</div>
+    <div><div class="reward">${t.reward==='?'?'? Mystery':'+'+t.reward+' '+COIN_ICON}</div>
     ${isDone
       ? `<button class="btn smallbtn claimed" style="margin-top:6px" disabled aria-disabled="true">${doneLabel}</button>`
       : comboLocked
@@ -5623,7 +5650,7 @@ function renderFFTasks(){
     const inner = `<div class="card task${claimed?' claimed-card':''}" style="margin-top:10px"><div class="ic">${FF_ICONS[t.slug]||'🔥'}</div>
      <div class="grow"><b>${esc(t.name)}</b><div class="muted small">${esc(t.description||t.desc||'')}</div>
      ${claimed?'<span class="badge grey">✅ Claimed</span>':''}</div>
-     <div><div class="reward">+${Number(t.reward)||0} 🪙</div>
+     <div><div class="reward">+${Number(t.reward)||0} ${COIN_ICON}</div>
      ${ffTaskButton(t, claimed)}</div></div>`;
     if (!uidSaved)
       return `<div class="lockedwrap"><div class="lockedinner">${inner}</div><div class="tasklock"><div><div class="lock">🔒</div><b class="small">${esc(t.name)}</b><div class="muted small">UID save karne ke baad khulega</div></div></div></div>`;
@@ -5998,7 +6025,7 @@ function renderBattleTasks(game){
     const inner = `<div class="card task${claimed?' claimed-card':''}" style="margin-top:10px"><div class="ic">${BATTLE_ICONS[t.slug]||def.icon}</div>
      <div class="grow"><b>${esc(t.name)}</b><div class="muted small">${esc(t.description||t.desc||'')}</div>
      ${claimed?'<span class="badge grey">✅ Claimed</span>':''}</div>
-     <div><div class="reward">+${Number(t.reward)||0} 🪙</div>
+     <div><div class="reward">+${Number(t.reward)||0} ${COIN_ICON}</div>
      ${battleTaskButton(game, t, claimed)}</div></div>`;
     if (!uidSaved)
       return `<div class="lockedwrap"><div class="lockedinner">${inner}</div><div class="tasklock"><div><div class="lock">🔒</div><b class="small">${esc(t.name)}</b><div class="muted small">${L('UID save karne ke baad khulega','Unlocks after saving your UID')}</div></div></div></div>`;
@@ -6585,7 +6612,7 @@ function renderTxList(){
     return true;
   });
   if (!rows.length){
-    box.innerHTML = '<div class="emptystate"><span class="eic">🪙</span>'
+    box.innerHTML = '<div class="emptystate"><span class="eic">'+COIN_ICON_ANIM+'</span>'
       + (!all.length
         ? L('Abhi koi transaction nahi hai. Pehla task claim karo!','No transactions yet. Claim your first task!')
         : L('Is filter mein kuch nahi hai.','Nothing in this filter yet.'))
@@ -6860,7 +6887,7 @@ function renderShop(){
     const name=document.createElement('b'); name.textContent=it.name;
     const desc=document.createElement('div'); desc.className='sdesc'; desc.textContent=it.desc||'';
     const row=document.createElement('div'); row.className='srow';
-    const price=document.createElement('b'); price.className='coin'; price.textContent='🪙 '+it.price+' FC';
+    const price=document.createElement('b'); price.className='coin'; price.innerHTML=COIN_ICON+' '+it.price+' FC';
     row.appendChild(price);
     const buy=document.createElement('button'); buy.className='btn';
     const afford=(Number(state.balance)||0)>=(Number(it.price)||0);
@@ -7234,7 +7261,7 @@ function renderSeason(){
   else {
     html+='<div class="row between" style="margin-top:8px"><span class="small"><b data-no-i18n>'
       +escAttr(st.season_id)+'</b> • '+L('Level','Level')+' <b data-no-i18n>'+st.current_level+'/30</b></span>'
-      +'<span class="small" data-no-i18n>🪙 '+st.earned+' FC</span></div>'
+      +'<span class="small" data-no-i18n>'+COIN_ICON+' '+st.earned+' FC</span></div>'
       +(st.next_need!==null && st.next_need!==undefined
         ? '<div class="gatebar"><i style="width:'+Math.min(100,Math.round(st.earned/Math.max(1,st.next_need)*100))+'%"></i></div>'
           +'<div class="muted small">'+L('Agla level','Next level')+': '+Math.max(0,st.next_need-st.earned)+' FC '+L('aur kamao','more to earn')+'</div>'
@@ -7290,7 +7317,7 @@ function renderSquad(){
     html+='<div class="row between" style="margin-top:9px"><b style="font-size:16px">🛡️ '+escAttr(sq.name)+'</b>'
       +'<span class="badge" data-no-i18n>👥 '+sq.member_count+'/'+sq.max_members+'</span></div>'
       +'<div class="small" style="margin:4px 0">'+L('Squad earned','Squad earned')
-      +': <b class="coin" data-no-i18n>🪙 '+sq.squad_earned+' FC</b></div>'
+      +': <b class="coin" data-no-i18n>'+COIN_ICON+' '+sq.squad_earned+' FC</b></div>'
       +'<div class="linkrow"><input readonly value="'+escAttr(sq.code)+'" data-no-i18n>'
       +'<button class="btn smallbtn" onclick="copySquadCode()">📋 '+L('Code Copy','Copy Code')+'</button></div>'
       +'<div style="margin-top:8px">'+sq.members.map(m=>'<div class="sqmember'+(m.is_me?' me':'')+'">'
@@ -7534,7 +7561,7 @@ function shareButtonsHTML(){
 function shareStudioHTML(withPreview){
   return '<div class="card shareStudioCard"><div class="sharerow">'
     + (withPreview ? '<canvas class="shareCanvasPreview" width="1080" height="1350" aria-label="Share card preview"></canvas>' : '')
-    + '<div class="sharemeta"><h3>🪙 ' + L('Share Card', 'Share Card') + '</h3>'
+    + '<div class="sharemeta"><h3>'+COIN_ICON+' ' + L('Share Card', 'Share Card') + '</h3>'
     + '<p class="shareTextPreview"></p>'
     + '<p class="muted small" style="margin:8px 0 0">📤 ' + L('More Share dabao — phone ke saare apps khulenge, na khule to app list aa jayegi.', 'Tap More Share — your phone apps will open, or an app list will appear.') + '</p>'
     + '</div></div></div>';
