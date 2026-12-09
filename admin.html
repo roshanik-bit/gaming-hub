@@ -1090,6 +1090,8 @@ const STR = {
  announcementHint:["Announcement save karte hi app ke Home par banner dikhega. Khaali chhodo to banner hat jayega.","Saving an announcement shows a banner on the app Home. Leave it empty to hide the banner."],
  maintenanceHint:["ON karne par users ko app mein maintenance banner dikhega aur unke claims ruk jayenge. Tum (owner) phir bhi test kar sakte ho. Save dabana mat bhoolna.","When ON, users see a maintenance banner in the app and their claims pause. You (owner) can still test. Do not forget to Save."],
  channelJoinedUsers:["Channel join kiye users","Channel-joined users"],
+ codesJoinedUsers:["Codes channel join kiye users","Codes-channel-joined users"],
+ channelNotJoinedUsers:["Channel join NAHI kiye users","Users NOT channel-joined"],
  coinsToday:["Aaj diye FC","FC given today"],
  claimsTodayStat:["Aaj ke claims","Claims today"],
  badgesClaimed:["Claim hue badges","Badges claimed"],
@@ -1532,7 +1534,11 @@ function renderStats(s){
    ['🏆','tasksDone',s.completed_tasks],['🔗','totalRefs',s.total_referrals],
    ['⏳','pendingVer',s.pending_verifications]];
   // Extended real stats (new worker); older worker simply omits them.
-  if (s.channel_joined_users !== undefined) items.push(['📣','channelJoinedUsers',s.channel_joined_users]);
+  if (s.channel_joined_users !== undefined) items.push(['📣','channelJoinedUsers',
+    s.channel_joined_users + (s.channel_joined_percent !== undefined ? ' ('+s.channel_joined_percent+'%)' : '')]);
+  if (s.codes_joined_users !== undefined) items.push(['🎟️','codesJoinedUsers',
+    s.codes_joined_users + (s.codes_joined_percent !== undefined ? ' ('+s.codes_joined_percent+'%)' : '')]);
+  if (s.channel_not_joined_users !== undefined) items.push(['🚪','channelNotJoinedUsers',s.channel_not_joined_users]);
   if (s.coins_today !== undefined) items.push(['🎁','coinsToday',s.coins_today,'gold']);
   if (s.claims_today !== undefined) items.push(['✅','claimsTodayStat',s.claims_today]);
   if (s.achievements_claimed !== undefined) items.push(['🏅','badgesClaimed',s.achievements_claimed]);
@@ -2432,9 +2438,14 @@ async function loadGrowth(){
   if(DEMO) return;
   try{ const r=await api('/api/admin/growth'); lastGrowth=r;
     const s=r.stats||{};
+    const pct=(n)=> n===undefined||n===null ? '' : ' ('+n+'%)';
     const items=[['👥',curLang==='en'?'Total users':'Total users',s.total_users],
-      ['📣',curLang==='en'?'Channel joined':'Channel join kiya',s.channel_joined_users],
-      ['🎟️',curLang==='en'?'Codes channel joined':'Codes channel join',s.codes_joined_users],
+      ['📣',curLang==='en'?'Channel joined':'Channel join kiya',
+        (s.channel_joined_users ?? 0) + pct(s.channel_joined_percent)],
+      ['🚪',curLang==='en'?'Channel NOT joined':'Channel join NAHI kiya',s.channel_not_joined_users],
+      ['🎟️',curLang==='en'?'Codes channel joined':'Codes channel join',
+        (s.codes_joined_users ?? 0) + pct(s.codes_joined_percent)],
+      ['🎟️',curLang==='en'?'Codes NOT joined':'Codes join NAHI kiya',s.codes_not_joined_users],
       ['✅',curLang==='en'?'Qualified referrals':'Qualified referrals',s.referrals_rewarded],
       ['⏳',curLang==='en'?'Pending referrals':'Pending referrals',s.referrals_pending],
       ['🆕',curLang==='en'?'New users today':'Aaj naye users',s.new_users_today],

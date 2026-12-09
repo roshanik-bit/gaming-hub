@@ -1420,6 +1420,21 @@ html[data-theme="dark"] .refmiles .gatebar{background:#24513c}
 @media(max-width:360px){.refactions,.sharegrid{grid-template-columns:1fr 1fr 1.1fr}.refactions .btn,.sharegrid .btn{font-size:11.5px;padding:10px 3px}
   .shareCanvasPreview{width:min(118px,34vw)}}
 .growthcard{border:1px solid #10d98a66}
+/* Channel join popup: bilkul short 2-tap — title, +50 FC, Join, Verify,
+   chhota codes link. Dark/light dono var(--surface/--text) se. */
+.joinmodal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:18px;background:rgba(2,8,5,.72);backdrop-filter:blur(4px)}
+.joinmodal.show{display:grid}
+html[data-theme="light"] .joinmodal{background:rgba(6,17,12,.45)}
+.joinbox{position:relative;width:min(360px,100%);background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid #10d98a88;border-radius:20px;padding:20px 18px 16px;text-align:center;box-shadow:0 24px 60px #00000088;color:var(--text)}
+.joinbox .jic{font-size:40px;line-height:1.1}
+.joinbox h3{margin:6px 0 2px;font-size:18px}
+.joinbox .jfc{font-size:26px;font-weight:900;color:var(--gold);margin:2px 0}
+.joinbox .jsub{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+.joinbox .btn{width:100%;margin:0 0 8px;padding:14px 12px;font-size:15px}
+.joinbox .jcodes{display:block;margin-top:4px;background:none;border:0;width:100%;color:var(--muted);font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px}
+.joinbox .jclose{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:6px;line-height:1}
+.joinbox .btn.jhighlight{animation:joinPulse 1s ease-in-out 3;box-shadow:0 0 0 3px #10d98a}
+@keyframes joinPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 .growthsteps{display:grid;gap:7px;margin:9px 0}
 .growthstep{display:flex;gap:9px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:9px 11px}
 .growthstep .gic{font-size:19px;flex:none}.growthstep b{font-size:13.5px}
@@ -2406,6 +2421,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <button class="btn secondary" style="margin-top:12px" onclick="closeGameOpen()">Band Karo</button>
  </div>
 </div>
+<div class="joinmodal" id="joinModal" role="dialog" aria-modal="true" aria-label="Channel join" onclick="if(event.target===this)dismissJoinPopup()"><div class="joinbox" id="joinBox"></div></div>
 <div class="tourmodal" id="tourModal" role="dialog" aria-modal="true" aria-label="Welcome tour"><div class="tourbox" id="tourBox"></div></div>
 <div class="activitypop" id="activityPop" aria-live="polite" role="button" aria-label="Band Karo" onclick="dismissActivityPop()"></div>
 
@@ -3341,7 +3357,11 @@ function recordEvent(event){
 }
 function forgetEvent(event){ if (event) delete _eventDay[event]; }
 
-function openPromoChannel(){ openExternal(PROMO_CHANNEL_LINK, {telegram:true}); }
+function openPromoChannel(){
+  // Codes join bonus baaki hai to wapas aane par auto-verify (+30 FC).
+  if (!codesJoinedKnown()) markPendingVerify('codes');
+  openExternal(PROMO_CHANNEL_LINK, {telegram:true});
+}
 // ===== SETTINGS: App Settings alag, Profile Settings alag =====
 let prefs = { popup:true, vibe:true, miningRemind:true, streakRemind:true, promoRemind:true, sound:true, compact:false, anim:true, defaultTab:'home' };
 try{ const _p = JSON.parse(localStorage.getItem('gh_prefs')||'{}');
@@ -4497,7 +4517,8 @@ const TASKS = [
 const _actionBusy = {};
 async function actionTask(slug, fn, btn){
   if (_actionBusy[slug]) return; // double-tap par ek hi claim jaayega
-  if (!requireChannel()) return;
+  // Codes channel verify khud join step hai — main gate se exempt.
+  if (slug !== 'join_codes_channel' && !requireChannel()) return;
   if (isClaimed(slug)){ toast('✅ Ye task aaj ho gaya hai'); renderTasks(); return; }
   _actionBusy[slug] = true;
   const oldBtnText = btn ? btn.textContent : null;
@@ -4544,7 +4565,7 @@ async function actionTask(slug, fn, btn){
     }
   }
 }
-function codesChannelTask(){ openPromoChannel(); toast('Channel join karke wapas aao, phir dobara Verify dabao'); setTimeout(()=>actionTask('join_codes_channel'),1200); }
+function codesChannelTask(){ openPromoChannel(); } // wapas aane par auto-verify, coin turant
 // Share/copy pehle (copyRefCode share_referral event record karta hai),
 // phir actionTask usi event ko await karke claim bhejta hai. Dost join na
 // hua ho to server 403 referral_required dega — claimed nahi lagega.
@@ -4623,34 +4644,160 @@ function requireChannel(){
     show('profilesettings'); return false;
   }
   toast('🔒 Pehle Telegram channel join + verify karo, phir ye active hoga');
-  show('tasks'); return false;
+  showJoinPopup(true); return false;
 }
 function joinChannel(){
-  if (CHANNEL_LINK){ openExternal(CHANNEL_LINK, {telegram:true});
-    toast('Channel join karke wapas aao, phir Step 2 Verify Join dabao'); }
+  if (CHANNEL_LINK){
+    if (!state.channelJoined) markPendingVerify('main');
+    openExternal(CHANNEL_LINK, {telegram:true}); // wapas aane par auto-verify
+  }
   else toast('Channel link jald set hoga — abhi link pending hai');
 }
-async function verifyChannel(){
-  if (state.channelJoined){ toast('✅ Channel pehle se verified hai'); return; }
+async function verifyChannel(opts){
+  const auto = !!(opts && opts.auto);
+  if (state.channelJoined){ if (!auto) toast('✅ Channel pehle se verified hai'); return true; }
   if (!DEMO && state.auth && !state.auth.has_telegram){
-    toast(L('🔒 Pehle Profile Settings se Telegram link karo, phir channel verify hoga',
-            '🔒 Link Telegram from Profile Settings first, then channel verification will work'));
-    show('profilesettings'); return;
+    if (!auto){
+      toast(L('🔒 Pehle Profile Settings se Telegram link karo, phir channel verify hoga',
+              '🔒 Link Telegram from Profile Settings first, then channel verification will work'));
+      closeJoinPopup(); show('profilesettings');
+    }
+    return false;
   }
-  if (DEMO){ toast('DEMO: Asli channel verification backend live hone ke baad hogi — abhi fake verified nahi hoga'); return; }
+  if (DEMO){ if (!auto) toast('DEMO: Asli channel verification backend live hone ke baad hogi — abhi fake verified nahi hoga'); return false; }
   try{ const r=await api('/api/tasks/channel-verify',{method:'POST',body:'{}'});
     if(r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
     state.channelJoined=true; markClaimed('channel_join');
     if(!state.doneSlugs.includes('channel_join')) state.doneSlugs.push('channel_join');
-    render(); renderTasks();
-    const tl=document.getElementById('taskList'); tl.classList.remove('just-unlocked'); void tl.offsetWidth; tl.classList.add('just-unlocked');
-    toast('🎉 Channel verified'+(r.reward?', +'+r.reward+' FC':'')+' — saare tasks active ho gaye!'); refreshLive(true);
+    if (state.growth && state.growth.channel) state.growth.channel.joined = true;
+    closeJoinPopup();
+    render(); renderTasks(); renderGrowth();
+    const tl=document.getElementById('taskList'); if (tl){ tl.classList.remove('just-unlocked'); void tl.offsetWidth; tl.classList.add('just-unlocked'); }
+    toast('🎉 '+L('Channel verified','Channel verified')+(r.reward?', +'+r.reward+' FC':'')+' — '+L('saare tasks active ho gaye!','all tasks are active!'));
+    buzz(40); refreshLive(true);
+    return true;
   }catch(e){
+    if (auto){
+      // Auto-verify fail = chup raho (spam toast nahi), sirf Verify
+      // button highlight karo taaki user khud dabaye.
+      highlightJoinVerify();
+      return false;
+    }
     if (e.message==='telegram_link_required') {
-      toast(authErrorText('telegram_link_required')); show('profilesettings');
-    } else toast(e.message==='not_member'?'Pehle channel join karo, phir verify karo':'Verify fail: '+e.message);
+      toast(authErrorText('telegram_link_required')); closeJoinPopup(); show('profilesettings');
+    } else toast(e.message==='not_member'
+      ? L('Pehle channel join karo, phir verify karo','Join the channel first, then verify')
+      : L('Verify nahi hua — dobara try karo','Verification failed — try again'));
+    return false;
   }
 }
+// ===== Channel join popup + auto-verify (2-tap flow) =====
+// Tap 1: Join Channel (channel khulta hai) -> wapas app aane par
+// focus/visibilitychange se auto-verify -> coin turant + toast.
+// Manual Verify button backup hai. Popup first open par, session mein
+// ek baar dismiss ho sakta hai (har render par spam nahi).
+let _pendingVerify = null; // {kind:'main'|'codes', at:ms}
+let _autoVerifyBusy = false;
+let _joinPopupShown = false;
+function markPendingVerify(kind){ _pendingVerify = { kind, at: Date.now() }; }
+function codesJoinedKnown(){
+  return !!((state.growth && state.growth.channel && state.growth.channel.codes_joined)
+    || (state.doneSlugs || []).includes('join_codes_channel')
+    || isClaimed('join_codes_channel'));
+}
+function joinPopupDismissed(){
+  try{ return sessionStorage.getItem('gh_join_popup_dismissed') === '1'; }catch(e){ return false; }
+}
+function maybeShowJoinPopup(){
+  if (DEMO || !isAuthed() || state.channelJoined) return;
+  if (!state.growth || !state.growth.channel || state.growth.channel.joined) return;
+  if (_joinPopupShown || joinPopupDismissed()) return;
+  const tour = document.getElementById('tourModal');
+  if (tour && tour.classList.contains('open')) return; // tour ke baad finishTour bulayega
+  const gate = document.getElementById('authGate');
+  if (gate && gate.classList.contains('show')) return;
+  showJoinPopup(false);
+}
+function showJoinPopup(force){
+  if (DEMO || state.channelJoined) return;
+  if (!force && (_joinPopupShown || joinPopupDismissed())) return;
+  _joinPopupShown = true;
+  renderJoinPopup();
+  const m = document.getElementById('joinModal');
+  if (m) m.classList.add('show');
+}
+function closeJoinPopup(){
+  const m = document.getElementById('joinModal');
+  if (m) m.classList.remove('show');
+}
+function dismissJoinPopup(){
+  closeJoinPopup();
+  try{ sessionStorage.setItem('gh_join_popup_dismissed','1'); }catch(e){}
+}
+function renderJoinPopup(){
+  const box = document.getElementById('joinBox');
+  if (!box) return;
+  const w = (state.growth && state.growth.welcome) || {channel_join_fc:50, codes_channel_fc:30};
+  const emailOnly = !DEMO && state.auth && !state.auth.has_telegram;
+  box.innerHTML =
+    '<button class="jclose" aria-label="Band karo" onclick="dismissJoinPopup()">✕</button>'
+    + '<div class="jic">📣</div>'
+    + '<h3>' + L('Channel join karo','Join the channel') + '</h3>'
+    + '<div class="jfc" data-no-i18n>+' + w.channel_join_fc + ' FC</div>'
+    + (emailOnly
+      ? '<p class="jsub">' + L('Pehle Telegram link karo, phir channel verify hoga','Link Telegram first, then channel verification will work') + '</p>'
+        + '<button class="btn" onclick="closeJoinPopup();show(\'profilesettings\')">✈️ ' + L('Telegram Link Karo','Link Telegram') + '</button>'
+      : '<p class="jsub">' + L('Join karke wapas aao — coin apne aap mil jayega','Join and come back — coins credit automatically') + '</p>'
+        + '<button class="btn" onclick="joinChannel()">📣 ' + L('Join Channel','Join Channel') + '</button>'
+        + '<button class="btn secondary" id="joinVerifyBtn" onclick="verifyChannel()">✅ ' + L('Verify','Verify') + '</button>'
+        + (codesJoinedKnown() ? ''
+           : '<button class="jcodes" onclick="openPromoChannel()">🎟️ '
+             + L('Free FC Codes bhi join karo','Also join Free FC Codes')
+             + ' <span data-no-i18n>+' + w.codes_channel_fc + ' FC</span> ›</button>'));
+}
+function highlightJoinVerify(){
+  const b = document.getElementById('joinVerifyBtn');
+  if (!b) return;
+  b.classList.remove('jhighlight'); void b.offsetWidth; b.classList.add('jhighlight');
+}
+async function verifyCodesChannel(opts){
+  const auto = !!(opts && opts.auto);
+  if (codesJoinedKnown()) return true;
+  if (DEMO || !isAuthed()) return false;
+  if (state.auth && !state.auth.has_telegram){
+    if (!auto) toast(L('🔒 Pehle Profile Settings se Telegram link karo','🔒 Link Telegram from Profile Settings first'));
+    return false;
+  }
+  try{
+    const r = await api('/api/tasks/action',{method:'POST',body:JSON.stringify({slug:'join_codes_channel'})});
+    if (r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+    markClaimed('join_codes_channel');
+    if (!state.doneSlugs.includes('join_codes_channel')) state.doneSlugs.push('join_codes_channel');
+    if (state.growth && state.growth.channel) state.growth.channel.codes_joined = true;
+    render(); renderTasks(); renderGrowth(); renderJoinPopup();
+    if (r.reward) toast('🎉 Free FC Codes verified, +'+r.reward+' FC!');
+    buzz(40); refreshLive(true);
+    return true;
+  }catch(e){
+    if (!auto) toast(e.message==='not_member'
+      ? L('Pehle Free FC Codes channel join karo, phir verify karo','Join the Free FC Codes channel first, then verify')
+      : L('Verify nahi hua — dobara try karo','Verification failed — try again'));
+    return false; // auto fail = chup, spam toast nahi
+  }
+}
+async function autoVerifyPending(){
+  if (!_pendingVerify || _autoVerifyBusy || DEMO || !isAuthed()) return;
+  if (Date.now() - _pendingVerify.at > 10 * 60 * 1000){ _pendingVerify = null; return; }
+  const kind = _pendingVerify.kind;
+  _pendingVerify = null;
+  _autoVerifyBusy = true;
+  try{
+    if (kind === 'main') await verifyChannel({ auto:true });
+    else await verifyCodesChannel({ auto:true });
+  } finally { _autoVerifyBusy = false; }
+}
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden) autoVerifyPending(); });
+window.addEventListener('focus', ()=>autoVerifyPending());
 // ===== Admin category links (GET /api/links, live polling) =====
 // Categories: games -> Games tab + game page, apps -> Download card,
 // social -> Settings + Home footer, offers -> Tasks, other -> Home bottom.
@@ -6569,6 +6716,7 @@ function renderGrowth(){
   if(tasks) tasks.innerHTML = shareHtml;
   const refer=document.getElementById('growthRefer');
   if(refer) refer.innerHTML = joinHtml + contestHtml;
+  maybeShowJoinPopup();
 }
 async function claimContestPrize(){
   if (contestClaimBusy) return;
@@ -7839,6 +7987,7 @@ function renderTour(){
 function tourNav(d){ tourStep=Math.max(0,Math.min(TOUR_STEPS.length-1,tourStep+d)); renderTour(); }
 async function finishTour(){
   const m=document.getElementById('tourModal'); if(m) m.classList.remove('open');
+  setTimeout(()=>maybeShowJoinPopup(), 350);
   try{ localStorage.setItem('gh_tour_done','1'); }catch(e){}
   if(!DEMO){ try{ await api('/api/tour/complete',{method:'POST',body:'{}'}); }catch(e){} }
 }
@@ -8834,6 +8983,7 @@ const I18N = [
 ["Daayein", "Right"],
 ["Vault progress", "Vault progress"],
 ["Welcome tour", "Welcome tour"],
+["Channel join", "Channel join"],
 ["🌐 Browser ke liye website link:", "🌐 Website link for browser:"],
 ["copy karo", "copy it"],
 ["Tasks khelo aur FC kamao", "Play tasks and earn FC"],
