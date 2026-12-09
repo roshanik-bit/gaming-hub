@@ -275,16 +275,6 @@ input:focus{outline:none;border-color:var(--purple2);box-shadow:0 0 0 3px #a855f
 .gamecard .thumb .fflogo{position:relative;z-index:1}
 .ffhead{display:flex;align-items:center;gap:8px;margin:11px 0 2px}
 html[data-theme="light"] .fflogo{box-shadow:0 4px 14px #dc262644,inset 0 1px 0 #ffffff55}
-/* 🔥 Free Fire top card — Home mein sabse upar */
-.fftopcard{margin-top:10px;background:radial-gradient(260px 120px at 92% 0,#ff572244,transparent 65%),linear-gradient(135deg,#2a0a06,#171733 68%);border:1px solid #ff7a1a88;box-shadow:0 14px 34px #dc262633,inset 0 1px 0 #ffffff22;position:relative;overflow:hidden}
-.fftopcard h3{margin:4px 0 2px;font-size:17px}
-.ffuidstatus{margin-top:6px;font-size:12.5px;font-weight:700}
-.ffuidstatus b{color:var(--gold)}
-.fftopbtns{display:flex;gap:8px;margin-top:10px}
-.fftopbtns .btn{flex:1;width:auto}
-.fftopbtns .ffkholo{background:linear-gradient(90deg,#dc2626,#f97316,#ffb020);box-shadow:0 10px 24px #f9731655;font-size:14px}
-html[data-theme="light"] .fftopcard{background:radial-gradient(260px 120px at 92% 0,#ff572233,transparent 65%),linear-gradient(135deg,#fff7ed,#ffffff 68%);border-color:#fdba74;box-shadow:0 14px 34px #f9731622}
-@media(max-width:360px){.fftopbtns{flex-direction:column}}
 
 .moregame{transition:transform .14s var(--ease)}.moregame:active{transform:scale(.97)}
 .moregame .thumb{box-shadow:inset 0 1px 0 #ffffff1f}
@@ -558,7 +548,7 @@ html[data-theme="light"] .miningbar{background:#00000014}
   .view.active{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;animation:fade .2s}
   .view.active>*{min-width:0}
   .view.active>.card,.view.active>button.card,.view.active>.notifbanner{margin-top:0}
-  .view.active>h2,.view.active>.hero,.view.active>.fftopcard,.view.active>.annbanner,.view.active>.grid2,.view.active>.grid3,
+  .view.active>h2,.view.active>.hero,.view.active>.annbanner,.view.active>.grid2,.view.active>.grid3,
   .view.active>#miningHome,.view.active>#miningTasks,.view.active>#dailyTargetTasks,.view.active>#dailyMissionsTasks,
   .view.active>#taskList,.view.active>#gamesList,.view.active>#moreGamesList,.view.active>#ffTasksCard,
   .view.active>.ffhead,.view.active>.profilepic{grid-column:1/-1}
@@ -655,6 +645,111 @@ html[data-theme="light"] .ach{background:#f4f2fd}
 .tierrow{padding:8px 0;border-bottom:1px solid #26264d}.tierrow:last-child{border-bottom:0}
 @media(min-width:1024px){.achgrid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:360px){.achgrid{grid-template-columns:1fr}}
+
+/* ===== Home square game tiles: FF+PUBG row, BGMI+Ludo row (1:1) ===== */
+.hometileshead{margin-top:10px}.hometileshead h2{margin:0}
+.hometiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sqtile{aspect-ratio:1/1;display:flex;flex-direction:column;padding:8px;margin-top:0;overflow:hidden;position:relative;text-align:left}
+.sqart{flex:1;min-height:44px;width:100%;border:0;border-radius:12px;display:grid;place-items:center;cursor:pointer;position:relative;color:#fff;font:inherit;overflow:hidden;box-shadow:inset 0 1px 0 #ffffff38,inset 0 -14px 22px #00000038;transition:transform .14s var(--ease)}
+.sqart:active{transform:scale(.97)}
+.sqart:after{content:"";position:absolute;inset:0;background:radial-gradient(90px 46px at 18% 0,#ffffff30,transparent 62%);pointer-events:none}
+.sqart .statuschip{z-index:2}
+.sqart .fflogo{position:relative;z-index:1}
+.sqart .fflogo.lg{gap:6px;padding:6px 10px 6px 7px}.sqart .fflogo.lg svg{width:23px;height:27px}.sqart .fflogo.lg .fftext{font-size:17px}
+.pubgart{background:linear-gradient(135deg,#44403c,#78350f 55%,#d97706)}
+.bgmiart{background:linear-gradient(180deg,#b45309 0,#14532d 34%,#1e3a8a 72%,#111827)}
+.ludoart{background:linear-gradient(135deg,#14532d,#065f46 45%,#7c3aed)}
+.gamelogo{display:inline-flex;flex-direction:column;align-items:center;gap:2px;position:relative;z-index:1;background:#00000055;border:1px solid #ffffff55;border-radius:12px;padding:7px 12px;box-shadow:0 6px 18px #00000066,inset 0 1px 0 #ffffff33;white-space:nowrap}
+.gamelogo .gicon{font-size:30px;line-height:1;filter:drop-shadow(0 3px 5px #00000088)}
+.gamelogo .gtext{font-weight:900;font-style:italic;font-size:17px;letter-spacing:.6px;color:#fff;line-height:1;text-shadow:0 2px 0 #00000088}
+.gamelogo .gtext em{font-style:italic;color:#fbbf24}
+.gamelogo .gsub{font-size:8.5px;font-weight:900;letter-spacing:2.2px;color:#e7e5e4}
+.gamelogo.sm{flex-direction:row;gap:6px;padding:4px 9px;border-radius:9px}
+.gamelogo.sm .gicon{font-size:19px}.gamelogo.sm .gtext{font-size:12px}
+.ludomini{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:58px;height:58px;position:relative;z-index:1;filter:drop-shadow(0 6px 14px #00000066)}
+.ludomini i{border-radius:9px;border:2px solid #ffffff88;display:grid;place-items:center;font-style:normal;font-size:17px;background:#fff}
+.ludomini i:nth-child(1){background:#fecaca}.ludomini i:nth-child(2){background:#bbf7d0}
+.ludomini i:nth-child(3){background:#fef08a}.ludomini i:nth-child(4){background:#bfdbfe}
+.sqname{font-size:14px;font-weight:900;margin-top:7px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sqsub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.sqsub b{color:var(--gold)}
+.sqbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.sqbtns .btn{padding:8px 4px;font-size:12px;min-height:36px;white-space:nowrap}
+.sqbtns .ffkholo{background:linear-gradient(90deg,#dc2626,#f97316,#ffb020);box-shadow:0 10px 24px #f9731655}
+.sqbtns .pubgkholo{background:linear-gradient(90deg,#92400e,#d97706,#fbbf24);box-shadow:0 10px 24px #d9770655}
+.sqbtns .bgmikholo{background:linear-gradient(90deg,#166534,#1d4ed8,#f97316);box-shadow:0 10px 24px #1d4ed855}
+html[data-theme="light"] .sqtile{color:var(--text)}
+@media(max-width:360px){.sqname{font-size:13px}.sqbtns .btn{font-size:11px}.gamelogo .gtext{font-size:15px}.gamelogo .gicon{font-size:25px}.ludomini{width:48px;height:48px}}
+@media(min-width:1024px){
+  .view.active>.hometileswrap{grid-column:1/-1}
+  .hometiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .sqtile{padding:12px}.sqname{font-size:16px;margin-top:10px}.sqsub{font-size:12px}
+  .sqbtns .btn{font-size:13px;padding:10px 6px}
+  .gamelogo .gicon{font-size:40px}.gamelogo .gtext{font-size:21px}
+  .ludomini{width:76px;height:76px}.ludomini i{font-size:22px}
+  .sqart .fflogo.lg .fftext{font-size:21px}.sqart .fflogo.lg svg{width:28px;height:33px}
+  .view.active>.battletaskscard{grid-column:1/-1}
+  .battletasklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .battletasklist>.card,.battletasklist>.lockedwrap{margin-top:0}
+}
+/* ===== High features: FC Shop / Weekly leaderboard / VIP ===== */
+.frame-neon{background:conic-gradient(from 0deg,#22d3ee,#a855f7,#ec4899,#f59e0b,#22d3ee);box-shadow:0 0 16px #a855f7bb;animation:frameGlow 2.6s linear infinite}
+@media (prefers-reduced-motion:reduce){.frame-neon{animation:none}}
+.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.shopitem{border:1px solid #33335f;border-radius:14px;padding:11px;background:#14142c;display:flex;flex-direction:column;gap:4px}
+.shopitem .sic2{font-size:27px;line-height:1}
+.shopitem b{font-size:13px}
+.shopitem .sdesc{font-size:11px;color:var(--muted);line-height:1.45;flex:1}
+.shopitem .srow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.shopitem .btn{padding:8px 11px;font-size:12px}
+.ownedpill{font-size:10.5px;font-weight:900;color:var(--gold);border:1px solid #fbbf2455;border-radius:999px;padding:2px 8px;white-space:nowrap}
+html[data-theme="light"] .shopitem{background:#f4f2fd;border-color:var(--border-soft)}
+.lbtabs{display:flex;gap:6px;margin:8px 0 4px}
+.lbtabs .fchip{flex:1;text-align:center}
+.vipbadge{display:inline-block;font-size:10.5px;font-weight:900;color:#1a1205;background:linear-gradient(90deg,#d97706,#fbbf24);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+@media(min-width:1024px){.shopgrid{grid-template-columns:repeat(3,1fr)}#view-wallet>.shopcard{grid-column:1/-1}}
+
+/* ===== Medium+Low: tour/events/season/squad/poll/gift/vip/snake ===== */
+.tourmodal{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
+.tourmodal.open{display:flex}
+.tourbox{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px 18px;max-width:400px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.tourbox .tic2{font-size:46px;line-height:1.1}
+.tourbox h3{margin:8px 0 4px}
+.tourdots{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}
+.tourdots i{width:8px;height:8px;border-radius:99px;background:var(--border);display:block}
+.tourdots i.on{background:var(--gold);width:22px}
+.seasontrack{display:flex;gap:7px;overflow-x:auto;padding:8px 2px 10px;scrollbar-width:thin}
+.seasonlvl{flex:none;width:66px;border:1px solid var(--border);border-radius:13px;padding:8px 4px;text-align:center;background:var(--surface)}
+.seasonlvl .slvl{font-size:10px;font-weight:900;color:var(--muted)}
+.seasonlvl .srew{font-weight:900;color:var(--gold);font-size:13px;margin:2px 0}
+.seasonlvl .sneed{font-size:9.5px;color:var(--muted)}
+.seasonlvl.unlocked{border-color:#7c3aed;box-shadow:0 0 0 1px #7c3aed55}
+.seasonlvl.claimed{opacity:.55}
+.seasonlvl button{margin-top:5px;padding:5px 8px;font-size:11px}
+.pollopt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;position:relative;overflow:hidden;font-weight:700}
+.pollopt .pfill{position:absolute;inset:0;background:linear-gradient(90deg,#7c3aed33,#ec489933);width:0}
+.pollopt .prow{position:relative;display:flex;justify-content:space-between;gap:8px}
+.pollopt.mine{border-color:var(--gold)}
+.pollopt:disabled{cursor:default;opacity:.92}
+.evleader,.sqmember{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--border-soft,var(--border))}
+.evleader:last-child,.sqmember:last-child{border-bottom:0}
+.evleader.me,.sqmember.me{background:#fbbf2414;border-radius:10px;padding-left:6px;padding-right:6px}
+.vipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px;margin-top:9px}
+.viptier{border:1px solid var(--border);border-radius:13px;padding:9px 6px;text-align:center;background:var(--surface);opacity:.62}
+.viptier.on{opacity:1;border-color:var(--gold);box-shadow:0 0 0 1px #fbbf2455}
+.viptier .vic{font-size:21px}.viptier b{display:block;font-size:12px;text-transform:capitalize}
+.sharecard{background:linear-gradient(135deg,#2e1065,#7c3aed 55%,#db2777);border-radius:18px;padding:18px;color:#fff;text-align:center;box-shadow:0 14px 34px rgba(124,58,237,.4)}
+.sharecard .scname{font-size:20px;font-weight:900;margin:4px 0 2px}
+.sharecard .scstats{display:flex;justify-content:center;gap:16px;margin-top:11px;flex-wrap:wrap}
+.sharecard .scstats div b{display:block;font-size:16px}
+.sharecard .scstats div span{font-size:10.5px;opacity:.85}
+#snakeCanvas{width:100%;max-width:340px;aspect-ratio:1;display:block;margin:8px auto;border-radius:14px;border:1px solid var(--border);background:#0b1020;touch-action:none}
+.snakepad{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center;margin:10px auto 2px}
+.snakepad button{height:50px;border-radius:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:19px;cursor:pointer}
+.snakepad button:active{background:#7c3aed;color:#fff}
+@media(min-width:1024px){#view-tasks>#eventsBox,#view-tasks>#seasonBox,#view-tasks>#squadBox,#view-home>#pollHome{grid-column:1/-1}}
+
+@media(max-width:360px){.shopgrid{grid-template-columns:1fr}}
 </style></head><body>
 <div class="wrap">
 <header class="top">
@@ -685,15 +780,29 @@ html[data-theme="light"] .ach{background:#f4f2fd}
 
 <!-- HOME -->
 <section id="view-home" class="view active">
- <div class="card fftopcard" id="ffTopCard">
-  <div class="row"><span class="fflogo lg" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span>
-  <div class="grow"><span class="glowbadge" data-no-i18n>🔥 LIVE</span>
-  <h3>Free Fire</h3>
-  <div class="muted small">UID save karo, daily tasks karo aur FC kamao</div>
-  <div class="ffuidstatus">🆔 UID: <b id="homeUidStatus">set nahi hai</b></div></div></div>
-  <div class="fftopbtns">
-   <button class="btn ffkholo" onclick="openFreeFire()">🎮 Free Fire Kholo</button>
-   <button class="btn secondary" onclick="show('freefire')">🔥 Tasks &amp; UID</button>
+ <div class="hometileswrap">
+  <div class="row between hometileshead"><h2>🎮 Games</h2><span class="glowbadge" data-no-i18n>🔥 LIVE</span></div>
+  <div class="hometiles">
+  <div class="card sqtile">
+   <button class="sqart ff" onclick="show('freefire')" aria-label="Free Fire"><span class="statuschip" data-no-i18n>LIVE</span><span class="fflogo lg" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span></button>
+   <div class="sqname">Free Fire</div><div class="sqsub">🆔 UID: <b id="homeUidStatus">set nahi hai</b></div>
+   <div class="sqbtns"><button class="btn ffkholo" onclick="openFreeFire()">🎮 Kholo</button><button class="btn secondary" onclick="show('freefire')">🔥 Tasks</button></div>
+  </div>
+  <div class="card sqtile">
+   <button class="sqart pubgart" onclick="show('pubg')" aria-label="PUBG Mobile"><span class="statuschip" data-no-i18n>LIVE</span><span class="gamelogo" data-no-i18n role="img" aria-label="PUBG Mobile logo"><span class="gicon">🪖</span><span class="gtext">PUBG <em>MOBILE</em></span></span></button>
+   <div class="sqname">PUBG Mobile</div><div class="sqsub">🆔 UID: <b id="homePubgUidStatus">set nahi hai</b></div>
+   <div class="sqbtns"><button class="btn pubgkholo" onclick="openGame('pubg')">🎮 Kholo</button><button class="btn secondary" onclick="show('pubg')">🪖 Tasks</button></div>
+  </div>
+  <div class="card sqtile">
+   <button class="sqart bgmiart" onclick="show('bgmi')" aria-label="BGMI"><span class="statuschip" data-no-i18n>LIVE</span><span class="gamelogo" data-no-i18n role="img" aria-label="BGMI logo"><span class="gicon">🏆</span><span class="gtext">BG<em>MI</em></span><span class="gsub">BATTLEGROUNDS</span></span></button>
+   <div class="sqname">BGMI</div><div class="sqsub">🆔 UID: <b id="homeBgmiUidStatus">set nahi hai</b></div>
+   <div class="sqbtns"><button class="btn bgmikholo" onclick="openGame('bgmi')">🎮 Kholo</button><button class="btn secondary" onclick="show('bgmi')">🏆 Tasks</button></div>
+  </div>
+  <div class="card sqtile">
+   <button class="sqart ludoart" onclick="show('ludo')" aria-label="Ludo"><span class="statuschip" data-no-i18n>LIVE</span><span class="ludomini" data-no-i18n aria-hidden="true"><i>🔴</i><i>🟢</i><i>🟡</i><i>🔵</i></span></button>
+   <div class="sqname">Ludo</div><div class="sqsub">2-4 Players • jeet par +50 FC</div>
+   <div class="sqbtns"><button class="btn" onclick="show('ludo')">🎲 Khelo</button><button class="btn secondary" onclick="show('ludo')">👥 Room</button></div>
+  </div>
   </div>
  </div>
  <div class="hero"><div class="small">🎮 GAMING HUB</div><h1>Play games. Earn coins. 🎁</h1>
@@ -706,6 +815,7 @@ html[data-theme="light"] .ach{background:#f4f2fd}
 
  <div class="annbanner" id="announcementBanner" style="display:none" role="status"><span class="annicon">📣</span><span class="grow"><b>Announcement</b><span class="anntext" id="announcementText" data-no-i18n></span></span></div>
 
+ <div id="pollHome"></div>
  <div class="grid2">
   <div class="card stat gold"><div class="muted">Available Coins</div><b id="availCoins">0 FC</b></div>
   <div class="card stat"><div class="muted">Total Earned</div><b id="totalEarned">0 FC</b></div>
@@ -713,26 +823,23 @@ html[data-theme="light"] .ach{background:#f4f2fd}
 
 
  <div id="miningHome"></div>
- <h2>Games</h2><p class="muted">Apna game chuno</p>
- <div class="grid3">
-  <button class="card gamecard" onclick="show('freefire')"><div class="thumb ff"><span class="fflogo sm" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span><span class="statuschip" data-no-i18n>LIVE</span></div><b>Free Fire</b><div class="muted small">UID save karo, tasks karo</div></button>
+ <h2>Aur Games</h2><p class="muted">Apna game chuno</p>
+ <div class="grid2">
   <button class="card gamecard" onclick="show('teenpatti')"><div class="thumb tp">🃏<span class="statuschip free" data-no-i18n>FREE</span></div><b>Teen Patti</b><div class="muted small">Free practice only</div></button>
   <button class="card gamecard" onclick="show('yono')"><div class="thumb yono">🎲<span class="statuschip soon" data-no-i18n>SOON</span></div><b>Yono Game</b><div class="muted small">Game details</div></button>
  </div>
-
- <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('ludo')">
-  <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#14532d,#7c3aed);border-color:var(--gold)">🎲</div>
-  <div class="grow"><span class="glowbadge">MULTIPLAYER</span>
-  <h3 style="margin-top:4px">🎲 Ludo — 2-4 Players</h3>
-  <div class="muted small">Doston ke saath khelo, jeet par +50 FC</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
- </button>
 
  <button class="notifbanner" onclick="show('exchange')" aria-label="Dollar Exchange"><span class="nicon" id="dollarBannerIcon">🔒</span><span class="grow"><b id="dollarBannerTitle">💵 Dollar Exchange — Level 100 par khulega</b><span class="nsub" id="dollarBannerSub">Tumhara level 1/100 — level badhao, dollar exchange khulega</span><span class="nbar"><i id="dollarBannerBar" style="width:1%"></i></span></span><span class="nchev">›</span></button>
 
 
  <div class="card mystery">
   <div class="row between"><h3 style="margin:0">🏆 Top Players</h3><span class="glowbadge">LEADERBOARD</span></div>
-  <div class="muted small" style="margin:3px 0 4px">Sabse zyada coins kamane wale players</div>
+  <div class="lbtabs" role="tablist" aria-label="Leaderboard period">
+   <button class="fchip active" id="lbTabAll" onclick="setLbPeriod('all')">All-Time</button>
+   <button class="fchip" id="lbTabWeekly" onclick="setLbPeriod('weekly')">📅 Weekly</button>
+  </div>
+  <div class="muted small" id="lbSub" style="margin:3px 0 4px">Sabse zyada coins kamane wale players</div>
+  <div id="lbPrize"></div>
   <div class="membercount" id="memberCount" style="display:none"></div>
   <div id="lbList" aria-busy="true"><div class="skelrow"><span class="skel circ"></span><span class="skel line"></span><span class="skel num"></span></div><div class="skelrow"><span class="skel circ"></span><span class="skel line"></span><span class="skel num"></span></div><div class="skelrow"><span class="skel circ"></span><span class="skel line"></span><span class="skel num"></span></div><p class="muted small" style="margin:4px 0 0">Leaderboard load ho raha hai…</p></div>
   <div class="lbme" id="lbMe" style="display:none"></div>
@@ -740,9 +847,9 @@ html[data-theme="light"] .ach{background:#f4f2fd}
 
  <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('moregames')">
   <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#26264d,#3b0764);border:1px dashed var(--gold)">❓</div>
-  <div class="grow"><span class="glowbadge">COMING SOON</span>
+  <div class="grow"><span class="glowbadge">🐍 SNAKE LIVE</span>
   <h3 style="margin-top:4px">🎮 More Games</h3>
-  <div class="muted small">6 naye mystery games jald aa rahe hain</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
+  <div class="muted small">🐍 Snake live hai — 5 mystery games jald aa rahe hain</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
  </button>
  <div class="card catlinkcard" data-cat-card="social"><h3>🔗 Social / Channel</h3><div class="dlwrap" data-cat-links="social"></div></div>
  <div class="card catlinkcard" data-cat-card="other"><h3>📌 Aur Links</h3><div class="dlwrap" data-cat-links="other"></div></div>
@@ -776,6 +883,38 @@ html[data-theme="light"] .ach{background:#f4f2fd}
  <div class="card" id="ffTasksCard"><h3>🔥 Free Fire Tasks</h3>
  <p class="muted small" id="ffTasksSub">UID save karne ke baad Free Fire tasks khulenge 🔒</p>
  <div id="ffTaskList"></div></div></section>
+
+<!-- PUBG MOBILE -->
+<section id="view-pubg" class="view"><div class="ffhead"><span class="gamelogo" data-no-i18n role="img" aria-label="PUBG Mobile logo"><span class="gicon">🪖</span><span class="gtext">PUBG <em>MOBILE</em></span></span></div><p class="muted">Game information aur tumhara UID</p>
+ <div class="card"><div class="sqart pubgart" style="height:96px;border-radius:12px;flex:none;cursor:default" aria-hidden="true"><span class="gamelogo" data-no-i18n role="img" aria-label="PUBG Mobile logo"><span class="gicon">🪖</span><span class="gtext">PUBG <em>MOBILE</em></span></span></div>
+ <p>PUBG Mobile tasks complete karke FC coins kamao.</p>
+ <button class="btn" style="margin-top:10px;font-size:16px;padding:14px" onclick="openGame('pubg')">🎮 PUBG Mobile Kholo</button>
+ <p class="muted small" style="margin-top:6px">Mobile mein installed PUBG Mobile khul jayega</p>
+ <button class="btn secondary" style="margin-top:6px" onclick="openGamePlayStore('pubg')">⬇️ Game nahi hai? Play Store se download karo</button>
+ <div class="dlwrap" id="dl-pubg_mobile"></div></div>
+ <div class="card"><h3>Mera PUBG Mobile UID</h3><p class="muted small">Saved UID: <b id="pubgSavedUid">set nahi hai</b></p>
+ <input id="pubgUidInput" inputmode="numeric" placeholder="PUBG Mobile UID daalo (sirf numbers)">
+ <button class="btn" style="margin-top:10px" onclick="saveGameUid('pubg')">UID Save / Update karo</button>
+ <p class="muted small">UID tumhare account ke saath backend database mein save hoga, sirf phone mein nahi.</p></div>
+ <div class="card battletaskscard" id="pubgTasksCard"><h3>🪖 PUBG Mobile Tasks</h3>
+ <p class="muted small" id="pubgTasksSub">UID save karne ke baad PUBG Mobile tasks khulenge 🔒</p>
+ <div class="battletasklist" id="pubgTaskList"></div></div></section>
+
+<!-- BGMI -->
+<section id="view-bgmi" class="view"><div class="ffhead"><span class="gamelogo" data-no-i18n role="img" aria-label="BGMI logo"><span class="gicon">🏆</span><span class="gtext">BG<em>MI</em></span><span class="gsub">BATTLEGROUNDS</span></span></div><p class="muted">Game information aur tumhara UID</p>
+ <div class="card"><div class="sqart bgmiart" style="height:96px;border-radius:12px;flex:none;cursor:default" aria-hidden="true"><span class="gamelogo" data-no-i18n role="img" aria-label="BGMI logo"><span class="gicon">🏆</span><span class="gtext">BG<em>MI</em></span><span class="gsub">BATTLEGROUNDS</span></span></div>
+ <p>BGMI tasks complete karke FC coins kamao.</p>
+ <button class="btn" style="margin-top:10px;font-size:16px;padding:14px" onclick="openGame('bgmi')">🎮 BGMI Kholo</button>
+ <p class="muted small" style="margin-top:6px">Mobile mein installed BGMI khul jayega</p>
+ <button class="btn secondary" style="margin-top:6px" onclick="openGamePlayStore('bgmi')">⬇️ Game nahi hai? Play Store se download karo</button>
+ <div class="dlwrap" id="dl-bgmi"></div></div>
+ <div class="card"><h3>Mera BGMI UID</h3><p class="muted small">Saved UID: <b id="bgmiSavedUid">set nahi hai</b></p>
+ <input id="bgmiUidInput" inputmode="numeric" placeholder="BGMI UID daalo (sirf numbers)">
+ <button class="btn" style="margin-top:10px" onclick="saveGameUid('bgmi')">UID Save / Update karo</button>
+ <p class="muted small">UID tumhare account ke saath backend database mein save hoga, sirf phone mein nahi.</p></div>
+ <div class="card battletaskscard" id="bgmiTasksCard"><h3>🏆 BGMI Tasks</h3>
+ <p class="muted small" id="bgmiTasksSub">UID save karne ke baad BGMI tasks khulenge 🔒</p>
+ <div class="battletasklist" id="bgmiTaskList"></div></div></section>
 
 <!-- TEEN PATTI -->
 <section id="view-teenpatti" class="view"><h2>🃏 Teen Patti</h2><p class="muted">Sirf free practice</p>
@@ -855,6 +994,9 @@ html[data-theme="light"] .ach{background:#f4f2fd}
   <button class="btn" style="width:100%;margin:10px 0 2px;padding:13px 12px;font-size:14px;background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899);box-shadow:0 10px 24px #f9731666" onclick="openPromoChannel()">🎟️ Get Promo Code — Channel se lao</button></div>
  <div id="dailyTargetTasks"></div>
  <div id="dailyMissionsTasks"></div>
+ <div id="eventsBox"></div>
+ <div id="seasonBox"></div>
+ <div id="squadBox"></div>
  <div id="taskList"></div>
  <div class="lockedwrap" id="quizWrap"><div class="card" id="quizCard"><h3>❓ Daily Quiz</h3><p id="quizQ" class="muted">Quiz load karne ke liye button dabao.</p><div id="quizOpts"></div>
  <button class="btn secondary" id="quizBtn" onclick="loadQuiz()">Quiz shuru karo (+10 FC)</button></div>
@@ -892,7 +1034,8 @@ html[data-theme="light"] .ach{background:#f4f2fd}
 
  <div class="card wheelwrap" id="spinCard"><h3>🎡 Spin it to win it</h3><div class="pointer">▼</div>
  <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Ek segment <b style="color:var(--gold)">? Mystery</b> hai — wahan ruka to surprise! Result backend decide karega.</p>
- <button class="btn" id="spinBtn" onclick="spin()">Spin now</button></div>
+ <button class="btn" id="spinBtn" onclick="spin()">Spin now</button>
+ <div class="muted small" id="spinTokenInfo" style="margin-top:7px"></div></div>
  <div class="card catlinkcard" data-cat-card="offers"><h3>🎁 Offers</h3><div class="muted small">Admin ke diye hue khaas offers</div><div class="dlwrap" data-cat-links="offers"></div></div>
  <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('referral')">
   <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#14532d,#7c3aed)">👥</div>
@@ -903,12 +1046,19 @@ html[data-theme="light"] .ach{background:#f4f2fd}
 </section>
 
 <!-- WALLET -->
-<section id="view-wallet" class="view"><h2>👛 Wallet</h2><p class="muted">Coins non-cash promotional points hain — cash/deposit/withdrawal/transfer nahi.</p>
+<section id="view-wallet" class="view"><h2>👛 Wallet</h2><p class="muted">Coins non-cash promotional points hain — cash/deposit/withdrawal nahi. Dost ko app ke andar FC gift kar sakte ho.</p>
  <div class="grid2">
   <div class="card stat gold"><div class="muted">Available Balance</div><b class="coinBal">0 FC</b></div>
   <div class="card stat"><div class="muted">Total Earned</div><b id="wEarned">0 FC</b></div>
   <div class="card stat"><div class="muted">Total Redeemed</div><b id="wRedeemed">0 FC</b></div>
   <div class="card stat"><div class="muted">Transactions</div><b id="wTxCount">0</b></div>
+ </div>
+ <div id="giftBox"></div>
+ <div class="card shopcard" id="shopCard">
+  <div class="row between"><h3 style="margin:0">🛒 FC Shop</h3><span class="glowbadge">SHOP</span></div>
+  <p class="muted small" style="margin:5px 0 0">Apne FC points se app ke items khareedo — Extra Spin, Streak Freeze, Mining Boost, Neon Frame aur VIP Badge. FC non-cash points hain, cash kuch nahi milega.</p>
+  <div class="muted small" id="shopInventory" style="margin-top:7px"></div>
+  <div class="shopgrid" id="shopGrid"><p class="muted small">Shop load ho raha hai…</p></div>
  </div>
  <div class="card secretcard" style="cursor:pointer" onclick="show('diamond')"><span class="glowbadge" id="walletDiamondBadge">🔒 LEVEL 50</span>
   <h3 style="margin-top:5px">💎 Diamond Redeem</h3>
@@ -1022,19 +1172,39 @@ html[data-theme="light"] .ach{background:#f4f2fd}
  <div class="card catlinkcard" data-cat-card="games"><h3>🎮 Game Downloads</h3><div class="muted small">Admin ke add kiye hue game links</div><div class="dlwrap" data-cat-links="games"></div></div></section>
 
 <!-- MORE GAMES (mystery / coming soon; naye games MORE_GAMES array se aate hain) -->
-<section id="view-moregames" class="view"><h2>🎮 More Games</h2><p class="muted">Naye games jald aa rahe hain — naam abhi mystery hai ❓</p>
+<section id="view-moregames" class="view"><h2>🎮 More Games</h2><p class="muted">🐍 Snake live hai — khelo, score banao, FC kamao. Baaki games ke naam abhi mystery hain ❓</p>
  <div class="grid4" id="moreGamesList"></div>
  <button class="btn secondary" style="margin-top:10px" onclick="show('games')">‹ Wapas</button></section>
+
+<!-- SNAKE (More Games live game) -->
+<section id="view-snake" class="view">
+ <button class="btn secondary smallbtn" onclick="show('moregames')">‹ Wapas</button>
+ <h2>🐍 Snake</h2><p class="muted">Khana khao, snake lamba karo. Har khana = 2 FC, ek game max 50 FC, roz max 50 FC (3 claim). Reward server cap se milega.</p>
+ <div class="card center">
+  <div class="row between"><span class="muted small">Score</span><b id="snakeScore" data-no-i18n>0</b>
+  <span class="muted small">Best</span><b id="snakeBest" data-no-i18n>0</b>
+  <span class="muted small">Aaj ke FC</span><b id="snakeToday" data-no-i18n>0/50</b></div>
+  <canvas id="snakeCanvas" width="340" height="340" aria-label="Snake game"></canvas>
+  <div class="muted small" id="snakeStatus">Start dabao, phir arrow / swipe se snake ghumao</div>
+  <button class="btn" id="snakeStartBtn" style="margin-top:10px" onclick="startSnake()">▶️ Snake Shuru Karo</button>
+  <div class="snakepad" aria-label="Snake controls">
+   <span></span><button onclick="snakeDir(0,-1)" aria-label="Up">⬆️</button><span></span>
+   <button onclick="snakeDir(-1,0)" aria-label="Left">⬅️</button>
+   <button onclick="snakeDir(0,1)" aria-label="Down">⬇️</button>
+   <button onclick="snakeDir(1,0)" aria-label="Right">➡️</button>
+  </div>
+ </div></section>
 
 <!-- REFERRAL (inside profile flow, also reachable) -->
 <section id="view-referral" class="view">
  <button class="btn secondary smallbtn" onclick="show('tasks')">‹ Wapas</button>
- <h2>👥 Refer &amp; Earn</h2><p class="muted">Dost ko invite karo, woh qualifying task kare to coins milenge.</p>
+ <h2>👥 Refer &amp; Earn</h2><p class="muted" id="refRewardLine">Dost ko invite karo — dost channel join + verify kare to <b>dono ko</b> reward milega: tumhe bhi, dost ko bhi. Sirf ek baar, server verify karega.</p>
  <div class="card"><h3>Invite Friends</h3><p class="muted small">Tumhara referral code: <b id="refCode">—</b></p>
  <div class="linkrow"><input id="refLink" readonly value=""><button class="btn smallbtn" onclick="copyRef()">Copy</button></div>
  <button class="btn" style="margin-top:10px" onclick="invite()">Invite Friend</button>
  <div class="grid2" style="margin-top:12px"><div class="card stat"><div class="muted">Invited</div><b id="refInvited">0</b></div>
- <div class="card stat"><div class="muted">Successful</div><b id="refSuccess">0</b></div></div></div>
+ <div class="card stat"><div class="muted">Successful</div><b id="refSuccess">0</b></div></div>
+ <div id="refProgress" style="margin-top:10px"></div></div>
  <div class="card"><h3>🏅 Referral Tiers</h3>
   <p class="muted small" style="margin:0 0 4px">Tier tumhare <b>successful</b> doston par hai — dost qualifying task kare tabhi gintee badhti hai. Har successful dost par referral reward milta hai, aur 1 / 5 dost par Achievement badge bhi claim hoga.</p>
   <div id="refTiers"></div>
@@ -1055,6 +1225,8 @@ html[data-theme="light"] .ach{background:#f4f2fd}
  <div class="card"><h3>My Level</h3><p class="muted small" id="xpText">Level 1 • 0 XP</p>
  <div class="progress"><i id="profileXpBar" style="width:0%"></i></div>
  <p class="muted small" id="profileGateText" style="margin:6px 0 0">💎 Diamond Redeem: Level 50 par khulega • 💵 Dollar Exchange: Level 100 par khulega</p></div>
+ <div id="vipBox"></div>
+ <div id="shareBox"></div>
  <div class="card"><div class="row between"><h3 style="margin:0">🏅 Achievements</h3><span class="glowbadge" id="achBadge">BADGES</span></div>
   <p class="muted small" style="margin:4px 0 0">Asli milestones poore karo, badge khulega — phir ek baar FC claim karo.</p>
   <div id="achievementsBox"><div class="skelrow"><span class="skel circ"></span><span class="skel line"></span><span class="skel num"></span></div><p class="muted small">Achievements load ho rahe hain…</p></div></div>
@@ -1090,8 +1262,10 @@ html[data-theme="light"] .ach{background:#f4f2fd}
    <button class="switch on" id="prefPopup" role="switch" aria-checked="true" aria-label="Activity Popup" onclick="togglePref('popup')"></button></div>
   <div class="setrow"><span class="sic">📳</span><div class="grow"><b>Vibration</b><div class="muted small">Claim aur message par halki vibration</div></div>
    <button class="switch on" id="prefVibe" role="switch" aria-checked="true" aria-label="Vibration" onclick="togglePref('vibe')"></button></div>
-  <div class="setrow"><span class="sic">⛏️</span><div class="grow"><b>Mining Reminder</b><div class="muted small">Mining claim ready hone par yaad dilao</div></div>
+  <div class="setrow"><span class="sic">⛏️</span><div class="grow"><b>Mining Reminder</b><div class="muted small">Mining claim ready hone par bot message bhejo</div></div>
    <button class="switch on" id="prefMiningRemind" role="switch" aria-checked="true" aria-label="Mining Reminder" onclick="togglePref('miningRemind')"></button></div>
+  <div class="setrow"><span class="sic">🔥</span><div class="grow"><b>Streak Reminder</b><div class="muted small">Streak tootne ka khatra ho to bot message bhejo</div></div>
+   <button class="switch on" id="prefStreakRemind" role="switch" aria-checked="true" aria-label="Streak Reminder" onclick="togglePref('streakRemind')"></button></div>
   <div class="setrow"><span class="sic">🎟️</span><div class="grow"><b>Promo Reminder</b><div class="muted small">Naya promo code aane par yaad dilao</div></div>
    <button class="switch on" id="prefPromoRemind" role="switch" aria-checked="true" aria-label="Promo Reminder" onclick="togglePref('promoRemind')"></button></div>
   <div class="setrow"><span class="sic">🔊</span><div class="grow"><b>Sound Effects</b><div class="muted small">Claim par chhoti si beep awaaz</div></div>
@@ -1235,17 +1409,16 @@ html[data-theme="light"] .ach{background:#f4f2fd}
   <button class="btn" style="margin-top:12px" onclick="closeInstallHelp()">Samajh Gaya</button>
  </div>
 </div>
-<div class="dlmodal" id="ffOpenModal" role="dialog" aria-modal="true" aria-label="Free Fire Kholo" onclick="if(event.target===this)closeFFOpen()">
+<div class="dlmodal" id="gameOpenModal" role="dialog" aria-modal="true" aria-label="Game Kholo" onclick="if(event.target===this)closeGameOpen()">
  <div class="dlbox">
-  <h3>🔥 Free Fire Kholo</h3>
-  <p class="muted small" style="margin:0 0 6px">Jo game tumhare phone mein installed hai, wahi wala button dabao:</p>
-  <a class="btn ffchoice" href="intent://#Intent;package=com.dts.freefiremax;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end" onclick="ffChoiceTap()">🎮 Free Fire MAX Kholo<small>Phone mein Free Fire MAX installed hai to ye dabao</small></a>
-  <a class="btn ffchoice" href="intent://#Intent;package=com.dts.freefireth;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end" onclick="ffChoiceTap()">🔥 Free Fire Kholo<small>Phone mein normal Free Fire installed hai to ye dabao</small></a>
-  <a class="btn secondary ffchoice" href="https://play.google.com/store/apps/details?id=com.dts.freefiremax" target="_blank" rel="noopener" onclick="return ffPlayStoreTap(event)">▶️ Play Store se Kholo<small>Agar direct na khule to ye dabao, wahan Open milega</small></a>
-  <p class="muted small" style="margin:10px 0 0">Agar direct na khule to Play Store wala dabao, wahan Open milega.</p>
-  <button class="btn secondary" style="margin-top:12px" onclick="closeFFOpen()">Band Karo</button>
+  <h3 id="gameOpenTitle">🎮 Game Kholo</h3>
+  <p class="muted small" id="gameOpenSub" style="margin:0 0 6px">Jo game tumhare phone mein installed hai, wahi wala button dabao:</p>
+  <div id="gameOpenChoices"></div>
+  <p class="muted small" id="gameOpenFoot" style="margin:10px 0 0">Agar direct na khule to Play Store wala dabao, wahan Open milega.</p>
+  <button class="btn secondary" style="margin-top:12px" onclick="closeGameOpen()">Band Karo</button>
  </div>
 </div>
+<div class="tourmodal" id="tourModal" role="dialog" aria-modal="true" aria-label="Welcome tour"><div class="tourbox" id="tourBox"></div></div>
 <div class="activitypop" id="activityPop" aria-live="polite"></div>
 
 <script>
@@ -1266,7 +1439,8 @@ if (DEMO) document.getElementById('demoBanner').style.display = 'block';
 
 // Demo state — clearly labelled, kabhi asli transaction nahi dikhayenge
 let state = { isAdmin:false, level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, appLinks:[], balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
-  streak: DEMO ? 2 : 0, streakInfo: null, uid: '', ffTasks: null, refCode: 'DEMO123', tx: DEMO ? [
+  streak: DEMO ? 2 : 0, streakInfo: null, uid: '', ffTasks: null,
+  gameUids: { pubg:'', bgmi:'' }, battleTasks: { pubg:null, bgmi:null }, refCode: 'DEMO123', tx: DEMO ? [
     {description:'Daily Check-in (DEMO)', amount:10}, {description:'Channel Join (DEMO)', amount:20},
     {description:'Quiz Reward (DEMO)', amount:10}] : [] };
 // Admin-managed app settings from /api/profile app_settings
@@ -1317,6 +1491,7 @@ const FRAMES = [
   {id:'diamond', level:30,  icon:'💎', name:'Diamond Frame'},
   {id:'royal',   level:50,  icon:'👑', name:'Royal Frame'},
   {id:'legend',  level:100, icon:'🌈', name:'Legend Frame'},
+  {id:'neon',    level:999, icon:'🌈', name:'Neon Frame', shop:true},
 ];
 state.photo = (tgUser && API_BASE ? API_BASE + '/api/avatar/tg-' + tgUser.id : '')
   || (tgUser && tgUser.photo_url) || '';
@@ -1324,7 +1499,9 @@ state.myName = tgUser ? ([tgUser.first_name,tgUser.last_name].filter(Boolean).jo
 state.frame = null; state.refHistory = []; state.hasManualAvatar = false;
 try{ state.frame = localStorage.getItem('gh_frame') || null; }catch(e){}
 function frameDef(id){ return FRAMES.find(f=>f.id===id) || null; }
-function frameUnlocked(id, level){ const f=frameDef(id); return !!f && (Number(level)||1) >= f.level; }
+function frameUnlocked(id, level){ const f=frameDef(id); if(!f) return false;
+  if(f.shop) return !!((state.shopInventory||{}).neon_frame > 0);
+  return (Number(level)||1) >= f.level; }
 function highestFrame(level){ let b=null; FRAMES.forEach(f=>{ if((Number(level)||1)>=f.level) b=f.id; }); return b; }
 function effectiveFrame(frame, level){
   return frameUnlocked(frame, level) ? frame : highestFrame(level);
@@ -1371,7 +1548,7 @@ function avatarImgError(img){
 // Avatar with premium frame ring + badge. Photo na ho / load fail ho to
 // naam ka pehla akshar (initial-letter) fallback.
 function avatarHTML(name, photo, level, frame, size){
-  const f = effectiveFrame(frame, level);
+  const f = frame==='neon' && Number(level)>=999 ? 'neon' : effectiveFrame(frame, level);
   const def = f ? frameDef(f) : null;
   const initial = escAttr(String(name||'P').trim().charAt(0).toUpperCase() || 'P');
   const url = safePhotoUrl(photo);
@@ -1405,6 +1582,10 @@ function renderMyAvatar(){
   if(fl){
     const def=f?frameDef(f):null;
     fl.textContent = def ? def.icon+' '+def.name : 'Level 5 par pehla premium frame khulega';
+    if((state.badges||[]).includes('vip')){
+      const vb=document.createElement('span'); vb.className='vipbadge'; vb.textContent='👑 VIP';
+      fl.appendChild(vb);
+    }
   }
   renderFrameGrid();
 }
@@ -1414,16 +1595,17 @@ function renderFrameGrid(){
   const lvl=Number(state.level)||1, cur=myFrame();
   grid.innerHTML='';
   FRAMES.forEach((f,i)=>{
-    const unlocked = lvl>=f.level;
+    const unlocked = frameUnlocked(f.id, lvl);
     const cell=document.createElement('button');
     cell.className='framecell'+(unlocked?'':' locked')+(cur===f.id?' selected':'');
     // Har frame tile mein alag premium DP logo preview (dp1..dp8),
     // frame ring ke saath — locked tile par bhi usi frame ka ring dikhe.
     cell.innerHTML = avatarHTML(f.name, 'dp'+(i+1)+'.jpg', f.level, f.id, 'av-sm')
       + '<div class="fname">'+f.icon+' '+(i+1)+'. '+f.name.replace(' Frame','')+'</div>'
-      + '<div class="muted">'+(unlocked ? (cur===f.id?'✅ Laga hai':'Tap karke lagao') : '🔒 Level '+f.level)+'</div>';
+      + '<div class="muted">'+(unlocked ? (cur===f.id?'✅ Laga hai':'Tap karke lagao') : (f.shop?'🛒 FC Shop se lo':'🔒 Level '+f.level))+'</div>';
     if(unlocked) cell.onclick=()=>selectFrame(f.id);
-    else cell.onclick=()=>toast('🔒 '+f.name+' Level '+f.level+' par khulega — tumhara level '+lvl);
+    else cell.onclick=()=>{ if(f.shop){ show('wallet'); toast('🛒 Neon Frame FC Shop mein milega'); }
+      else toast('🔒 '+f.name+' Level '+f.level+' par khulega — tumhara level '+lvl); };
     grid.appendChild(cell);
   });
   try{ applyI18n(grid); }catch(e){}
@@ -1486,7 +1668,7 @@ function claimBtn(btn, label){
 }
 function applyClaimedUI(){
   if (typeof renderStreak==='function') renderStreak();
-  if (isClaimed('spin')){
+  if (isClaimed('spin') && !extraSpinAvailable()){
     claimBtn(document.getElementById('spinBtn'));
     const w=document.getElementById('wheel'); if(w) w.classList.add('claimed');
     const sc=document.getElementById('spinCard'); if(sc) sc.classList.add('claimed-card');
@@ -1502,6 +1684,26 @@ function applyClaimedUI(){
     document.querySelectorAll('#quizOpts button').forEach(b=>{b.disabled=true;b.classList.add('claimed');});
   }
   if (isClaimed('channel_join') || state.channelJoined) updateJoinCard();
+}
+function extraSpinAvailable(){
+  const inv=state.shopInventory||{};
+  const used=(state.shop&&state.shop.extra_spins_today)||0;
+  const cap=(state.shop&&state.shop.extra_spin_daily_cap)||3;
+  return (inv.extra_spin||0)>0 && used<cap;
+}
+function updateSpinBtn(){
+  const btn=document.getElementById('spinBtn'); if(!btn||spinning) return;
+  const info=document.getElementById('spinTokenInfo');
+  const tokens=(state.shopInventory||{}).extra_spin||0;
+  if(info) info.textContent = tokens>0
+    ? '🎟️ Extra Spin Token: '+tokens+' hai — aaj ka spin ho jaye to token se ek aur spin milega (roz max 3).'
+    : '🎟️ Extra spin chahiye? Wallet → FC Shop se Extra Spin Token lo.';
+  if(isClaimed('spin') && extraSpinAvailable()){
+    btn.disabled=false; btn.classList.remove('claimed');
+    btn.textContent='🎟️ Extra Spin Karo (Token: '+tokens+')';
+    const sc=document.getElementById('spinCard'); if(sc) sc.classList.remove('claimed-card');
+  }
+  try{ applyI18n(btn.parentElement); }catch(e){}
 }
 function applyClaimedFromApi(c){
   if(!c) return;
@@ -1524,9 +1726,9 @@ function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg
 
 function openPromoChannel(){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(PROMO_CHANNEL_LINK); else if(tg&&tg.openLink) tg.openLink(PROMO_CHANNEL_LINK); else window.open(PROMO_CHANNEL_LINK,'_blank'); }
 // ===== SETTINGS: App Settings alag, Profile Settings alag =====
-let prefs = { popup:true, vibe:true, miningRemind:true, promoRemind:true, sound:true, compact:false, anim:true, defaultTab:'home' };
+let prefs = { popup:true, vibe:true, miningRemind:true, streakRemind:true, promoRemind:true, sound:true, compact:false, anim:true, defaultTab:'home' };
 try{ const _p = JSON.parse(localStorage.getItem('gh_prefs')||'{}');
-  ['popup','vibe','miningRemind','promoRemind','sound','compact','anim'].forEach(k=>{ if(typeof _p[k]==='boolean') prefs[k]=_p[k]; });
+  ['popup','vibe','miningRemind','streakRemind','promoRemind','sound','compact','anim'].forEach(k=>{ if(typeof _p[k]==='boolean') prefs[k]=_p[k]; });
   if(['home','games','tasks'].includes(_p.defaultTab)) prefs.defaultTab=_p.defaultTab; }catch(e){}
 function applyPrefs(){ document.body.classList.toggle('compact', !!prefs.compact);
   document.body.classList.toggle('noanim', !prefs.anim); }
@@ -1539,7 +1741,7 @@ function beep(){ if(!prefs.sound) return;
     o.connect(g); g.connect(_audioCtx.destination); o.start(); o.stop(_audioCtx.currentTime+.2); }catch(e){} }
 function setDefaultTab(tab){ prefs.defaultTab=tab; savePrefs(); renderPrefs(); toast('Default tab set ho gaya'); }
 function clearAppCache(){ try{ ['gh_prefs','gh_lang','gh_theme','gh_dp_preset','gh_notif_seen_me','gh_promo_until','gh_fav_games'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
-  prefs={popup:true,vibe:true,miningRemind:true,promoRemind:true,sound:true,compact:false,anim:true,defaultTab:'home'};
+  prefs={popup:true,vibe:true,miningRemind:true,streakRemind:true,promoRemind:true,sound:true,compact:false,anim:true,defaultTab:'home'};
   applyPrefs(); renderPrefs(); toast('🧹 Cache clear ho gaya — settings reset'); }
 // ===== PWA INSTALL (mobile + desktop) =====
 let deferredInstallPrompt = null;
@@ -1583,6 +1785,7 @@ function buzz(ms){ if(!prefs.vibe) return;
 function renderPrefs(){
   applyPrefs();
   [['prefPopup',prefs.popup],['prefVibe',prefs.vibe],['prefMiningRemind',prefs.miningRemind],
+   ['prefStreakRemind',prefs.streakRemind],
    ['prefPromoRemind',prefs.promoRemind],['prefSound',prefs.sound],['prefCompact',prefs.compact],
    ['prefAnim',prefs.anim]].forEach(([id,on])=>{
     const el=document.getElementById(id); if(!el) return;
@@ -1599,8 +1802,24 @@ function togglePref(key){
   if(key==='popup' && !prefs.popup){ activityQueue=[]; const pop=document.getElementById('activityPop'); if(pop) pop.classList.remove('show'); }
   if(key==='vibe' && prefs.vibe) buzz(30);
   if(key==='sound' && prefs.sound) beep();
-  const names={popup:'Activity popup',vibe:'Vibration',miningRemind:'Mining reminder',promoRemind:'Promo reminder',sound:'Sound effects',compact:'Compact mode',anim:'Animations'};
+  const names={popup:'Activity popup',vibe:'Vibration',miningRemind:'Mining reminder',streakRemind:'Streak reminder',promoRemind:'Promo reminder',sound:'Sound effects',compact:'Compact mode',anim:'Animations'};
   toast((names[key]||key)+(prefs[key]?' on ho gaya':' band ho gaya'));
+  if(['miningRemind','streakRemind','promoRemind'].includes(key)) syncReminderPrefs();
+}
+function syncReminderPrefs(){
+  if(DEMO) return;
+  api('/api/reminders',{method:'POST',body:JSON.stringify({
+    mining:!!prefs.miningRemind, streak:!!prefs.streakRemind, promo:!!prefs.promoRemind})})
+    .catch(()=>{});
+}
+function applyReminderPrefs(rp){
+  if(!rp) return;
+  if(rp.saved){
+    prefs.miningRemind=!!rp.mining; prefs.streakRemind=!!rp.streak; prefs.promoRemind=!!rp.promo;
+    savePrefs(); renderPrefs();
+  } else if(!applyReminderPrefs._synced){
+    applyReminderPrefs._synced=true; syncReminderPrefs(); // pehli baar local toggle server par save
+  }
 }
 let settingsReturn = 'home';
 function openAppSettings(from){ settingsReturn = from || 'home'; show('settings'); try{ renderInstallRow(); }catch(e){} }
@@ -1850,6 +2069,9 @@ function miningCardHtml(){
   const mstate = DEMO || !state.channelJoined || !m ? 'mining-locked'
     : m.status === 'mining' ? 'mining-active' : m.status === 'ready' ? 'mining-ready' : 'mining-idle';
   const pct = mstate === 'mining-ready' ? 100 : m ? (m.progress_percent || 0) : 0;
+  const boostTokens=(state.shopInventory||{}).mining_boost||0;
+  if(boostTokens>0 && m && (m.status==='mining'||m.status==='ready'))
+    btn += '<button class="btn secondary" style="margin-top:7px" onclick="event.stopPropagation();useShopItem(\'mining_boost\')">🚀 Mining Boost Lagao (+50 FC, Token: '+boostTokens+')</button>';
   return '<div class="card miningcard ' + mstate + '" role="button" tabindex="0" style="cursor:pointer" onclick="tapMining()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();tapMining()}"><div class="row">'
     + '<div class="miningiconwrap" aria-hidden="true"><span class="miningspark s1">✨</span><span class="miningspark s2">⭐</span><span class="miningspark s3">✨</span><div class="miningicon"><span class="miningpick">⛏️</span></div><span class="miningrock">🪨</span><span class="miningcoin">🪙</span></div>'
     + '<div class="grow"><span class="glowbadge">⛏️ MINING • 3 GHANTE</span>'
@@ -1936,20 +2158,23 @@ function show(name){
   const view=document.getElementById('view-'+name); if(!view) return;
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   view.classList.add('active');
-  const NAVMAP={diamond:'wallet',exchange:'wallet',freefire:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',referral:'tasks',settings:'profile',profilesettings:'profile',help:'profile'};
+  const NAVMAP={diamond:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',referral:'tasks',settings:'profile',profilesettings:'profile',help:'profile'};
   const navName=NAVMAP[name]||name;
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===navName));
   window.scrollTo(0,0);
   if (name!=='notifications') notifOpen = false;
   if (name==='ludo') openLudo(); else stopLudoPoll();
   if (name==='moregames') renderMoreGames();
+  if (name==='snake'){ renderSnakeHud(); drawSnake(); }
+  if (name==='tasks' || name==='home' || name==='wallet' || name==='profile') renderMediumLow();
   if (name==='freefire'){ renderFFTasks(); loadFFTasks(); }
+  if (name==='pubg' || name==='bgmi'){ renderBattleTasks(name); loadBattleTasks(name); }
   if (name==='settings') renderPrefs();
   if (name==='profilesettings') renderProfileSettings();
   if (name==='games') renderGames();
   if (name==='profile') renderAchievements();
   if (name==='referral') renderRefTiers();
-  if (name==='wallet') renderTxList();
+  if (name==='wallet'){ renderTxList(); loadShop(); }
 }
 function goTaskSection(id){ show('tasks'); setTimeout(()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
 function setExchangeAmount(amount){
@@ -2222,6 +2447,15 @@ function render(){ try{ renderDpCard(); }catch(e){}
   document.getElementById('savedUid').textContent = state.uid || 'set nahi hai';
   const _hus=document.getElementById('homeUidStatus');
   if(_hus) _hus.textContent = state.uid ? '✅ ' + state.uid : 'set nahi hai';
+  ['pubg','bgmi'].forEach(g=>{
+    const gu = (state.gameUids && state.gameUids[g]) || '';
+    const home = document.getElementById(g==='pubg' ? 'homePubgUidStatus' : 'homeBgmiUidStatus');
+    if (home) home.textContent = gu ? '✅ ' + gu : 'set nahi hai';
+    const saved = document.getElementById(g+'SavedUid');
+    if (saved) saved.textContent = gu || 'set nahi hai';
+    const inp = document.getElementById(g+'UidInput');
+    if (inp && document.activeElement!==inp) inp.value = gu;
+  });
   document.getElementById('pUid').textContent = state.uid || '—';
   document.getElementById('refCode').textContent = state.refCode;
   document.getElementById('pRefCode').textContent = state.refCode;
@@ -2242,6 +2476,7 @@ function render(){ try{ renderDpCard(); }catch(e){}
     : '🎉 Vault khulne ke liye coins poore hain — andar ka reward backend/Admin activate karega.';
   applyClaimedUI();
   renderFFTasks();
+  try{ renderBattleTasks('pubg'); renderBattleTasks('bgmi'); }catch(e){}
   renderDailyTarget();
   validateExchange();
   validateDiamond();
@@ -2392,7 +2627,7 @@ function renderDownloads(){
   links.filter(l=>l.category==='games' && l.game_slug)
     .forEach(l=>{ (bySlug[l.game_slug] = bySlug[l.game_slug] || []).push(l); });
   state.downloads = bySlug;
-  ['free_fire','teen_patti','yono'].forEach(slug=>{
+  ['free_fire','pubg_mobile','bgmi','teen_patti','yono'].forEach(slug=>{
     const mine = bySlug[slug] || [];
     const box = document.getElementById('dl-'+slug);
     if (box){ box.innerHTML=''; mine.forEach(l=>box.appendChild(makeDownloadBtn(l))); }
@@ -2413,6 +2648,34 @@ async function loadDownloads(){
     }
   }catch(e){ /* purana backend ho to chup raho, baaki app chalta rahega */ }
 }
+let lbPeriod = 'all';
+function setLbPeriod(period){
+  lbPeriod = period==='weekly' ? 'weekly' : 'all';
+  const a=document.getElementById('lbTabAll'), w=document.getElementById('lbTabWeekly');
+  if(a) a.classList.toggle('active', lbPeriod==='all');
+  if(w) w.classList.toggle('active', lbPeriod==='weekly');
+  const sub=document.getElementById('lbSub');
+  if(sub) sub.textContent = lbPeriod==='weekly'
+    ? L('Is hafte (Monday–Sunday IST) sabse zyada kamane wale — Top 3 ko weekly prize milega',
+        'Top earners this week (Monday–Sunday IST) — Top 3 win a weekly prize')
+    : L('Sabse zyada coins kamane wale players','Players who earned the most coins');
+  loadLeaderboard._sig = null;
+  loadLeaderboard().catch(()=>{});
+}
+async function claimWeeklyPrize(){
+  if(DEMO) return;
+  try{
+    const r=await api('/api/weekly/claim',{method:'POST',body:'{}'});
+    if(r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+    render();
+    toast('🏆 Weekly prize mila, +'+r.prize+' FC (Rank '+r.rank+')!');
+    loadLeaderboard._sig=null; loadLeaderboard(true); refreshLive(true);
+  }catch(e){
+    toast(e.message==='no_pending_prize'
+      ? L('Abhi koi pending weekly prize nahi hai','No pending weekly prize right now')
+      : L('Prize claim nahi hua — dobara try karo','Prize claim failed — try again'));
+  }
+}
 async function loadLeaderboard(silent){
   const box = document.getElementById('lbList'), meBox = document.getElementById('lbMe');
   if (!box) return;
@@ -2421,8 +2684,9 @@ async function loadLeaderboard(silent){
     return;
   }
   try{
-    const r = await api('/api/leaderboard');
-    const sig = JSON.stringify([r.leaders, r.me]);
+    const weekly = lbPeriod==='weekly';
+    const r = await api(weekly ? '/api/leaderboard?period=weekly' : '/api/leaderboard');
+    const sig = JSON.stringify([lbPeriod, r.leaders, r.me, r.prizes, r.my_prize, r.week]);
     if (sig === loadLeaderboard._sig) return;
     loadLeaderboard._sig = sig;
     const leaders = (r.leaders || []).slice(0, 5);
@@ -2443,13 +2707,37 @@ async function loadLeaderboard(silent){
       const lvl = document.createElement('span'); lvl.className = 'badge grey';
       lvl.textContent = 'LV ' + (p.level ?? 1);
       const fc = document.createElement('span'); fc.className = 'reward';
-      fc.textContent = (p.total_earned ?? 0) + ' FC';
+      fc.textContent = ((weekly ? p.weekly_earned : p.total_earned) ?? 0) + ' FC'
+        + (weekly && p.prize ? ' • 🏆 '+p.prize : '');
       row.append(medal, av, name, lvl, fc);
       box.appendChild(row);
     });
+    const prizeBox=document.getElementById('lbPrize');
+    if(prizeBox){
+      prizeBox.innerHTML='';
+      if(weekly && Array.isArray(r.prizes)){
+        const d=document.createElement('div'); d.className='muted small';
+        d.style.margin='2px 0 6px';
+        d.textContent='🏆 '+L('Weekly Prize','Weekly Prize')+': 🥇 '+r.prizes[0]+' FC • 🥈 '
+          +r.prizes[1]+' FC • 🥉 '+r.prizes[2]+' FC'
+          +(r.week ? ' • '+r.week.start+' → '+r.week.end : '');
+        prizeBox.appendChild(d);
+      }
+      if(r.my_prize){
+        const b=document.createElement('button'); b.className='btn';
+        b.style.margin='4px 0 8px';
+        b.textContent='🏆 '+L('Weekly Prize Claim Karo','Claim Weekly Prize')
+          +' (+'+r.my_prize.prize+' FC, Rank '+r.my_prize.rank+')';
+        b.onclick=claimWeeklyPrize;
+        prizeBox.appendChild(b);
+      }
+    }
     if (r.me && meBox){
       meBox.style.display = '';
-      meBox.textContent = 'Tumhari rank: #' + r.me.rank + ' • ' + r.me.total_earned + ' FC';
+      meBox.textContent = weekly
+        ? L('Tumhari weekly rank: #','Your weekly rank: #') + r.me.rank + ' • '
+          + (r.me.weekly_earned ?? 0) + ' FC ' + L('is hafte','this week')
+        : 'Tumhari rank: #' + r.me.rank + ' • ' + r.me.total_earned + ' FC';
     }
   }catch(e){
     if (!silent) box.innerHTML = '<p class="muted small">Leaderboard abhi load nahi ho paya.</p>';
@@ -2473,6 +2761,12 @@ const ACTIVITY_TEXT = {
   ff_daily_play: ['🔥', 'ne Free Fire Daily Play task kiya'],
   ff_booyah: ['🏆', 'ne Booyah Challenge complete kiya'],
   ff_3matches: ['🔥', 'ne 3 Matches Challenge complete kiya'],
+  pubg_uid_bonus: ['🪖', 'ne PUBG Mobile UID Bonus liya'],
+  pubg_daily_play: ['🪖', 'ne PUBG Mobile Daily Play task kiya'],
+  pubg_chicken: ['🍗', 'ne Chicken Dinner Challenge complete kiya'],
+  bgmi_uid_bonus: ['🏆', 'ne BGMI UID Bonus liya'],
+  bgmi_daily_play: ['🏆', 'ne BGMI Daily Play task kiya'],
+  bgmi_winner: ['🏆', 'ne BGMI Winner Challenge complete kiya'],
   mining: ['⛏️', 'ne Mining reward claim kiya'],
   visit_games: ['🎮', 'ne Games Dekho task kiya'],
   open_ludo: ['🎲', 'ne Ludo Kholo task kiya'],
@@ -2496,6 +2790,12 @@ const ACTIVITY_TEXT_ME = {
   ff_daily_play: 'Tumne Free Fire Daily Play task kiya',
   ff_booyah: 'Tumne Booyah Challenge complete kiya',
   ff_3matches: 'Tumne 3 Matches Challenge complete kiya',
+  pubg_uid_bonus: 'Tumne PUBG Mobile UID Bonus liya',
+  pubg_daily_play: 'Tumne PUBG Mobile Daily Play task kiya',
+  pubg_chicken: 'Tumne Chicken Dinner Challenge complete kiya',
+  bgmi_uid_bonus: 'Tumne BGMI UID Bonus liya',
+  bgmi_daily_play: 'Tumne BGMI Daily Play task kiya',
+  bgmi_winner: 'Tumne BGMI Winner Challenge complete kiya',
   mining: 'Tumne Mining reward claim kiya',
   visit_games: 'Tumne Games Dekho task kiya',
   open_ludo: 'Tumne Ludo Kholo task kiya',
@@ -2677,12 +2977,12 @@ async function loadActivity(){
 // Jab game ban jaye, name/icon set karke status:'live' aur action:'<view>'
 // kar do — wohi tile interface mein naam + Play button ke saath khul jayegi.
 const MORE_GAMES = [
+  {id:'snake', name:'Snake', status:'live', icon:'🐍', action:'snake'},
   {id:'mystery1', name:null, status:'coming_soon', icon:'❓'},
   {id:'mystery2', name:null, status:'coming_soon', icon:'❓'},
   {id:'mystery3', name:null, status:'coming_soon', icon:'❓'},
   {id:'mystery4', name:null, status:'coming_soon', icon:'❓'},
-  {id:'mystery5', name:null, status:'coming_soon', icon:'❓'},
-  {id:'mystery6', name:null, status:'coming_soon', icon:'❓'}
+  {id:'mystery5', name:null, status:'coming_soon', icon:'❓'}
 ];
 function renderMoreGames(){
   const box = document.getElementById('moreGamesList'); if(!box) return;
@@ -2699,6 +2999,8 @@ function moreGameTap(id){
   if(g && g.status==='live' && g.action){ show(g.action); return; }
   toast('Jald aa raha hai 🔒');
 }
+const PUBG_LOGO_SM = '<span class="gamelogo sm" data-no-i18n role="img" aria-label="PUBG Mobile logo"><span class="gicon">🪖</span><span class="gtext">PUBG <em>MOBILE</em></span></span>';
+const BGMI_LOGO_SM = '<span class="gamelogo sm" data-no-i18n role="img" aria-label="BGMI logo"><span class="gicon">🏆</span><span class="gtext">BG<em>MI</em></span></span>';
 const FF_LOGO_SM = '<span class="fflogo sm" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span>';
 let gameQuery = '', favOnly = false;
 function favGames(){ try{ const a=JSON.parse(localStorage.getItem('gh_fav_games')||'[]');
@@ -2723,13 +3025,21 @@ function renderGames(){
   const box = document.getElementById('gamesList'); if(!box) return;
   const dl = state.downloads || {};
   const favs = favGames();
-  let games=[['FFLOGO','Free Fire','Play tasks and earn FC','freefire','free_fire'],['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
+  // Fixed order: Free Fire, PUBG Mobile, BGMI, Ludo, phir baaki games.
+  let games=[['FFLOGO','Free Fire','Play tasks and earn FC','freefire','free_fire'],
+   ['PUBGLOGO','PUBG Mobile','UID save karo, daily tasks karo','pubg','pubg_mobile'],
+   ['BGMILOGO','BGMI','UID save karo, daily tasks karo','bgmi','bgmi'],
+   ['🎲','Ludo Multiplayer','2-4 players, jeet par +50 FC','ludo',null],
+   ['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
    ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],
-   ['🎲','Ludo Multiplayer','2-4 players, jeet par +50 FC','ludo',null],['❓','More Games','6 naye mystery games — Coming Soon','moregames',null,'Dekho']];
+   ['🐍','Snake','Khelo, score banao, roz 50 FC tak','snake',null,'Khelo'],
+   ['❓','More Games','Snake live + 5 mystery games','moregames',null,'Dekho']];
   if (favOnly) games = games.filter(g=>favs.includes(g[3]));
   if (gameQuery) games = games.filter(g=>(g[1]+' '+g[2]).toLowerCase().includes(gameQuery));
+  const gameOrder = {freefire:0,pubg:1,bgmi:2,ludo:3,teenpatti:4,yono:5,snake:6,moregames:7};
   games = games.slice().sort((a,b)=> a[3]==='freefire' ? -1 : b[3]==='freefire' ? 1
-    : (favs.includes(b[3])?1:0)-(favs.includes(a[3])?1:0));
+    : ((favs.includes(b[3])?1:0)-(favs.includes(a[3])?1:0))
+      || ((gameOrder[a[3]]??9)-(gameOrder[b[3]]??9)));
   if (!games.length){
     box.innerHTML = '<div class="card emptystate"><span class="eic">'+(favOnly?'⭐':'🔍')+'</span>'
       + (favOnly && !gameQuery
@@ -2741,10 +3051,10 @@ function renderGames(){
     return;
   }
   box.innerHTML = games.map(g=>`
-   <div class="card"><div class="task"><div class="ic" style="${g[0]==='FFLOGO'?'width:auto;height:auto;background:transparent;font-size:26px':'font-size:26px'}">${g[0]==='FFLOGO'?FF_LOGO_SM:g[0]}</div>
+   <div class="card"><div class="task"><div class="ic" style="${['FFLOGO','PUBGLOGO','BGMILOGO'].includes(g[0])?'width:auto;height:auto;background:transparent;font-size:26px':'font-size:26px'}">${g[0]==='FFLOGO'?FF_LOGO_SM:g[0]==='PUBGLOGO'?PUBG_LOGO_SM:g[0]==='BGMILOGO'?BGMI_LOGO_SM:g[0]}</div>
    <div class="grow"><b>${g[1]}</b><div class="muted small">${g[2]}</div></div>
    <button class="starbtn${favs.includes(g[3])?' fav':''}" aria-label="Favorite" aria-pressed="${favs.includes(g[3])}" onclick="toggleFav('${g[3]}')">${favs.includes(g[3])?'★':'☆'}</button>
-   <button class="btn smallbtn" onclick="show('${g[3]}')">${g[5]||'Play'}</button>${g[3]==='freefire'?'<button class="btn smallbtn" onclick="openFreeFire()">🎮 Kholo</button>':''}</div>
+   <button class="btn smallbtn" onclick="show('${g[3]}')">${g[5]||'Play'}</button>${g[3]==='freefire'?'<button class="btn smallbtn" onclick="openFreeFire()">🎮 Kholo</button>':(g[3]==='pubg'||g[3]==='bgmi')?'<button class="btn smallbtn" onclick="openGame(\''+g[3]+'\')">🎮 Kholo</button>':''}</div>
    ${g[4]?`<div class="dlwrap" id="dl-games-${g[4]}"></div>`:''}</div>`).join('');
   renderDownloads(); // per-game + category buttons fresh bhar do
 }
@@ -2773,7 +3083,8 @@ function spinToPrize(prize){
 }
 async function spin(){
   if (spinning) return;
-  if (isClaimed('spin')){ toast('Aaj ka spin ho chuka hai'); return; }
+  const useToken = isClaimed('spin');
+  if (useToken && !extraSpinAvailable()){ toast('Aaj ka spin ho chuka hai'); return; }
   if(!requireChannel()) return;
   const btn=document.getElementById('spinBtn'), wheel=document.getElementById('wheel');
   const startSpin = prize => {
@@ -2784,7 +3095,7 @@ async function spin(){
   const endSpin = (prize, wallet) => setTimeout(()=>{
     spinning=false;
     if (wallet){ state.balance=wallet.available_balance; state.earned=wallet.total_earned; }
-    markClaimed('spin'); render();
+    markClaimed('spin'); render(); updateSpinBtn();
     toast('🎉 Tumhe '+prize+' Coins mile!');
     if (!DEMO) refreshLive(true);
   }, 4200);
@@ -2795,11 +3106,17 @@ async function spin(){
       toast('DEMO spin: '+prize+' par ruka — asli coins backend se milenge'); },4200);
     return;
   }
-  try{ const r=await api('/api/spin',{method:'POST',body:'{}'});
+  try{ const r=await api('/api/spin',{method:'POST',body:JSON.stringify(useToken?{use_token:true}:{})});
+    if(r.shop) applyShop(r.shop);
     startSpin(r.prize);
     endSpin(r.prize, r.wallet);
   }catch(e){ if(e.message==='already_spun_today') markClaimed('spin');
-    toast(e.message==='already_spun_today'?'Aaj ka spin ho chuka hai':'Spin fail: '+e.message); }
+    btn.disabled=false;
+    toast(e.message==='already_spun_today'?'Aaj ka spin ho chuka hai'
+      : e.message==='no_extra_spin_token'?'🎟️ Extra Spin Token nahi hai — FC Shop se lo'
+      : e.message==='extra_spin_cap_reached'?'Aaj ke extra spin poore ho gaye (max 3)'
+      : 'Spin fail: '+e.message);
+    updateSpinBtn(); }
 }
 let chestOpened = false;
 async function openChest(){
@@ -3006,53 +3323,143 @@ function ensureFFTimer(){
     if (needRender) renderFFTasks();
   }, 1000);
 }
-// ===== Free Fire app kholo (installed game deep link) =====
-const FF_PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.dts.freefiremax';
-let ffOpenBusyUntil = 0;
-function openFFPlayStore(){
-  toast('⬇️ Play Store khol raha hoon — wahan se Free Fire MAX install / Open karo');
+// ===== Game kholo chooser (generalized: Free Fire / PUBG Mobile / BGMI) =====
+// Telegram WebView JS redirect / synthetic click se intent:// aksar block
+// karta hai, isliye chooser modal mein REAL anchor links hain — user khud
+// tap karta hai. https links Telegram openLink se bahar khulte hain.
+const intentHref = pkg =>
+  'intent://#Intent;package=' + pkg +
+  ';action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end';
+const GAME_OPEN = {
+  freefire: { name:'Free Fire', icon:'🔥',
+    store:'https://play.google.com/store/apps/details?id=com.dts.freefiremax',
+    choices:[
+      { href:intentHref('com.dts.freefiremax'), label:'🎮 Free Fire MAX Kholo',
+        sub:'Phone mein Free Fire MAX installed hai to ye dabao',
+        labelEn:'🎮 Open Free Fire MAX', subEn:'Tap this if Free Fire MAX is installed on your phone' },
+      { href:intentHref('com.dts.freefireth'), label:'🔥 Free Fire Kholo',
+        sub:'Phone mein normal Free Fire installed hai to ye dabao',
+        labelEn:'🔥 Open Free Fire', subEn:'Tap this if the normal Free Fire is installed on your phone' },
+    ]},
+  pubg: { name:'PUBG Mobile', icon:'🪖',
+    store:'https://play.google.com/store/apps/details?id=com.tencent.ig',
+    choices:[
+      { href:intentHref('com.tencent.ig'), label:'🎮 PUBG Mobile Kholo',
+        sub:'Phone mein PUBG Mobile installed hai to ye dabao',
+        labelEn:'🎮 Open PUBG Mobile', subEn:'Tap this if PUBG Mobile is installed on your phone' },
+    ]},
+  bgmi: { name:'BGMI', icon:'🏆',
+    store:'https://play.google.com/store/apps/details?id=com.pubg.imobile',
+    choices:[
+      // Primary user link — Telegram openLink se khulta hai.
+      { href:'https://in-url.globh.com/url/noD8edmL5CsKnD', external:true,
+        label:'🚀 BGMI Kholo', sub:'Pehle ye dabao — BGMI khulne ka page khulega',
+        labelEn:'🚀 Open BGMI', subEn:'Tap this first — the BGMI opening page will open' },
+      { href:intentHref('com.pubg.imobile'), label:'🎮 Installed BGMI Kholo',
+        sub:'Phone mein BGMI installed hai to ye dabao',
+        labelEn:'🎮 Open Installed BGMI', subEn:'Tap this if BGMI is installed on your phone' },
+    ]},
+};
+const FF_PLAY_STORE = GAME_OPEN.freefire.store;
+function openExternalGameLink(url, tryBrowser){
   try{
     if (tg && tg.openLink){
-      // try_browser: naye Telegram clients mein external browser (Play Store app link
-      // wahan se seedha Play app mein khulta hai); purane client option ignore kar dete hain.
-      try{ tg.openLink(FF_PLAY_STORE, {try_browser:'chrome'}); }
-      catch(e){ tg.openLink(FF_PLAY_STORE); }
-      return;
+      if (tryBrowser){
+        try{ tg.openLink(url, {try_browser:'chrome'}); return; }
+        catch(e){ /* purana client option nahi samajhta */ }
+      }
+      tg.openLink(url); return;
     }
   }catch(e){}
-  const w = window.open(FF_PLAY_STORE, '_blank');
-  if (!w) window.location.href = FF_PLAY_STORE; // popup blocked = dead tap nahi
+  const w = window.open(url, '_blank');
+  if (!w) window.location.href = url; // popup blocked = dead tap nahi
 }
-function closeFFOpen(){ const m=document.getElementById('ffOpenModal'); if(m) m.classList.remove('show'); }
-function ffChoiceTap(){
+function openGamePlayStore(game){
+  const def = GAME_OPEN[game] || GAME_OPEN.freefire;
+  toast(L('⬇️ Play Store khol raha hoon — wahan se ' + def.name + ' install / Open karo',
+          '⬇️ Opening Play Store — install / open ' + def.name + ' from there'));
+  openExternalGameLink(def.store, true);
+}
+function openFFPlayStore(){ openGamePlayStore('freefire'); }
+function closeGameOpen(){ const m=document.getElementById('gameOpenModal'); if(m) m.classList.remove('show'); }
+function closeFFOpen(){ closeGameOpen(); }
+function gameChoiceTap(game){
   // Real anchor tap hai — preventDefault NAHI, warna Telegram WebView intent block kar deta hai.
+  const def = GAME_OPEN[game] || GAME_OPEN.freefire;
   try{ if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); }catch(e){}
-  toast('🎮 Free Fire khul raha hai... agar direct na khule to Play Store wala dabao, wahan Open milega');
+  toast(L('🎮 ' + def.name + ' khul raha hai... agar direct na khule to Play Store wala dabao, wahan Open milega',
+          '🎮 Opening ' + def.name + '... if it does not open directly, tap the Play Store option — you will find Open there'));
 }
-function ffPlayStoreTap(event){
+function ffChoiceTap(){ gameChoiceTap('freefire'); }
+function gameLinkTap(event, url, game){
   // https link Telegram openLink se bahar kholo; na ho to anchor ka default kaam karega.
   try{
     if (tg && tg.openLink){
       if (event) event.preventDefault();
-      closeFFOpen();
-      openFFPlayStore();
+      closeGameOpen();
+      toast(L('🎮 ' + (GAME_OPEN[game]?.name || 'Game') + ' khul raha hai...',
+              '🎮 Opening ' + (GAME_OPEN[game]?.name || 'game') + '...'));
+      tg.openLink(url);
       return false;
     }
   }catch(e){}
-  toast('▶️ Play Store khul raha hai — wahan Open dabao');
   return true;
 }
-function openFreeFire(fromTask){
-  // Telegram WebView JS redirect / synthetic click se intent:// aksar block karta hai,
-  // isliye chooser modal mein REAL anchor links hain — user khud tap karta hai.
-  try{ if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); }catch(e){}
-  const m=document.getElementById('ffOpenModal');
-  if (m){ m.classList.add('show'); }
-  else { openFFPlayStore(); return; }
-  toast(fromTask
-    ? '▶ Timer start! Neeche se Free Fire wala button dabao — agar direct na khule to Play Store wala dabao, wahan Open milega'
-    : 'Jo game installed hai wahi dabao — agar direct na khule to Play Store wala dabao, wahan Open milega');
+function gamePlayStoreTap(event, game){
+  try{
+    if (tg && tg.openLink){
+      if (event) event.preventDefault();
+      closeGameOpen();
+      openGamePlayStore(game);
+      return false;
+    }
+  }catch(e){}
+  toast(L('▶️ Play Store khul raha hai — wahan Open dabao',
+          '▶️ Opening Play Store — tap Open there'));
+  return true;
 }
+function ffPlayStoreTap(event){ return gamePlayStoreTap(event, 'freefire'); }
+function openGame(game, fromTask){
+  const def = GAME_OPEN[game]; if (!def) return;
+  try{ if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); }catch(e){}
+  const m = document.getElementById('gameOpenModal');
+  if (!m){ openGamePlayStore(game); return; }
+  document.getElementById('gameOpenTitle').textContent =
+    def.icon + ' ' + L(def.name + ' Kholo', 'Open ' + def.name);
+  document.getElementById('gameOpenSub').textContent = L(
+    'Jo game tumhare phone mein installed hai, wahi wala button dabao:',
+    'Tap the button for the game installed on your phone:');
+  document.getElementById('gameOpenFoot').textContent = L(
+    'Agar direct na khule to Play Store wala dabao, wahan Open milega.',
+    'If it does not open directly, tap the Play Store option — you will find Open there.');
+  const box = document.getElementById('gameOpenChoices');
+  box.innerHTML = '';
+  const addChoice = (href, label, sub, secondary, onTap) => {
+    const a = document.createElement('a');
+    a.className = 'btn ffchoice' + (secondary ? ' secondary' : '');
+    a.href = href;
+    if (secondary || /^https:/.test(href)){ a.target = '_blank'; a.rel = 'noopener'; }
+    const small = document.createElement('small'); small.textContent = sub;
+    a.append(document.createTextNode(label), small);
+    a.addEventListener('click', onTap);
+    box.appendChild(a);
+  };
+  def.choices.forEach(c => addChoice(c.href,
+    L(c.label, c.labelEn), L(c.sub, c.subEn), false,
+    c.external ? (e => gameLinkTap(e, c.href, game)) : (() => gameChoiceTap(game))));
+  addChoice(def.store,
+    L('▶️ Play Store se Kholo', '▶️ Open from Play Store'),
+    L('Agar direct na khule to ye dabao, wahan Open milega',
+      'If it does not open directly, tap this — you will find Open there'),
+    true, e => gamePlayStoreTap(e, game));
+  m.classList.add('show');
+  toast(fromTask
+    ? L('▶ Timer start! Neeche se ' + def.name + ' wala button dabao — agar direct na khule to Play Store wala dabao, wahan Open milega',
+        '▶ Timer started! Tap the ' + def.name + ' button below — if it does not open directly, tap the Play Store option, you will find Open there')
+    : L('Jo game installed hai wahi dabao — agar direct na khule to Play Store wala dabao, wahan Open milega',
+        'Tap the game you have installed — if it does not open directly, tap the Play Store option, you will find Open there'));
+}
+function openFreeFire(fromTask){ openGame('freefire', fromTask); }
 async function startFFTask(slug){
   if (ffBusy) return;
   if (!state.uid){ toast('🔒 Pehle apna Free Fire UID save karo, phir tasks khulenge'); return; }
@@ -3132,6 +3539,216 @@ async function claimFFTask(slug){
     }
     toast(msgs[e.message] || 'Claim fail: '+e.message);
   } finally { ffBusy = false; }
+}
+
+// ===== PUBG Mobile / BGMI tasks (generic, Free Fire pattern) =====
+const BATTLE_GAMES = {
+  pubg: { name:'PUBG Mobile', icon:'🪖', tasks:[
+    {slug:'pubg_uid_bonus',icon:'🆔',name:'UID Bonus',desc:'PUBG Mobile UID save karne ka bonus — sirf ek baar',reward:20,play_min_seconds:0},
+    {slug:'pubg_daily_play',icon:'🎮',name:'Daily PUBG Play',desc:'Aaj PUBG Mobile mein ek match khelo, phir claim karo',reward:10,play_min_seconds:600},
+    {slug:'pubg_chicken',icon:'🍗',name:'Chicken Dinner Challenge',desc:'Aaj PUBG Mobile mein Chicken Dinner (jeet) karo, phir claim karo',reward:15,play_min_seconds:900}]},
+  bgmi: { name:'BGMI', icon:'🏆', tasks:[
+    {slug:'bgmi_uid_bonus',icon:'🆔',name:'UID Bonus',desc:'BGMI UID save karne ka bonus — sirf ek baar',reward:20,play_min_seconds:0},
+    {slug:'bgmi_daily_play',icon:'🎮',name:'Daily BGMI Play',desc:'Aaj BGMI mein ek match khelo, phir claim karo',reward:10,play_min_seconds:600},
+    {slug:'bgmi_winner',icon:'🏆',name:'Winner Challenge',desc:'Aaj BGMI mein ek match jeeto, phir claim karo',reward:15,play_min_seconds:900}]},
+};
+const BATTLE_ICONS = {pubg_uid_bonus:'🆔',pubg_daily_play:'🎮',pubg_chicken:'🍗',
+  bgmi_uid_bonus:'🆔',bgmi_daily_play:'🎮',bgmi_winner:'🏆'};
+let battleBusy = false;
+function battleUid(game){ return (state.gameUids && state.gameUids[game]) || ''; }
+function battleLocal(key){
+  try{ return JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){ return {}; }
+}
+async function saveGameUid(game){
+  const def = BATTLE_GAMES[game]; if (!def) return;
+  const uid = document.getElementById(game+'UidInput').value.trim();
+  if(!/^\d{5,15}$/.test(uid)){ toast(L('UID sirf numbers mein daalo (5-15 digit)','Enter the UID in numbers only (5-15 digits)')); return; }
+  if (DEMO){
+    state.gameUids[game] = uid;
+    try{ localStorage.setItem(game+'_uid_demo', uid); }catch(e){}
+    render();
+    toast(L('🎉 UID save ho gaya — ' + def.name + ' tasks khul gaye! (DEMO)',
+            '🎉 UID saved — ' + def.name + ' tasks unlocked! (DEMO)'));
+    return;
+  }
+  try{
+    await api('/api/games/' + game + '/uid', {method:'POST', body:JSON.stringify({uid})});
+    state.gameUids[game] = uid; render();
+    toast(L('🎉 UID save ho gaya — ' + def.name + ' tasks khul gaye!',
+            '🎉 UID saved — ' + def.name + ' tasks unlocked!'));
+    loadBattleTasks(game); refreshLive(true);
+  }catch(e){ toast('UID save fail: ' + e.message); }
+}
+function battleRemaining(game, t){
+  const min = Number(t.play_min_seconds)||0;
+  if (!min) return 0;
+  let startedAt = t.play_started_at || null;
+  if (!startedAt && DEMO){
+    const rec = (battleLocal('gh_battle_play')[game] || {})[t.slug];
+    if (rec && rec.date===claimDayKey()) startedAt = rec.startedAt;
+  }
+  if (!startedAt) return null; // abhi Khelo nahi dabaya
+  return Math.max(0, Math.ceil((startedAt + min*1000 - Date.now())/1000));
+}
+function battleTaskButton(game, t, claimed){
+  if (claimed)
+    return '<button class="btn smallbtn claimed" style="margin-top:6px" disabled>✅ Claimed</button>';
+  const remaining = battleRemaining(game, t);
+  if (remaining === null)
+    return `<button class="btn smallbtn" style="margin-top:6px" onclick="startBattleTask('${game}','${t.slug}')">${L('▶ Khelo','▶ Play')}</button>`;
+  if (remaining > 0)
+    return `<button class="btn smallbtn claimed" style="margin-top:6px" disabled data-battle-timer="${game}:${t.slug}">⏳ ${ffFmtTime(remaining)} ${L('baaki','left')}</button>`;
+  return `<button class="btn smallbtn" style="margin-top:6px" onclick="claimBattleTask('${game}','${t.slug}')">Claim</button>`;
+}
+function renderBattleTasks(game){
+  const def = BATTLE_GAMES[game]; if (!def) return;
+  const list = document.getElementById(game+'TaskList');
+  const sub = document.getElementById(game+'TasksSub');
+  if (!list) return;
+  const esc = v => String(v??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const tasks = state.battleTasks[game] || def.tasks;
+  const local = battleLocal('gh_battle_claimed')[game] || {};
+  const uidSaved = !!battleUid(game);
+  const channelLocked = !DEMO && !state.channelJoined;
+  if (sub) sub.textContent = !uidSaved
+    ? L('UID save karne ke baad ' + def.name + ' tasks khulenge 🔒',
+        def.name + ' tasks will unlock after you save your UID 🔒')
+    : channelLocked
+      ? L('Tasks khul gaye hain — claim ke liye pehle channel join + verify karo 🔒',
+          'Tasks are unlocked — join + verify the channel first to claim 🔒')
+      : L('Roz ke ' + def.name + ' tasks — pehle Khelo dabao, khelne ka time wahi se ginna jayega, time poora hone par claim khulega 🎉',
+          'Daily ' + def.name + ' tasks — tap Play first, play time counts from there, claim unlocks when the time is complete 🎉');
+  list.innerHTML = tasks.map(t=>{
+    const claimed = !!t.claimed || local[t.slug]==='once' || local[t.slug]===claimDayKey();
+    const inner = `<div class="card task${claimed?' claimed-card':''}" style="margin-top:10px"><div class="ic">${BATTLE_ICONS[t.slug]||def.icon}</div>
+     <div class="grow"><b>${esc(t.name)}</b><div class="muted small">${esc(t.description||t.desc||'')}</div>
+     ${claimed?'<span class="badge grey">✅ Claimed</span>':''}</div>
+     <div><div class="reward">+${Number(t.reward)||0} 🪙</div>
+     ${battleTaskButton(game, t, claimed)}</div></div>`;
+    if (!uidSaved)
+      return `<div class="lockedwrap"><div class="lockedinner">${inner}</div><div class="tasklock"><div><div class="lock">🔒</div><b class="small">${esc(t.name)}</b><div class="muted small">${L('UID save karne ke baad khulega','Unlocks after saving your UID')}</div></div></div></div>`;
+    if (channelLocked && !claimed)
+      return `<div class="lockedwrap"><div class="lockedinner">${inner}</div><div class="tasklock"><div><div class="lock">🔒</div><b class="small">${esc(t.name)}</b><div class="muted small">${L('Channel join karne ke baad active hoga','Active after joining the channel')}</div></div></div></div>`;
+    return inner;
+  }).join('');
+  ensureBattleTimer();
+}
+let battleTimerInt = null;
+function ensureBattleTimer(){
+  if (battleTimerInt) return;
+  battleTimerInt = setInterval(()=>{
+    const btns = document.querySelectorAll('[data-battle-timer]');
+    if (!btns.length){ clearInterval(battleTimerInt); battleTimerInt=null; return; }
+    const rerender = new Set();
+    btns.forEach(b=>{
+      const [game, slug] = b.dataset.battleTimer.split(':');
+      const t = (state.battleTasks[game] || BATTLE_GAMES[game].tasks).find(x=>x.slug===slug);
+      if (!t) return;
+      const remaining = battleRemaining(game, t);
+      if (remaining===null || remaining<=0) rerender.add(game);
+      else b.textContent = '⏳ ' + ffFmtTime(remaining) + ' ' + L('baaki','left');
+    });
+    rerender.forEach(g=>renderBattleTasks(g));
+  }, 1000);
+}
+function battleGateToast(game){
+  const def = BATTLE_GAMES[game];
+  if (!battleUid(game)){
+    toast(L('🔒 Pehle apna ' + def.name + ' UID save karo, phir tasks khulenge',
+            '🔒 Save your ' + def.name + ' UID first, then tasks will unlock'));
+    return false;
+  }
+  if (!DEMO && !state.channelJoined){
+    toast(L('🔒 Pehle Telegram channel join + verify karo, phir ye active hoga',
+            '🔒 Join + verify the Telegram channel first, then this will activate'));
+    show('tasks'); return false;
+  }
+  return true;
+}
+function battleErrorToast(game, e){
+  const def = BATTLE_GAMES[game];
+  const msgs = {
+    uid_required: L('🔒 Pehle apna ' + def.name + ' UID save karo, phir tasks khulenge',
+                    '🔒 Save your ' + def.name + ' UID first, then tasks will unlock'),
+    channel_join_required: L('🔒 Pehle Telegram channel join + verify karo, phir ye active hoga',
+                             '🔒 Join + verify the Telegram channel first, then this will activate'),
+    already_completed: L('Ye task aaj ho chuka hai — kal phir milega',
+                         'This task is done for today — come back tomorrow'),
+    play_time_required: L('⏳ Abhi khelne ka time poora nahi hua — timer khatm hone par claim hoga',
+                          '⏳ Play time is not complete yet — claim when the timer ends'),
+  };
+  toast(msgs[e.message] || ('Fail: ' + e.message));
+}
+async function startBattleTask(game, slug){
+  if (battleBusy || !battleGateToast(game)) return;
+  battleBusy = true;
+  try{
+    let mins = 10;
+    if (DEMO){
+      const t = BATTLE_GAMES[game].tasks.find(x=>x.slug===slug);
+      mins = Math.round((t.play_min_seconds||600)/60);
+      const all = battleLocal('gh_battle_play');
+      all[game] = all[game] || {};
+      if (!all[game][slug] || all[game][slug].date!==claimDayKey()){
+        all[game][slug] = {date: claimDayKey(), startedAt: Date.now()};
+        try{ localStorage.setItem('gh_battle_play', JSON.stringify(all)); }catch(e){}
+      }
+    } else {
+      const r = await api('/api/games/' + game + '/tasks/start',
+        {method:'POST', body:JSON.stringify({slug})});
+      if (Array.isArray(r.tasks)) state.battleTasks[game] = r.tasks;
+      mins = Math.round((r.play_min_seconds||600)/60);
+    }
+    renderBattleTasks(game);
+    toast(L('▶ Timer start! ' + mins + ' minute khelo, phir claim khulega',
+            '▶ Timer started! Play ' + mins + ' minutes, then claim unlocks'));
+    openGame(game, true);
+  }catch(e){ battleErrorToast(game, e); }
+  finally { battleBusy = false; }
+}
+async function loadBattleTasks(game){
+  if (DEMO){ renderBattleTasks(game); return; }
+  try{
+    const r = await api('/api/games/' + game + '/tasks');
+    if (Array.isArray(r.tasks)) state.battleTasks[game] = r.tasks;
+    if (r.uid) state.gameUids[game] = r.uid;
+    if (r.channel_joined) state.channelJoined = true;
+    renderBattleTasks(game);
+    // Home tile UID status bhi fresh rakho (bina poora render chalaye)
+    const home = document.getElementById(game==='pubg' ? 'homePubgUidStatus' : 'homeBgmiUidStatus');
+    if (home) home.textContent = battleUid(game) ? '✅ ' + battleUid(game) : L('set nahi hai','not set');
+  }catch(e){ /* purana backend ho to teaser list hi dikhegi */ }
+}
+async function claimBattleTask(game, slug){
+  if (battleBusy || !battleGateToast(game)) return;
+  const once = slug.endsWith('_uid_bonus');
+  const markLocal = ()=>{
+    const all = battleLocal('gh_battle_claimed');
+    all[game] = all[game] || {};
+    all[game][slug] = once ? 'once' : claimDayKey();
+    try{ localStorage.setItem('gh_battle_claimed', JSON.stringify(all)); }catch(e){}
+  };
+  battleBusy = true;
+  try{
+    if (DEMO){
+      markLocal(); renderBattleTasks(game);
+      toast(L('DEMO: Asli FC backend live hone par milega — abhi fake coin nahi hoga',
+              'DEMO: Real FC once the backend is live — no fake coins now'));
+      return;
+    }
+    const r = await api('/api/games/' + game + '/tasks/claim',
+      {method:'POST', body:JSON.stringify({slug})});
+    if (Array.isArray(r.tasks)) state.battleTasks[game] = r.tasks;
+    markLocal();
+    if (r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+    render(); renderBattleTasks(game);
+    toast(L('🎉 Task complete, +' + r.reward + ' FC mil gaye!',
+            '🎉 Task complete, +' + r.reward + ' FC!'));
+    refreshLive(true);
+  }catch(e){
+    if (e.message==='already_completed'){ markLocal(); renderBattleTasks(game); loadBattleTasks(game); }
+    battleErrorToast(game, e);
+  } finally { battleBusy = false; }
 }
 function copyRef(){ const v=document.getElementById('refLink').value;
   if(navigator.clipboard) navigator.clipboard.writeText(v); toast('Referral link copy ho gaya'); }
@@ -3566,7 +4183,8 @@ let txFilter = 'all';
 const TX_TASK_TYPES = ['daily_checkin','channel_join','daily_quiz','visit_games','open_ludo',
   'join_codes_channel','share_referral','open_wallet','open_freefire','spin_quiz_combo',
   'referral','promo','achievement','spin','mystery_chest','mining'];
-const TX_GAME_TYPES = ['ludo_win','game_activity','ff_uid_bonus','ff_daily_play','ff_booyah','ff_3matches'];
+const TX_GAME_TYPES = ['ludo_win','game_activity','ff_uid_bonus','ff_daily_play','ff_booyah','ff_3matches',
+  'pubg_uid_bonus','pubg_daily_play','pubg_chicken','bgmi_uid_bonus','bgmi_daily_play','bgmi_winner'];
 function setTxFilter(f){
   txFilter = ['all','earned','spent','tasks','games'].includes(f) ? f : 'all';
   document.querySelectorAll('[data-tx-filter]').forEach(b=>
@@ -3599,6 +4217,24 @@ function renderTxList(){
 function renderRefTiers(){
   const box = document.getElementById('refTiers'); if(!box) return;
   const success = Math.max(0, Number(state.refSuccessCount)||0);
+  const prog = state.refProgress || null;
+  const rw = state.refRewards || null;
+  const line=document.getElementById('refRewardLine');
+  if(line && rw) line.innerHTML = L(
+    'Dost ko invite karo — dost channel join + verify kare to <b>dono ko</b> reward milega: tumhe <b>+'+rw.referrer+' FC</b>, dost ko <b>+'+rw.new_user+' FC</b>. Sirf ek baar, server verify karega.',
+    'Invite a friend — when they join + verify the channel, <b>both of you</b> get rewarded: you <b>+'+rw.referrer+' FC</b>, your friend <b>+'+rw.new_user+' FC</b>. Once only, server-verified.');
+  const pbox=document.getElementById('refProgress');
+  if(pbox && prog){
+    const pct = prog.next_tier ? Math.min(100, Math.round(success/prog.next_tier*100)) : 100;
+    pbox.innerHTML = '<div class="row between"><b>🎯 '+L('Referral Progress','Referral Progress')+'</b>'
+      + '<span class="badge" data-no-i18n>'+success+' '+L('successful','successful')+'</span></div>'
+      + '<div class="gatebar" style="margin:7px 0"><i style="width:'+pct+'%"></i></div>'
+      + '<div class="muted small">'
+      + L('Invited: ','Invited: ')+prog.invited+' • '+L('Pending: ','Pending: ')+prog.pending
+      +' • '+L('Referral se kamaye: ','Earned from referrals: ')+prog.earned_fc+' FC'
+      + (prog.next_tier ? ' • '+L('Agla tier: aur '+prog.next_tier_remaining+' successful dost','Next tier: '+prog.next_tier_remaining+' more successful friend(s)') : ' • 🎉 '+L('Saare tiers poore!','All tiers complete!'))
+      + '</div>';
+  }
   const tiers = [
     {n:1, icon:'🥉', hing:'Pehla Dost', en:'First Friend'},
     {n:5, icon:'🥈', hing:'Dost Circle', en:'Friend Circle'},
@@ -3643,10 +4279,166 @@ function downloadInstallFile(){
     document.getElementById('profileMeta').textContent='Telegram ID: '+tgUser.id+(tgUser.username?' • @'+tgUser.username:'');
     state.photo = (API_BASE ? API_BASE + '/api/avatar/tg-' + tgUser.id : '') || tgUser.photo_url || state.photo || '';
   }
-  if (DEMO) state.uid = localStorage.getItem('ff_uid_demo') || '';
+  if (DEMO){ state.uid = localStorage.getItem('ff_uid_demo') || '';
+    state.gameUids = { pubg: localStorage.getItem('pubg_uid_demo') || '',
+                       bgmi: localStorage.getItem('bgmi_uid_demo') || '' }; }
   render(); renderTasks(); renderGames(); renderAchievements();
   if (DEMO) loadLeaderboard();
 })();
+
+
+// ===== FC SHOP (Wallet category) =====
+// Prices/caps server decide karta hai; ye catalog sirf DEMO preview aur
+// pehle paint ke liye hai, /api/shop aate hi server wala lag jata hai.
+const SHOP_CATALOG_DEMO = [
+  {id:'extra_spin',icon:'🎡',price:50,max_owned:5,consumable:true,name:'Extra Spin Token',
+   desc:'Aaj ka spin ho gaya ho to ek aur spin — prize server decide karega (1–20 FC). Roz max 3 extra spin.'},
+  {id:'streak_freeze',icon:'🧊',price:100,max_owned:3,consumable:true,name:'Streak Freeze',
+   desc:'Ek din miss ho jaye to streak bacha lo — pehle arm karo ya miss ke agle din restore karo.'},
+  {id:'mining_boost',icon:'🚀',price:80,max_owned:3,consumable:true,name:'Mining Boost Token',
+   desc:'Chal rahi mining par lagao — claim par +50 FC extra milega (ek session par ek hi boost).'},
+  {id:'neon_frame',icon:'🌈',price:500,max_owned:1,consumable:false,name:'Neon Frame',
+   desc:'Special DP frame — level ke bina, shop se hamesha ke liye unlock.'},
+  {id:'vip_badge',icon:'👑',price:300,max_owned:1,consumable:false,name:'VIP Badge',
+   desc:'Profile par special VIP badge — hamesha ke liye.'},
+];
+state.shop = null; state.shopInventory = state.shopInventory || {}; state.badges = [];
+let shopBusy = false;
+function askConfirm(msg, cb){
+  if(tg && tg.showConfirm) tg.showConfirm(msg, ok=>{ if(ok) cb(); });
+  else if(window.confirm(msg)) cb();
+}
+function applyShop(shop){
+  if(!shop) return;
+  state.shop = shop;
+  state.shopInventory = shop.inventory || {};
+  if(shop.wallet){ state.balance=shop.wallet.available_balance; state.earned=shop.wallet.total_earned; }
+  renderShop(); updateSpinBtn(); renderMyAvatar();
+  try{ renderMining(); }catch(e){}
+}
+async function loadShop(silent){
+  if(DEMO){ renderShop(); return; }
+  try{ const r=await api('/api/shop'); applyShop(r.shop); }
+  catch(e){ if(!silent) renderShop(); }
+}
+function renderShop(){
+  const grid=document.getElementById('shopGrid'); if(!grid) return;
+  const items=(state.shop&&state.shop.items)||SHOP_CATALOG_DEMO;
+  const inv=state.shopInventory||{};
+  const invBox=document.getElementById('shopInventory');
+  if(invBox){
+    const owned=items.filter(i=>(inv[i.id]||0)>0);
+    invBox.textContent = DEMO
+      ? L('DEMO preview: asli khareed backend live hone ke baad hogi.','DEMO preview: real purchases need the live backend.')
+      : owned.length
+        ? '🎒 '+L('Mera Inventory','My Inventory')+': '+owned.map(i=>i.icon+' '+i.name+' ×'+inv[i.id]).join(' • ')
+        : '🎒 '+L('Inventory khaali hai — pehla item khareedo!','Inventory is empty — buy your first item!');
+  }
+  grid.innerHTML='';
+  items.forEach(it=>{
+    const owned=inv[it.id]||0;
+    const maxed=owned>=it.max_owned;
+    const card=document.createElement('div'); card.className='shopitem';
+    const top=document.createElement('div'); top.className='srow';
+    const ic=document.createElement('span'); ic.className='sic2'; ic.textContent=it.icon||'🛒';
+    const pill=document.createElement('span'); pill.className='ownedpill';
+    pill.textContent=owned>0 ? L('Paas hai','Owned')+' ×'+owned : it.price+' FC';
+    top.append(ic,pill);
+    const name=document.createElement('b'); name.textContent=it.name;
+    const desc=document.createElement('div'); desc.className='sdesc'; desc.textContent=it.desc||'';
+    const row=document.createElement('div'); row.className='srow';
+    const price=document.createElement('b'); price.className='coin'; price.textContent='🪙 '+it.price+' FC';
+    row.appendChild(price);
+    const buy=document.createElement('button'); buy.className='btn';
+    buy.disabled=shopBusy||maxed;
+    buy.textContent=maxed ? (it.consumable?L('Max ho gaya','Max owned'):'✅ '+L('Unlock hai','Unlocked'))
+      : L('Khareedo','Buy');
+    buy.onclick=()=>buyShopItem(it);
+    row.appendChild(buy);
+    card.append(top,name,desc,row);
+    if(owned>0 && it.id!=='vip_badge'){
+      const use=document.createElement('button'); use.className='btn secondary';
+      use.disabled=shopBusy;
+      use.textContent = it.id==='extra_spin' ? '🎟️ '+L('Extra Spin Karo','Use Extra Spin')
+        : it.id==='streak_freeze' ? '🧊 '+L('Freeze Lagao','Use Freeze')
+        : it.id==='mining_boost' ? '🚀 '+L('Mining Boost Lagao','Use Mining Boost')
+        : '🌈 '+L('Frame Lagao','Apply Frame');
+      use.onclick=()=>{
+        if(it.id==='extra_spin'){ show('tasks'); setTimeout(()=>spin(),120); }
+        else useShopItem(it.id);
+      };
+      card.appendChild(use);
+    }
+    if(owned>0 && it.id==='vip_badge'){
+      const vb=document.createElement('div'); vb.className='muted small';
+      vb.textContent='👑 '+L('VIP badge profile par laga hai','VIP badge is on your profile');
+      card.appendChild(vb);
+    }
+    grid.appendChild(card);
+  });
+  try{ applyI18n(grid); }catch(e){}
+}
+async function buyShopItem(it){
+  if(DEMO){ toast(L('DEMO preview: asli khareed backend live hone ke baad hogi.','DEMO preview: real purchases need the live backend.')); return; }
+  if(shopBusy) return;
+  if(!requireChannel()) return;
+  askConfirm(it.icon+' '+it.name+' — '+it.price+' FC '+L('katega. Pakka khareedein?','will be deducted. Buy it?'), async ()=>{
+    shopBusy=true; renderShop();
+    try{
+      const r=await api('/api/shop/buy',{method:'POST',body:JSON.stringify({
+        item_id:it.id,
+        idempotency_key:'buy:'+it.id+':'+Date.now()+':'+Math.floor(Math.random()*1e9)})});
+      applyShop(r.shop); render();
+      toast('✅ '+it.name+' '+L('mil gaya','added')+' (−'+r.price+' FC)');
+      refreshLive(true);
+    }catch(e){
+      toast(e.message==='insufficient_balance'
+        ? L('FC kam hai — pehle tasks karke kamao','Not enough FC — earn more from tasks first')
+        : e.message==='max_owned_reached' ? L('Ye item max ho gaya hai','You already own the maximum')
+        : e.message==='channel_join_required' ? '🔒 '+L('Pehle channel join + verify karo','Join + verify the channel first')
+        : L('Khareed nahi hui — dobara try karo','Purchase failed — try again'));
+      loadShop(true);
+    }finally{ shopBusy=false; renderShop(); }
+  });
+}
+async function useShopItem(itemId){
+  if(DEMO||shopBusy) return;
+  if(!requireChannel()) return;
+  shopBusy=true;
+  try{
+    const r=await api('/api/shop/use',{method:'POST',body:JSON.stringify({item_id:itemId})});
+    if(r.shop) applyShop(r.shop);
+    if(itemId==='streak_freeze'){
+      if(r.streak_info){ state.streakInfo=r.streak_info; state.streak=r.streak_info.streak_count; }
+      toast(r.mode==='restore'
+        ? '🧊 '+L('Streak bach gayi! Aaj check-in karke aage badhao','Streak saved! Check in today to continue')
+        : '🧊 '+L('Freeze arm ho gaya — aaj miss ho to streak bachegi','Freeze armed — your streak is safe if you miss today'));
+      render(); renderTasks();
+    } else if(itemId==='mining_boost'){
+      toast('🚀 '+L('Mining Boost lag gaya — claim par +'+r.bonus+' FC extra','Mining Boost applied — +'+r.bonus+' FC extra on claim'));
+      loadMining();
+    } else if(itemId==='neon_frame'){
+      state.frame='neon'; try{ localStorage.setItem('gh_frame','neon'); }catch(e){}
+      renderMyAvatar(); toast('🌈 Neon Frame lag gaya!');
+    }
+    refreshLive(true);
+  }catch(e){
+    const msgs={
+      freeze_not_needed:L('Aaj ka check-in ho chuka hai — freeze ki zaroorat nahi','Already checked in today — no freeze needed'),
+      freeze_not_applicable:L('Freeze abhi nahi lag sakta — streak zinda ho ya kal miss hua ho tab lagta hai','Freeze cannot be used now — it works when your streak is alive or missed yesterday'),
+      freeze_already_used:L('Freeze pehle se laga hai','Freeze already used'),
+      no_streak_freeze:L('Streak Freeze token nahi hai — FC Shop se lo','No Streak Freeze token — get one from the FC Shop'),
+      mining_not_active:L('Pehle mining shuru karo, phir boost lagao','Start mining first, then apply the boost'),
+      boost_already_applied:L('Is mining par boost pehle se laga hai','Boost already applied to this mining'),
+      no_mining_boost:L('Mining Boost token nahi hai — FC Shop se lo','No Mining Boost token — get one from the FC Shop'),
+      item_not_owned:L('Ye item tumhare paas nahi hai','You do not own this item'),
+      channel_join_required:'🔒 '+L('Pehle channel join + verify karo','Join + verify the channel first'),
+    };
+    toast(msgs[e.message]||L('Use nahi hua — dobara try karo','Could not use — try again'));
+    loadShop(true);
+  }finally{ shopBusy=false; renderShop(); }
+}
+setTimeout(()=>{ renderShop(); loadShop(true); updateSpinBtn(); }, 150);
 
 // ===== REAL-TIME REFRESH (live mode only) =====
 // Polls profile/wallet, tasks claimed state, leaderboard, downloads and
@@ -3665,6 +4457,8 @@ function applyProfile(r){
   if (r.streak_info){ state.streakInfo=r.streak_info; state.streak=r.streak_info.streak_count; }
   else state.streak=r.user.streak_count;
   state.uid=r.user.free_fire_uid||''; state.refCode=r.user.referral_code;
+  const _gu = r.game_uids || r.user.game_uids;
+  if (_gu) state.gameUids = { pubg:_gu.pubg||'', bgmi:_gu.bgmi||'' };
   document.getElementById('pReg').textContent=(r.user.created_at||'').slice(0,10)||'—';
   state.level = r.level ?? r.user.level ?? 1;
   state.xp = r.xp ?? r.user.xp ?? 0;
@@ -3682,11 +4476,21 @@ function applyProfile(r){
     if (nm) state.myName = nm;
   }
   if (r.selected_frame !== undefined) state.frame = r.selected_frame;
+  if (r.inventory) state.shopInventory = r.inventory;
+  if (r.reminder_prefs) applyReminderPrefs(r.reminder_prefs);
+  state.badges = r.badges || state.badges || [];
+  const fl2=document.getElementById('frameLabel');
+  if(fl2 && state.badges.includes('vip') && !fl2.querySelector('.vipbadge')){
+    const vb=document.createElement('span'); vb.className='vipbadge'; vb.textContent='👑 VIP';
+    fl2.appendChild(vb);
+  }
   try{ if(state.frame) localStorage.setItem('gh_frame', state.frame); }catch(e){}
   const ab=document.getElementById('adminPanelBtn'); if(ab) ab.style.display = state.isAdmin ? 'block' : 'none';
   applyAppSettings(r.app_settings);
   applyClaimedFromApi(r.claimed_today);
-  render(); renderTasks();
+  if (r.vip) state.vip = r.vip;
+  render(); renderTasks(); renderMediumLow();
+  maybeShowTour(r.tour_completed);
 }
 function applyTasks(r){
   let done=[];
@@ -3724,10 +4528,17 @@ async function refreshLive(force){
     loadActivity(),
     loadDownloads(),
     loadFFTasks(),
+    loadBattleTasks('pubg'),
+    loadBattleTasks('bgmi'),
     loadMining(),
+    loadShop(true),
     loadAchievements(),
+    loadMediumLow(),
     api('/api/referral').then(r=>{
-      state.refHistory = r.history || []; renderRefList();
+      state.refHistory = r.history || [];
+      state.refProgress = r.progress || null;
+      state.refRewards = r.rewards || null;
+      renderRefList();
       state.refInvitedCount = r.history.length;
       state.refSuccessCount = r.history.filter(x=>x.status==='rewarded').length;
       document.getElementById('refInvited').textContent=state.refInvitedCount;
@@ -3763,9 +4574,566 @@ function startRealtime(){
 }
 if (!DEMO) startRealtime();
 
+// ===== MEDIUM+LOW: Tour / Events / Season / Squad / Poll / Gift / VIP / Snake =====
+state.ml = null; state.vip = state.vip || null;
+function mlErr(e){
+  const m = e && e.message;
+  if (m==='channel_join_required') toast('🔒 '+L('Pehle channel join + verify karo','Join + verify the channel first'));
+  else if (m==='already_claimed' || m==='already_voted' || m==='already_in_squad' || m==='duplicate_gift')
+    toast('✅ '+L('Ye pehle hi ho chuka hai','Already done'));
+  else toast(L('Nahi hua — dobara try karo','Failed — try again')+(m?' ('+m+')':''));
+}
+async function loadMediumLow(){
+  if (DEMO){ renderMediumLow(); return; }
+  try{
+    const r = await api('/api/mediumlow');
+    state.ml = r; if (r.vip) state.vip = r.vip;
+    renderMediumLow();
+  }catch(e){ renderMediumLow(); throw e; }
+}
+function fmtDt(v){
+  if(!v) return '—';
+  const d = new Date(String(v).replace(' ','T')+'Z');
+  if (isNaN(d)) return String(v);
+  return d.toLocaleString(L('hi-IN','en-IN'), {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+}
+function renderMediumLow(){
+  renderPoll(); renderEvents(); renderSeason(); renderSquad();
+  renderGift(); renderVip(); renderShareCard(); renderSnakeHud();
+}
+function mlEmpty(icon, hing, en){
+  return '<div class="emptystate"><span class="eic">'+icon+'</span>'+L(hing,en)+'</div>';
+}
+// ----- Poll (Home) -----
+function renderPoll(){
+  const box=document.getElementById('pollHome'); if(!box) return;
+  const poll=state.ml && state.ml.poll;
+  if (DEMO || !poll){ box.innerHTML=''; return; }
+  const voted = poll.my_vote!==null && poll.my_vote!==undefined;
+  box.innerHTML='<div class="card"><div class="row between"><h3 style="margin:0">🗳️ '
+    +L('Aaj ka Poll','Today’s Poll')+'</h3><span class="glowbadge">POLL</span></div>'
+    +'<p style="margin:7px 0 2px"><b>'+escAttr(poll.question)+'</b></p>'
+    + poll.options.map(o=>'<button class="pollopt'+(poll.my_vote===o.index?' mine':'')
+      +'" '+(voted?'disabled':'')+' onclick="votePoll('+poll.id+','+o.index+')">'
+      +'<span class="pfill" style="width:'+(voted?o.percent:0)+'%"></span>'
+      +'<span class="prow"><span>'+escAttr(o.text)+(poll.my_vote===o.index?' ✅':'')+'</span>'
+      +(voted?'<span data-no-i18n>'+o.percent+'% • '+o.votes+'</span>':'')+'</span></button>').join('')
+    +'<div class="muted small">'+(voted
+      ? L('Tumhara vote mil gaya','Your vote is in')+' • '+poll.total_votes+' '+L('votes','votes')
+      : L('Ek option chuno — vote sirf ek baar hoga','Pick one option — you can vote only once'))
+    +'</div></div>';
+}
+async function votePoll(pollId, idx){
+  if (DEMO) return;
+  try{
+    const r=await api('/api/poll/vote',{method:'POST',body:JSON.stringify({poll_id:pollId,option_index:idx})});
+    if(state.ml) state.ml.poll=r.poll;
+    renderPoll(); toast('🗳️ '+L('Vote mil gaya, dhanyavaad!','Vote counted, thanks!'));
+  }catch(e){ mlErr(e); loadMediumLow().catch(()=>{}); }
+}
+// ----- Tournament / Events (Tasks) -----
+function renderEvents(){
+  const box=document.getElementById('eventsBox'); if(!box) return;
+  const events=(state.ml && state.ml.events)||[];
+  let html='<div class="card mystery"><div class="row between"><h3 style="margin:0">🏆 '
+    +L('Tournament / Events','Tournament / Events')+'</h3><span class="glowbadge">EVENT</span></div>'
+    +'<p class="muted small" style="margin:5px 0 0">'
+    +L('Event join karo — event ke dauraan jitna FC kamaoge, leaderboard mein wahi gintee hogi. Top 3 ko prize FC milega (Admin pay karega).',
+        'Join an event — FC you earn during the event counts on its leaderboard. Top 3 win prize FC (paid by Admin).')+'</p>';
+  if (DEMO) html+=mlEmpty('🏆','DEMO preview: asli events backend se aayenge.','DEMO preview: real events come from the backend.');
+  else if (!events.length) html+=mlEmpty('🏆','Abhi koi event live nahi hai — naya event aate hi yahan dikhega.','No event is live right now — new events will appear here.');
+  else html+=events.map(ev=>{
+    const ended = ev.status==='paid' || Date.now() >= Date.parse(String(ev.ends_at).replace(' ','T')+'Z');
+    return '<div style="border-top:1px solid var(--border);margin-top:11px;padding-top:11px">'
+      +'<div class="row between"><b>'+escAttr(ev.title)+'</b><span class="badge">'
+      +(ev.status==='paid'?L('Prize mil gaya','Prizes paid'):ended?L('Khatm','Ended'):'🔥 LIVE')+'</span></div>'
+      +(ev.description?'<div class="muted small">'+escAttr(ev.description)+'</div>':'')
+      +'<div class="muted small" data-no-i18n>🗓️ '+escAttr(fmtDt(ev.starts_at))+' → '+escAttr(fmtDt(ev.ends_at))
+      +' • 👥 '+ev.participants+'</div>'
+      +'<div class="small" style="margin:4px 0">🥇 '+ev.prizes[0]+' FC • 🥈 '+ev.prizes[1]+' FC • 🥉 '+ev.prizes[2]+' FC</div>'
+      +(ev.joined
+        ? '<div class="small">✅ '+L('Tum event mein ho','You are in')
+          +(ev.my_rank?' • '+L('Rank','Rank')+' #'+ev.my_rank+' • '+(ev.my_earned||0)+' FC':'')+'</div>'
+        : ended ? '' : '<button class="btn smallbtn" style="margin-top:6px" onclick="joinEvent('+ev.id+')">🏆 '
+          +L('Event Join Karo','Join Event')+'</button>')
+      +(ev.leaders && ev.leaders.length
+        ? '<div style="margin-top:7px">'+ev.leaders.map(l=>'<div class="evleader'+(l.is_me?' me':'')+'">'
+          +'<b style="width:26px" data-no-i18n>#'+l.rank+'</b>'
+          +avatarHTML(l.first_name,l.photo_url,l.level,l.frame,'av-sm')
+          +'<span class="grow"><b>'+escAttr(l.first_name)+'</b> <span class="muted small">⭐ LV '+l.level+'</span></span>'
+          +(l.prize?'<span class="badge" data-no-i18n>🏆 '+l.prize+'</span>':'')
+          +'<b class="coin" data-no-i18n>'+l.event_earned+' FC</b></div>').join('')+'</div>'
+        : '<div class="muted small" style="margin-top:6px">'+L('Abhi koi participant nahi — pehle tum bano!','No participants yet — be the first!')+'</div>')
+      +'</div>';
+  }).join('');
+  box.innerHTML=html+'</div>';
+}
+async function joinEvent(id){
+  if (DEMO) return;
+  if(!requireChannel()) return;
+  try{
+    const r=await api('/api/events/join',{method:'POST',body:JSON.stringify({event_id:id})});
+    if(state.ml) state.ml.events=r.events;
+    renderEvents(); toast('🏆 '+L('Event join ho gaya — ab FC kamao!','Joined the event — now earn FC!'));
+  }catch(e){ mlErr(e); }
+}
+// ----- Season Pass (Tasks, free 30 levels) -----
+function renderSeason(){
+  const box=document.getElementById('seasonBox'); if(!box) return;
+  const st=state.ml && state.ml.season;
+  let html='<div class="card"><div class="row between"><h3 style="margin:0">🎫 '
+    +L('Season Pass (Free)','Season Pass (Free)')+'</h3><span class="glowbadge">30 LEVELS</span></div>'
+    +'<p class="muted small" style="margin:5px 0 0">'
+    +L('Har mahina naya season. Is mahine ki kamai se level badhega — har level ka reward ek baar claim karo. Koi paid pass nahi hai.',
+        'A new season every month. This month’s earnings raise your level — claim each level reward once. There is no paid pass.')+'</p>';
+  if (DEMO || !st) html+=mlEmpty('🎫','DEMO preview: season progress backend se aayega.','DEMO preview: season progress comes from the backend.');
+  else {
+    html+='<div class="row between" style="margin-top:8px"><span class="small"><b data-no-i18n>'
+      +escAttr(st.season_id)+'</b> • '+L('Level','Level')+' <b data-no-i18n>'+st.current_level+'/30</b></span>'
+      +'<span class="small" data-no-i18n>🪙 '+st.earned+' FC</span></div>'
+      +(st.next_need!==null && st.next_need!==undefined
+        ? '<div class="gatebar"><i style="width:'+Math.min(100,Math.round(st.earned/Math.max(1,st.next_need)*100))+'%"></i></div>'
+          +'<div class="muted small">'+L('Agla level','Next level')+': '+Math.max(0,st.next_need-st.earned)+' FC '+L('aur kamao','more to earn')+'</div>'
+        : '<div class="muted small">👑 '+L('Season ke saare level khul gaye!','All season levels unlocked!')+'</div>')
+      +'<div class="seasontrack">'+st.levels.map(l=>'<div class="seasonlvl'
+        +(l.claimed?' claimed':l.unlocked?' unlocked':'')+'">'
+        +'<div class="slvl">LV '+l.level+'</div><div class="srew" data-no-i18n>'+l.reward+' FC</div>'
+        +'<div class="sneed" data-no-i18n>'+l.need+' FC</div>'
+        +(l.claimed?'<div class="small" style="color:var(--muted);font-weight:900;margin-top:5px">✅ '+L('Claimed','Claimed')+'</div>'
+          : l.unlocked?'<button class="btn" onclick="claimSeason('+l.level+')">'+L('Claim','Claim')+'</button>'
+          :'<div class="small" style="margin-top:5px">🔒</div>')
+        +'</div>').join('')+'</div>';
+  }
+  box.innerHTML=html+'</div>';
+}
+async function claimSeason(level){
+  if (DEMO) return;
+  if(!requireChannel()) return;
+  try{
+    const r=await api('/api/season/claim',{method:'POST',body:JSON.stringify({level})});
+    if(state.ml) state.ml.season=r.season;
+    if(r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+    render(); renderSeason();
+    toast('🎫 '+L('Season Level','Season Level')+' '+level+': +'+r.reward+' FC');
+    refreshLive(true);
+  }catch(e){ mlErr(e); loadMediumLow().catch(()=>{}); }
+}
+// ----- Squad (Tasks) -----
+function renderSquad(){
+  const box=document.getElementById('squadBox'); if(!box) return;
+  const prevName=(document.getElementById('squadName')||{}).value||'';
+  const prevCode=(document.getElementById('squadCode')||{}).value||'';
+  const sq=state.ml && state.ml.squad && state.ml.squad.squad;
+  let html='<div class="card"><div class="row between"><h3 style="margin:0">🛡️ Squad</h3>'
+    +'<span class="glowbadge">TEAM</span></div>'
+    +'<p class="muted small" style="margin:5px 0 0">'
+    +L('Doston ke saath squad banao ya code se join karo. Squad earned = sab members ki join ke baad ki asal kamai.',
+        'Create a squad with friends or join with a code. Squad earned = members’ real earnings since joining.')+'</p>';
+  if (DEMO) html+=mlEmpty('🛡️','DEMO preview: asli squad backend se chalega.','DEMO preview: real squads run on the backend.');
+  else if (!sq){
+    html+='<div class="linkrow" style="margin-top:10px"><input id="squadName" maxlength="24" placeholder="'
+      +L('Squad ka naam (jaise Pro Gamers)','Squad name (e.g. Pro Gamers)')+'">'
+      +'<button class="btn smallbtn" onclick="createSquad()">'+L('Squad Banao','Create Squad')+'</button></div>'
+      +'<div class="linkrow" style="margin-top:8px"><input id="squadCode" maxlength="9" placeholder="'
+      +L('Squad code daalo (SQ-XXXXXX)','Enter squad code (SQ-XXXXXX)')+'" style="text-transform:uppercase">'
+      +'<button class="btn smallbtn secondary" onclick="joinSquad()">'+L('Join Karo','Join')+'</button></div>';
+  } else {
+    html+='<div class="row between" style="margin-top:9px"><b style="font-size:16px">🛡️ '+escAttr(sq.name)+'</b>'
+      +'<span class="badge" data-no-i18n>👥 '+sq.member_count+'/'+sq.max_members+'</span></div>'
+      +'<div class="small" style="margin:4px 0">'+L('Squad earned','Squad earned')
+      +': <b class="coin" data-no-i18n>🪙 '+sq.squad_earned+' FC</b></div>'
+      +'<div class="linkrow"><input readonly value="'+escAttr(sq.code)+'" data-no-i18n>'
+      +'<button class="btn smallbtn" onclick="copySquadCode()">📋 '+L('Code Copy','Copy Code')+'</button></div>'
+      +'<div style="margin-top:8px">'+sq.members.map(m=>'<div class="sqmember'+(m.is_me?' me':'')+'">'
+        +'<b style="width:26px" data-no-i18n>#'+m.rank+'</b>'
+        +avatarHTML(m.first_name,m.photo_url,m.level,m.frame,'av-sm')
+        +'<span class="grow"><b>'+escAttr(m.first_name)+'</b>'
+        +(m.role==='owner'?' 👑':'')+' <span class="muted small">⭐ LV '+m.level+'</span></span>'
+        +'<b class="coin" data-no-i18n>'+m.squad_earned+' FC</b></div>').join('')+'</div>'
+      +'<button class="btn secondary" style="margin-top:10px" onclick="leaveSquad()">🚪 '
+      +L('Squad Chhodo','Leave Squad')+'</button>';
+  }
+  box.innerHTML=html+'</div>';
+  const nEl=document.getElementById('squadName'), cEl=document.getElementById('squadCode');
+  if(nEl && prevName) nEl.value=prevName;
+  if(cEl && prevCode) cEl.value=prevCode;
+}
+function copySquadCode(){
+  const sq=state.ml && state.ml.squad && state.ml.squad.squad; if(!sq) return;
+  if(navigator.clipboard) navigator.clipboard.writeText(sq.code);
+  toast('📋 '+L('Squad code copy ho gaya','Squad code copied'));
+}
+async function createSquad(){
+  const name=(document.getElementById('squadName')||{}).value||'';
+  try{
+    const r=await api('/api/squad/create',{method:'POST',body:JSON.stringify({name})});
+    if(state.ml) state.ml.squad=r; renderSquad();
+    toast('🛡️ '+L('Squad ban gaya! Code doston ko bhejo','Squad created! Share the code with friends'));
+  }catch(e){
+    if(e.message==='invalid_squad_name') toast(L('Squad naam kam se kam 3 akshar ka rakho','Squad name needs at least 3 characters'));
+    else mlErr(e);
+  }
+}
+async function joinSquad(){
+  const code=(document.getElementById('squadCode')||{}).value||'';
+  try{
+    const r=await api('/api/squad/join',{method:'POST',body:JSON.stringify({code})});
+    if(state.ml) state.ml.squad=r; renderSquad();
+    toast('🛡️ '+L('Squad join ho gaya!','Joined the squad!'));
+  }catch(e){
+    if(e.message==='squad_not_found') toast(L('Ye squad code nahi mila','Squad code not found'));
+    else if(e.message==='squad_full') toast(L('Squad full hai (20 members)','Squad is full (20 members)'));
+    else mlErr(e);
+  }
+}
+async function leaveSquad(){
+  askConfirm(L('Squad chhod dein? Squad earned mein tumhari gintee hat jayegi.',
+    'Leave the squad? Your earnings will stop counting for it.'), async ()=>{
+    try{
+      await api('/api/squad/leave',{method:'POST',body:'{}'});
+      if(state.ml) state.ml.squad={squad:null};
+      renderSquad(); toast('🚪 '+L('Squad chhod diya','Left the squad'));
+    }catch(e){ mlErr(e); }
+  });
+}
+// ----- Gift FC (Wallet) -----
+function renderGift(){
+  const box=document.getElementById('giftBox'); if(!box) return;
+  const prevTo=(document.getElementById('giftTo')||{}).value||'';
+  const prevAmt=(document.getElementById('giftAmount')||{}).value||'';
+  const g=state.ml && state.ml.gift;
+  box.innerHTML='<div class="card"><div class="row between"><h3 style="margin:0">🎁 '
+    +L('Dost ko FC Gift Karo','Gift FC to a Friend')+'</h3><span class="glowbadge">'
+    +L('KOI FEE NAHI','NO FEE')+'</span></div>'
+    +'<p class="muted small" style="margin:5px 0 0">'
+    +L('Dost ka referral code, @username ya internal ID daalo. Ek gift 10–100 FC, roz ki limit tumhare VIP tier par hai. Gift kamai nahi gintee — leaderboard par asar nahi padega.',
+        'Enter your friend’s referral code, @username or internal ID. One gift is 10–100 FC; the daily limit depends on your VIP tier. Gifts do not count as earnings, so they never affect the leaderboard.')+'</p>'
+    +(DEMO||!g ? mlEmpty('🎁','DEMO preview: asli gift backend se jayega.','DEMO preview: real gifts go through the backend.')
+      : '<div class="small" style="margin-top:8px">'+L('Aaj bheja','Sent today')
+        +': <b data-no-i18n>'+g.sent_today+'/'+g.daily_cap+' FC</b> • '+L('Bacha','Left')
+        +': <b data-no-i18n>'+g.remaining_today+' FC</b></div>'
+        +'<input id="giftTo" style="margin-top:9px" placeholder="'
+        +L('Referral code / @username / internal ID','Referral code / @username / internal ID')+'" autocomplete="off">'
+        +'<div class="linkrow" style="margin-top:8px"><input id="giftAmount" type="number" inputmode="numeric" min="10" max="100" placeholder="'
+        +L('FC amount (10–100)','FC amount (10–100)')+'">'
+        +'<button class="btn smallbtn" onclick="sendGift()">🎁 '+L('Gift Bhejo','Send Gift')+'</button></div>')
+    +'</div>';
+  const tEl=document.getElementById('giftTo'), aEl=document.getElementById('giftAmount');
+  if(tEl && prevTo) tEl.value=prevTo;
+  if(aEl && prevAmt) aEl.value=prevAmt;
+}
+async function sendGift(){
+  if (DEMO) return;
+  if(!requireChannel()) return;
+  const to=((document.getElementById('giftTo')||{}).value||'').trim();
+  const amount=Math.floor(Number((document.getElementById('giftAmount')||{}).value)||0);
+  if(!to){ toast(L('Dost ka code/username/ID daalo','Enter your friend’s code/username/ID')); return; }
+  if(!(amount>=10&&amount<=100)){ toast(L('Gift 10–100 FC ke beech rakho','Keep the gift between 10–100 FC')); return; }
+  askConfirm('🎁 '+amount+' FC '+L('dost ko bhejein? Koi fee nahi kategi.','to your friend? No fee will be charged.'), async ()=>{
+    try{
+      const r=await api('/api/wallet/gift',{method:'POST',body:JSON.stringify({
+        to, amount,
+        idempotency_key:'gift:'+Date.now()+':'+Math.floor(Math.random()*1e9)})});
+      if(state.ml) state.ml.gift=r.gift;
+      if(r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+      render(); renderGift();
+      toast('🎁 '+amount+' FC '+L('bhej diya','sent')+(r.to&&r.to.first_name?' — '+r.to.first_name:''));
+      refreshLive(true);
+    }catch(e){
+      if(e.message==='recipient_not_found') toast(L('Ye dost nahi mila — code/username check karo','Friend not found — check the code/username'));
+      else if(e.message==='cannot_gift_self') toast(L('Khud ko gift nahi kar sakte','You cannot gift yourself'));
+      else if(e.message==='gift_daily_cap_reached') toast(L('Aaj ki gift limit poori ho gayi','Today’s gift limit is reached'));
+      else if(e.message==='insufficient_balance') toast(L('Balance kam hai','Not enough balance'));
+      else mlErr(e);
+      loadMediumLow().catch(()=>{});
+    }
+  });
+}
+// ----- VIP tiers (Profile) -----
+const VIP_NAMES={bronze:['Bronze','Bronze'],silver:['Silver','Silver'],gold:['Gold','Gold'],
+  platinum:['Platinum','Platinum'],diamond:['Diamond','Diamond'],legend:['Legend','Legend']};
+const VIP_TIERS_LOCAL=[
+  {id:'bronze',icon:'🥉',earned:0,level:1,gift_cap:200},
+  {id:'silver',icon:'🥈',earned:1000,level:5,gift_cap:300},
+  {id:'gold',icon:'🥇',earned:5000,level:10,gift_cap:400},
+  {id:'platinum',icon:'💠',earned:15000,level:20,gift_cap:600},
+  {id:'diamond',icon:'💎',earned:50000,level:50,gift_cap:1000},
+  {id:'legend',icon:'👑',earned:100000,level:100,gift_cap:1500}];
+function localVip(){
+  let idx=0;
+  VIP_TIERS_LOCAL.forEach((t,i)=>{ if(state.earned>=t.earned||state.level>=t.level) idx=i; });
+  const cur=VIP_TIERS_LOCAL[idx], next=VIP_TIERS_LOCAL[idx+1]||null;
+  return {tier:cur.id,icon:cur.icon,index:idx,gift_daily_cap:cur.gift_cap,
+    total_earned:state.earned,level:state.level,tiers:VIP_TIERS_LOCAL,
+    next:next?{...next,earned_left:Math.max(0,next.earned-state.earned),
+      level_left:Math.max(0,next.level-state.level)}:null};
+}
+function renderVip(){
+  const box=document.getElementById('vipBox'); if(!box) return;
+  const vip=state.vip || (state.ml && state.ml.vip) || localVip();
+  const name=(VIP_NAMES[vip.tier]||[vip.tier,vip.tier])[L('x','y')==='y'?1:0];
+  box.innerHTML='<div class="card"><div class="row between"><h3 style="margin:0">👑 VIP '
+    +L('Tier','Tier')+'</h3><span class="vipbadge" style="margin:0">'+vip.icon+' '+escAttr(name)+'</span></div>'
+    +'<p class="muted small" style="margin:5px 0 0">'
+    +L('Tier tumhari kul kamai ya level — jo pehle poora ho — us par badhta hai. Fayda: VIP badge, profile card par tier, aur roz zyada FC gift limit.',
+        'Your tier rises by total earnings or level — whichever you reach first. Perks: VIP badge, tier on your profile card, and a higher daily FC gift limit.')+'</p>'
+    +'<div class="small" style="margin-top:7px">'+L('Kul kamai','Total earned')
+    +': <b data-no-i18n>'+vip.total_earned+' FC</b> • '+L('Level','Level')
+    +' <b data-no-i18n>'+vip.level+'</b> • '+L('Roz gift limit','Daily gift limit')
+    +': <b data-no-i18n>'+vip.gift_daily_cap+' FC</b></div>'
+    +(vip.next?'<div class="muted small">'+L('Agla tier','Next tier')+' '+(vip.next.icon||'')
+      +' <b>'+escAttr((VIP_NAMES[vip.next.id]||[vip.next.id])[0])+'</b>: '
+      +vip.next.earned_left+' FC '+L('kamai aur, ya','more earned, or')+' '
+      +vip.next.level_left+' '+L('level aur','more levels')+'</div>'
+      :'<div class="muted small">👑 '+L('Sabse upar wala tier hai!','You are at the top tier!')+'</div>')
+    +'<div class="vipgrid">'+(vip.tiers||[]).map((t,i)=>'<div class="viptier'
+      +(i===vip.index?' on':'')+'"><div class="vic">'+t.icon+'</div><b>'
+      +escAttr((VIP_NAMES[t.id]||[t.id])[0])+'</b>'
+      +'<div class="muted small" data-no-i18n>'+t.earned+' FC / LV '+t.level+'</div>'
+      +'<div class="muted small" data-no-i18n>🎁 '+t.gift_cap+'/day</div></div>').join('')
+    +'</div></div>';
+}
+// ----- Profile share card -----
+function shareCardText(){
+  const vip=state.vip || (state.ml && state.ml.vip);
+  const tier=vip ? vip.icon+' '+(VIP_NAMES[vip.tier]||[vip.tier])[0]+' VIP' : '';
+  return '🎮 Gaming Hub — '+(state.myName||'Player')+'\n'
+    +'⭐ Level '+state.level+(tier?' • '+tier:'')+'\n'
+    +'🪙 '+L('Kul kamai','Total earned')+': '+state.earned+' FC\n'
+    +'👥 '+L('Mera referral code','My referral code')+': '+state.refCode+'\n'
+    +'https://t.me/'+BOT_USERNAME+'?start='+state.refCode;
+}
+function renderShareCard(){
+  const box=document.getElementById('shareBox'); if(!box) return;
+  const vip=state.vip || (state.ml && state.ml.vip);
+  box.innerHTML='<div class="card"><h3>📇 '+L('Mera Profile Card','My Profile Card')+'</h3>'
+    +'<div class="sharecard"><div style="font-size:30px">🎮</div>'
+    +'<div class="scname">'+escAttr(state.myName||'Player')+'</div>'
+    +'<div class="small" data-no-i18n>⭐ LV '+state.level
+    +(vip?' • '+vip.icon+' '+escAttr((VIP_NAMES[vip.tier]||[vip.tier])[0])+' VIP':'')+'</div>'
+    +'<div class="scstats"><div><b data-no-i18n>'+state.earned+'</b><span>'+L('Kul kamai FC','Total earned FC')+'</span></div>'
+    +'<div><b data-no-i18n>'+state.balance+'</b><span>'+L('Balance FC','Balance FC')+'</span></div>'
+    +'<div><b data-no-i18n>'+escAttr(state.refCode||'—')+'</b><span>'+L('Referral code','Referral code')+'</span></div></div></div>'
+    +'<div class="stepbtns" style="margin-top:10px">'
+    +'<button class="btn secondary" onclick="copyShareCard()">📋 '+L('Card Copy Karo','Copy Card')+'</button>'
+    +'<button class="btn" onclick="shareProfileCard()">📤 '+L('Share Karo','Share')+'</button></div></div>';
+}
+function copyShareCard(){
+  const text=shareCardText();
+  if(navigator.clipboard) navigator.clipboard.writeText(text);
+  toast('📋 '+L('Profile card copy ho gaya','Profile card copied'));
+}
+function shareProfileCard(){
+  const text=shareCardText();
+  const link='https://t.me/'+BOT_USERNAME+'?start='+state.refCode;
+  if(navigator.share){ navigator.share({title:'Gaming Hub',text,url:link}).catch(()=>{}); return; }
+  const share='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(text);
+  if(tg&&tg.openTelegramLink) tg.openTelegramLink(share); else window.open(share,'_blank');
+}
+// ----- Welcome tour (first open, skip, once) -----
+const TOUR_STEPS=[
+  {icon:'🎮', hing:'Gaming Hub mein swagat hai!', en:'Welcome to Gaming Hub!',
+   dhing:'Free Fire, PUBG, BGMI, Ludo aur Snake khelo — roz FC coins kamao. FC non-cash points hain.',
+   den:'Play Free Fire, PUBG, BGMI, Ludo and Snake — earn FC coins daily. FC are non-cash points.'},
+  {icon:'📣', hing:'Pehle channel join karo', en:'Join the channel first',
+   dhing:'Tasks page par channel join + Verify Join dabao. Verify hote hi saare tasks, season pass aur events khul jayenge.',
+   den:'On the Tasks page, join the channel and tap Verify Join. Once verified, all tasks, the season pass and events unlock.'},
+  {icon:'✅', hing:'Roz ke rewards', en:'Daily rewards',
+   dhing:'Daily check-in streak, quiz, spin, mystery chest, mining aur promo code — roz aao, streak mat todo!',
+   den:'Daily check-in streak, quiz, spin, mystery chest, mining and promo codes — come daily and keep your streak!'},
+  {icon:'🏆', hing:'Tournament, Season aur Squad', en:'Tournament, Season and Squad',
+   dhing:'Tasks mein tournament join karo, free Season Pass ke 30 level claim karo, aur doston ke saath squad banao.',
+   den:'In Tasks, join tournaments, claim the free 30-level Season Pass, and build a squad with friends.'},
+  {icon:'👛', hing:'Wallet aur gift', en:'Wallet and gifts',
+   dhing:'Wallet mein balance, FC Shop aur dost ko FC gift milega. Profile mein tumhara VIP tier aur share card hai.',
+   den:'Your Wallet has your balance, the FC Shop and FC gifts for friends. Your VIP tier and share card are in Profile.'},
+];
+let tourStep=0, tourShown=false;
+function maybeShowTour(serverCompleted){
+  if (tourShown) return;
+  let local=false; try{ local=localStorage.getItem('gh_tour_done')==='1'; }catch(e){}
+  if (serverCompleted || local){
+    try{ localStorage.setItem('gh_tour_done','1'); }catch(e){}
+    return;
+  }
+  tourShown=true; tourStep=0; renderTour();
+  const m=document.getElementById('tourModal'); if(m) m.classList.add('open');
+}
+function renderTour(){
+  const box=document.getElementById('tourBox'); if(!box) return;
+  const st=TOUR_STEPS[tourStep], last=tourStep===TOUR_STEPS.length-1;
+  box.innerHTML='<div class="tic2">'+st.icon+'</div><h3>'+L(st.hing,st.en)+'</h3>'
+    +'<p class="muted" style="margin:0">'+L(st.dhing,st.den)+'</p>'
+    +'<div class="tourdots">'+TOUR_STEPS.map((_,i)=>'<i class="'+(i===tourStep?'on':'')+'"></i>').join('')+'</div>'
+    +'<div class="stepbtns" style="margin-top:12px">'
+    +(tourStep>0?'<button class="btn secondary" onclick="tourNav(-1)">‹ '+L('Peeche','Back')+'</button>':'')
+    +'<button class="btn" onclick="'+(last?'finishTour()':'tourNav(1)')+'">'
+    +(last?'🎉 '+L('Shuru Karo','Get Started'):L('Aage','Next')+' ›')+'</button></div>'
+    +(last?'':'<button class="btn secondary" style="margin-top:9px" onclick="finishTour()">'
+      +L('Skip karo','Skip')+'</button>');
+}
+function tourNav(d){ tourStep=Math.max(0,Math.min(TOUR_STEPS.length-1,tourStep+d)); renderTour(); }
+async function finishTour(){
+  const m=document.getElementById('tourModal'); if(m) m.classList.remove('open');
+  try{ localStorage.setItem('gh_tour_done','1'); }catch(e){}
+  if(!DEMO){ try{ await api('/api/tour/complete',{method:'POST',body:'{}'}); }catch(e){} }
+}
+setTimeout(()=>{ if(DEMO) maybeShowTour(false); }, 600);
+// ----- Snake game -----
+const SNAKE_N=17;
+let snake={cells:[[8,8],[7,8],[6,8]],dir:[1,0],nextDir:[1,0],food:[12,8],score:0,
+  timer:null,sessionId:null,playing:false,startedAt:0};
+function renderSnakeHud(){
+  const sc=document.getElementById('snakeScore'), be=document.getElementById('snakeBest'),
+        td=document.getElementById('snakeToday');
+  if(sc) sc.textContent=snake.score;
+  const st=state.ml && state.ml.snake;
+  if(be) be.textContent=Math.max(st?st.best_score||0:0, snake.score);
+  if(td) td.textContent=(st?st.fc_today||0:0)+'/50';
+}
+function snakeFood(){
+  while(true){
+    const f=[Math.floor(Math.random()*SNAKE_N),Math.floor(Math.random()*SNAKE_N)];
+    if(!snake.cells.some(c=>c[0]===f[0]&&c[1]===f[1])) return f;
+  }
+}
+function drawSnake(){
+  const cv=document.getElementById('snakeCanvas'); if(!cv) return;
+  const ctx=cv.getContext('2d'), cell=cv.width/SNAKE_N;
+  ctx.fillStyle='#0b1020'; ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle='rgba(124,58,237,.16)'; ctx.lineWidth=1;
+  for(let i=1;i<SNAKE_N;i++){
+    ctx.beginPath(); ctx.moveTo(i*cell,0); ctx.lineTo(i*cell,cv.height); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,i*cell); ctx.lineTo(cv.width,i*cell); ctx.stroke();
+  }
+  ctx.font=(cell*0.95)+'px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('🍎',(snake.food[0]+0.5)*cell,(snake.food[1]+0.5)*cell+1);
+  snake.cells.forEach((c,i)=>{
+    ctx.fillStyle=i===0?'#4ade80':(i%2?'#22c55e':'#16a34a');
+    const pad=i===0?1.5:2.5;
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(c[0]*cell+pad,c[1]*cell+pad,cell-pad*2,cell-pad*2,5);
+    else ctx.rect(c[0]*cell+pad,c[1]*cell+pad,cell-pad*2,cell-pad*2);
+    ctx.fill();
+    if(i===0){ ctx.fillStyle='#052e16';
+      ctx.beginPath(); ctx.arc((c[0]+0.38)*cell,(c[1]+0.4)*cell,2,0,7); ctx.fill();
+      ctx.beginPath(); ctx.arc((c[0]+0.66)*cell,(c[1]+0.4)*cell,2,0,7); ctx.fill(); }
+  });
+}
+function snakeDir(x,y){
+  if(snake.dir[0]===-x && snake.dir[1]===-y) return; // ulta turn nahi
+  snake.nextDir=[x,y];
+}
+async function startSnake(){
+  if(snake.playing) return;
+  if(DEMO){ toast(L('DEMO preview: asli Snake reward backend se milega','DEMO preview: real Snake rewards come from the backend')); }
+  else{
+    if(!requireChannel()) return;
+    try{
+      const r=await api('/api/snake/start',{method:'POST',body:'{}'});
+      snake.sessionId=r.session_id;
+      if(state.ml) state.ml.snake=r.snake;
+    }catch(e){
+      if(e.message==='snake_daily_cap_reached')
+        toast('🐍 '+L('Aaj ka Snake reward cap poora ho gaya — kal phir khelo','Today’s Snake reward cap is reached — play again tomorrow'));
+      else mlErr(e);
+      return;
+    }
+  }
+  snake.cells=[[8,8],[7,8],[6,8]]; snake.dir=[1,0]; snake.nextDir=[1,0];
+  snake.score=0; snake.food=snakeFood(); snake.playing=true; snake.startedAt=Date.now();
+  const btn=document.getElementById('snakeStartBtn'); if(btn) btn.disabled=true;
+  const status=document.getElementById('snakeStatus');
+  if(status) status.textContent=L('Khel chal raha hai — khana khao! 🍎','Game on — eat the food! 🍎');
+  renderSnakeHud(); drawSnake();
+  clearInterval(snake.timer);
+  snake.timer=setInterval(snakeTick,150);
+}
+function snakeTick(){
+  snake.dir=snake.nextDir;
+  const head=[snake.cells[0][0]+snake.dir[0], snake.cells[0][1]+snake.dir[1]];
+  if(head[0]<0||head[1]<0||head[0]>=SNAKE_N||head[1]>=SNAKE_N
+     || snake.cells.some(c=>c[0]===head[0]&&c[1]===head[1])){
+    endSnake(); return;
+  }
+  snake.cells.unshift(head);
+  if(head[0]===snake.food[0]&&head[1]===snake.food[1]){
+    snake.score++; snake.food=snakeFood();
+    try{ buzz(12); }catch(e){}
+  } else snake.cells.pop();
+  renderSnakeHud(); drawSnake();
+}
+async function endSnake(){
+  clearInterval(snake.timer); snake.playing=false;
+  const btn=document.getElementById('snakeStartBtn'); if(btn) btn.disabled=false;
+  const status=document.getElementById('snakeStatus');
+  const score=snake.score;
+  if(DEMO || !snake.sessionId){
+    if(status) status.textContent=L('Game khatm! Score','Game over! Score')+': '+score
+      +' — '+L('asli FC backend se milega','real FC comes from the backend');
+    return;
+  }
+  if(status) status.textContent=L('Game khatm! Score','Game over! Score')+': '+score
+    +' — '+L('reward claim ho raha hai…','claiming reward…');
+  try{
+    const r=await api('/api/snake/claim',{method:'POST',body:JSON.stringify({
+      session_id:snake.sessionId, score})});
+    snake.sessionId=null;
+    if(state.ml) state.ml.snake=r.snake;
+    if(r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+    render(); renderSnakeHud();
+    if(status) status.textContent='🎉 '+L('Score','Score')+' '+score+' — +'+r.reward+' FC '
+      +L('mil gaye! Aaj ke Snake FC','earned! Snake FC today')+': '
+      +(r.snake?r.snake.fc_today:0)+'/50';
+    if(r.reward>0) toast('🐍 +'+r.reward+' FC');
+    refreshLive(true);
+  }catch(e){
+    if(status) status.textContent=L('Game khatm! Score','Game over! Score')+': '+score
+      +' — '+L('reward claim nahi hua','reward claim failed');
+    mlErr(e); loadMediumLow().catch(()=>{});
+  }
+}
+document.addEventListener('keydown',e=>{
+  const view=document.getElementById('view-snake');
+  if(!view || !view.classList.contains('active')) return;
+  const map={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],
+    w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+  const d=map[e.key]; if(d){ e.preventDefault(); snakeDir(d[0],d[1]); }
+});
+(function(){
+  const cv=document.getElementById('snakeCanvas'); if(!cv) return;
+  let sx=0, sy=0;
+  cv.addEventListener('touchstart',e=>{ const t=e.touches[0]; sx=t.clientX; sy=t.clientY; },{passive:true});
+  cv.addEventListener('touchmove',e=>{
+    e.preventDefault();
+    const t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<24) return;
+    if(Math.abs(dx)>Math.abs(dy)) snakeDir(dx>0?1:-1,0); else snakeDir(0,dy>0?1:-1);
+    sx=t.clientX; sy=t.clientY;
+  },{passive:false});
+})();
+
 // ===== LANGUAGE (Hinglish / English) =====
 // Dictionary keyed by the original Hinglish string: [hinglish, english]
 const I18N = [
+["🐍 Snake live hai — 5 mystery games jald aa rahe hain","🐍 Snake is live — 5 mystery games coming soon"],
+["🐍 Snake live hai — khelo, score banao, FC kamao. Baaki games ke naam abhi mystery hain ❓","🐍 Snake is live — play, score and earn FC. The other game names are still a mystery ❓"],
+["Khana khao, snake lamba karo. Har khana = 2 FC, ek game max 50 FC, roz max 50 FC (3 claim). Reward server cap se milega.","Eat food to grow the snake. Each food = 2 FC, max 50 FC per game, max 50 FC per day (3 claims). Rewards are capped by the server."],
+["Start dabao, phir arrow / swipe se snake ghumao","Tap Start, then steer with arrows / swipe"],
+["▶️ Snake Shuru Karo","▶️ Start Snake"],
+["Aaj ke FC","Today's FC"],
+["Coins non-cash promotional points hain — cash/deposit/withdrawal nahi. Dost ko app ke andar FC gift kar sakte ho.","Coins are non-cash promotional points — no cash/deposit/withdrawal. You can gift FC to a friend inside the app."],
+["🛒 FC Shop","🛒 FC Shop"],
+["Apne FC points se app ke items khareedo — Extra Spin, Streak Freeze, Mining Boost, Neon Frame aur VIP Badge. FC non-cash points hain, cash kuch nahi milega.","Buy app items with your FC points — Extra Spin, Streak Freeze, Mining Boost, Neon Frame and VIP Badge. FC are non-cash points; no cash is paid out."],
+["Shop load ho raha hai…","Loading shop…"],
+["All-Time","All-Time"],
+["📅 Weekly","📅 Weekly"],
+["Streak Reminder","Streak Reminder"],
+["Streak tootne ka khatra ho to bot message bhejo","Send a bot message when your streak is at risk"],
+["Mining claim ready hone par bot message bhejo","Send a bot message when mining is ready to claim"],
+["Dost ko invite karo — dost channel join + verify kare to","Invite a friend — when they join + verify the channel,"],
+["dono ko","both of you"],
+["reward milega: tumhe bhi, dost ko bhi. Sirf ek baar, server verify karega.","get rewarded: you and your friend. Once only, server-verified."],
 ["App mein sudhaar chal raha hai. Kuch der ke liye claims band hain, balance aur history dikh raha hai. Thodi der baad phir try karo.","The app is being improved. Claims are paused for a while; your balance and history are still visible. Please try again shortly."],
 ["⬇️ Install File Download Karo","⬇️ Download Install File"],
 ["🤖 Android APK — Coming Soon. Abhi asli APK nahi hai, upar wala install hi sahi tareeka hai.","🤖 Android APK — Coming Soon. There is no real APK yet; the install above is the right way."],
@@ -4396,6 +5764,52 @@ const I18N = [
 ["2-4 players, jeet par +50 FC","2-4 players, +50 FC for a win"],
 ["✅ Sahi jawab! (DEMO — asli coins backend se milenge)","✅ Correct answer! (DEMO — real coins come from the backend)"],
 ["❌ Galat jawab — koi coin nahi mila","❌ Wrong answer — no coins given"],
+["Aur Games", "More Games"],
+["🎮 Kholo", "🎮 Open"],
+["🔥 Tasks", "🔥 Tasks"],
+["🪖 Tasks", "🪖 Tasks"],
+["🏆 Tasks", "🏆 Tasks"],
+["🎲 Khelo", "🎲 Play"],
+["👥 Room", "👥 Room"],
+["2-4 Players • jeet par +50 FC", "2-4 Players • +50 FC for a win"],
+["UID save karo, daily tasks karo", "Save your UID, do daily tasks"],
+["PUBG Mobile tasks complete karke FC coins kamao.", "Complete PUBG Mobile tasks to earn FC coins."],
+["BGMI tasks complete karke FC coins kamao.", "Complete BGMI tasks to earn FC coins."],
+["🎮 PUBG Mobile Kholo", "🎮 Open PUBG Mobile"],
+["🎮 BGMI Kholo", "🎮 Open BGMI"],
+["Mobile mein installed PUBG Mobile khul jayega", "The PUBG Mobile installed on your mobile will open"],
+["Mobile mein installed BGMI khul jayega", "The BGMI installed on your mobile will open"],
+["⬇️ Game nahi hai? Play Store se download karo", "⬇️ Don't have the game? Download it from Play Store"],
+["Mera PUBG Mobile UID", "My PUBG Mobile UID"],
+["Mera BGMI UID", "My BGMI UID"],
+["PUBG Mobile UID daalo (sirf numbers)", "Enter PUBG Mobile UID (numbers only)"],
+["BGMI UID daalo (sirf numbers)", "Enter BGMI UID (numbers only)"],
+["🪖 PUBG Mobile Tasks", "🪖 PUBG Mobile Tasks"],
+["🏆 BGMI Tasks", "🏆 BGMI Tasks"],
+["UID save karne ke baad PUBG Mobile tasks khulenge 🔒", "PUBG Mobile tasks will unlock after you save your UID 🔒"],
+["UID save karne ke baad BGMI tasks khulenge 🔒", "BGMI tasks will unlock after you save your UID 🔒"],
+["Daily PUBG Play", "Daily PUBG Play"],
+["Daily BGMI Play", "Daily BGMI Play"],
+["Chicken Dinner Challenge", "Chicken Dinner Challenge"],
+["Winner Challenge", "Winner Challenge"],
+["PUBG Mobile UID save karne ka bonus — sirf ek baar", "Bonus for saving your PUBG Mobile UID — one time only"],
+["BGMI UID save karne ka bonus — sirf ek baar", "Bonus for saving your BGMI UID — one time only"],
+["Aaj PUBG Mobile mein ek match khelo, phir claim karo", "Play one PUBG Mobile match today, then claim"],
+["Aaj BGMI mein ek match khelo, phir claim karo", "Play one BGMI match today, then claim"],
+["Aaj PUBG Mobile mein Chicken Dinner (jeet) karo, phir claim karo", "Get a Chicken Dinner (win) in PUBG Mobile today, then claim"],
+["Aaj BGMI mein ek match jeeto, phir claim karo", "Win one BGMI match today, then claim"],
+["ne PUBG Mobile UID Bonus liya", "claimed the PUBG Mobile UID Bonus"],
+["ne PUBG Mobile Daily Play task kiya", "did the PUBG Mobile Daily Play task"],
+["ne Chicken Dinner Challenge complete kiya", "completed the Chicken Dinner Challenge"],
+["ne BGMI UID Bonus liya", "claimed the BGMI UID Bonus"],
+["ne BGMI Daily Play task kiya", "did the BGMI Daily Play task"],
+["ne BGMI Winner Challenge complete kiya", "completed the BGMI Winner Challenge"],
+["Tumne PUBG Mobile UID Bonus liya", "You claimed the PUBG Mobile UID Bonus"],
+["Tumne PUBG Mobile Daily Play task kiya", "You did the PUBG Mobile Daily Play task"],
+["Tumne Chicken Dinner Challenge complete kiya", "You completed the Chicken Dinner Challenge"],
+["Tumne BGMI UID Bonus liya", "You claimed the BGMI UID Bonus"],
+["Tumne BGMI Daily Play task kiya", "You did the BGMI Daily Play task"],
+["Tumne BGMI Winner Challenge complete kiya", "You completed the BGMI Winner Challenge"],
 ["Claim karo","Claim"]
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, english]
@@ -4546,7 +5960,7 @@ function setLang(lang){
   document.querySelectorAll('[data-lang-btn]').forEach(b=>
     b.classList.toggle('active', b.dataset.langBtn===lang));
   applyI18n();
-  try{ renderDailyMissions(); renderAchievements(); renderGames(); renderTxList(); renderRefTiers(); }catch(e){}
+  try{ renderDailyMissions(); renderAchievements(); renderGames(); renderTxList(); renderRefTiers(); renderFFTasks(); renderBattleTasks('pubg'); renderBattleTasks('bgmi'); renderShop(); setLbPeriod(lbPeriod); updateSpinBtn(); renderMediumLow(); renderSnakeHud(); }catch(e){}
 }
 // Translate toast messages too
 const _toastOrig = toast;

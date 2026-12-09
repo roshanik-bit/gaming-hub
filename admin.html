@@ -127,6 +127,10 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
   <button data-v="ludo" onclick="show('ludo')">🎲 <span>Ludo</span></button>
   <button data-v="activity" onclick="show('activity')">🔔 <span data-i="activityLog">Activity</span></button>
   <button data-v="referrals" onclick="show('referrals')">🔗 <span data-i="referrals">Referrals</span></button>
+  <button data-v="broadcast" onclick="show('broadcast')">📣 <span data-i="broadcast">Broadcast</span></button>
+  <button data-v="weekly" onclick="show('weekly')">🏆 <span data-i="weekly">Weekly Prize</span></button>
+  <button data-v="flags" onclick="show('flags')">🛡️ <span data-i="flags">Anti-Fraud</span></button>
+  <button data-v="events" onclick="show('events')">🏆 <span data-i="eventsPolls">Events / Polls</span></button>
   <button data-v="settings" onclick="show('settings')">⚙️ <span data-i="settings">Settings</span></button>
  </nav>
  <div class="ownerbadge">👑 <b data-i="ownerOnly">Owner only</b><br><span data-i="backendVerified">Backend verified</span></div>
@@ -152,7 +156,8 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
   <p class="muted" data-i="welcomeSub">Aaj Gaming Hub mein kya ho raha hai, ye raha.</p>
   <div class="grid" id="statsGrid"></div>
   <div class="card"><h3>📈 <span data-i="analytics">Analytics (pichhle 7 din)</span></h3>
-   <div id="analyticsBox"><p class="muted">…</p></div></div>
+   <div id="analyticsBox"><p class="muted">…</p></div>
+   <div id="dauBox" style="margin-top:14px"></div></div>
   <div class="row">
    <div class="card"><h3>👥 <span data-i="userMgmt">User Management</span></h3>
     <p class="muted" data-i="userMgmtSub">Users dekho, coins manage karo.</p>
@@ -307,13 +312,96 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
   </tr></thead><tbody id="refBody"></tbody></table></div>
  </section>
 
+
+ <section id="view-broadcast" class="view"><h1>📣 <span data-i="broadcast">Broadcast</span></h1>
+  <p class="muted" data-i="broadcastSub">Sab users ko bot se message bhejo. Confirm ke baad batch mein jayega (Telegram limit safe) aur log save hoga.</p>
+  <div class="card"><h3 data-i="broadcastNew">Naya broadcast</h3>
+   <p class="muted" id="broadcastUsers">…</p>
+   <label data-i="broadcastMsg">Message (max 1000 characters)</label>
+   <textarea id="broadcastText" rows="4" maxlength="1000" data-ph="broadcastPh" placeholder="Sab users ke liye message likho…"></textarea>
+   <br><button class="btn gold" id="broadcastBtn" onclick="confirmBroadcast()" data-i="broadcastSend">📣 Sab ko bhejo</button>
+  </div>
+  <div class="card"><h3>🔔 <span data-i="reminders">Bot Reminders</span></h3>
+   <p class="muted" id="reminderStats">…</p>
+   <p class="muted" data-i="remindersSub">Mining ready aur streak risk reminder sirf opt-in users ko jata hai. Cron: POST /api/cron/reminders (WEBHOOK_SECRET header).</p>
+   <button class="btn sm" onclick="testReminder()" data-i="reminderTest">🔔 Mujhe test reminder bhejo</button>
+   <button class="btn sm secondary" onclick="runRemindersNow()" data-i="reminderRun">▶️ Abhi reminders chalao</button>
+  </div>
+  <div class="card"><h3 data-i="broadcastLog">Broadcast log</h3><div id="broadcastList"><p class="muted">…</p></div></div>
+ </section>
+
+ <section id="view-weekly" class="view"><h1>🏆 <span data-i="weekly">Weekly Prize</span></h1>
+  <p class="muted" data-i="weeklySub">Hafta Monday–Sunday (IST). Top 3 weekly earners ko prize — pehle winners record karo, phir pay karo ya user khud app se claim karega.</p>
+  <div class="card"><h3 data-i="weeklyPrizes">Prize config (FC)</h3>
+   <div class="row">
+    <div><label>🥇 Rank 1</label><input id="weeklyPrize1" value="500" inputmode="numeric"></div>
+    <div><label>🥈 Rank 2</label><input id="weeklyPrize2" value="300" inputmode="numeric"></div>
+    <div><label>🥉 Rank 3</label><input id="weeklyPrize3" value="100" inputmode="numeric"></div>
+   </div>
+   <br><button class="btn" onclick="saveWeeklyPrizes()" data-i="saveSettings">Settings save karo</button>
+  </div>
+  <div class="card"><h3 data-i="weeklyStandings">Standings</h3><div id="weeklyStandings"><p class="muted">…</p></div>
+   <button class="btn gold" onclick="recordWeekly()" data-i="weeklyRecord">🏆 Pichhle hafte ke winners record karo</button>
+   <button class="btn sm secondary" onclick="loadWeekly()" data-i="refresh">↻ Refresh</button>
+  </div>
+  <div class="card"><h3 data-i="weeklyWinners">Winners</h3><div id="weeklyWinners"><p class="muted">…</p></div></div>
+ </section>
+
+ <section id="view-flags" class="view"><h1>🛡️ <span data-i="flags">Anti-Fraud</span></h1>
+  <p class="muted" data-i="flagsSub">Suspicious activity flags — ek hi game UID kai accounts par, rate limit todna, galat promo code try karna. Flag se user block nahi hota, sirf tumhe dikhta hai.</p>
+  <div class="card"><div id="flagsList"><p class="muted">…</p></div>
+   <button class="btn sm secondary" onclick="loadFlags()" data-i="refresh">↻ Refresh</button></div>
+ </section>
+
+
+ <section id="view-events" class="view"><h1>🏆 <span data-i="eventsPolls">Events / Polls</span></h1>
+  <p class="muted" data-i="eventsSub">Tournament event banao — users Tasks mein join karenge, event ke dauraan ki kamai par leaderboard banega, khatm hone par Top 3 ko prize FC pay karo. Poll Home par dikhega, ek user ek vote.</p>
+  <div class="card"><h3 data-i="eventCreate">Naya tournament event</h3>
+   <label data-i="eventTitle">Event title</label>
+   <input id="evTitle" maxlength="80" data-ph="eventTitlePh" placeholder="Weekend Tournament">
+   <label data-i="description">Description</label>
+   <input id="evDesc" maxlength="300">
+   <div class="row">
+    <div><label data-i="eventStart">Shuru (tumhare time par)</label><input id="evStart" type="datetime-local"></div>
+    <div><label data-i="eventEnd">Khatm (tumhare time par)</label><input id="evEnd" type="datetime-local"></div>
+   </div>
+   <div class="row">
+    <div><label>🥇 <span data-i="prizeFc">Prize (FC)</span></label><input id="evPrize1" value="500" inputmode="numeric"></div>
+    <div><label>🥈 <span data-i="prizeFc">Prize (FC)</span></label><input id="evPrize2" value="300" inputmode="numeric"></div>
+    <div><label>🥉 <span data-i="prizeFc">Prize (FC)</span></label><input id="evPrize3" value="100" inputmode="numeric"></div>
+   </div>
+   <br><button class="btn gold" onclick="createEvent()" data-i="eventMake">🏆 Event banao</button>
+  </div>
+  <div class="card"><h3 data-i="eventList">Events</h3><div id="eventsList"><p class="muted">…</p></div>
+   <button class="btn sm secondary" onclick="loadEventsPolls()" data-i="refresh">↻ Refresh</button></div>
+  <div class="card"><h3 data-i="pollCreate">Naya poll</h3>
+   <p class="muted" data-i="pollSub">Ek time par ek hi active poll rahega — naya poll banate hi purana active poll band ho jayega.</p>
+   <label data-i="pollQuestion">Sawaal</label>
+   <input id="pollQuestion" maxlength="200" data-ph="pollQuestionPh" placeholder="Agla game kaun sa ho?">
+   <div class="row">
+    <div><label>Option 1</label><input id="pollOpt1" maxlength="80"></div>
+    <div><label>Option 2</label><input id="pollOpt2" maxlength="80"></div>
+   </div>
+   <div class="row">
+    <div><label>Option 3 <span data-i="optional">(optional)</span></label><input id="pollOpt3" maxlength="80"></div>
+    <div><label>Option 4 <span data-i="optional">(optional)</span></label><input id="pollOpt4" maxlength="80"></div>
+   </div>
+   <br><button class="btn gold" onclick="createPoll()" data-i="pollMake">🗳️ Poll banao</button>
+  </div>
+  <div class="card"><h3 data-i="pollList">Polls</h3><div id="pollsList"><p class="muted">…</p></div></div>
+ </section>
+
  <section id="view-settings" class="view"><h1 data-i="settings">Settings</h1>
   <div class="card">
    <label data-i="appName">App name</label><input id="setAppName" value="Gaming Hub">
    <label data-i="welcomeMsg">Welcome message</label><input id="setWelcome" value="Welcome to Gaming Hub">
    <label data-i="channelUser">Telegram channel username (bina @)</label><input id="setChannel" placeholder="GamingHubOfficialChannel">
    <label data-i="supportLink">Support link</label><input id="setSupport" placeholder="https://t.me/...">
-   <label data-i="refReward">Referral reward (FC)</label><input id="setRefReward" value="20" inputmode="numeric">
+   <div class="row">
+    <div><label data-i="refReward">Referral reward — dost bulane wale ko (FC)</label><input id="setRefReward" value="20" inputmode="numeric"></div>
+    <div><label data-i="refNewReward">Referral reward — naye dost ko (FC)</label><input id="setRefNewReward" value="20" inputmode="numeric"></div>
+   </div>
+   <p class="muted" data-i="refBothHint">Dono reward tab milte hain jab naya dost channel join + verify kar le. Sirf ek baar.</p>
    <div class="row">
     <div><label>💎 <span data-i="diamondGate">Diamond unlock level</span></label><input id="setDiamondGate" value="50" inputmode="numeric"></div>
     <div><label>💵 <span data-i="dollarGate">Dollar unlock level</span></label><input id="setDollarGate" value="100" inputmode="numeric"></div>
@@ -433,7 +521,7 @@ const STR = {
  welcomeMsg:["Welcome message","Welcome message"],
  channelUser:["Telegram channel username (bina @)","Telegram channel username (without @)"],
  supportLink:["Support link","Support link"],
- refReward:["Referral reward (FC)","Referral reward (FC)"],
+ refReward:["Referral reward — dost bulane wale ko (FC)","Referral reward — to the inviter (FC)"],
  maintenance:["Maintenance mode","Maintenance mode"],
  saveSettings:["Settings save karo","Save Settings"],
  cancel:["Cancel","Cancel"],
@@ -524,7 +612,86 @@ const STR = {
  badgesClaimed:["Claim hue badges","Badges claimed"],
  ludoWins:["Ludo jeet","Ludo wins"],
  miningClaims:["Mining claims","Mining claims"],
+ broadcast:["Broadcast","Broadcast"],
+ broadcastSub:["Sab users ko bot se message bhejo. Confirm ke baad batch mein jayega (Telegram limit safe) aur log save hoga.","Send a bot message to all users. After confirmation it goes in batches (Telegram-limit safe) and is logged."],
+ broadcastNew:["Naya broadcast","New broadcast"],
+ broadcastMsg:["Message (max 1000 characters)","Message (max 1000 characters)"],
+ broadcastPh:["Sab users ke liye message likho…","Write a message for all users…"],
+ broadcastSend:["📣 Sab ko bhejo","📣 Send to all"],
+ broadcastLog:["Broadcast log","Broadcast log"],
+ broadcastConfirmT:["Broadcast bhejein?","Send broadcast?"],
+ broadcastDone:["✅ Broadcast bhej diya","✅ Broadcast sent"],
+ broadcastNone:["Abhi koi broadcast nahi bheja","No broadcast sent yet"],
+ totalUsersLbl:["Total users","Total users"],
+ reminders:["Bot Reminders","Bot Reminders"],
+ remindersSub:["Mining ready aur streak risk reminder sirf opt-in users ko jata hai. Cron: POST /api/cron/reminders (WEBHOOK_SECRET header).","Mining-ready and streak-risk reminders go only to opted-in users. Cron: POST /api/cron/reminders (WEBHOOK_SECRET header)."],
+ reminderTest:["🔔 Mujhe test reminder bhejo","🔔 Send me a test reminder"],
+ reminderRun:["▶️ Abhi reminders chalao","▶️ Run reminders now"],
+ reminderTestDone:["✅ Test reminder bhej diya — bot check karo","✅ Test reminder sent — check the bot"],
+ optedUsers:["Opt-in users","Opted-in users"],
+ weekly:["Weekly Prize","Weekly Prize"],
+ weeklySub:["Hafta Monday–Sunday (IST). Top 3 weekly earners ko prize — pehle winners record karo, phir pay karo ya user khud app se claim karega.","Week is Monday–Sunday (IST). Top 3 weekly earners win prizes — record the winners first, then pay them or let users claim in the app."],
+ weeklyPrizes:["Prize config (FC)","Prize config (FC)"],
+ weeklyStandings:["Standings","Standings"],
+ weeklyRecord:["🏆 Pichhle hafte ke winners record karo","🏆 Record last week's winners"],
+ weeklyWinners:["Winners","Winners"],
+ weeklyRecorded:["✅ Winners record ho gaye","✅ Winners recorded"],
+ weeklyPaid:["✅ Prize pay ho gaya","✅ Prize paid"],
+ weeklyPay:["Pay karo","Pay"],
+ weeklyNone:["Abhi koi winner record nahi hai","No winners recorded yet"],
+ thisWeek:["Is hafta","This week"],
+ lastWeek:["Pichhla hafta","Last week"],
+ flags:["Anti-Fraud","Anti-Fraud"],
+ flagsSub:["Suspicious activity flags — ek hi game UID kai accounts par, rate limit todna, galat promo code try karna. Flag se user block nahi hota, sirf tumhe dikhta hai.","Suspicious activity flags — same game UID on multiple accounts, rate-limit breaches, invalid promo attempts. Flags never block users; only you see them."],
+ flagsNone:["✅ Koi suspicious flag nahi hai","✅ No suspicious flags"],
+ flagResolve:["Resolve karo","Resolve"],
+ flagResolved:["✅ Flag resolve ho gaya","✅ Flag resolved"],
+ openFlags:["Khule flags","Open flags"],
+ refNewReward:["Referral reward — naye dost ko (FC)","Referral reward — to the new friend (FC)"],
+ refBothHint:["Dono reward tab milte hain jab naya dost channel join + verify kar le. Sirf ek baar.","Both rewards are paid when the new friend joins + verifies the channel. Once only."],
  promoUsedStat:["Promo use hue","Promo redemptions"],
+ eventsPolls:["Events / Polls","Events / Polls"],
+ eventsSub:["Tournament event banao — users Tasks mein join karenge, event ke dauraan ki kamai par leaderboard banega, khatm hone par Top 3 ko prize FC pay karo. Poll Home par dikhega, ek user ek vote.","Create a tournament event — users join in Tasks, the leaderboard counts earnings during the event, and you pay prize FC to the Top 3 after it ends. Polls show on Home, one vote per user."],
+ eventCreate:["Naya tournament event","New tournament event"],
+ eventTitle:["Event title","Event title"],
+ eventTitlePh:["Weekend Tournament","Weekend Tournament"],
+ eventStart:["Shuru (tumhare time par)","Starts (your time)"],
+ eventEnd:["Khatm (tumhare time par)","Ends (your time)"],
+ prizeFc:["Prize (FC)","Prize (FC)"],
+ eventMake:["🏆 Event banao","🏆 Create event"],
+ eventList:["Events","Events"],
+ eventCreated:["✅ Event ban gaya — users Tasks mein join kar sakte hain","✅ Event created — users can join in Tasks"],
+ eventInvalid:["Title, sahi start/end time aur prize daalo (end, start ke baad ho)","Enter a title, valid start/end times and prizes (end must be after start)"],
+ eventPay:["🏆 Prize pay karo","🏆 Pay prizes"],
+ eventClose:["Band karo","Close"],
+ eventPaid:["✅ Prize pay ho gaya","✅ Prizes paid"],
+ eventClosed:["Event band ho gaya","Event closed"],
+ eventNone:["Abhi koi event nahi hai","No events yet"],
+ participants:["participants","participants"],
+ pollCreate:["Naya poll","New poll"],
+ pollSub:["Ek time par ek hi active poll rahega — naya poll banate hi purana active poll band ho jayega.","Only one poll stays active at a time — creating a new poll closes the previous active one."],
+ pollQuestion:["Sawaal","Question"],
+ pollQuestionPh:["Agla game kaun sa ho?","Which game should come next?"],
+ optional:["(optional)","(optional)"],
+ pollMake:["🗳️ Poll banao","🗳️ Create poll"],
+ pollList:["Polls","Polls"],
+ pollCreated:["✅ Poll live ho gaya — Home par dikhega","✅ Poll is live — it shows on Home"],
+ pollInvalid:["Sawaal aur kam se kam 2 options daalo","Enter a question and at least 2 options"],
+ pollClose:["Poll band karo","Close poll"],
+ pollClosed:["Poll band ho gaya","Poll closed"],
+ pollNone:["Abhi koi poll nahi hai","No polls yet"],
+ votes:["votes","votes"],
+ dauTitle:["👥 DAU / Retention (asli activity)","👥 DAU / Retention (real activity)"],
+ dauToday:["Aaj ke active (DAU)","Active today (DAU)"],
+ dauYesterday:["Kal ke active","Active yesterday"],
+ wau:["7 din active (WAU)","7-day active (WAU)"],
+ mau:["30 din active (MAU)","30-day active (MAU)"],
+ newToday:["Aaj naye users","New users today"],
+ returningToday:["Aaj purane users wapas","Returning users today"],
+ retentionD1:["D1 retention","D1 retention"],
+ retentionD7:["D7 retention","D7 retention"],
+ cohortNote:["pichhle 30 din ke naye users mein se","of new users from the last 30 days"],
+ dauChart:["Roz ke active users (14 din)","Daily active users (14 days)"],
 };
 let curLang = 'hinglish';
 try { curLang = localStorage.getItem('gh_lang') || 'hinglish'; } catch(e) {}
@@ -543,6 +710,10 @@ function setLang(lang){
   if (lastStats) renderStats(lastStats);
   if (lastLinks) renderLiveLinks(lastLinks);
   if (lastPromos) renderPromos(lastPromos);
+  if (lastBroadcasts) loadBroadcast();
+  if (lastWeekly) loadWeekly();
+  if (lastFlags) loadFlags();
+  if (lastEventsPolls) renderEventsPolls(lastEventsPolls);
 }
 
 // ---------- API (unchanged endpoints/payloads) ----------
@@ -577,6 +748,11 @@ function show(name){
   if (name==='ludo') loadLudo();
   if (name==='activity') loadActivity();
   if (name==='settings') loadSettings();
+  if (name==='broadcast'){ loadBroadcast(); loadReminderStats(); }
+  if (name==='weekly') loadWeekly();
+  if (name==='flags') loadFlags();
+  if (name==='referrals') loadReferrals();
+  if (name==='events') loadEventsPolls();
   window.scrollTo(0,0);
 }
 
@@ -627,6 +803,7 @@ function renderStats(s){
   $('statsGrid').innerHTML=items.map(i=>
    `<div class="stat ${i[3]||''}"><span class="ic">${i[0]}</span><b>${esc(i[2] ?? 0)}</b><span class="lbl">${t(i[1])}</span></div>`).join('');
   renderAnalytics(s);
+  renderDau(s.analytics);
   if (s.maintenance_mode !== undefined) renderMaintBanner(!!s.maintenance_mode);
 }
 async function exportUsersCsv(){
@@ -854,6 +1031,7 @@ async function saveSettings(){
     channel_username:$('setChannel').value,
     support_link:$('setSupport').value,
     referral_reward:$('setRefReward').value,
+    referral_new_user_reward:$('setRefNewReward').value,
     diamond_unlock_level:$('setDiamondGate').value,
     dollar_unlock_level:$('setDollarGate').value,
     daily_target_fc:$('setDailyTarget').value,
@@ -944,6 +1122,7 @@ async function loadSettings(){
     if(st.channel_username!==undefined) $('setChannel').value=st.channel_username;
     if(st.support_link!==undefined) $('setSupport').value=st.support_link;
     if(st.referral_reward) $('setRefReward').value=st.referral_reward;
+    if(st.referral_new_user_reward) $('setRefNewReward').value=st.referral_new_user_reward;
     if(st.diamond_unlock_level) $('setDiamondGate').value=st.diamond_unlock_level;
     if(st.dollar_unlock_level) $('setDollarGate').value=st.dollar_unlock_level;
     if(st.daily_target_fc) $('setDailyTarget').value=st.daily_target_fc;
@@ -951,6 +1130,236 @@ async function loadSettings(){
     $('setMaintenance').checked = st.maintenance_mode==='1';
     renderMaintBanner(st.maintenance_mode==='1');
   }catch(e){ showErr(e); }
+}
+
+
+// ---------- Broadcast / Reminders / Weekly / Anti-Fraud ----------
+let lastBroadcasts=null, lastWeekly=null, lastFlags=null;
+async function loadBroadcast(){
+  if(DEMO) return;
+  try{ const r=await api('/api/admin/broadcast');
+    lastBroadcasts=r;
+    $('broadcastUsers').textContent=t('totalUsersLbl')+': '+(r.total_users??0);
+    $('broadcastList').innerHTML=(r.broadcasts||[]).map(b=>
+     `<div class="linkrow"><div style="flex:2;min-width:200px"><b>#${esc(b.id)}</b> ${esc(b.message)}<br>
+      <span class="muted">${esc((b.created_at||'').slice(0,16))} • ${esc(b.status)}</span></div>
+      <span class="pill ${b.status==='done'?'live':'pend'}">✅ ${esc(b.sent)}/${esc(b.total)}${b.failed?' • ❌ '+esc(b.failed):''}</span></div>`).join('')
+     || `<p class="muted">${t('broadcastNone')}</p>`;
+  }catch(e){ $('broadcastList').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
+}
+function confirmBroadcast(){
+  if(DEMO){ toast(t('demoAction')); return; }
+  const msg=$('broadcastText').value.trim();
+  if(!msg){ toast(t('fillAll')); return; }
+  $('confirmTitle').textContent=t('broadcastConfirmT');
+  $('confirmText').textContent=msg;
+  $('confirmModal').style.display='flex';
+  $('confirmYes').onclick=()=>{ closeConfirm(); sendBroadcast(); };
+}
+async function sendBroadcast(){
+  const btn=$('broadcastBtn'); btn.disabled=true;
+  try{ const r=await api('/api/admin/broadcast',{method:'POST',body:JSON.stringify({
+      message:$('broadcastText').value.trim(), confirm:true})});
+    toast(t('broadcastDone')+` — ✅ ${r.sent}/${r.total}`+(r.failed?` ❌ ${r.failed}`:''));
+    $('broadcastText').value='';
+    loadBroadcast();
+  }catch(e){ toast(t('fail')+e.message); }
+  finally{ btn.disabled=false; }
+}
+async function loadReminderStats(){
+  if(DEMO) return;
+  try{ const r=await api('/api/admin/reminders');
+    $('reminderStats').textContent=t('optedUsers')+': '+(r.opted_users??0)
+      +' • ⛏️ '+(r.mining??0)+' • 🔥 '+(r.streak??0)+' • 🎟️ '+(r.promo??0);
+  }catch(e){ $('reminderStats').textContent=t('fail')+e.message; }
+}
+async function testReminder(){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ await api('/api/admin/reminders/test',{method:'POST',body:'{}'});
+    toast(t('reminderTestDone'));
+  }catch(e){ toast(t('fail')+e.message); }
+}
+async function runRemindersNow(){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ const r=await api('/api/admin/reminders/run',{method:'POST',body:JSON.stringify({force:true})});
+    toast('🔔 ⛏️ '+(r.mining_sent??0)+' • 🔥 '+(r.streak_sent??0));
+    loadReminderStats();
+  }catch(e){ toast(t('fail')+e.message); }
+}
+function weeklyRowsHtml(rows){
+  if(!rows || !rows.length) return `<p class="muted">${t('noData')}</p>`;
+  return rows.map(x=>`<div class="linkrow"><div><b>#${esc(x.rank)}</b> ${esc(x.first_name||'Player')}
+    <span class="muted">@${esc(x.username||'-')}</span></div>
+    <span class="pill live">${esc(x.weekly_earned)} FC</span></div>`).join('');
+}
+async function loadWeekly(){
+  if(DEMO) return;
+  try{ const r=await api('/api/admin/weekly'); lastWeekly=r;
+    if(Array.isArray(r.prizes)){
+      $('weeklyPrize1').value=r.prizes[0]; $('weeklyPrize2').value=r.prizes[1];
+      $('weeklyPrize3').value=r.prizes[2];
+    }
+    $('weeklyStandings').innerHTML=
+      `<h4>${t('thisWeek')} (${esc(r.current_week.start)} → ${esc(r.current_week.end)})</h4>`
+      +weeklyRowsHtml(r.current_week.standings)
+      +`<h4>${t('lastWeek')} (${esc(r.previous_week.start)} → ${esc(r.previous_week.end)})</h4>`
+      +weeklyRowsHtml(r.previous_week.standings);
+    $('weeklyWinners').innerHTML=(r.winners||[]).map(w=>
+     `<div class="linkrow"><div style="flex:2;min-width:200px"><b>${esc(w.week_start)} • #${esc(w.rank)}</b>
+       ${esc(w.first_name||'Player')} <span class="muted">@${esc(w.username||'-')} • ${esc(w.telegram_id)}</span><br>
+       <span class="muted">${esc(w.weekly_earned)} FC ${t('thisWeek').toLowerCase()} • ${esc(w.status)}</span></div>
+      <span class="pill ${w.status==='pending'?'pend':'live'}">🏆 ${esc(w.prize)} FC</span>
+      ${w.status==='pending'?`<button class="btn sm gold" onclick="payWeekly('${esc(w.week_start)}',${Number(w.rank)})">${t('weeklyPay')}</button>`:''}
+      </div>`).join('') || `<p class="muted">${t('weeklyNone')}</p>`;
+  }catch(e){ $('weeklyStandings').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
+}
+async function saveWeeklyPrizes(){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ await api('/api/admin/settings',{method:'POST',body:JSON.stringify({settings:{
+      weekly_prize_1:$('weeklyPrize1').value,
+      weekly_prize_2:$('weeklyPrize2').value,
+      weekly_prize_3:$('weeklyPrize3').value}})});
+    toast(t('settingsDone')); loadWeekly();
+  }catch(e){ toast(t('fail')+e.message); }
+}
+async function recordWeekly(){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ const r=await api('/api/admin/weekly/record',{method:'POST',body:'{}'});
+    toast(t('weeklyRecorded')+' ('+r.week_start+')');
+    loadWeekly();
+  }catch(e){ toast(t('fail')+e.message); }
+}
+async function payWeekly(weekStart, rank){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ const r=await api('/api/admin/weekly/pay',{method:'POST',
+      body:JSON.stringify({week_start:weekStart, rank})});
+    toast(t('weeklyPaid')+' — '+r.prize+' FC');
+    loadWeekly();
+  }catch(e){ toast(t('fail')+e.message); }
+}
+async function loadFlags(){
+  if(DEMO) return;
+  try{ const r=await api('/api/admin/flags'); lastFlags=r;
+    $('flagsList').innerHTML=
+      `<p class="muted">${t('openFlags')}: <b>${esc(r.open_count??0)}</b></p>`
+      +((r.flags||[]).map(f=>
+       `<div class="linkrow"><div style="flex:2;min-width:220px">
+         <span class="pill ${f.resolved?'live':'pend'}">${f.resolved?'✅':'🛡️'} ${esc(f.kind)}</span>
+         <b>${esc(f.first_name||'Player')}</b> <span class="muted">@${esc(f.username||'-')} • ${esc(f.telegram_id)}${f.free_fire_uid?' • UID '+esc(f.free_fire_uid):''}</span><br>
+         <span class="muted">${esc(f.details||'')} • ${esc((f.created_at||'').slice(0,16))}</span></div>
+        ${f.resolved?'':`<button class="btn sm secondary" onclick="resolveFlag(${Number(f.id)})">${t('flagResolve')}</button>`}
+        </div>`).join('') || `<p class="muted">${t('flagsNone')}</p>`);
+  }catch(e){ $('flagsList').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
+}
+async function resolveFlag(id){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ await api('/api/admin/flags/resolve',{method:'POST',body:JSON.stringify({id})});
+    toast(t('flagResolved')); loadFlags();
+  }catch(e){ toast(t('fail')+e.message); }
+}
+
+
+// ---------- DAU / retention analytics (real activity only) ----------
+function renderDau(a){
+  const box=$('dauBox'); if(!box) return;
+  if(!a){ box.innerHTML=''; return; }
+  const ret=(x)=> x && x.cohort
+    ? `<b>${esc(x.rate)}%</b> <span class="muted">(${esc(x.retained)}/${esc(x.cohort)} ${t('cohortNote')})</span>`
+    : '<b>—</b>';
+  const max=Math.max(1,...(a.dau_series||[]).map(r=>Number(r.value)||0));
+  box.innerHTML=`<h4 style="margin:0 0 8px">${t('dauTitle')}</h4>
+   <div class="grid">
+    <div class="stat"><span class="ic">🔥</span><b>${esc(a.dau_today??0)}</b><span class="lbl">${t('dauToday')}</span></div>
+    <div class="stat"><span class="ic">📅</span><b>${esc(a.dau_yesterday??0)}</b><span class="lbl">${t('dauYesterday')}</span></div>
+    <div class="stat"><span class="ic">👥</span><b>${esc(a.wau??0)}</b><span class="lbl">${t('wau')}</span></div>
+    <div class="stat"><span class="ic">🌙</span><b>${esc(a.mau??0)}</b><span class="lbl">${t('mau')}</span></div>
+    <div class="stat"><span class="ic">🆕</span><b>${esc(a.new_today??0)}</b><span class="lbl">${t('newToday')}</span></div>
+    <div class="stat"><span class="ic">↩️</span><b>${esc(a.returning_today??0)}</b><span class="lbl">${t('returningToday')}</span></div>
+   </div>
+   <p class="muted">${t('retentionD1')}: ${ret(a.retention_d1)}<br>${t('retentionD7')}: ${ret(a.retention_d7)}</p>
+   <div class="chart"><h4>${t('dauChart')}</h4><div class="bars">`
+   +(a.dau_series||[]).map(r=>`<div class="barcol" title="${esc(r.date)}: ${esc(r.value)}">
+      <span class="barval">${esc(r.value)}</span>
+      <div class="bar blue" style="height:${Math.max(3,Math.round((Number(r.value)||0)/max*64))}px"></div>
+      <span class="barlbl">${esc(String(r.date||'').slice(5))}</span></div>`).join('')
+   +`</div></div>`;
+}
+// ---------- Events / Polls ----------
+let lastEventsPolls=null;
+function fmtAdminDt(v){
+  if(!v) return '—';
+  const d=new Date(String(v).replace(' ','T')+'Z');
+  return isNaN(d)?String(v):d.toLocaleString(curLang==='en'?'en-IN':'hi-IN',
+    {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+}
+async function loadEventsPolls(){
+  if(DEMO) return;
+  try{ const r=await api('/api/admin/events-polls'); lastEventsPolls=r; renderEventsPolls(r); }
+  catch(e){ $('eventsList').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
+}
+function renderEventsPolls(r){
+  $('eventsList').innerHTML=(r.events||[]).map(ev=>`<div class="linkrow">
+    <div style="flex:2;min-width:230px"><b>🏆 ${esc(ev.title)}</b>
+     <span class="pill ${ev.status==='active'?'live':'pend'}">${esc(ev.status)}</span><br>
+     <span class="muted">${esc(fmtAdminDt(ev.starts_at))} → ${esc(fmtAdminDt(ev.ends_at))}
+     • 👥 ${esc(ev.participants)} ${t('participants')}
+     • 🥇 ${esc(ev.prize_1)} 🥈 ${esc(ev.prize_2)} 🥉 ${esc(ev.prize_3)} FC</span>
+     ${(ev.leaders||[]).map(l=>`<br><span class="muted">#${esc(l.rank)} ${esc(l.first_name)}
+       @${esc(l.username||'-')} — ${esc(l.event_earned)} FC</span>`).join('')}
+    </div>
+    <span>${ev.status!=='paid'?`<button class="btn sm gold" onclick="payEvent(${Number(ev.id)})">${t('eventPay')}</button>`:''}
+    ${ev.status==='active'?`<button class="btn sm secondary" onclick="closeEvent(${Number(ev.id)})">${t('eventClose')}</button>`:''}</span>
+   </div>`).join('') || `<p class="muted">${t('eventNone')}</p>`;
+  $('pollsList').innerHTML=(r.polls||[]).map(poll=>`<div class="linkrow">
+    <div style="flex:2;min-width:230px"><b>🗳️ ${esc(poll.question)}</b>
+     <span class="pill ${poll.status==='active'?'live':'pend'}">${esc(poll.status)}</span><br>
+     <span class="muted">${esc(poll.total_votes)} ${t('votes')}</span>
+     ${(poll.options||[]).map(o=>`<br><span class="muted">${esc(o.text)} — ${esc(o.votes)}</span>`).join('')}
+    </div>
+    <span>${poll.status==='active'?`<button class="btn sm secondary" onclick="closePoll(${Number(poll.id)})">${t('pollClose')}</button>`:''}</span>
+   </div>`).join('') || `<p class="muted">${t('pollNone')}</p>`;
+}
+async function createEvent(){
+  if(DEMO){ toast(t('demoAction')); return; }
+  const start=$('evStart').value, end=$('evEnd').value;
+  try{
+    await api('/api/admin/events/create',{method:'POST',body:JSON.stringify({
+      title:$('evTitle').value, description:$('evDesc').value,
+      starts_at:start?new Date(start).toISOString():'',
+      ends_at:end?new Date(end).toISOString():'',
+      prize_1:Number($('evPrize1').value)||0,
+      prize_2:Number($('evPrize2').value)||0,
+      prize_3:Number($('evPrize3').value)||0})});
+    toast(t('eventCreated')); loadEventsPolls();
+  }catch(e){ toast(e.message==='invalid_event'?t('eventInvalid'):t('fail')+e.message); }
+}
+async function payEvent(id){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ const r=await api('/api/admin/events/pay',{method:'POST',body:JSON.stringify({id})});
+    toast(t('eventPaid')+' ('+(r.paid||[]).length+')'); loadEventsPolls(); loadAll();
+  }catch(e){ toast(t('fail')+e.message); }
+}
+async function closeEvent(id){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ await api('/api/admin/events/close',{method:'POST',body:JSON.stringify({id})});
+    toast(t('eventClosed')); loadEventsPolls();
+  }catch(e){ toast(t('fail')+e.message); }
+}
+async function createPoll(){
+  if(DEMO){ toast(t('demoAction')); return; }
+  const options=[$('pollOpt1').value,$('pollOpt2').value,$('pollOpt3').value,$('pollOpt4').value]
+    .map(v=>v.trim()).filter(Boolean);
+  try{
+    await api('/api/admin/polls/create',{method:'POST',body:JSON.stringify({
+      question:$('pollQuestion').value, options})});
+    toast(t('pollCreated')); loadEventsPolls();
+  }catch(e){ toast(e.message==='invalid_poll'?t('pollInvalid'):t('fail')+e.message); }
+}
+async function closePoll(id){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ await api('/api/admin/polls/close',{method:'POST',body:JSON.stringify({id})});
+    toast(t('pollClosed')); loadEventsPolls();
+  }catch(e){ toast(t('fail')+e.message); }
 }
 
 // ---------- Boot ----------
