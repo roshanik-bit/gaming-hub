@@ -2222,8 +2222,9 @@ html[data-theme="dark"] .authcard{background:#fff;color:#14251a}
 .authcorner{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .authlogo{display:block;width:88px;height:88px;object-fit:cover;border-radius:24px;margin:8px auto 4px;box-shadow:0 10px 26px rgba(0,0,0,.22)}
 .authcard h1{font-size:30px;margin:2px 0 0;text-align:center}
-.authcard .gc-gold{color:#14251a}.authcard .gc-cash{color:#16a34a}
+.authcard .gc-gold,html[data-theme="dark"] .authcard .gc-gold,html[data-theme="light"] .authcard .gc-gold{color:#14251a!important}.authcard .gc-cash,html[data-theme="dark"] .authcard .gc-cash{color:#16a34a!important}.authcard h1{color:#14251a}
 .authsub{text-align:center;color:#5b6b60;margin:3px 0 16px;font-size:14px;font-weight:600}
+#googleLoginNote{display:none!important}
 #googleLoginBox{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 10px}
 .googleplaceholder{width:100%;border:1px solid #d9e2dc;background:#fff;color:#222;border-radius:14px;padding:14px;font-weight:800;font-size:15px;cursor:pointer}
 .authcard .tgbtn{width:100%;border-radius:14px;padding:14px;font-size:15px;margin:0}
@@ -2254,8 +2255,6 @@ html[data-theme="dark"] .authcard{background:#fff;color:#14251a}
    <button data-lang-btn="en" onclick="setLang('en')">EN</button></div></div>
   <img class="authlogo" src="mayur-cash-logo.png" alt="Mayur Cash" data-no-i18n>
   <h1 id="authTitle" data-no-i18n><span class="gc-word"><span class="gc-gold">Mayur</span> <span class="gc-cash">Cash</span></span></h1>
-  <p class="authsub">Play games. Earn Mayur Coins. 🦚</p>
-  <div id="authEmailBlock"><div class="apkemailnote"></div></div>
   <div id="googleLoginBox">
    <div id="googleSignInBtn"></div>
    <div class="muted small center" id="googleLoginNote" style="display:none"></div>
@@ -2294,11 +2293,6 @@ html[data-theme="dark"] .authcard{background:#fff;color:#14251a}
    <button class="btn" id="authSubmitBtn" type="submit" style="margin-top:15px">Login Karo</button>
   </form>
   </div>
-  <div class="authchannel" aria-label="Channel join">
-   <button type="button" onclick="openExternal(CHANNEL_LINK,{telegram:true})">📣 Channel Join · +50</button>
-   <button type="button" onclick="openExternal(PROMO_CHANNEL_LINK,{telegram:true})">🎟️ Codes Channel · +30</button>
-  </div>
-  <p class="authnote">Mayur Coins non-cash points hain.</p>
  </div>
  </div>
 </div>
@@ -9899,7 +9893,6 @@ document.addEventListener('keydown',e=>{
 // Dictionary keyed by the original Hinglish string: [hinglish, english]
 const I18N = [
 ["Mayur Cash — Khelo, Tasks Karo, Mayur Coin Coins Kamao","Mayur Cash — Play, Complete Tasks, Earn Mayur Coin Coins"],
-["Telegram ya Email — ek hi account, ek hi balance","Telegram or Email — one account, one balance"],
 ["Browser ho ya Telegram — ek hi account, ek hi balance, saare games aur rewards dono jagah same.","Browser or Telegram — one account, one balance, all games and rewards the same in both places."],
 ["🎮 Free Fire, PUBG, BGMI, Ludo aur Snake","🎮 Free Fire, PUBG, BGMI, Ludo and Snake"],
 ["⛏️ Mining, daily tasks, quiz, spin aur mystery chest","⛏️ Mining, daily tasks, quiz, spin and mystery chest"],
@@ -9915,7 +9908,6 @@ const I18N = [
 ["Dost ka referral code","Your friend's referral code"],
 ["Login Karo","Login"],
 ["Account Banao","Create Account"],
-["Pehle se Telegram account hai? Register ke baad Profile Settings se Telegram link kar do — coins aur level jud jayenge. Channel verify sirf Telegram se hota hai.","Already have a Telegram account? After registering, link Telegram from Profile Settings — coins and level will combine. Channel verification works only via Telegram."],
 ["Mayur Cash naam hai, lekin Mayur Coins non-cash promotional points hain — asli cash, deposit ya withdrawal nahi hai.","Despite the Mayur Cash name, Mayur Coins are non-cash promotional points — no real cash, deposit or withdrawal."],
 ["🔐 Mera Account (Telegram + Email)","🔐 My Account (Telegram + Email)"],
 ["Email + password add karo, phir website par bina Telegram ke bhi login hoga. Agar ye email pehle se website account par hai to usi ka password daalo — dono accounts merge ho jayenge (coins judenge).","Add email + password to login on the website without Telegram too. If this email already has a website account, enter its password — both accounts will merge (coins combine)."],
