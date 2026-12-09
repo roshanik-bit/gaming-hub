@@ -478,6 +478,15 @@ html[data-theme="light"] .seg{background:#eceaf7}
 .profilepic .avwrap{width:84px;height:84px;font-size:32px}
 @media(max-width:430px){.top .grow .muted{display:block}.setstrip{gap:4px;padding:4px}.setstrip .setbtn{padding:5px 6px;font-size:11px}}
 .topstrip{margin:8px 0 2px}
+/* Header (welcome/naam/wallet/settings) sirf Home interface par.
+   Profile/Games/Tasks/Mining/Refer par top header hat jata hai;
+   andar wale page par sirf Back/Next arrow strip rehti hai. */
+body:not([data-view="home"]) header.top{display:none!important}
+body[data-main="1"]:not([data-view="home"]) .topstrip{display:none!important}
+body[data-main="0"] .topstrip{background:transparent;border-color:transparent;box-shadow:none;padding-left:0;padding-right:0}
+body[data-main="1"]:not([data-view="home"]) .view.active>h2{margin-top:6px}
+body[data-main="0"] .topstrip .setbtn,body[data-main="0"] .topstrip .spacer,
+body[data-main="0"] .topstrip .langcorner,body[data-main="0"] .topstrip .themecorner{display:none!important}
 @media(min-width:900px){.wrap{max-width:560px}.bottomnav{width:min(560px,100%)}body{font-size:14.5px}}
 @media(max-width:340px){#avatar .avwrap{width:40px;height:40px}.setstrip .setbtn .setlabel{display:none}}
 
@@ -1172,7 +1181,7 @@ body.noanim .mystery::after,body.noanim .chestbox,body.noanim .chestbox b,body.n
 .blogexcerpt{color:var(--muted);font-size:12.5px;line-height:1.55}
 .blogpostcover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-lg,16px);display:block;background:linear-gradient(135deg,var(--purple),var(--pink))}
 .blogcontent p{line-height:1.75;font-size:14px;margin:0 0 12px;color:var(--text)}
-</style></head><body>
+</style></head><body data-view="home" data-main="1">
 <div class="wrap">
 <!-- COMBINED LOGIN: website par (Telegram ke bahar) dikhta hai -->
 <div class="authgate" id="authGate" role="dialog" aria-modal="true" aria-label="Login">
@@ -1744,9 +1753,16 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   </div>
  </div></section>
 
+<!-- MINING (bottom menu category; Blog ab sirf Settings/Home footer mein) -->
+<section id="view-mining" class="view">
+ <h2>⛏️ Mining</h2><p class="muted">Mining shuru karo — 3 ghante baad 200–300 FC claim milega. Roz mining karke level bhi badhao.</p>
+ <div id="miningPage"></div>
+ <div class="card"><h3>⛏️ Mining kaise kaam karti hai?</h3>
+  <p class="muted small" style="margin:0">1. Mining Shuru Karo dabao, 3 ghante ka timer chalega.<br>2. Timer poora hone par Claim button khulega — 200–300 FC auto milega.<br>3. Claim ke baad dobara mining shuru kar sakte ho. Channel join + verify zaroori hai.</p></div>
+</section>
+
 <!-- REFERRAL (inside profile flow, also reachable) -->
 <section id="view-referral" class="view">
- <button class="btn secondary smallbtn" onclick="show('tasks')">‹ Wapas</button>
  <h2>👥 Refer &amp; Earn</h2><p class="muted" id="refRewardLine">Dost ko invite karo — dost channel join + verify kare to <b>dono ko</b> reward milega: tumhe bhi, dost ko bhi. Sirf ek baar, server verify karega.</p>
  <div class="card"><h3>Invite Friends</h3><p class="muted small">Tumhara referral code: <b id="refCode">—</b></p>
  <div class="linkrow"><input id="refLink" readonly value=""><button class="btn smallbtn" onclick="copyRef()">Copy</button></div>
@@ -1754,8 +1770,8 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="grid2" style="margin-top:12px"><div class="card stat"><div class="muted">Invited</div><b id="refInvited">0</b></div>
  <div class="card stat"><div class="muted">Successful</div><b id="refSuccess">0</b></div></div>
  <div id="refProgress" style="margin-top:10px"></div></div>
- <div class="card"><h3>🏅 Referral Tiers</h3>
-  <p class="muted small" style="margin:0 0 4px">Tier tumhare <b>successful</b> doston par hai — dost qualifying task kare tabhi gintee badhti hai. Har successful dost par referral reward milta hai, aur 1 / 5 dost par Achievement badge bhi claim hoga.</p>
+ <div class="card"><h3>🎁 Referral Milestone Rewards</h3>
+  <p class="muted small" style="margin:0 0 4px"><b>1 dost = 100 FC, 2 dost = 300 FC</b> — jitne zyada dost, utna bada bonus! Milestone sirf <b>qualified</b> doston par khulta hai (dost channel join + verify kare tabhi gintee badhti hai). Har milestone ek baar claim hoga, base referral reward ke upar.</p>
   <div id="refTiers"></div>
   <p class="muted small">Self-referral aur duplicate rewards blocked hain.</p></div>
  <div class="card"><h3>👥 Mere Invited Dost</h3><div id="refList"><p class="muted small">Abhi koi dost invite nahi hua hai.</p></div></div></section>
@@ -1792,6 +1808,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="tx"><span>Free Fire UID</span><b id="pUid">—</b></div>
   <div class="tx"><span>Referral Code</span><b id="pRefCode">—</b></div>
   <div class="tx"><span>Registration Date</span><b id="pReg">—</b></div>
+  <div class="tx" style="cursor:pointer" onclick="show('wallet')"><span>👛 Wallet</span><span><b class="coinBal">0 FC</b> ›</span></div>
   <div class="tx" style="cursor:pointer" onclick="openAppSettings('profile')"><span>⚙️ App Settings</span><span>›</span></div>
   <div class="tx" style="cursor:pointer" onclick="show('profilesettings')"><span>👤 Profile Settings</span><span>›</span></div>
   <div class="tx" style="cursor:pointer" onclick="show('help')"><span>❓ Help / FAQ</span><span>›</span></div>
@@ -1988,7 +2005,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span>Home</button>
  <button data-nav="games" onclick="show('games')"><span>🎮</span>Games</button>
  <button data-nav="tasks" onclick="show('tasks')"><span>✅</span>Tasks</button>
- <button data-nav="blog" onclick="show('blog')"><span>📰</span>Blog</button>
+ <button data-nav="mining" onclick="show('mining')"><span>⛏️</span>Mining</button>
  <button data-nav="referral" onclick="show('referral')"><span>👥</span>Refer</button>
  <button data-nav="profile" onclick="show('profile')"><span>👤</span>Profile</button>
  <div class="sidedivider"></div>
@@ -1999,7 +2016,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span><em>Home</em></button>
  <button data-nav="games" onclick="show('games')"><span>🎮</span><em>Games</em></button>
  <button data-nav="tasks" onclick="show('tasks')"><span>✅</span><em>Tasks</em></button>
- <button data-nav="blog" onclick="show('blog')"><span>📰</span><em>Blog</em></button>
+ <button data-nav="mining" onclick="show('mining')"><span>⛏️</span><em>Mining</em></button>
  <button data-nav="referral" onclick="show('referral')"><span>👥</span><em>Refer</em></button>
  <button data-nav="profile" onclick="show('profile')"><span>👤</span><em>Profile</em></button>
 </nav>
@@ -2167,9 +2184,10 @@ function applyFeatureConfig(cfg){
     ids.forEach(id=>{ const el=document.getElementById(id);
       if (el) el.style.display = features[key] ? '' : 'none'; });
   });
-  // Nav + entry buttons (blog/referral)
-  document.querySelectorAll('[data-nav="blog"]').forEach(el=>{
-    el.style.display = features.blog ? '' : 'none'; });
+  // Nav + entry buttons (mining/referral; Blog bottom menu mein nahi,
+  // sirf Settings/Home footer entry — feature off ho to woh bhi chhupe)
+  document.querySelectorAll('[data-nav="mining"]').forEach(el=>{
+    el.style.display = features.mining ? '' : 'none'; });
   document.querySelectorAll('[data-nav="referral"]').forEach(el=>{
     el.style.display = features.referral ? '' : 'none'; });
   document.querySelectorAll('button[onclick="show(\'blog\')"], .setrow[onclick="show(\'blog\')"]')
@@ -2189,7 +2207,7 @@ function applyFeatureConfig(cfg){
     maint.textContent = state.featureCfg.texts.maintenance_message;
     maint.setAttribute('data-no-i18n',''); }
   // Band feature ke view par khade ho to Home bhej do
-  const viewFeature = { blog:'blog', blogpost:'blog', referral:'referral',
+  const viewFeature = { blog:'blog', blogpost:'blog', referral:'referral', mining:'mining',
     ludo:'ludo', snake:'snake', diamond:'diamond', exchange:'dollar', uc:'uc' };
   const active = document.querySelector('.view.active');
   if (active && active.id){
@@ -3254,9 +3272,9 @@ function paintMiningTimes(){
     el.textContent = '⏳ ' + fmtCountdown(left) + ' baaki'; });
 }
 function renderMining(){
-  ['miningHome','miningTasks'].forEach(id=>{
+  ['miningHome','miningTasks','miningPage'].forEach(id=>{
     const el = document.getElementById(id); if (el) el.innerHTML = miningCardHtml(); });
-  try{ applyI18n(document.getElementById('view-home')); applyI18n(document.getElementById('view-tasks')); }catch(e){}
+  try{ applyI18n(document.getElementById('view-home')); applyI18n(document.getElementById('view-tasks')); applyI18n(document.getElementById('view-mining')); }catch(e){}
   paintMiningTimes();
   clearInterval(miningTimerInt); miningTimerInt = null;
   if (miningState && miningState.status === 'mining')
@@ -3320,8 +3338,8 @@ setTimeout(()=>{ try{ applyPrefs(); if(prefs.defaultTab && prefs.defaultTab!=='h
 let navStack=['home'], navIdx=0, navFromHistory=false, navBrowserOk=true;
 function navLangEn(){ try{ return localStorage.getItem('gh_lang')==='en'; }catch(e){ return false; } }
 // Main tabs par arrow bilkul nahi; sirf andar wale sub/detail page par.
-const NAV_MAIN_VIEWS=new Set(['home','games','tasks','blog','referral','profile','wallet']);
-const NAV_PARENT_VIEWS={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',settings:'profile',profilesettings:'profile',help:'profile',notifications:'home',blogpost:'blog'};
+const NAV_MAIN_VIEWS=new Set(['home','games','tasks','mining','referral','profile','wallet']);
+const NAV_PARENT_VIEWS={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',settings:'profile',profilesettings:'profile',help:'profile',notifications:'home',blog:'home',blogpost:'blog'};
 function navCurrentView(){ return navStack[navIdx]||'home'; }
 function navInsideView(){ return !NAV_MAIN_VIEWS.has(navCurrentView()); }
 function updateNavArrows(){
@@ -3389,16 +3407,18 @@ try{
 }catch(e){ navBrowserOk=false; }
 function show(name){
   const _vf = { blog:'blog', blogpost:'blog', referral:'referral', ludo:'ludo',
-    snake:'snake', diamond:'diamond', exchange:'dollar', uc:'uc' }[name];
+    snake:'snake', diamond:'diamond', exchange:'dollar', uc:'uc', mining:'mining' }[name];
   if (_vf && typeof featureOn==='function' && !featureOn(_vf) && name!=='home'){
     toast(L('Ye feature abhi Admin ne band kiya hai','This feature is currently turned off by Admin'));
     if (name!=='home') name='home';
   }
   const view=document.getElementById('view-'+name); if(!view) return;
+  document.body.dataset.view=name;
+  document.body.dataset.main=NAV_MAIN_VIEWS.has(name)?'1':'0';
   if (!navFromHistory) navRecord(name); else updateNavArrows();
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   view.classList.add('active');
-  const NAVMAP={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',referral:'tasks',settings:'profile',profilesettings:'profile',help:'profile',blogpost:'blog'};
+  const NAVMAP={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',settings:'profile',profilesettings:'profile',help:'profile',blog:'home',blogpost:'home'};
   const navName=NAVMAP[name]||name;
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===navName));
   window.scrollTo(0,0);
@@ -3415,6 +3435,7 @@ function show(name){
   if (name==='games') renderGames();
   if (name==='profile') renderAchievements();
   if (name==='referral') renderRefTiers();
+  if (name==='mining'){ renderMining(); loadMining(); }
   if (name==='wallet'){ renderTxList(); loadShop(); }
   // Visit/open task ka server event: page khulte hi record (din mein ek baar).
   const _ev = VIEW_EVENTS[name];
@@ -5892,6 +5913,12 @@ function renderTxList(){
   box.innerHTML = rows.map(t =>
     `<div class="tx"><span>${esc(t.description||t.type)}</span><span class="${t.amount>=0?'plus':'minus'}">${t.amount>=0?'+':''}${Number(t.amount)||0} FC</span></div>`).join('');
 }
+const REF_MILESTONES = [
+  {n:1, reward:100, icon:'🥉'}, {n:2, reward:300, icon:'🥈'},
+  {n:3, reward:500, icon:'🥇'}, {n:5, reward:1000, icon:'💎'},
+  {n:10, reward:2500, icon:'👑'}, {n:25, reward:7500, icon:'🏆'},
+];
+let refMilestoneBusy = 0;
 function renderRefTiers(){
   const box = document.getElementById('refTiers'); if(!box) return;
   const success = Math.max(0, Number(state.refSuccessCount)||0);
@@ -5899,41 +5926,71 @@ function renderRefTiers(){
   const rw = state.refRewards || null;
   const line=document.getElementById('refRewardLine');
   if(line && rw) line.innerHTML = L(
-    'Dost ko invite karo — dost channel join + verify kare to <b>dono ko</b> reward milega: tumhe <b>+'+rw.referrer+' FC</b>, dost ko <b>+'+rw.new_user+' FC</b>. Sirf ek baar, server verify karega.',
-    'Invite a friend — when they join + verify the channel, <b>both of you</b> get rewarded: you <b>+'+rw.referrer+' FC</b>, your friend <b>+'+rw.new_user+' FC</b>. Once only, server-verified.');
+    'Dost ko invite karo — dost channel join + verify kare to <b>dono ko</b> reward milega: tumhe <b>+'+rw.referrer+' FC</b>, dost ko <b>+'+rw.new_user+' FC</b>. Upar se milestone bonus: <b>1 dost = 100 FC, 2 dost = 300 FC</b> aur aage aur bada!',
+    'Invite a friend — when they join + verify the channel, <b>both of you</b> get rewarded: you <b>+'+rw.referrer+' FC</b>, your friend <b>+'+rw.new_user+' FC</b>. Plus milestone bonuses: <b>1 friend = 100 FC, 2 friends = 300 FC</b> and bigger after that!');
+  const serverMs = (prog && Array.isArray(prog.milestones)) ? prog.milestones : null;
+  const milestones = REF_MILESTONES.map(m=>{
+    const sm = serverMs ? serverMs.find(x=>Number(x.n)===m.n) : null;
+    return { ...m,
+      reward: sm ? Number(sm.reward)||m.reward : m.reward,
+      unlocked: sm ? !!sm.unlocked : success >= m.n,
+      claimed: sm ? !!sm.claimed : false,
+      claimable: sm ? !!sm.claimable : success >= m.n };
+  });
   const pbox=document.getElementById('refProgress');
   if(pbox && prog){
-    const pct = prog.next_tier ? Math.min(100, Math.round(success/prog.next_tier*100)) : 100;
+    const nextMs = milestones.find(m=>!m.claimed) || null;
+    const pct = nextMs ? Math.min(100, Math.round(success/nextMs.n*100)) : 100;
     pbox.innerHTML = '<div class="row between"><b>🎯 '+L('Referral Progress','Referral Progress')+'</b>'
       + '<span class="badge" data-no-i18n>'+success+' '+L('successful','successful')+'</span></div>'
       + '<div class="gatebar" style="margin:7px 0"><i style="width:'+pct+'%"></i></div>'
       + '<div class="muted small">'
       + L('Invited: ','Invited: ')+prog.invited+' • '+L('Pending: ','Pending: ')+prog.pending
       +' • '+L('Referral se kamaye: ','Earned from referrals: ')+prog.earned_fc+' FC'
-      + (prog.next_tier ? ' • '+L('Agla tier: aur '+prog.next_tier_remaining+' successful dost','Next tier: '+prog.next_tier_remaining+' more successful friend(s)') : ' • 🎉 '+L('Saare tiers poore!','All tiers complete!'))
+      + (nextMs ? ' • '+L('Agla milestone: '+nextMs.n+' dost = '+nextMs.reward+' FC (aur '+Math.max(0,nextMs.n-success)+' dost)',
+                           'Next milestone: '+nextMs.n+' friends = '+nextMs.reward+' FC ('+Math.max(0,nextMs.n-success)+' more friend(s))')
+                : ' • 🎉 '+L('Saare milestones poore!','All milestones complete!'))
       + '</div>';
   }
-  const tiers = [
-    {n:1, icon:'🥉', hing:'Pehla Dost', en:'First Friend'},
-    {n:5, icon:'🥈', hing:'Dost Circle', en:'Friend Circle'},
-    {n:10, icon:'🥇', hing:'Super Referrer', en:'Super Referrer'},
-    {n:25, icon:'👑', hing:'Legend Referrer', en:'Legend Referrer'},
-  ];
-  const next = tiers.find(t=>success < t.n);
-  box.innerHTML = tiers.map(t=>{
-    const doneTier = success >= t.n;
-    const pct = Math.min(100, Math.round(success/t.n*100));
-    return '<div class="tierrow"><div class="row between"><b>'+t.icon+' '+L(t.hing,t.en)+'</b>'
-      + (doneTier ? '<span class="badge green">✅ '+L('Poora','Done')+'</span>'
-                  : '<span class="badge" data-no-i18n>'+success+'/'+t.n+'</span>') + '</div>'
+  box.innerHTML = milestones.map(m=>{
+    const pct = Math.min(100, Math.round(success/m.n*100));
+    const right = m.claimed
+      ? '<span class="badge green">✅ '+L('Claimed','Claimed')+'</span>'
+      : m.claimable
+        ? '<button class="btn smallbtn" style="width:auto;padding:7px 14px" '
+          + (refMilestoneBusy===m.n ? 'disabled aria-busy="true"' : '')
+          + ' onclick="claimRefMilestone('+m.n+')">🎁 '
+          + (refMilestoneBusy===m.n ? '…' : L('Claim Karo','Claim')+' +'+m.reward+' FC') + '</button>'
+        : '<span class="badge" data-no-i18n>'+success+'/'+m.n+'</span>';
+    return '<div class="tierrow"><div class="row between"><b>'+m.icon+' '
+      + m.n + ' ' + L('dost','friend(s)') + ' = <span data-no-i18n>'+m.reward+' FC</span></b>'
+      + right + '</div>'
       + '<div class="gatebar"><i style="width:'+pct+'%"></i></div>'
-      + '<div class="muted small">' + t.n + ' ' + L('successful dost','successful friends') + '</div></div>';
-  }).join('')
-  + '<p class="muted small" style="margin:7px 0 0">'
-  + (next ? L('Agla tier: aur '+(next.n-success)+' successful dost chahiye.',
-              'Next tier: '+(next.n-success)+' more successful friend(s) needed.')
-          : '🎉 ' + L('Saare referral tiers poore ho gaye!','All referral tiers complete!'))
-  + '</p>';
+      + '<div class="muted small">'
+      + (m.claimed ? L('Milestone bonus mil gaya ✅','Milestone bonus received ✅')
+         : m.claimable ? L('Milestone khul gaya — Claim dabao, '+m.reward+' FC milega!','Milestone unlocked — tap Claim to get '+m.reward+' FC!')
+         : L('Aur '+(m.n-success)+' qualified dost chahiye (channel join + verify)','Need '+(m.n-success)+' more qualified friend(s) (channel join + verify)'))
+      + '</div></div>';
+  }).join('');
+}
+async function claimRefMilestone(n){
+  if (refMilestoneBusy) return;
+  if (DEMO){ toast(L('DEMO preview hai — asli claim backend par hoga','DEMO preview — real claim happens on the backend')); return; }
+  refMilestoneBusy = n; renderRefTiers();
+  try{
+    const r = await api('/api/referral/milestone/claim',{method:'POST',body:JSON.stringify({n})});
+    if (r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
+    if (state.refProgress && Array.isArray(r.milestones)) state.refProgress.milestones = r.milestones;
+    render();
+    toast('🎉 '+L('Milestone bonus mila','Milestone bonus received')+', +'+r.reward+' FC!');
+    buzz(40); refreshLive(true);
+  }catch(e){
+    toast(e.message==='already_claimed' ? '✅ '+L('Ye milestone pehle hi claim ho chuka hai','This milestone is already claimed')
+      : e.message==='milestone_locked' ? '🔒 '+L('Abhi milestone nahi khula — aur dost qualify karo','Milestone not unlocked yet — qualify more friends')
+      : e.message==='feature_disabled' ? L('Ye feature abhi Admin ne band kiya hai','This feature is currently turned off by Admin')
+      : L('Claim nahi hua — dobara try karo','Claim failed — try again'));
+    refreshLive(true);
+  } finally { refMilestoneBusy = 0; renderRefTiers(); }
 }
 function openSupport(){
   const link = state.settings && state.settings.support;
@@ -6232,11 +6289,12 @@ async function refreshLive(force){
       state.refProgress = r.progress || null;
       state.refRewards = r.rewards || null;
       renderRefList();
-      state.refInvitedCount = r.history.length;
-      state.refSuccessCount = r.history.filter(x=>x.status==='rewarded').length;
+      state.refInvitedCount = r.progress ? r.progress.invited : r.history.length;
+      state.refSuccessCount = r.progress ? r.progress.successful
+        : r.history.filter(x=>x.status==='rewarded').length;
       document.getElementById('refInvited').textContent=state.refInvitedCount;
       document.getElementById('refSuccess').textContent=state.refSuccessCount;
-      document.getElementById('pRefs').textContent=r.history.length;
+      document.getElementById('pRefs').textContent=state.refInvitedCount;
       renderRefTiers();
     }),
   ];
@@ -7552,6 +7610,15 @@ const I18N = [
 ["• Computer se jeet:","• Win vs Computer:"],
 ["• Roz zyada se zyada 3 jeet par reward","• Rewards on up to 3 wins per day"],
 ["Self-referral aur duplicate rewards blocked hain.","Self-referral and duplicate rewards are blocked."],
+["Mining shuru karo — 3 ghante baad 200–300 FC claim milega. Roz mining karke level bhi badhao.","Start mining — claim 200–300 FC after 3 hours. Mine daily to raise your level too."],
+["⛏️ Mining kaise kaam karti hai?","⛏️ How does mining work?"],
+["🎁 Referral Milestone Rewards","🎁 Referral Milestone Rewards"],
+["1. Mining Shuru Karo dabao, 3 ghante ka timer chalega.","1. Tap Start Mining; a 3-hour timer will run."],
+["2. Timer poora hone par Claim button khulega — 200–300 FC auto milega.","2. When the timer finishes, the Claim button unlocks — you get 200–300 FC automatically."],
+["3. Claim ke baad dobara mining shuru kar sakte ho. Channel join + verify zaroori hai.","3. After claiming, you can start mining again. Channel join + verify is required."],
+["1 dost = 100 FC, 2 dost = 300 FC","1 friend = 100 FC, 2 friends = 300 FC"],
+["— jitne zyada dost, utna bada bonus! Milestone sirf","— the more friends, the bigger the bonus! Milestones unlock only on"],
+["doston par khulta hai (dost channel join + verify kare tabhi gintee badhti hai). Har milestone ek baar claim hoga, base referral reward ke upar.","friends (the count rises only when a friend joins + verifies the channel). Each milestone can be claimed once, on top of the base referral reward."],
 ["DEMO: Asli FC backend live hone par milega","DEMO: Real FC will be given once the backend is live"],
 ["DEMO: Asli FC backend live hone par milega — abhi fake coin nahi hoga","DEMO: Real FC will be given once the backend is live — no fake coins now"],
 ["✅ Ye task aaj ho gaya hai","✅ This task is done for today"],
