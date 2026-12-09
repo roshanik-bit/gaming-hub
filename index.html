@@ -908,7 +908,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--purple2)
 .seasonlvl.claimed .srew{color:var(--muted)}
 .seasonlvl .btn{min-height:32px;width:100%;padding:5px 4px;font-size:10.5px}
 .seasontrack{scrollbar-color:var(--purple2) transparent}
-.bottomnav{grid-template-columns:repeat(6,minmax(0,1fr))}
+.bottomnav{grid-template-columns:repeat(5,minmax(0,1fr))}
 .bottomnav button{border-radius:12px;transition:background .15s,color .15s;min-width:0;padding-left:1px;padding-right:1px}
 .bottomnav button em{display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
 @media(max-width:360px){.bottomnav{padding-left:2px;padding-right:2px}.bottomnav button{font-size:8.5px}.bottomnav button span{font-size:14px}}
@@ -1807,7 +1807,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   </div>
  </div></section>
 
-<!-- MINING (bottom menu category; Blog ab sirf Settings/Home footer mein) -->
+<!-- MINING (menu mein nahi; Home/Tasks card se chalta hai) -->
 <section id="view-mining" class="view">
  <h2>⛏️ Mining</h2>
  <div id="miningPage"></div>
@@ -2058,7 +2058,6 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span>Home</button>
  <button data-nav="games" onclick="show('games')"><span>🎮</span>Games</button>
  <button data-nav="tasks" onclick="show('tasks')"><span>✅</span>Tasks</button>
- <button data-nav="mining" onclick="show('mining')"><span>⛏️</span>Mining</button>
  <button data-nav="referral" onclick="show('referral')"><span>👥</span>Refer</button>
  <button data-nav="profile" onclick="show('profile')"><span>👤</span>Profile</button>
  <div class="sidedivider"></div>
@@ -2069,7 +2068,6 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span><em>Home</em></button>
  <button data-nav="games" onclick="show('games')"><span>🎮</span><em>Games</em></button>
  <button data-nav="tasks" onclick="show('tasks')"><span>✅</span><em>Tasks</em></button>
- <button data-nav="mining" onclick="show('mining')"><span>⛏️</span><em>Mining</em></button>
  <button data-nav="referral" onclick="show('referral')"><span>👥</span><em>Refer</em></button>
  <button data-nav="profile" onclick="show('profile')"><span>👤</span><em>Profile</em></button>
 </nav>
@@ -2239,10 +2237,8 @@ function applyFeatureConfig(cfg){
     ids.forEach(id=>{ const el=document.getElementById(id);
       if (el) el.style.display = features[key] ? '' : 'none'; });
   });
-  // Nav + entry buttons (mining/referral; Blog bottom menu mein nahi,
+  // Nav + entry buttons (referral; Mining/Blog bottom menu mein nahi,
   // sirf Settings/Home footer entry — feature off ho to woh bhi chhupe)
-  document.querySelectorAll('[data-nav="mining"]').forEach(el=>{
-    el.style.display = features.mining ? '' : 'none'; });
   document.querySelectorAll('[data-nav="referral"]').forEach(el=>{
     el.style.display = features.referral ? '' : 'none'; });
   document.querySelectorAll('button[onclick="show(\'blog\')"], .setrow[onclick="show(\'blog\')"]')
@@ -3406,8 +3402,8 @@ setTimeout(()=>{ try{ applyPrefs(); if(prefs.defaultTab && prefs.defaultTab!=='h
 let navStack=['home'], navIdx=0, navFromHistory=false, navBrowserOk=true;
 function navLangEn(){ try{ return localStorage.getItem('gh_lang')==='en'; }catch(e){ return false; } }
 // Main tabs par arrow bilkul nahi; sirf andar wale sub/detail page par.
-const NAV_MAIN_VIEWS=new Set(['home','games','tasks','mining','referral','profile','wallet']);
-const NAV_PARENT_VIEWS={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',settings:'profile',profilesettings:'profile',help:'profile',notifications:'home',blog:'home',blogpost:'blog'};
+const NAV_MAIN_VIEWS=new Set(['home','games','tasks','referral','profile','wallet']);
+const NAV_PARENT_VIEWS={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',settings:'profile',profilesettings:'profile',help:'profile',notifications:'home',blog:'home',blogpost:'blog',mining:'home'};
 function navCurrentView(){ return navStack[navIdx]||'home'; }
 function navInsideView(){ return !NAV_MAIN_VIEWS.has(navCurrentView()); }
 function updateNavArrows(){
@@ -3486,7 +3482,7 @@ function show(name){
   if (!navFromHistory) navRecord(name); else updateNavArrows();
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   view.classList.add('active');
-  const NAVMAP={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',settings:'profile',profilesettings:'profile',help:'profile',blog:'home',blogpost:'home'};
+  const NAVMAP={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',settings:'profile',profilesettings:'profile',help:'profile',blog:'home',blogpost:'home',mining:'home'};
   const navName=NAVMAP[name]||name;
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===navName));
   window.scrollTo(0,0);
