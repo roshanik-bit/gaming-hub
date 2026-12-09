@@ -861,6 +861,19 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
    4) <b>Authorized JavaScript origins</b> mein sirf ye daalo: <b>https://roshanik-bit.github.io</b> → Create.<br>
    5) Jo <b>Client ID</b> mile (…apps.googleusercontent.com) wo upar paste karke <b>Save</b> dabao. Bas — Google dabane par Gmail account choose karne ka option aayega.<br>
    ⚠️ Client Secret yahan/chat mein kabhi mat daalo, uski zaroorat hi nahi hai.</p>
+
+   <label>🔥 Firebase Login (Google Gmail + Mobile OTP)</label>
+   <input id="setFbApiKey" placeholder="Firebase apiKey (AIza...)" autocomplete="off">
+   <input id="setFbAuthDomain" placeholder="authDomain (mayur-cash.firebaseapp.com)" autocomplete="off" style="margin-top:6px">
+   <input id="setFbProjectId" placeholder="projectId (mayur-cash)" autocomplete="off" style="margin-top:6px">
+   <input id="setFbAppId" placeholder="appId (1:...:web:...)" autocomplete="off" style="margin-top:6px">
+   <p class="muted"><b>Firebase setup (sirf ek baar, apne Google account se):</b><br>
+   1) <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> → <b>Add project</b> → naam <b>Mayur Cash</b> → Create.<br>
+   2) Left menu <b>Build → Authentication → Get started</b> → <b>Sign-in method</b> mein <b>Google</b> ON karo (support email apna) aur <b>Phone</b> ON karo.<br>
+   3) <b>Authentication → Settings → Authorized domains</b> mein <b>roshanik-bit.github.io</b> add karo.<br>
+   4) Project settings (⚙️) → <b>Your apps → Web (&lt;/&gt;)</b> → naam Mayur Cash → Register. Jo config mile usme se <b>apiKey, authDomain, projectId, appId</b> upar ke 4 box mein paste karke <b>Save</b> dabao. Bas — Google dabane par Gmail choose hoga.<br>
+   💰 <b>Paise ki sachai:</b> Google login <b>free</b> hai (Spark plan, 50,000 user/month tak). <b>Mobile SMS OTP free nahi hai</b> — uske liye Firebase <b>Blaze</b> plan mein billing/card jodna padega, India mein har SMS ~$0.07 (lagbhag ₹6), pehle 10 SMS/roz free. Billing nahi jodoge to Google chalega, SMS OTP nahi jayega — app mein fake OTP kabhi nahi dikhega.<br>
+   ⚠️ Service account key / private key yahan ya chat mein kabhi mat daalo — upar wali web config public hoti hai, wahi kaafi hai.</p>
    <label>📣 <span data-i="announcement">Announcement (app mein dikhega)</span></label>
    <textarea id="setAnnouncement" rows="2" data-ph="announcementPh" placeholder="Announcement likho — khaali chhodo to kuch nahi dikhega"></textarea>
    <p class="muted" data-i="announcementHint">Announcement save karte hi app ke Home par banner dikhega. Khaali chhodo to banner hat jayega.</p>
@@ -1907,6 +1920,10 @@ async function saveSettings(){
     daily_target_fc:$('setDailyTarget').value,
     announcement:$('setAnnouncement').value,
     google_client_id:$('setGoogleClientId').value.trim(),
+    firebase_api_key:$('setFbApiKey').value.trim(),
+    firebase_auth_domain:$('setFbAuthDomain').value.trim(),
+    firebase_project_id:$('setFbProjectId').value.trim(),
+    firebase_app_id:$('setFbAppId').value.trim(),
     maintenance_mode:$('setMaintenance').checked?'1':'0'}})});
     renderMaintBanner($('setMaintenance').checked);
     toast(t('settingsDone'));
@@ -2000,6 +2017,10 @@ async function loadSettings(){
     if(st.daily_target_fc) $('setDailyTarget').value=st.daily_target_fc;
     if(st.announcement!==undefined) $('setAnnouncement').value=st.announcement;
     if(st.google_client_id!==undefined) $('setGoogleClientId').value=st.google_client_id;
+    if(st.firebase_api_key!==undefined) $('setFbApiKey').value=st.firebase_api_key;
+    if(st.firebase_auth_domain!==undefined) $('setFbAuthDomain').value=st.firebase_auth_domain;
+    if(st.firebase_project_id!==undefined) $('setFbProjectId').value=st.firebase_project_id;
+    if(st.firebase_app_id!==undefined) $('setFbAppId').value=st.firebase_app_id;
     $('setMaintenance').checked = st.maintenance_mode==='1';
     renderMaintBanner(st.maintenance_mode==='1');
   }catch(e){ showErr(e); }

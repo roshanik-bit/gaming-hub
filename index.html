@@ -2304,6 +2304,13 @@ html[data-theme="dark"] .authcard{background:#fff;color:#14251a}
     <button type="button" class="btn" id="otpPhoneBtn" onclick="requestSmsOtp()">Code Lo</button>
    </div>
    <div class="muted small" id="smsOtpNote" style="margin-top:6px"></div>
+   <div id="firebaseOtpRow" style="display:none">
+    <div class="phonerow" style="margin-top:8px">
+     <input id="firebaseOtpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="SMS OTP daalo" style="text-align:center;letter-spacing:3px">
+     <button type="button" class="btn" onclick="verifyFirebaseOtp()">Verify</button>
+    </div>
+   </div>
+   <div id="firebaseRecaptcha"></div>
    <button type="button" class="btn secondary" style="margin-top:8px" onclick="getTelegramOtpCode()">✈️ Telegram se Code Lo</button>
    <input id="otpBotCode" maxlength="16" placeholder="MAYUR-XXXX code daalo" autocomplete="one-time-code" autocapitalize="characters" style="text-transform:uppercase;text-align:center;letter-spacing:1px">
    <button type="button" class="btn" style="margin-top:8px" onclick="submitOtpBotCode()">✅ Login Karo</button>
@@ -4048,6 +4055,95 @@ async function authSubmit(ev){
 // hai, user Start dabata hai, phir wapas aane par polling se yahin login
 // complete ho jata hai. Pending code localStorage mein rehta hai taaki
 // app background/reload ho jaye to bhi login resume ho.
+
+// Firebase Auth: config admin se aaye tabhi asli Google Gmail chooser /
+// phone SMS OTP chalega. Bina config ke fake kuch nahi — honest note +
+// Telegram code fallback.
+let firebaseCfg = null, firebaseReady = false, firebaseConfirm = null;
+async function loadFirebase(){
+  if (firebaseReady) return true;
+  try{
+    const r = await fetch(API_BASE + '/api/auth/firebase/config');
+    const d = await r.json().catch(() => ({}));
+    if (!d.configured || !d.config) return false;
+    firebaseCfg = d.config;
+    const load = (src) => new Promise((res, rej) => {
+      const sc = document.createElement('script'); sc.src = src;
+      sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+    if (!window.firebase){
+      await load('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js');
+      await load('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js');
+    }
+    if (!firebase.apps.length) firebase.initializeApp(firebaseCfg);
+    firebaseReady = true; return true;
+  }catch(e){ return false; }
+}
+async function firebaseSession(user){
+  const idToken = await user.getIdToken();
+  let ref = '';
+  try{ ref = (new URLSearchParams(location.search).get('ref')
+    || localStorage.getItem('gh_pending_ref') || '').slice(0,32); }catch(e){}
+  const headers = {'content-type':'application/json'};
+  if (sessionToken) headers['authorization'] = 'Bearer ' + sessionToken;
+  if (initData) headers['x-telegram-init-data'] = initData;
+  const r = await fetch(API_BASE + '/api/auth/firebase', { method:'POST', headers,
+    signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
+    body: JSON.stringify({ id_token: idToken, referral_code: ref }) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok || !data.token) throw new Error(data.error || 'api_error');
+  setSessionToken(data.token); showAuthGate();
+  toast(L('✅ Login ho gaya — welcome to Mayur Cash!','✅ Logged in — welcome to Mayur Cash!'));
+  refreshLive(true); scheduleRealtime();
+}
+async function firebaseGoogleLogin(){
+  const note = document.getElementById('googleLoginNote');
+  try{
+    if (!(await loadFirebase())){ googleComingSoon(); return; }
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    const cred = await firebase.auth().signInWithPopup(provider);
+    await firebaseSession(cred.user);
+  }catch(e){
+    if (e && e.code === 'auth/popup-closed-by-user') return;
+    if (note){ note.classList.add('show'); note.textContent = '⚠️ ' + L(
+      'Google login nahi hua — dobara try karo ya Telegram code se login karo.',
+      'Google login failed — try again or login with a Telegram code.'); }
+  }
+}
+async function firebasePhoneOtp(digits){
+  const n = document.getElementById('smsOtpNote');
+  if (!(await loadFirebase())) return false;
+  try{
+    if (!window._fbRecaptcha)
+      window._fbRecaptcha = new firebase.auth.RecaptchaVerifier('firebaseRecaptcha', { size:'invisible' });
+    firebaseConfirm = await firebase.auth().signInWithPhoneNumber('+91' + digits, window._fbRecaptcha);
+    const row = document.getElementById('firebaseOtpRow');
+    if (row) row.style.display = 'block';
+    if (n) n.textContent = L('✅ SMS OTP bhej diya — code daalkar Verify dabao.',
+      '✅ SMS OTP sent — enter the code and tap Verify.');
+    const inp = document.getElementById('firebaseOtpCode');
+    if (inp) setTimeout(() => inp.focus(), 60);
+    return true;
+  }catch(e){
+    if (n) n.textContent = '⚠️ ' + L(
+      'SMS OTP nahi gaya — number check karo ya Telegram code se login karo.',
+      'SMS OTP could not be sent — check the number or login with a Telegram code.');
+    return true; // config hai, error asli hai — fake fallback note mat do
+  }
+}
+async function verifyFirebaseOtp(){
+  const inp = document.getElementById('firebaseOtpCode');
+  const n = document.getElementById('smsOtpNote');
+  const code = ((inp && inp.value) || '').replace(/\D/g,'');
+  if (!firebaseConfirm || code.length < 6){
+    if (n) n.textContent = L('Sahi 6 digit OTP daalo.','Enter the correct 6-digit OTP.'); return; }
+  try{
+    const cred = await firebaseConfirm.confirm(code);
+    await firebaseSession(cred.user);
+  }catch(e){
+    if (n) n.textContent = L('❌ OTP galat ya expire — naya code lo.','❌ Wrong or expired OTP — request a new code.'); }
+}
+
 let googleLoginReady = false;
 async function onGoogleCredential(resp){
   const credential = resp && resp.credential;
@@ -4084,6 +4180,12 @@ async function initGoogleLogin(){
   const note = document.getElementById('googleLoginNote');
   if (!box) return;
   try{
+    if (await loadFirebase()){
+      if (box && !box.innerHTML) box.innerHTML = '<button type="button" class="googleplaceholder" onclick="firebaseGoogleLogin()" aria-label="Continue with Google">'
+        + '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>'
+        + '<span>' + L('Continue with Google','Continue with Google') + '</span></button>';
+      googleLoginReady = true; return;
+    }
     const r = await fetch(API_BASE + '/api/auth/google/config');
     const cfg = await r.json().catch(() => ({}));
     if (!cfg.configured || !cfg.client_id){
@@ -4115,13 +4217,14 @@ function toggleMobileOtp(){ const p=document.getElementById('mobileOtpPanel');
   const ph=document.getElementById('otpPhone');
   try{ if(ph && !ph.value) ph.value=localStorage.getItem('gh_mobile_number')||''; }catch(e){}
   if(p && p.classList.contains('show') && ph) setTimeout(()=>ph.focus(),60); }
-function requestSmsOtp(){ const n=document.getElementById('smsOtpNote');
+async function requestSmsOtp(){ const n=document.getElementById('smsOtpNote');
   const inp=document.getElementById('otpPhone');
   const digits=((inp||{}).value||'').replace(/\D/g,'').slice(-10);
   if(digits.length!==10){ if(n) n.textContent=L('Sahi 10 digit mobile number daalo.','Enter a valid 10-digit mobile number.'); if(inp) inp.focus(); return; }
   if(inp) inp.value=digits;
   try{ localStorage.setItem('gh_mobile_number',digits); }catch(e){}
-  if(n) n.textContent=L('Number save ho gaya ✅ SMS OTP jald — abhi Telegram code se login karo, code neeche daalo.','Number saved ✅ SMS OTP coming soon — login with a Telegram code below.');
+  if (await firebasePhoneOtp(digits)) return;
+  if(n) n.textContent=L('SMS OTP setup baaki hai — abhi Telegram code se login karo, code neeche daalo.','SMS OTP setup pending — login with a Telegram code below.');
   getTelegramOtpCode(); }
 function getTelegramOtpCode(){ openExternal('https://t.me/'+BOT_USERNAME,{telegram:true,keepPage:true});
   const n=document.getElementById('smsOtpNote');
