@@ -1820,6 +1820,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="card"><h3>Invite Friends</h3><p class="muted small">Tumhara referral code: <b id="refCode">—</b></p>
  <div class="linkrow"><input id="refLink" readonly value="" placeholder="Unique link ban raha hai…"><button class="btn smallbtn" id="refCopyBtn" onclick="copyRef()">Copy</button></div>
  <p class="muted small" id="refLinkState" style="margin:6px 0 0">⏳ Tumhara unique referral link ban raha hai…</p>
+ <p class="muted small" style="margin:8px 0 0">🌐 Browser ke liye website link: <a href="#" id="refWebLink" onclick="return copyWebRef(event)" style="color:inherit;text-decoration:underline">copy karo</a></p>
  <button class="btn" style="margin-top:10px" onclick="invite()">Invite Friend</button>
  <div class="refstats"><div class="refstat"><div class="muted">Invited</div><b id="refInvited">0</b></div>
  <div class="refstat"><div class="muted">Successful</div><b id="refSuccess">0</b></div></div>
@@ -2198,11 +2199,13 @@ function renderRefLink(){
   const p=document.getElementById('pRefCode'); if (p) p.textContent = ok ? state.refCode : '—';
   const ps=document.getElementById('psRefCode'); if (ps) ps.value = ok ? state.refCode : '';
   const inp=document.getElementById('refLink');
-  if (inp) inp.value = ok ? shareWebLink() : '';
+  if (inp) inp.value = ok ? shareBotLink() : '';
+  const wl=document.getElementById('refWebLink');
+  if (wl) wl.textContent = ok ? shareWebLink() : 'copy karo';
   const st=document.getElementById('refLinkState');
   if (st) st.innerHTML = ok
-    ? '🔗 ' + L('Ye tumhara unique link hai — dost isse join karega to referral tumhe milega.',
-                'This is your unique link — friends joining with it count as your referral.')
+    ? '✈️ ' + L('Ye tumhara unique Telegram link hai — dost isse seedha bot kholega aur referral tumhe milega.',
+                'This is your unique Telegram link — it opens the bot directly and counts as your referral.')
     : (state.refError
       ? '⚠️ ' + L('Unique link load nahi hua.', 'Your unique link could not load.')
         + ' <button class="btn secondary smallbtn" onclick="retryRefCode()">🔁 '
@@ -6794,10 +6797,14 @@ function renderVip(){
     +'</div></div>';
 }
 // ----- Premium sharing: personalized card image + rotating texts -----
-// Website link (?ref=) WhatsApp/Telegram par OG banner preview deta hai;
-// bot link (?start=) Telegram ke andar seedha referral lagata hai.
+// Main referral link = Telegram bot (?start=CODE), dost seedha bot kholega.
+// Website link (?ref=) sirf browser ke liye chhota secondary option hai.
 function shareWebLink(){ return SITE_URL + '?ref=' + encodeURIComponent(state.refCode || ''); }
 function shareBotLink(){ return 'https://t.me/' + BOT_USERNAME + '?start=' + encodeURIComponent(state.refCode || ''); }
+function copyWebRef(e){ if(e) e.preventDefault(); if(!needRefCode()) return false;
+  recordEvent('share_referral'); copyText(shareWebLink());
+  toast('🌐 ' + L('Website link copy ho gaya (browser ke liye)','Website link copied (for browser)'));
+  return false; }
 let _shareVariant = 0;
 try{ _shareVariant = Number(localStorage.getItem('gh_share_variant') || 0) || 0; }catch(e){}
 function shareTextVariants(){
@@ -6839,7 +6846,7 @@ function shareCardText(){
     + '⭐ Level ' + state.level + (tier ? ' • ' + tier : '') + '\n'
     + '🪙 ' + L('Kul kamai', 'Total earned') + ': ' + state.earned + ' FC\n'
     + '👥 ' + L('Mera referral code', 'My referral code') + ': ' + state.refCode + '\n'
-    + shareWebLink();
+    + shareBotLink();
 }
 function shareButtonsHTML(){
   return '<div class="sharegrid">'
@@ -6849,7 +6856,9 @@ function shareButtonsHTML(){
     + '<button class="btn secondary sharebtn" onclick="copyShareLink()">📋 ' + L('Link Copy', 'Copy Link') + '</button>'
     + '<button class="btn sharebtn gold" onclick="shareCardImage()">🖼️ ' + L('Card Share Karo', 'Share Card') + '</button>'
     + '<button class="btn secondary sharebtn" onclick="downloadShareCard()">⬇️ ' + L('Card Download', 'Download Card') + '</button>'
-    + '</div>';
+    + '</div><p class="muted small" style="margin:8px 0 0;text-align:center">🌐 '
+    + L('Browser ke liye','For browser') + ': <a href="#" onclick="return copyWebRef(event)" style="color:inherit;text-decoration:underline">'
+    + L('website link copy karo','copy website link') + '</a></p>';
 }
 function shareStudioHTML(withPreview){
   return '<div class="card shareStudioCard"><h3>👑 ' + L('Mera Premium Share Card', 'My Premium Share Card') + '</h3>'
@@ -6898,14 +6907,14 @@ function copyShareCard(){
 function copyShareLink(){
   if(!needRefCode()) return;
   recordEvent('share_referral');
-  copyText(shareWebLink());
-  toast('📋 ' + L('Referral link copy ho gaya — preview ke saath jayega', 'Referral link copied — it will show a preview'));
+  copyText(shareBotLink());
+  toast('📋 ' + L('Telegram referral link copy ho gaya — dost seedha bot kholega', 'Telegram referral link copied — it opens the bot directly'));
   shareTextAdvance();
 }
 function shareWhatsApp(){
   if(!needRefCode()) return;
   recordEvent('share_referral');
-  const text = shareTextCurrent() + '\n\n👉 ' + shareWebLink();
+  const text = shareTextCurrent() + '\n\n👉 ' + shareBotLink();
   shareTextAdvance();
   openExternal('https://wa.me/?text=' + encodeURIComponent(text));
 }
@@ -6920,7 +6929,7 @@ function shareTelegram(){
 function shareNative(){
   if(!needRefCode()) return;
   recordEvent('share_referral');
-  const text = shareTextCurrent(), link = shareWebLink();
+  const text = shareTextCurrent(), link = shareBotLink();
   shareTextAdvance();
   if (navigator.share){
     navigator.share({title: 'Gaming Hub', text: text + '\n\n👉 ' + link}).catch(() => {});
@@ -7067,11 +7076,11 @@ function drawShareCard(ctx, W, H, photo){
   ctx.fillStyle = '#fbbf24'; ctx.font = '900 58px system-ui, sans-serif';
   ctx.fillText(state.refCode || '—', 70, 1092);
   ctx.fillStyle = '#ffffff'; ctx.font = '700 29px system-ui, sans-serif';
-  ctx.fillText('roshanik-bit.github.io/gaming-hub', 70, 1152);
+  ctx.fillText('t.me/' + BOT_USERNAME, 70, 1152);
   ctx.fillStyle = '#c4b5fd'; ctx.font = '600 27px system-ui, sans-serif';
-  ctx.fillText('?ref=' + (state.refCode || ''), 70, 1194);
+  ctx.fillText('?start=' + (state.refCode || ''), 70, 1194);
   ctx.fillText('@' + BOT_USERNAME, 70, 1252);
-  const qr = ghQrMatrix(shareWebLink());
+  const qr = ghQrMatrix(shareBotLink());
   if (qr){
     const box = 256, qx = W-70-box, qy = 1006;
     ctx.fillStyle = '#ffffff'; roundRectPath(ctx, qx, qy, box, box, 26); ctx.fill();
@@ -7135,7 +7144,7 @@ async function shareCardImage(){
   if (!blob){ toast(L('Card nahi ban paya — dobara try karo', 'Card could not be created — try again')); return; }
   const file = new File([blob], 'gaming-hub-' + (state.refCode || 'card') + '.png',
     {type: 'image/png'});
-  const text = shareTextCurrent() + '\n\n👉 ' + shareWebLink();
+  const text = shareTextCurrent() + '\n\n👉 ' + shareBotLink();
   if (navigator.canShare && navigator.canShare({files: [file]})){
     shareTextAdvance();
     try{ await navigator.share({title: 'Gaming Hub', text, files: [file]}); return; }
