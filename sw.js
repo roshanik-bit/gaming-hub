@@ -1,5 +1,5 @@
-// Gold Cash service worker — app shell cache (mobile + desktop PWA)
-const CACHE = 'gold-cash-v11';
+// Mayur Cash service worker — app shell cache (mobile + desktop PWA)
+const CACHE = 'mayur-cash-v12';
 const SHELL = [
   './',
   './index.html',
@@ -7,8 +7,8 @@ const SHELL = [
   './manifest.webmanifest',
   './GamingHub-Install.html',
   './icon-192.png',
-  './gold-cash-logo.png',
-  './share-banner-goldcash.png',
+  './mayur-cash-logo.png',
+  './share-banner-mayurcash.png',
   './admin.html',
   './icon-512.png',
   './dp1.jpg', './dp2.jpg', './dp3.jpg', './dp4.jpg',

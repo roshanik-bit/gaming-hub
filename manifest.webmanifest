@@ -1,7 +1,7 @@
 {
-  "name": "Gold Cash",
-  "short_name": "Gold Cash",
-  "description": "Play games, complete tasks, mining, promo codes aur GC coins kamao — browser aur Telegram dono mein same account.",
+  "name": "Mayur Cash",
+  "short_name": "Mayur Cash",
+  "description": "Play games, complete tasks, mining, promo codes aur MC coins kamao — browser aur Telegram dono mein same account.",
   "lang": "hi-Latn",
   "start_url": "./index.html",
   "scope": "./",
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "name": "Refer & Earn GC",
+      "name": "Refer & Earn MC",
       "short_name": "Refer",
       "url": "./index.html?view=referral",
       "icons": [

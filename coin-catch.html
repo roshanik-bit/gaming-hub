@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gold Coin Catch — Gold Cash Game</title>
-<meta name="description" content="Gold Coin Catch: girte hue gold coins basket mein pakdo, bomb se bacho. Score banao, best score todo.">
+<title>Mayur Coin Catch — Mayur Cash Game</title>
+<meta name="description" content="Mayur Coin Catch: girte hue gold coins basket mein pakdo, bomb se bacho. Score banao, best score todo.">
 <meta name="theme-color" content="#0aa66e">
-<link rel="icon" href="gold-cash-logo.png">
+<link rel="icon" href="mayur-cash-logo.png">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -60,7 +60,7 @@
 </head>
 <body>
   <div class="topbar">
-    <a class="back" href="index.html" id="backBtn">‹ Gold Cash</a>
+    <a class="back" href="index.html" id="backBtn">‹ Mayur Cash</a>
     <div class="brand"><span class="gold">Gold</span> <span class="cash">Cash</span></div>
     <div class="langseg" role="group" aria-label="Language">
       <button id="langHi" onclick="setLang('hinglish')">Hinglish</button>
@@ -68,7 +68,7 @@
     </div>
   </div>
 
-  <h1 id="title">🪙 Gold Coin Catch</h1>
+  <h1 id="title">🪙 Mayur Coin Catch</h1>
   <p class="sub" id="subtitle">Girte hue gold coins basket mein pakdo — bomb se bacho!</p>
 
   <div class="hud" aria-live="off">
@@ -80,7 +80,7 @@
   </div>
 
   <div class="stage">
-    <canvas id="game" width="480" height="600" aria-label="Gold Coin Catch game"></canvas>
+    <canvas id="game" width="480" height="600" aria-label="Mayur Coin Catch game"></canvas>
     <div class="overlay show" id="overlay">
       <div>
         <div class="big" id="ovIcon">🪙</div>
@@ -102,7 +102,7 @@
 
 <script>
 'use strict';
-// ===== Gold Coin Catch — standalone real game (score only, koi GC claim nahi) =====
+// ===== Mayur Coin Catch — standalone real game (score only, koi MC claim nahi) =====
 var GAME_SECONDS = 90, START_LIVES = 3;
 var STR = {
   hinglish: {
@@ -117,7 +117,7 @@ var STR = {
     newBest:'🎉 Naya best score!',
     finalLine:function(s,b){ return 'Score: '+s+' • Best: '+b; },
     howto:'<b>Kaise khelein:</b> 📱 Phone par ungli ghumao ya basket ko drag karo. 💻 Computer par mouse ghumao, ya <b>← →</b> / <b>A D</b> keys dabao. <b>P</b> ya <b>Space</b> se pause/start. Har 15 second mein level aur speed badhegi — coins tez girenge, bomb bhi zyada aayenge. ⭐ Star kabhi-kabhi aata hai, +30 deta hai, chhoot jaye to life nahi jati.',
-    note:'Ye game sirf score ke liye hai — isse GC coins claim nahi hote. GC kamane ke liye Gold Cash ke Tasks, Snake aur Ludo khelo. GC non-cash promotional points hain.'
+    note:'Ye game sirf score ke liye hai — isse MC coins claim nahi hote. MC kamane ke liye Mayur Cash ke Tasks, Snake aur Ludo khelo. MC non-cash promotional points hain.'
   },
   en: {
     subtitle:'Catch the falling gold coins in your basket — dodge the bombs!',
@@ -131,7 +131,7 @@ var STR = {
     newBest:'🎉 New best score!',
     finalLine:function(s,b){ return 'Score: '+s+' • Best: '+b; },
     howto:'<b>How to play:</b> 📱 Drag with your finger on phone. 💻 Move the mouse, or press <b>← →</b> / <b>A D</b> keys. <b>P</b> or <b>Space</b> to pause/start. Every 15 seconds the level and speed rise — coins fall faster and more bombs appear. ⭐ Stars are rare, worth +30, and missing one costs no life.',
-    note:'This game is for score only — no GC coins are claimed from it. Earn GC from Gold Cash Tasks, Snake and Ludo. GC are non-cash promotional points.'
+    note:'This game is for score only — no MC coins are claimed from it. Earn MC from Mayur Cash Tasks, Snake and Ludo. MC are non-cash promotional points.'
   }
 };
 var lang = 'hinglish';
