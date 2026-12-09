@@ -974,6 +974,13 @@ html[data-theme="light"] .bottomnav button.active{background:var(--surface2)}
 .authdivider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;margin:15px 0 3px}
 .authdivider:before,.authdivider:after{content:"";flex:1;border-top:1px solid var(--border)}
 .tgbtn{background:linear-gradient(90deg,#1d7fb8,#155e8a)!important;box-shadow:0 10px 24px #229ed966!important}
+.tgwait{display:none;background:color-mix(in srgb,#229ed9 14%,var(--card));border:1px solid #229ed977;color:var(--text);border-radius:12px;padding:11px 12px;font-size:13px;margin-top:11px;text-align:center;line-height:1.5}
+.tgwait.show{display:block}
+.tgwait .spin{display:inline-block;animation:tgspin 1.1s linear infinite}
+@keyframes tgspin{to{transform:rotate(360deg)}}
+.authcard.emailfirst .tgbtn{opacity:.92}
+.apkemailnote{display:none;background:color-mix(in srgb,var(--green,#16a34a) 13%,var(--card));border:1px solid color-mix(in srgb,var(--green,#16a34a) 45%,transparent);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:13px;text-align:center;line-height:1.5}
+.authcard.emailfirst .apkemailnote{display:block}
 .acctrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border-soft,var(--surface2));font-size:13px}
 .linkcode{font-size:19px;font-weight:900;letter-spacing:1px;text-align:center;background:var(--input-bg);border:1px dashed var(--purple2);border-radius:12px;padding:11px;margin-top:9px;word-break:break-all}
 @media(min-width:900px){.authcard{margin-top:9vh;padding:26px 28px}}
@@ -2215,8 +2222,17 @@ input,select,textarea{padding:8px 10px;font-size:12.5px}
    <button data-lang-btn="en" onclick="setLang('en')">EN</button></div></div>
   <h1 id="authTitle" data-no-i18n><span class="gc-word"><span class="gc-gold">Gold</span> <span class="gc-cash">Cash</span></span></h1>
   <p class="muted center" style="margin:0">Telegram ya Email — ek hi account, ek hi balance</p>
-  <button class="btn tgbtn" style="margin-top:16px" onclick="continueWithTelegram()">✈️ Continue with Telegram</button>
-  <div class="authdivider">ya email se</div>
+  <div id="authEmailBlock">
+  <div class="apkemailnote">📱 App mein <b>Email login</b> sabse asaan hai — email + password daalo, login yahin ho jayega, bot par jaane ki zaroorat nahi.</div>
+  </div>
+  <button class="btn tgbtn" id="tgLoginBtn" style="margin-top:16px" onclick="continueWithTelegram()">✈️ Continue with Telegram</button>
+  <div class="tgwait" id="tgLoginWait" role="status"></div>
+  <div id="googleLoginBox" style="margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:6px">
+   <div id="googleSignInBtn"></div>
+   <div class="muted small center" id="googleLoginNote" style="display:none"></div>
+  </div>
+  <div class="authdivider" id="authDivider">ya email se</div>
+  <div id="authEmailForm">
   <div class="authtabs" role="tablist">
    <button id="authTabLogin" class="active" onclick="authTab('login')">Login</button>
    <button id="authTabRegister" onclick="authTab('register')">Register</button>
@@ -2234,6 +2250,7 @@ input,select,textarea{padding:8px 10px;font-size:12.5px}
    <div class="autherr" id="authError" role="alert"></div>
    <button class="btn" id="authSubmitBtn" type="submit" style="margin-top:15px">Login Karo</button>
   </form>
+  </div>
   <p class="muted small center" style="margin-top:12px">Pehle se Telegram account hai? Register ke baad Profile Settings se Telegram link kar do — coins aur level jud jayenge. Channel verify sirf Telegram se hota hai.</p>
   <p class="muted small center">Gold Cash naam hai, lekin GC coins non-cash promotional points hain — asli cash, deposit ya withdrawal nahi hai.</p>
  </div>
@@ -2921,7 +2938,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <a class="btn secondary dlfilebtn" href="GamingHub-Install.html" download="GamingHub-Install.html">⬇️ Install File Download Karo</a>
   <div class="dlwrap" data-cat-links="apps"></div>
  <div class="dlrows">
-  <a class="dlrow" href="GoldCash.apk" download="GoldCash.apk" style="text-decoration:none;color:inherit"><span>🤖 Android APK — Gold Cash v1.2</span><span class="soon">DOWNLOAD</span></a>
+  <a class="dlrow" href="GoldCash.apk" download="GoldCash.apk" style="text-decoration:none;color:inherit"><span>🤖 Android APK — Gold Cash v1.3</span><span class="soon">DOWNLOAD</span></a>
   <div class="dlrow" aria-disabled="true"><span>🍎 iOS App — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
  </div>
  </div>
@@ -3077,7 +3094,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="dlstep"><span class="sic">💻</span><div><b>Laptop / Desktop (Chrome ya Edge)</b><div class="muted small">Address bar ke install icon par click karo, ya ⋮ menu se "Install Gold Cash" chuno</div></div></div>
   <div class="dlstep"><span class="sic">✈️</span><div><b>Telegram ke andar ho?</b><div class="muted small">Pehle ye page Chrome/Safari browser mein kholo, phir upar wale steps follow karo</div></div></div>
   <a class="btn secondary dlfilebtn" href="GamingHub-Install.html" download="GamingHub-Install.html">⬇️ Install File Download Karo</a>
-  <a class="btn dlfilebtn" href="GoldCash.apk" download="GoldCash.apk">🤖 Android APK Download Karo (v1.2)</a>
+  <a class="btn dlfilebtn" href="GoldCash.apk" download="GoldCash.apk">🤖 Android APK Download Karo (v1.3)</a>
   <button class="btn" style="margin-top:12px" onclick="closeInstallHelp()">Samajh Gaya</button>
  </div>
 </div>
@@ -3871,6 +3888,9 @@ function showAuthGate(){
   if (!gate) return;
   const showGate = !DEMO && !initData && !sessionToken;
   gate.classList.toggle('show', showGate);
+  try{ setupAuthOrder(); }catch(e){}
+  if (showGate && tgLoginPending()) tgLoginStartPolling();
+  if (showGate) initGoogleLogin();
   if (showGate) {
     try{
       const ref = new URLSearchParams(location.search).get('ref')
@@ -3942,13 +3962,188 @@ async function authSubmit(ev){
   }finally{ btn.disabled = false; }
   return false;
 }
-function continueWithTelegram(){
+// Telegram login (APK/website): one-time LOGIN code banta hai, bot khulta
+// hai, user Start dabata hai, phir wapas aane par polling se yahin login
+// complete ho jata hai. Pending code localStorage mein rehta hai taaki
+// app background/reload ho jaye to bhi login resume ho.
+let googleLoginReady = false;
+async function onGoogleCredential(resp){
+  const credential = resp && resp.credential;
+  if (!credential) return;
+  const note = document.getElementById('googleLoginNote');
+  try{
+    let ref = '';
+    try{ ref = (new URLSearchParams(location.search).get('ref')
+      || localStorage.getItem('gh_pending_ref') || '').slice(0,32); }catch(e){}
+    const headers = {'content-type':'application/json'};
+    if (sessionToken) headers['authorization'] = 'Bearer ' + sessionToken;
+    if (initData) headers['x-telegram-init-data'] = initData;
+    const r = await fetch(API_BASE + '/api/auth/google', {
+      method:'POST', headers,
+      signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
+      body: JSON.stringify({ credential, referral_code: ref }) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.token) throw new Error(data.error || 'api_error');
+    setSessionToken(data.token);
+    showAuthGate();
+    toast(data.merged
+      ? L('🎉 Google account link/merge ho gaya — coins jud gaye!','🎉 Google account linked/merged — coins combined!')
+      : L('✅ Google se login ho gaya — welcome to Gold Cash!','✅ Logged in with Google — welcome to Gold Cash!'));
+    refreshLive(true); scheduleRealtime();
+  }catch(e){
+    if (note){ note.style.display=''; note.textContent = '⚠️ ' + L(
+      'Google login nahi hua — dobara try karo ya email se login karo.',
+      'Google login failed — try again or login with email.'); }
+  }
+}
+async function initGoogleLogin(){
+  if (googleLoginReady || DEMO || initData) return;
+  const box = document.getElementById('googleSignInBtn');
+  const note = document.getElementById('googleLoginNote');
+  if (!box) return;
+  try{
+    const r = await fetch(API_BASE + '/api/auth/google/config');
+    const cfg = await r.json().catch(() => ({}));
+    if (!cfg.configured || !cfg.client_id){
+      if (note){ note.style.display=''; note.textContent = L(
+        'Google login jald aa raha hai — abhi email ya Telegram se login karo.',
+        'Google login is coming soon — for now login with email or Telegram.'); }
+      return;
+    }
+    await new Promise((resolve, reject) => {
+      if (window.google && google.accounts) return resolve();
+      const sc = document.createElement('script');
+      sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.defer = true;
+      sc.onload = resolve; sc.onerror = reject;
+      document.head.appendChild(sc);
+    });
+    google.accounts.id.initialize({ client_id: cfg.client_id,
+      callback: onGoogleCredential, auto_select: false, cancel_on_tap_outside: true });
+    google.accounts.id.renderButton(box, { type:'standard', theme:'outline',
+      size:'large', text:'continue_with', shape:'pill', logo_alignment:'left',
+      width: Math.min(320, Math.max(240, box.clientWidth || 300)) });
+    googleLoginReady = true;
+  }catch(e){ /* GIS load na ho to email/Telegram login barkarar */ }
+}
+let tgLoginTimer = null, tgLoginBusy = false;
+function isApkApp(){
+  try{
+    const q = new URLSearchParams(location.search).get('app');
+    return q==='public' || q==='admin' || q==='android'
+      || /GoldCash(Admin)?App/.test(navigator.userAgent)
+      || ['public','admin'].includes(localStorage.getItem('gc_app_mode') || '');
+  }catch(e){ return false; }
+}
+function setupAuthOrder(){
+  // APK mein email login upar/prominent (bot par jaana hi nahi padega),
+  // Telegram button neeche option ke roop mein.
+  if (!isApkApp()) return;
+  const card = document.querySelector('.authcard');
+  const emailBlock = document.getElementById('authEmailBlock');
+  const emailForm = document.getElementById('authEmailForm');
+  const tgBtn = document.getElementById('tgLoginBtn');
+  const divider = document.getElementById('authDivider');
+  if (!card || !emailForm || !tgBtn) return;
+  card.classList.add('emailfirst');
+  if (divider) divider.textContent = L('ya Telegram se','or with Telegram');
+  card.insertBefore(emailForm, tgBtn);
+  if (emailBlock) card.insertBefore(emailBlock, emailForm);
+  if (divider) card.insertBefore(divider, tgBtn);
+  const email = document.getElementById('authEmail');
+  if (email) email.placeholder = 'you@example.com';
+}
+function tgLoginWaitShow(html){
+  const box = document.getElementById('tgLoginWait');
+  if (!box) return;
+  if (html) { box.innerHTML = html; box.classList.add('show'); }
+  else { box.innerHTML = ''; box.classList.remove('show'); }
+}
+function tgLoginPending(){
+  try{
+    const raw = localStorage.getItem('gh_tg_login_pending');
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    if (!p || !/^LOGIN-[A-F0-9]{32}$/.test(p.code || '') || Number(p.expires) <= Date.now()){
+      localStorage.removeItem('gh_tg_login_pending'); return null;
+    }
+    return p;
+  }catch(e){ return null; }
+}
+function tgLoginStop(clearPending){
+  if (tgLoginTimer) { clearInterval(tgLoginTimer); tgLoginTimer = null; }
+  if (clearPending) { try{ localStorage.removeItem('gh_tg_login_pending'); }catch(e){} }
+  const btn = document.getElementById('tgLoginBtn');
+  if (btn) btn.disabled = false;
+}
+async function tgLoginPoll(){
+  if (tgLoginBusy || sessionToken || initData) return;
+  const p = tgLoginPending();
+  if (!p) { tgLoginStop(false); tgLoginWaitShow(''); return; }
+  tgLoginBusy = true;
+  try{
+    const r = await fetch(API_BASE + '/api/auth/telegram/status', {
+      method:'POST', headers:{'content-type':'application/json'},
+      signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
+      body: JSON.stringify({ code: p.code }) });
+    const data = await r.json().catch(() => ({}));
+    if (r.ok && data.status === 'confirmed' && data.token){
+      tgLoginStop(true); tgLoginWaitShow('');
+      setSessionToken(data.token);
+      showAuthGate();
+      toast(L('✅ Telegram se login ho gaya — welcome to Gold Cash!',
+              '✅ Logged in with Telegram — welcome to Gold Cash!'));
+      refreshLive(true); scheduleRealtime();
+      return;
+    }
+    if (r.status === 410){
+      tgLoginStop(true);
+      tgLoginWaitShow('⏰ ' + L('Login code expire ho gaya. Continue with Telegram dobara dabao, ya upar email se login karo.',
+        'The login code expired. Press Continue with Telegram again, or login with email above.'));
+    }
+  }catch(e){ /* network hichki — agla poll phir try karega */ }
+  finally{ tgLoginBusy = false; }
+}
+function tgLoginStartPolling(){
+  const p = tgLoginPending();
+  if (!p) return;
+  const btn = document.getElementById('tgLoginBtn');
+  if (btn) btn.disabled = true;
+  tgLoginWaitShow('<span class="spin">⏳</span> ' + L(
+    'Bot mein <b>Start</b> dabao, phir <b>wapas is app mein aao</b> — login yahin apne aap complete ho jayega. Email se login bhi kar sakte ho.',
+    'Press <b>Start</b> in the bot, then <b>come back to this app</b> — login will complete here automatically. You can also login with email.'));
+  if (!tgLoginTimer) tgLoginTimer = setInterval(tgLoginPoll, 2500);
+  tgLoginPoll();
+}
+async function continueWithTelegram(){
+  if (tgLoginPending()){ tgLoginStartPolling(); return; }
+  const btn = document.getElementById('tgLoginBtn');
+  if (btn) btn.disabled = true;
   let ref = '';
   try{ ref = (new URLSearchParams(location.search).get('ref')
     || localStorage.getItem('gh_pending_ref') || '').slice(0,32); }catch(e){}
-  openExternal('https://t.me/' + BOT_USERNAME + (ref ? '?start=' + encodeURIComponent(ref) : ''),
-    {telegram:true});
+  try{
+    const r = await fetch(API_BASE + '/api/auth/telegram/start', {
+      method:'POST', headers:{'content-type':'application/json'},
+      signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
+      body: JSON.stringify({ referral_code: ref }) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.code) throw new Error(data.error || 'api_error');
+    try{ localStorage.setItem('gh_tg_login_pending', JSON.stringify({
+      code: data.code,
+      expires: Date.now() + (Number(data.expires_in_seconds) || 600) * 1000 })); }catch(e){}
+    tgLoginStartPolling();
+    openExternal('https://t.me/' + BOT_USERNAME + '?start=' + encodeURIComponent(data.code),
+      {telegram:true, keepPage:true});
+  }catch(e){
+    if (btn) btn.disabled = false;
+    tgLoginWaitShow('⚠️ ' + L('Telegram login shuru nahi hua — internet check karo ya email se login karo.',
+      'Telegram login could not start — check your internet or login with email.'));
+  }
 }
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) tgLoginPoll();
+});
+window.addEventListener('focus', () => tgLoginPoll());
 function toggleAuthPassword(){
   const inp=document.getElementById('authPassword'), eye=document.getElementById('authPassEye');
   if(!inp) return;
@@ -8921,6 +9116,13 @@ function shareNative(){
   if (!hasRefCode()){ try{ needRefCode(); }catch(e){} }
   try{ recordEvent('share_referral'); }catch(e){}
   try{ shareTextAdvance(); }catch(e){}
+  // APK: native Android Sharing sheet (phone ki asli sheet). Web/Telegram
+  // mein bridge nahi hota — wahan modal chooser fallback.
+  try{
+    if (window.GoldCashNative && typeof GoldCashNative.share === 'function'){
+      if (GoldCashNative.share('Gold Cash', text, url)) return;
+    }
+  }catch(e){}
   openShareChooser(text, url);
 }
 function shareProfileCard(){ shareNative(); }
@@ -9499,7 +9701,7 @@ const I18N = [
 ["reward milega: tumhe bhi, dost ko bhi. Sirf ek baar, server verify karega.","get rewarded: you and your friend. Once only, server-verified."],
 ["App mein sudhaar chal raha hai. Kuch der ke liye claims band hain, balance aur history dikh raha hai. Thodi der baad phir try karo.","The app is being improved. Claims are paused for a while; your balance and history are still visible. Please try again shortly."],
 ["⬇️ Install File Download Karo","⬇️ Download Install File"],
-["🤖 Android APK Download Karo (v1.2)","🤖 Download Android APK (v1.2)"],
+["🤖 Android APK Download Karo (v1.3)","🤖 Download Android APK (v1.3)"],
 ["Game dhundho…","Search games…"],
 ["Saare Games","All Games"],
 ["⭐ Favorites","⭐ Favorites"],
@@ -9662,7 +9864,7 @@ const I18N = [
 ["📲 Download App","📲 Download App"],
 ["Gold Cash app phone ya laptop par install karo — home screen se seedha kholo, bina browser khole","Install the Gold Cash app on your phone or laptop — open it straight from your home screen, no browser needed"],
 ["📲 Download / Install Karo","📲 Download / Install"],
-["🤖 Android APK — Gold Cash v1.2","🤖 Android APK — Gold Cash v1.2"],
+["🤖 Android APK — Gold Cash v1.3","🤖 Android APK — Gold Cash v1.3"],
 ["🍎 iOS App — Coming Soon 🔒","🍎 iOS App — Coming Soon 🔒"],
 ["Install ka direct option is browser mein nahi mila — neeche wale steps se Gold Cash app install karo:","No direct install option in this browser — install the Gold Cash app with the steps below:"],
 ["Android (Chrome)","Android (Chrome)"],

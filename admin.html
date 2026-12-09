@@ -852,6 +852,9 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
     <div><label>💵 <span data-i="dollarGate">Dollar unlock level</span></label><input id="setDollarGate" value="100" inputmode="numeric"></div>
     <div><label>🎯 <span data-i="dailyTarget">Daily target (GC)</span></label><input id="setDailyTarget" value="500" inputmode="numeric"></div>
    </div>
+   <label>🔐 Google Login Client ID</label>
+   <input id="setGoogleClientId" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off">
+   <p class="muted">Google Cloud Console se Web Client ID yahan paste karke Save karo — website/APK mein Google login chalu ho jayega. Client Secret yahan/chat mein kabhi mat daalo, uski zaroorat hi nahi hai.</p>
    <label>📣 <span data-i="announcement">Announcement (app mein dikhega)</span></label>
    <textarea id="setAnnouncement" rows="2" data-ph="announcementPh" placeholder="Announcement likho — khaali chhodo to kuch nahi dikhega"></textarea>
    <p class="muted" data-i="announcementHint">Announcement save karte hi app ke Home par banner dikhega. Khaali chhodo to banner hat jayega.</p>
@@ -1897,6 +1900,7 @@ async function saveSettings(){
     dollar_unlock_level:$('setDollarGate').value,
     daily_target_fc:$('setDailyTarget').value,
     announcement:$('setAnnouncement').value,
+    google_client_id:$('setGoogleClientId').value.trim(),
     maintenance_mode:$('setMaintenance').checked?'1':'0'}})});
     renderMaintBanner($('setMaintenance').checked);
     toast(t('settingsDone'));
@@ -1989,6 +1993,7 @@ async function loadSettings(){
     if(st.dollar_unlock_level) $('setDollarGate').value=st.dollar_unlock_level;
     if(st.daily_target_fc) $('setDailyTarget').value=st.daily_target_fc;
     if(st.announcement!==undefined) $('setAnnouncement').value=st.announcement;
+    if(st.google_client_id!==undefined) $('setGoogleClientId').value=st.google_client_id;
     $('setMaintenance').checked = st.maintenance_mode==='1';
     renderMaintBanner(st.maintenance_mode==='1');
   }catch(e){ showErr(e); }
