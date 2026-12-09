@@ -404,6 +404,7 @@ html[data-theme="light"] tr.clickable:hover td{background:rgba(124,58,237,.08)}
    <p class="muted" data-i="refBothHint">Dono reward tab milte hain jab naya dost channel join + verify kar le. Sirf ek baar.</p>
    <div class="row">
     <div><label>💎 <span data-i="diamondGate">Diamond unlock level</span></label><input id="setDiamondGate" value="50" inputmode="numeric"></div>
+    <div><label>🪖 <span data-i="ucGate">UC unlock level (PUBG + BGMI)</span></label><input id="setUcGate" value="50" inputmode="numeric"></div>
     <div><label>💵 <span data-i="dollarGate">Dollar unlock level</span></label><input id="setDollarGate" value="100" inputmode="numeric"></div>
     <div><label>🎯 <span data-i="dailyTarget">Daily target (FC)</span></label><input id="setDailyTarget" value="100" inputmode="numeric"></div>
    </div>
@@ -581,6 +582,7 @@ const STR = {
  ludoWinners:["Haal ke winners","Recent winners"],
  ludoRooms:["Rooms","Rooms"],
  diamondGate:["Diamond unlock level","Diamond unlock level"],
+ ucGate:["UC unlock level (PUBG + BGMI)","UC unlock level (PUBG + BGMI)"],
  dollarGate:["Dollar unlock level","Dollar unlock level"],
  dailyTarget:["Daily target (FC)","Daily target (FC)"],
  announcement:["Announcement (app mein dikhega)","Announcement (shown in app)"],
@@ -1033,6 +1035,7 @@ async function saveSettings(){
     referral_reward:$('setRefReward').value,
     referral_new_user_reward:$('setRefNewReward').value,
     diamond_unlock_level:$('setDiamondGate').value,
+    uc_unlock_level:$('setUcGate').value,
     dollar_unlock_level:$('setDollarGate').value,
     daily_target_fc:$('setDailyTarget').value,
     announcement:$('setAnnouncement').value,
@@ -1124,6 +1127,7 @@ async function loadSettings(){
     if(st.referral_reward) $('setRefReward').value=st.referral_reward;
     if(st.referral_new_user_reward) $('setRefNewReward').value=st.referral_new_user_reward;
     if(st.diamond_unlock_level) $('setDiamondGate').value=st.diamond_unlock_level;
+    if(st.uc_unlock_level) $('setUcGate').value=st.uc_unlock_level;
     if(st.dollar_unlock_level) $('setDollarGate').value=st.dollar_unlock_level;
     if(st.daily_target_fc) $('setDailyTarget').value=st.daily_target_fc;
     if(st.announcement!==undefined) $('setAnnouncement').value=st.announcement;
