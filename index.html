@@ -1084,12 +1084,107 @@ html[data-theme="light"] .streak .sday.day7.claimed{background:#f1f0fa}
 /* Animations off (setting) + reduced motion: naye effects bhi band */
 body.noanim .mystery::after,body.noanim .chestbox,body.noanim .chestbox b,body.noanim .vaultbar i::after,body.noanim .gatebar i::after,body.noanim .notifbanner .nbar i::after,body.noanim .streak .sday.day7::after,body.noanim .wheel span.mystery-seg,body.noanim .moregame .qmark{animation:none!important}
 @media (prefers-reduced-motion:reduce){.mystery::after,.chestbox,.chestbox b,.vaultbar i::after,.gatebar i::after,.notifbanner .nbar i::after,.streak .sday.day7::after,.wheel span.mystery-seg,.moregame .qmark,.mttile,.mtgate{animation:none!important;transition:none!important}}
+
+/* ===== Browser parity: tablet + auth desktop + safe-area + hover =====
+   Same index.html Telegram + browser dono mein chalta hai, isliye har
+   upgrade dono jagah apne aap same hai. Ye layer sirf browser widths
+   (tablet/desktop) aur login screen ko polish karti hai. */
+.wrap{padding-top:calc(10px + env(safe-area-inset-top))}
+.authgate{padding-top:calc(18px + env(safe-area-inset-top));padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}
+.passwrap{position:relative}
+.passwrap input{width:100%;padding-right:46px}
+.passeye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;font-size:17px;cursor:pointer;border-radius:10px}
+.authshow{display:none}
+@media(min-width:1024px){
+  .authgate{display:none}
+  .authgate.show{display:grid;place-items:center}
+  .authshell{display:grid;grid-template-columns:1.05fr .95fr;gap:0;width:min(980px,100%);margin:0 auto;border:1px solid var(--border);border-radius:24px;overflow:hidden;background:linear-gradient(180deg,var(--card2),var(--card));box-shadow:0 30px 80px #00000066}
+  .authshow{display:block;padding:38px 36px;background:linear-gradient(150deg,color-mix(in srgb,var(--purple) 78%,#000),var(--purple) 55%,var(--pink));color:#fff}
+  .authshowlogo{font-size:54px;line-height:1}
+  .authshowtitle{font-size:34px;font-weight:900;margin:10px 0 6px;letter-spacing:.2px}
+  .authshowsub{font-size:15px;line-height:1.55;opacity:.94;margin:0 0 18px}
+  .authfeats{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:11px;font-size:14.5px;font-weight:750}
+  .authshow .muted{color:#ffffffc9}
+  .authcard{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:30px 32px}
+  .authcard h1{text-align:left}
+  .authlogo{display:none}
+}
+@media(min-width:640px) and (max-width:1023px){
+  /* Tablet: mobile column stretch nahi, 2-column intermediate layout */
+  body{font-size:14px}
+  .wrap{max-width:880px;padding:16px 20px 92px}
+  .bottomnav{width:min(720px,calc(100% - 24px));bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid var(--border);border-radius:20px;box-shadow:0 16px 40px #00000055}
+  .top{position:sticky;top:12px;z-index:9;background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:18px;padding:12px 16px}
+  html[data-theme="light"] .top{background:#ffffffd9}
+  .hero{padding:20px 22px}.hero h1{font-size:25px}
+  .view.active{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .view.active>*{min-width:0}
+  .view.active>.card,.view.active>button.card,.view.active>.notifbanner{margin-top:0}
+  .view.active>h2,.view.active>.hero,.view.active>.annbanner,.view.active>.grid2,.view.active>.grid3,
+  .view.active>#miningHome,.view.active>#miningTasks,.view.active>#dailyTargetTasks,.view.active>#dailyMissionsTasks,
+  .view.active>#taskList,.view.active>#gamesList,.view.active>#moreGamesList,.view.active>#ffTasksCard,
+  .view.active>.ffhead,.view.active>.profilepic,.view.active>.hometileswrap,.view.active>.battletaskscard,
+  .view.active>.dlcard,#view-tasks>#eventsBox,#view-tasks>#seasonBox,#view-tasks>#squadBox,#view-home>#pollHome{grid-column:1/-1}
+  .view.active>p.muted{grid-column:1/-1;margin:-6px 0 0}
+  .hometiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  #gamesList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  #gamesList>.card{margin-top:0}
+  #taskList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  #taskList>.card,#taskList>.lockedwrap{margin-top:0}
+  .authcard{max-width:520px;margin-top:7vh;padding:26px 28px}
+  .dlbox{width:min(520px,100%)}
+}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover:not(:disabled){filter:brightness(1.1)}
+  .card{transition:border-color .15s}
+  .gamecard:hover,.moregame:hover,.sqtile:hover{transform:translateY(-2px)}
+  .sidebar button:hover,.bottomnav button:hover{color:var(--text)}
+  .iconbtn:hover,.passeye:hover{background:var(--surface2)}
+  a:hover{text-decoration:underline}
+}
+@media(min-width:1024px){
+  .wrap{max-width:1520px}
+  .sidebar{padding-top:calc(24px + env(safe-area-inset-top))}
+}
+
+/* ===== Blog (public posts, theme-aware) ===== */
+.bloggrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:700px){.bloggrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.bloggrid{grid-template-columns:1fr 1fr 1fr}}
+.blogcard{display:block;width:100%;text-align:left;cursor:pointer;color:var(--text);font:inherit;padding:0;overflow:hidden}
+.blogcover{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:linear-gradient(135deg,var(--purple),var(--pink))}
+.blogcoverph{display:grid;place-items:center;font-size:44px}
+.blogbody{padding:11px}
+.blogmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:11px;margin:4px 0}
+.blogcat{border:1px solid var(--border,#33335f);border-radius:999px;padding:1px 8px;font-weight:800;color:var(--gold)}
+.blogpin{color:var(--gold);font-weight:900}
+.blogtitle{font-size:15px;font-weight:900;line-height:1.35;margin:2px 0}
+.blogexcerpt{color:var(--muted);font-size:12.5px;line-height:1.55}
+.blogpostcover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-lg,16px);display:block;background:linear-gradient(135deg,var(--purple),var(--pink))}
+.blogcontent p{line-height:1.75;font-size:14px;margin:0 0 12px;color:var(--text)}
 </style></head><body>
 <div class="wrap">
 <!-- COMBINED LOGIN: website par (Telegram ke bahar) dikhta hai -->
 <div class="authgate" id="authGate" role="dialog" aria-modal="true" aria-label="Login">
+ <div class="authshell">
+ <div class="authshow" aria-hidden="true">
+  <div class="authshowlogo">🎮</div>
+  <div class="authshowtitle">Gaming Hub</div>
+  <p class="authshowsub">Browser ho ya Telegram — ek hi account, ek hi balance, saare games aur rewards dono jagah same.</p>
+  <ul class="authfeats">
+   <li>🎮 Free Fire, PUBG, BGMI, Ludo aur Snake</li>
+   <li>⛏️ Mining, daily tasks, quiz, spin aur mystery chest</li>
+   <li>🏆 Leaderboard, tournament, season pass aur squad</li>
+   <li>📲 Mobile, tablet aur desktop — install karke app jaisa chalao</li>
+  </ul>
+  <p class="muted small">Coins non-cash promotional points hain — cash, deposit ya withdrawal nahi hai.</p>
+ </div>
  <div class="authcard">
-  <div style="display:flex;justify-content:flex-end"><div class="langcorner" data-no-i18n aria-label="Language">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+   <div class="langcorner" data-no-i18n aria-label="Theme">
+    <button data-theme-btn="dark" onclick="setTheme('dark')" aria-label="Dark theme">🌙</button>
+    <button data-theme-btn="light" onclick="setTheme('light')" aria-label="Light theme">☀️</button></div>
+   <div class="langcorner" data-no-i18n aria-label="Language">
    <button data-lang-btn="hinglish" onclick="setLang('hinglish')">Hinglish</button>
    <button data-lang-btn="en" onclick="setLang('en')">EN</button></div></div>
   <div class="authlogo">🎮</div>
@@ -1107,7 +1202,8 @@ body.noanim .mystery::after,body.noanim .chestbox,body.noanim .chestbox b,body.n
    <label>Email</label>
    <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com">
    <label>Password</label>
-   <input id="authPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Kam se kam 8 characters">
+   <div class="passwrap"><input id="authPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Kam se kam 8 characters">
+   <button type="button" class="passeye" id="authPassEye" onclick="toggleAuthPassword()" aria-label="Password dikhao / chhupao">👁️</button></div>
    <div id="authRefRow" style="display:none"><label>Referral Code (optional)</label>
     <input id="authRef" maxlength="32" placeholder="Dost ka referral code"></div>
    <div class="autherr" id="authError" role="alert"></div>
@@ -1115,6 +1211,7 @@ body.noanim .mystery::after,body.noanim .chestbox,body.noanim .chestbox b,body.n
   </form>
   <p class="muted small center" style="margin-top:12px">Pehle se Telegram account hai? Register ke baad Profile Settings se Telegram link kar do — coins aur level jud jayenge. Channel verify sirf Telegram se hota hai.</p>
   <p class="muted small center">Coins non-cash promotional points hain — cash, deposit ya withdrawal nahi hai.</p>
+ </div>
  </div>
 </div>
 <script>try{var _tg=window.Telegram&&window.Telegram.WebApp;
@@ -1239,6 +1336,12 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="dlrow" aria-disabled="true"><span>🍎 iOS App — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
  </div>
  </div>
+ <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:var(--text)" onclick="show('blog')">
+  <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#26264d,#3b0764);border:1px dashed var(--gold)">📰</div>
+  <div class="grow"><span class="glowbadge">BLOG</span>
+  <h3 style="margin-top:4px">📰 Gaming Hub Blog</h3>
+  <div class="muted small">Updates, guides aur naye games ki khabar</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
+ </button>
  <div class="trustfoot">🛡️ Official Gaming Hub — Telegram Mini App<br><span class="handle" data-no-i18n>@GamingHubOfficialBot</span> • <span class="handle" data-no-i18n>@GamingHubOfficialChannel</span><br>Powered by Telegram Bot API</div>
 </section>
 
@@ -1714,6 +1817,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
    <div class="seg"><button data-deftab-btn="home" onclick="setDefaultTab('home')">Home</button><button data-deftab-btn="games" onclick="setDefaultTab('games')">Games</button><button data-deftab-btn="tasks" onclick="setDefaultTab('tasks')">Tasks</button></div></div>
  </div>
  <div class="card"><h3>🛠️ More</h3>
+  <div class="setrow" onclick="show('blog')"><span class="sic">📰</span><div class="grow"><b>Blog</b><div class="muted small">Updates aur guides padho</div></div><span>›</span></div>
   <div class="setrow" onclick="shareApp()"><span class="sic">📤</span><div class="grow"><b>Share App</b><div class="muted small">Doston ko Gaming Hub bhejo</div></div><span>›</span></div>
   <div class="setrow" onclick="show('help')"><span class="sic">❓</span><div class="grow"><b>Help / FAQ</b><div class="muted small">Aam sawaal aur support</div></div><span>›</span></div>
   <div class="setrow" onclick="clearAppCache()"><span class="sic">🧹</span><div class="grow"><b>Clear Cache</b><div class="muted small">Saved settings reset karo</div></div><span>›</span></div>
@@ -1850,6 +1954,18 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  </div>
  <button class="btn secondary" style="margin-top:10px" onclick="show('profile')">‹ Wapas</button></section>
 
+
+<!-- BLOG -->
+<section id="view-blog" class="view"><h2>📰 Blog</h2><p class="muted">Gaming Hub updates, guides aur naye games</p>
+ <input id="blogSearch" type="search" placeholder="Blog search karo…" aria-label="Blog search karo" oninput="setBlogQuery(this.value)" style="margin-top:8px">
+ <div class="chiprow" id="blogCats"></div>
+ <div id="blogList"><p class="muted small">Blog load ho raha hai…</p></div>
+ <button class="btn secondary" style="margin-top:10px" onclick="navBack()">‹ Wapas</button></section>
+
+<section id="view-blogpost" class="view">
+ <div id="blogPostBox"><p class="muted small">Post load ho raha hai…</p></div>
+ <button class="btn secondary" style="margin-top:10px" onclick="navBack()">‹ Wapas</button></section>
+
 <section id="view-notifications" class="view"><h2>🔔 Notifications</h2><p class="muted">Tumhare apne claims — sirf tumhari activity</p>
  <div class="card" id="notifCard"><div id="notifList"><p class="muted small">Notifications load ho rahe hain…</p></div></div>
  <button class="btn secondary" style="margin-top:10px" onclick="show('home')">‹ Wapas</button></section>
@@ -1866,6 +1982,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <button data-nav="profile" onclick="show('profile')"><span>👤</span>Profile</button>
  <div class="sidedivider"></div>
  <button onclick="show('referral')"><span>👥</span>Refer &amp; Earn</button>
+ <button data-nav="blog" onclick="show('blog')"><span>📰</span>Blog</button>
  <button onclick="openAppSettings()"><span>⚙️</span>Settings</button>
  <div class="sidefoot">Play games. Earn coins. 🎁<br>🛡️ Official Gaming Hub — Telegram Mini App<br><span data-no-i18n>@GamingHubOfficialBot</span><br>Powered by Telegram Bot API</div>
 </aside>
@@ -1912,9 +2029,50 @@ const CHANNEL_LINK = "https://t.me/GamingHubOfficialChannel";
 const PROMO_CHANNEL_LINK = "https://t.me/FreeFCCodes";
 
 const tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
 const initData = tg ? tg.initData : "";
-const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+// Browser parity: telegram-web-app.js browser mein bhi window.Telegram.WebApp
+// bana deta hai (initData khali). Asli Telegram sirf tab hai jab initData ho —
+// warna openLink/openTelegramLink/Haptic/showConfirm browser mein dead ya
+// popup-blocked tap ban sakte hain, isliye har Telegram API is guard se jayegi
+// aur browser mein window.open / confirm / vibrate fallback chalega.
+const inTelegram = !!initData;
+if (inTelegram) { try{ tg.ready(); tg.expand(); }catch(e){} }
+const tgUser = inTelegram && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+try{ document.documentElement.dataset.platform = inTelegram ? 'telegram' : 'browser'; }catch(e){}
+// Ek hi external-open raasta: Telegram ke andar openLink/openTelegramLink,
+// browser (mobile/desktop/PWA) mein naya tab; popup block ho to wahi tab.
+function openExternal(url, opts){
+  opts = opts || {};
+  try{
+    if (inTelegram && opts.telegram && tg.openTelegramLink){ tg.openTelegramLink(url); return true; }
+    if (inTelegram && tg.openLink){
+      if (opts.tryBrowser){ try{ tg.openLink(url, {try_browser:'chrome'}); return true; }catch(e){} }
+      tg.openLink(url); return true;
+    }
+  }catch(e){}
+  const w = window.open(url, '_blank', 'noopener');
+  if (!w && !opts.keepPage) window.location.href = url;
+  return !!w;
+}
+function haptic(style){
+  try{ if (inTelegram && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(style || 'light');
+       else if (navigator.vibrate) navigator.vibrate(12); }catch(e){}
+}
+// Clipboard browser mein kabhi kabhi nahi milta (insecure context / purana
+// WebView) — textarea fallback taaki copy har jagah kaam kare.
+function copyText(text){
+  const done = ()=>{};
+  try{
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      return navigator.clipboard.writeText(String(text)).catch(()=>copyTextFallback(text));
+  }catch(e){}
+  copyTextFallback(text); return Promise.resolve();
+  function copyTextFallback(t){
+    try{ const ta=document.createElement('textarea'); ta.value=String(t);
+      ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove(); }catch(e){}
+  }
+}
 const DEMO = !API_BASE;
 if (DEMO) document.getElementById('demoBanner').style.display = 'block';
 // Combined login: Telegram ke andar initData auto-login; website par
@@ -2118,6 +2276,18 @@ function applyInterfaceConfig(cfg, force){
 }
 try{ const cachedIface=localStorage.getItem('gh_interface');
   if (cachedIface) applyInterfaceConfig(JSON.parse(cachedIface)); }catch(e){}
+// Browser parity: fresh browser / login screen par bhi admin ka theme
+// template lage — public endpoint sirf interface_config deta hai (rang,
+// title, logo/banner), koi user data nahi. Login ke baad /api/profile
+// wala config isko confirm/refresh kar deta hai, dono ek hi source hai.
+function loadPublicInterface(){
+  if (!API_BASE) return;
+  fetch(API_BASE + '/api/public/interface', {headers:{'content-type':'application/json'}})
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.interface_config) applyInterfaceConfig(d.interface_config); })
+    .catch(()=>{});
+}
+loadPublicInterface();
 
 function renderMaintenance(){
   const box = document.getElementById('maintenanceBanner');
@@ -2464,10 +2634,14 @@ async function authSubmit(ev){
   }finally{ btn.disabled = false; }
   return false;
 }
-function continueWithTelegram(){
-  const url = 'https://t.me/' + BOT_USERNAME;
-  if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
-  else window.open(url, '_blank');
+function continueWithTelegram(){ openExternal('https://t.me/' + BOT_USERNAME, {telegram:true}); }
+function toggleAuthPassword(){
+  const inp=document.getElementById('authPassword'), eye=document.getElementById('authPassEye');
+  if(!inp) return;
+  const showPw = inp.type==='password';
+  inp.type = showPw ? 'text' : 'password';
+  if(eye) eye.textContent = showPw ? '🙈' : '👁️';
+  inp.focus();
 }
 let currentLinkCode = '';
 function renderAccount(){
@@ -2511,13 +2685,13 @@ async function generateLinkCode(){
 }
 function copyLinkCode(){
   if (!currentLinkCode) return;
-  if (navigator.clipboard) navigator.clipboard.writeText(currentLinkCode);
+  copyText(currentLinkCode);
   toast(L('📋 Code copy ho gaya','📋 Code copied'));
 }
 function openBotWithCode(){
   const url = 'https://t.me/' + BOT_USERNAME +
     (currentLinkCode ? '?start=' + encodeURIComponent(currentLinkCode) : '');
-  window.open(url, '_blank');
+  openExternal(url, {telegram:true});
   toast(L('Bot mein Start dabao, phir yahan wapas aakar refresh karo',
           'Press Start in the bot, then come back here and refresh'));
 }
@@ -2586,7 +2760,7 @@ function recordEvent(event){
 }
 function forgetEvent(event){ if (event) delete _eventDay[event]; }
 
-function openPromoChannel(){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(PROMO_CHANNEL_LINK); else if(tg&&tg.openLink) tg.openLink(PROMO_CHANNEL_LINK); else window.open(PROMO_CHANNEL_LINK,'_blank'); }
+function openPromoChannel(){ openExternal(PROMO_CHANNEL_LINK, {telegram:true}); }
 // ===== SETTINGS: App Settings alag, Profile Settings alag =====
 let prefs = { popup:true, vibe:true, miningRemind:true, streakRemind:true, promoRemind:true, sound:true, compact:false, anim:true, defaultTab:'home' };
 try{ const _p = JSON.parse(localStorage.getItem('gh_prefs')||'{}');
@@ -2637,13 +2811,37 @@ async function installApp(){
 }
 function openInstallHelp(){ const m=document.getElementById('installHelpModal'); if(m) m.classList.add('show'); }
 function closeInstallHelp(){ const m=document.getElementById('installHelpModal'); if(m) m.classList.remove('show'); }
-if('serviceWorker' in navigator){
-  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); try{ renderInstallRow(); }catch(e){} });
+if('serviceWorker' in navigator && !inTelegram){
+  // Sirf browser/PWA mein SW; Telegram WebView mein cache stale version
+  // rok sakta hai isliye wahan register nahi karte.
+  window.addEventListener('load', async ()=>{
+    try{
+      const reg = await navigator.serviceWorker.register('sw.js', {updateViaCache:'none'});
+      const check = ()=>{ try{ reg.update(); }catch(e){} };
+      check();
+      document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) check(); });
+      setInterval(check, 60*60*1000);
+      reg.addEventListener('updatefound', ()=>{
+        const nw = reg.installing; if(!nw) return;
+        nw.addEventListener('statechange', ()=>{
+          if(nw.state==='installed' && navigator.serviceWorker.controller){
+            const t=document.getElementById('toast');
+            if(t){ t.textContent=L('✨ Naya version aa gaya — tap karke refresh karo',
+                                   '✨ A new version is ready — tap to refresh');
+              t.style.display='block'; t.style.cursor='pointer';
+              t.onclick=()=>location.reload();
+              setTimeout(()=>{ t.style.display='none'; t.onclick=null; }, 12000); }
+          }
+        });
+      });
+    }catch(e){}
+    try{ renderInstallRow(); }catch(e){}
+  });
 }
 function savePrefs(){ try{ localStorage.setItem('gh_prefs', JSON.stringify(prefs)); }catch(e){} }
 function buzz(ms){ if(!prefs.vibe) return;
-  try{ if(tg&&tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-       else if(navigator.vibrate) navigator.vibrate(ms||15); }catch(e){} }
+  if (inTelegram) haptic('light');
+  else { try{ if(navigator.vibrate) navigator.vibrate(ms||15); }catch(e){} } }
 function renderPrefs(){
   applyPrefs();
   [['prefPopup',prefs.popup],['prefVibe',prefs.vibe],['prefMiningRemind',prefs.miningRemind],
@@ -2686,8 +2884,7 @@ function applyReminderPrefs(rp){
 let settingsReturn = 'home';
 function openAppSettings(from){ settingsReturn = from || 'home'; show('settings'); try{ renderInstallRow(); }catch(e){} }
 function goSettingsBack(){ show(settingsReturn || 'home'); }
-function openBot(){ const url='https://t.me/'+BOT_USERNAME;
-  if(tg&&tg.openTelegramLink) tg.openTelegramLink(url); else if(tg&&tg.openLink) tg.openLink(url); else window.open(url,'_blank'); }
+function openBot(){ openExternal('https://t.me/'+BOT_USERNAME, {telegram:true}); }
 function renderProfileSettings(){
   const set=(id,txt)=>{const e=document.getElementById(id); if(e) e.textContent=txt;};
   const pn=document.getElementById('profileName'), pm=document.getElementById('profileMeta');
@@ -2821,7 +3018,7 @@ function saveUidFromProfile(){
   saveUid();
 }
 function copyRefCode(){ const v=state.refCode||'';
-  if(navigator.clipboard) navigator.clipboard.writeText(v);
+  copyText(v);
   recordEvent('share_referral'); // share/copy ka server event (claim se pehle)
   toast('Referral code copy ho gaya'); }
 function openPromo(){ show('tasks'); setTimeout(()=>{ const i=document.getElementById('promoCode'); if(i){ i.scrollIntoView({behavior:'smooth',block:'center'}); i.focus(); } },80); }
@@ -3040,7 +3237,7 @@ let navStack=['home'], navIdx=0, navFromHistory=false, navBrowserOk=true;
 function navLangEn(){ try{ return localStorage.getItem('gh_lang')==='en'; }catch(e){ return false; } }
 // Main tabs par arrow bilkul nahi; sirf andar wale sub/detail page par.
 const NAV_MAIN_VIEWS=new Set(['home','tasks','wallet','games','profile']);
-const NAV_PARENT_VIEWS={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',referral:'tasks',settings:'profile',profilesettings:'profile',help:'profile',notifications:'home'};
+const NAV_PARENT_VIEWS={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',referral:'tasks',settings:'profile',profilesettings:'profile',help:'profile',notifications:'home',blog:'home',blogpost:'blog'};
 function navCurrentView(){ return navStack[navIdx]||'home'; }
 function navInsideView(){ return !NAV_MAIN_VIEWS.has(navCurrentView()); }
 function updateNavArrows(){
@@ -3111,13 +3308,14 @@ function show(name){
   if (!navFromHistory) navRecord(name); else updateNavArrows();
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   view.classList.add('active');
-  const NAVMAP={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',referral:'tasks',settings:'profile',profilesettings:'profile',help:'profile'};
+  const NAVMAP={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',referral:'tasks',settings:'profile',profilesettings:'profile',help:'profile',blogpost:'blog'};
   const navName=NAVMAP[name]||name;
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===navName));
   window.scrollTo(0,0);
   if (name!=='notifications') notifOpen = false;
   if (name==='ludo') openLudo(); else stopLudoPoll();
   if (name==='moregames') renderMoreGames();
+  if (name==='blog') loadBlog();
   if (name==='snake'){ renderSnakeHud(); drawSnake(); }
   if (name==='tasks' || name==='home' || name==='wallet' || name==='profile') renderMediumLow();
   if (name==='freefire'){ renderFFTasks(); loadFFTasks(); }
@@ -3131,6 +3329,133 @@ function show(name){
   // Visit/open task ka server event: page khulte hi record (din mein ek baar).
   const _ev = VIEW_EVENTS[name];
   if (_ev) recordEvent(_ev);
+}
+
+// ===== Blog (public posts; content hamesha textContent se — raw HTML nahi) =====
+let blogPosts = [], blogCats = [], blogQuery = '', blogCat = 'all', blogLoaded = false;
+function blogCoverOk(v){
+  const raw = String(v || '').trim();
+  if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(raw) && raw.length <= 180000) return raw;
+  if (/^https:\/\//i.test(raw) && raw.length <= 2048) return raw;
+  return '';
+}
+function blogDate(v){
+  const d = new Date(String(v || '').replace(' ', 'T') + (String(v||'').includes('Z') ? '' : 'Z'));
+  if (isNaN(d)) return '';
+  let lang = 'hinglish'; try{ lang = localStorage.getItem('gh_lang') || 'hinglish'; }catch(e){}
+  return d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'hi-IN',
+    { day:'numeric', month:'short', year:'numeric' });
+}
+function blogEl(tag, cls, text){
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+function blogCoverEl(post, cls){
+  const cover = blogCoverOk(post.cover_url);
+  if (cover){
+    const img = blogEl('img', cls); img.alt = ''; img.loading = 'lazy';
+    img.onerror = () => { const ph = blogEl('div', cls + ' blogcoverph', '📰');
+      ph.setAttribute('data-no-i18n',''); img.replaceWith(ph); };
+    img.src = cover; return img;
+  }
+  const ph = blogEl('div', cls + ' blogcoverph', '📰');
+  ph.setAttribute('data-no-i18n',''); return ph;
+}
+function blogMetaEl(post){
+  const meta = blogEl('div', 'blogmeta');
+  if (post.is_pinned) meta.appendChild(blogEl('span', 'blogpin', '📌 ' + L('Pinned','Pinned')));
+  const cat = blogEl('span', 'blogcat', post.category || 'Updates');
+  cat.setAttribute('data-no-i18n',''); meta.appendChild(cat);
+  const dt = blogEl('span', '', blogDate(post.created_at));
+  dt.setAttribute('data-no-i18n',''); meta.appendChild(dt);
+  return meta;
+}
+async function loadBlog(force){
+  const box = document.getElementById('blogList'); if (!box) return;
+  if (blogLoaded && !force){ renderBlogList(); return; }
+  box.replaceChildren(blogEl('p', 'muted small', L('Blog load ho raha hai…','Loading blog…')));
+  try{
+    const r = await api('/api/blog');
+    blogPosts = Array.isArray(r.posts) ? r.posts : [];
+    blogCats = Array.isArray(r.categories) ? r.categories : [];
+    blogLoaded = true;
+    renderBlogList();
+  }catch(e){
+    const p = blogEl('p', 'muted small',
+      L('Blog load nahi hua — internet check karke dobara try karo.',
+        'Blog could not load — check your internet and try again.'));
+    const btn = blogEl('button', 'btn secondary', L('Dobara Try Karo','Try Again'));
+    btn.onclick = () => loadBlog(true);
+    box.replaceChildren(p, btn);
+  }
+}
+function setBlogQuery(v){ blogQuery = String(v || '').trim().toLowerCase(); renderBlogList(); }
+function setBlogCat(c){ blogCat = c || 'all'; renderBlogList(); }
+function renderBlogList(){
+  const box = document.getElementById('blogList'); if (!box) return;
+  const chips = document.getElementById('blogCats');
+  if (chips){
+    chips.replaceChildren();
+    const mk = (val, label) => {
+      const b = blogEl('button', 'fchip' + (blogCat === val ? ' active' : ''), label);
+      if (val !== 'all') b.setAttribute('data-no-i18n','');
+      b.onclick = () => setBlogCat(val); return b;
+    };
+    chips.appendChild(mk('all', L('Saari Categories','All Categories')));
+    blogCats.forEach(c => chips.appendChild(mk(c, c)));
+  }
+  const posts = blogPosts.filter(p =>
+    (blogCat === 'all' || String(p.category || '').toLowerCase() === blogCat.toLowerCase()) &&
+    (!blogQuery || [p.title, p.excerpt, p.content, p.category]
+      .some(x => String(x || '').toLowerCase().includes(blogQuery))));
+  if (!posts.length){
+    box.replaceChildren(blogEl('p', 'muted small',
+      blogPosts.length
+        ? L('Is search/category mein koi post nahi mila.','No posts found for this search/category.')
+        : L('Abhi koi blog post nahi hai.','No blog posts yet.')));
+    return;
+  }
+  const grid = blogEl('div', 'bloggrid');
+  posts.forEach(post => {
+    const card = blogEl('button', 'card blogcard');
+    card.appendChild(blogCoverEl(post, 'blogcover'));
+    const body = blogEl('div', 'blogbody');
+    body.appendChild(blogMetaEl(post));
+    const title = blogEl('div', 'blogtitle', post.title || '');
+    title.setAttribute('data-no-i18n',''); body.appendChild(title);
+    const ex = blogEl('div', 'blogexcerpt', post.excerpt || '');
+    ex.setAttribute('data-no-i18n',''); body.appendChild(ex);
+    card.appendChild(body);
+    card.onclick = () => openBlogPost(post.id);
+    grid.appendChild(card);
+  });
+  box.replaceChildren(grid);
+}
+async function openBlogPost(id){
+  const box = document.getElementById('blogPostBox'); if (!box) return;
+  show('blogpost');
+  box.replaceChildren(blogEl('p', 'muted small', L('Post load ho raha hai…','Loading post…')));
+  try{
+    const r = await api('/api/blog/' + encodeURIComponent(id));
+    const post = r.post || {};
+    const wrap = blogEl('div', '');
+    wrap.appendChild(blogCoverEl(post, 'blogpostcover'));
+    wrap.appendChild(blogMetaEl(post));
+    const h = blogEl('h2', '', post.title || '');
+    h.setAttribute('data-no-i18n',''); wrap.appendChild(h);
+    const content = blogEl('div', 'blogcontent');
+    content.setAttribute('data-no-i18n','');
+    String(post.content || '').split(/\n\s*\n/).forEach(para => {
+      const t = para.trim(); if (t) content.appendChild(blogEl('p', '', t));
+    });
+    wrap.appendChild(content);
+    box.replaceChildren(wrap);
+  }catch(e){
+    box.replaceChildren(blogEl('p', 'muted small',
+      L('Ye post nahi mila ya load nahi hua.','This post was not found or could not load.')));
+  }
 }
 function goTaskSection(id){ show('tasks'); setTimeout(()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
 function setExchangeAmount(amount){
@@ -3673,6 +3998,14 @@ function updateJoinCard(){
     document.getElementById('secretText').textContent='Secret Task khul gaya hai — Tasks mein jaakar complete karo!';
     document.getElementById('secretBtn').textContent='Secret Task Dekho';
   }
+  const emailOnly = !DEMO && state.auth && !state.auth.has_telegram;
+  if (!state.channelJoined && emailOnly){
+    st.innerHTML = L('📧 Tum email account se browser mein ho. Channel verify sirf Telegram se hota hai — pehle Profile Settings se Telegram link karo, phir channel join + verify karo. Baaki sab (games, mining, wallet) yahin chalega, channel-gated rewards verify ke baad khulenge.',
+      '📧 You are on an email account in the browser. Channel verification works only via Telegram — link Telegram from Profile Settings first, then join + verify the channel. Everything else (games, mining, wallet) works here; channel-gated rewards unlock after verification.');
+    if (vb) vb.innerHTML = L('✈️ Telegram Link Karo','✈️ Link Telegram');
+  } else if (!state.channelJoined && vb && !vb.disabled){
+    vb.innerHTML = '<span class="stepnum">2</span>' + L('Verify Join','Verify Join');
+  }
   if (state.channelJoined){
     st.innerHTML='✅ <b>Verified User!</b> Saare tasks active ho gaye hain — ab coins kamao 🎉';
     claimBtn(jb, '✅ Verified User'); claimBtn(vb, '✅ Verified User');
@@ -3690,12 +4023,17 @@ function requireChannel(){
   show('tasks'); return false;
 }
 function joinChannel(){
-  if (CHANNEL_LINK){ if(tg&&tg.openTelegramLink) tg.openTelegramLink(CHANNEL_LINK); else window.open(CHANNEL_LINK,'_blank');
+  if (CHANNEL_LINK){ openExternal(CHANNEL_LINK, {telegram:true});
     toast('Channel join karke wapas aao, phir Step 2 Verify Join dabao'); }
   else toast('Channel link jald set hoga — abhi link pending hai');
 }
 async function verifyChannel(){
   if (state.channelJoined){ toast('✅ Channel pehle se verified hai'); return; }
+  if (!DEMO && state.auth && !state.auth.has_telegram){
+    toast(L('🔒 Pehle Profile Settings se Telegram link karo, phir channel verify hoga',
+            '🔒 Link Telegram from Profile Settings first, then channel verification will work'));
+    show('profilesettings'); return;
+  }
   if (DEMO){ toast('DEMO: Asli channel verification backend live hone ke baad hogi — abhi fake verified nahi hoga'); return; }
   try{ const r=await api('/api/tasks/channel-verify',{method:'POST',body:'{}'});
     if(r.wallet){ state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned; }
@@ -3721,7 +4059,7 @@ function safeHttpsUrl(u){
 }
 function openDownload(url){
   const safe = safeHttpsUrl(url); if(!safe) return;
-  if (tg && tg.openLink) tg.openLink(safe); else window.open(safe,'_blank');
+  openExternal(safe);
 }
 function makeDownloadBtn(link){
   const btn = document.createElement('button');
@@ -4588,19 +4926,7 @@ const GAME_OPEN = {
     ]},
 };
 const FF_PLAY_STORE = GAME_OPEN.freefire.store;
-function openExternalGameLink(url, tryBrowser){
-  try{
-    if (tg && tg.openLink){
-      if (tryBrowser){
-        try{ tg.openLink(url, {try_browser:'chrome'}); return; }
-        catch(e){ /* purana client option nahi samajhta */ }
-      }
-      tg.openLink(url); return;
-    }
-  }catch(e){}
-  const w = window.open(url, '_blank');
-  if (!w) window.location.href = url; // popup blocked = dead tap nahi
-}
+function openExternalGameLink(url, tryBrowser){ openExternal(url, {tryBrowser:!!tryBrowser}); }
 function openGamePlayStore(game){
   const def = GAME_OPEN[game] || GAME_OPEN.freefire;
   toast(L('⬇️ Play Store khol raha hoon — wahan se ' + def.name + ' install / Open karo',
@@ -4613,7 +4939,7 @@ function closeFFOpen(){ closeGameOpen(); }
 function gameChoiceTap(game){
   // Real anchor tap hai — preventDefault NAHI, warna Telegram WebView intent block kar deta hai.
   const def = GAME_OPEN[game] || GAME_OPEN.freefire;
-  try{ if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); }catch(e){}
+  haptic('medium');
   toast(L('🎮 ' + def.name + ' khul raha hai... agar direct na khule to Play Store wala dabao, wahan Open milega',
           '🎮 Opening ' + def.name + '... if it does not open directly, tap the Play Store option — you will find Open there'));
 }
@@ -4621,7 +4947,7 @@ function ffChoiceTap(){ gameChoiceTap('freefire'); }
 function gameLinkTap(event, url, game){
   // https link Telegram openLink se bahar kholo; na ho to anchor ka default kaam karega.
   try{
-    if (tg && tg.openLink){
+    if (inTelegram && tg.openLink){
       if (event) event.preventDefault();
       closeGameOpen();
       toast(L('🎮 ' + (GAME_OPEN[game]?.name || 'Game') + ' khul raha hai...',
@@ -4634,7 +4960,7 @@ function gameLinkTap(event, url, game){
 }
 function gamePlayStoreTap(event, game){
   try{
-    if (tg && tg.openLink){
+    if (inTelegram && tg.openLink){
       if (event) event.preventDefault();
       closeGameOpen();
       openGamePlayStore(game);
@@ -4648,7 +4974,7 @@ function gamePlayStoreTap(event, game){
 function ffPlayStoreTap(event){ return gamePlayStoreTap(event, 'freefire'); }
 function openGameChooser(game){
   const def = GAME_OPEN[game]; if (!def) return;
-  try{ if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); }catch(e){}
+  haptic('medium');
   const m = document.getElementById('gameOpenModal');
   if (!m){ openGamePlayStore(game); return; }
   document.getElementById('gameOpenTitle').textContent =
@@ -4687,10 +5013,10 @@ function openGameChooser(game){
 // default roko), warna anchor khud target=_blank mein khulega (fallback).
 function openGameDirect(event, game){
   const def = GAME_OPEN[game]; if (!def) return true;
-  try{ if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); }catch(e){}
+  haptic('medium');
   toast(L(def.toastH, def.toastE));
   try{
-    if (tg && tg.openLink){
+    if (inTelegram && tg.openLink){
       if (event) event.preventDefault();
       openExternalGameLink(def.direct, true);
       return false;
@@ -4701,7 +5027,7 @@ function openGameDirect(event, game){
 // Bina anchor ke direct open (task timer start ke baad).
 function openGame(game, fromTask){
   const def = GAME_OPEN[game]; if (!def) return;
-  try{ if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); }catch(e){}
+  haptic('medium');
   toast(fromTask
     ? L('▶ Timer start! ' + def.toastH, '▶ Timer started! ' + def.toastE)
     : L(def.toastH, def.toastE));
@@ -4999,13 +5325,13 @@ async function claimBattleTask(game, slug){
   } finally { battleBusy = false; }
 }
 function copyRef(){ const v=document.getElementById('refLink').value;
-  if(navigator.clipboard) navigator.clipboard.writeText(v);
+  copyText(v);
   recordEvent('share_referral');
   toast('Referral link copy ho gaya'); }
 function invite(){ recordEvent('share_referral');
   const link=document.getElementById('refLink').value;
   const share='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Gaming Hub join karo aur coins kamao!');
-  if(tg&&tg.openTelegramLink) tg.openTelegramLink(share); else window.open(share,'_blank'); }
+  openExternal(share, {telegram:true}); }
 function shareApp(){ invite(); }
 
 
@@ -5277,7 +5603,7 @@ async function leaveLudo(){
   toast('Room chhod diya');
 }
 function copyLudoCode(){
-  if (navigator.clipboard) navigator.clipboard.writeText(ludo.code);
+  copyText(ludo.code);
   toast('Room code copy ho gaya: ' + ludo.code);
 }
 function shareLudo(){
@@ -5285,8 +5611,7 @@ function shareLudo(){
   const text = '🎲 Mere saath Ludo khelo! Gaming Hub kholo, Ludo mein jaakar room code daalo: ' + ludo.code;
   const share = 'https://t.me/share/url?url=' + encodeURIComponent(link) +
     '&text=' + encodeURIComponent(text);
-  if (tg && tg.openTelegramLink) tg.openTelegramLink(share);
-  else window.open(share, '_blank');
+  openExternal(share, {telegram:true});
 }
 
 
@@ -5521,7 +5846,7 @@ function renderRefTiers(){
 function openSupport(){
   const link = state.settings && state.settings.support;
   if (link){
-    if (tg && tg.openLink) tg.openLink(link); else window.open(link,'_blank');
+    openExternal(link);
   } else openBot();
 }
 function downloadInstallFile(){
@@ -5567,7 +5892,7 @@ state.shop = null; state.shopInventory = state.shopInventory || {}; state.badges
 let shopBusy = false;
 function askConfirm(msg, cb){
   try{ msg = trText(String(msg)); }catch(e){}
-  if(tg && tg.showConfirm) tg.showConfirm(msg, ok=>{ if(ok) cb(); });
+  if(inTelegram && tg.showConfirm) tg.showConfirm(msg, ok=>{ if(ok) cb(); });
   else if(window.confirm(msg)) cb();
 }
 function applyShop(shop){
@@ -6052,7 +6377,7 @@ function renderSquad(){
 }
 function copySquadCode(){
   const sq=state.ml && state.ml.squad && state.ml.squad.squad; if(!sq) return;
-  if(navigator.clipboard) navigator.clipboard.writeText(sq.code);
+  copyText(sq.code);
   toast('📋 '+L('Squad code copy ho gaya','Squad code copied'));
 }
 async function createSquad(){
@@ -6243,7 +6568,7 @@ function renderShareCard(){
 function copyShareCard(){
   recordEvent('share_referral'); // card mein referral code/link hai
   const text=shareCardText();
-  if(navigator.clipboard) navigator.clipboard.writeText(text);
+  copyText(text);
   toast('📋 '+L('Profile card copy ho gaya','Profile card copied'));
 }
 function shareProfileCard(){
@@ -6252,7 +6577,7 @@ function shareProfileCard(){
   const link='https://t.me/'+BOT_USERNAME+'?start='+state.refCode;
   if(navigator.share){ navigator.share({title:'Gaming Hub',text,url:link}).catch(()=>{}); return; }
   const share='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(text);
-  if(tg&&tg.openTelegramLink) tg.openTelegramLink(share); else window.open(share,'_blank');
+  openExternal(share, {telegram:true});
 }
 // ----- Welcome tour (first open, skip, once) -----
 const TOUR_STEPS=[
@@ -6441,6 +6766,13 @@ document.addEventListener('keydown',e=>{
 // Dictionary keyed by the original Hinglish string: [hinglish, english]
 const I18N = [
 ["Telegram ya Email — ek hi account, ek hi balance","Telegram or Email — one account, one balance"],
+["Browser ho ya Telegram — ek hi account, ek hi balance, saare games aur rewards dono jagah same.","Browser or Telegram — one account, one balance, all games and rewards the same in both places."],
+["🎮 Free Fire, PUBG, BGMI, Ludo aur Snake","🎮 Free Fire, PUBG, BGMI, Ludo and Snake"],
+["⛏️ Mining, daily tasks, quiz, spin aur mystery chest","⛏️ Mining, daily tasks, quiz, spin and mystery chest"],
+["🏆 Leaderboard, tournament, season pass aur squad","🏆 Leaderboard, tournament, season pass and squad"],
+["📲 Mobile, tablet aur desktop — install karke app jaisa chalao","📲 Mobile, tablet and desktop — install it and use it like an app"],
+["✨ Naya version aa gaya — tap karke refresh karo","✨ A new version is ready — tap to refresh"],
+["Password dikhao / chhupao","Show / hide password"],
 ["ya email se","or with email"],
 ["Naam","Name"],
 ["Tumhara naam","Your name"],
@@ -7277,6 +7609,24 @@ const I18N = [
 ["Favorite", "Favorite"],
 ["Dark theme", "Dark theme"],
 ["Light theme", "Light theme"],
+["Blog","Blog"],
+["BLOG","BLOG"],
+["📰 Blog","📰 Blog"],
+["📰 Gaming Hub Blog","📰 Gaming Hub Blog"],
+["Updates, guides aur naye games ki khabar","Updates, guides and new game news"],
+["Updates aur guides padho","Read updates and guides"],
+["Gaming Hub updates, guides aur naye games","Gaming Hub updates, guides and new games"],
+["Blog search karo…","Search the blog…"],
+["Blog search karo","Search the blog"],
+["Blog load ho raha hai…","Loading blog…"],
+["Post load ho raha hai…","Loading post…"],
+["Saari Categories","All Categories"],
+["Pinned","Pinned"],
+["Dobara Try Karo","Try Again"],
+["Blog load nahi hua — internet check karke dobara try karo.","Blog could not load — check your internet and try again."],
+["Is search/category mein koi post nahi mila.","No posts found for this search/category."],
+["Abhi koi blog post nahi hai.","No blog posts yet."],
+["Ye post nahi mila ya load nahi hua.","This post was not found or could not load."],
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, english]
 const I18N_PATTERNS = [
@@ -7487,7 +7837,7 @@ function setLang(lang){
    ()=>renderPoll(), ()=>renderEvents(), ()=>renderSeason(),
    ()=>renderSquad(), ()=>renderGift(), ()=>renderVip(),
    ()=>renderShareCard(), ()=>renderNotifications(), ()=>renderLudo(),
-   ()=>renderMoreGames(), ()=>renderAccount(), ()=>renderTour(),
+   ()=>renderMoreGames(), ()=>renderBlogList(), ()=>renderAccount(), ()=>renderTour(),
    ()=>updateExchangeUI(), ()=>renderInstallRow(), ()=>renderPrefs(),
    ()=>applyI18n()].forEach(fn=>{ try{ fn(); }catch(e){} });
 }
@@ -7521,7 +7871,7 @@ function setTheme(theme){
   try{ if (typeof state!=='undefined' && state.interfaceCfg) applyInterfaceConfig(state.interfaceCfg, true); }catch(e){}
   try{ const m=document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', curTheme==='light' ? '#e9e7f7' : '#12122b'); }catch(e){}
-  try{ if (tg && tg.setHeaderColor) tg.setHeaderColor(curTheme==='light' ? '#e9e7f7' : '#12122b'); }catch(e){}
+  try{ if (inTelegram && tg.setHeaderColor) tg.setHeaderColor(curTheme==='light' ? '#e9e7f7' : '#12122b'); }catch(e){}
   try{ updateNavArrows(); }catch(e){}
 }
 setTheme(curTheme);

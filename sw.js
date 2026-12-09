@@ -1,5 +1,5 @@
 // Gaming Hub service worker — app shell cache (mobile + desktop PWA)
-const CACHE = 'gaming-hub-v3';
+const CACHE = 'gaming-hub-v4';
 const SHELL = [
   './',
   './index.html',
@@ -55,7 +55,21 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Static assets (icons, dp logos, manifest): cache-first, background refresh
+  // HTML/manifest kabhi cache-first nahi — naya version turant mile,
+  // offline par cached copy. (Pehle manifest cache-first tha, isliye
+  // install naam/icon purana atka reh sakta tha.)
+  if (/\.(?:html|webmanifest)$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.ok) { const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)); }
+        return res;
+      }).catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Static assets (icons, dp logos): cache-first, background refresh
   e.respondWith(
     caches.match(req).then((hit) => {
       const net = fetch(req).then((res) => {

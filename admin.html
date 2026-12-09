@@ -241,6 +241,17 @@ aside nav button.iface-nav.active{color:#fff;border-color:transparent}
 @media(prefers-reduced-motion:reduce){.navarrows,.navarrow{transition:none}}
 html[data-theme="light"] .tplbtn{color:#fff}
 html[data-theme="light"] .linkrow{background:var(--card2)}
+
+@media(min-width:761px) and (max-width:1023px){main{padding:18px 20px 36px}.grid{gap:12px}}
+@media(hover:hover) and (pointer:fine){aside nav button:hover{filter:brightness(1.15)}.btn:hover:not(:disabled){filter:brightness(1.08)}}
+
+/* Blog admin */
+.blogrow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.blogthumb{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none;background:linear-gradient(135deg,var(--purp),var(--pink));display:grid;place-items:center;font-size:26px}
+.blogbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.blogcheck{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--txt)}
+.blogcheck input{width:auto}
+#blogCoverPreview{width:160px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:none;margin-top:8px}
 </style></head><body>
 <div class="lang" aria-label="Language">
  <button data-lang-btn="hinglish" onclick="setLang('hinglish')">Hinglish</button>
@@ -260,6 +271,7 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
   <button data-v="tasks" onclick="show('tasks')">✅ <span data-i="tasks">Tasks</span></button>
   <button data-v="games" onclick="show('games')">🔗 <span data-i="linksCats">Links / Categories</span></button>
   <button data-v="promo" onclick="show('promo')">🎟️ <span data-i="promoCodes">Promo Codes</span></button>
+  <button data-v="blog" onclick="show('blog')">📰 <span data-i="blog">Blog</span></button>
   <button data-v="freefire" onclick="show('freefire')">🔥 <span>Free Fire</span></button>
   <button data-v="ludo" onclick="show('ludo')">🎲 <span>Ludo</span></button>
   <button data-v="activity" onclick="show('activity')">🔔 <span data-i="activityLog">Activity</span></button>
@@ -622,6 +634,40 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
   </div>
  </section>
 
+
+ <section id="view-blog" class="view"><h1>📰 <span data-i="blog">Blog</span></h1>
+  <p class="muted" data-i="blogSub">Blog post banao, publish karo — published post app aur website par sabko dikhega. Content plain text hai, HTML nahi chalega.</p>
+  <div class="card" id="blogFormCard"><h3 id="blogFormTitle" data-i="blogNew">Naya blog post banao</h3>
+   <label data-i="blogTitle">Post ka title</label>
+   <input id="blogTitle" maxlength="160" data-ph="blogTitlePh" placeholder="e.g. Naya Game Aa Gaya">
+   <div class="row">
+    <div><label data-i="category">Category</label>
+     <input id="blogCategory" maxlength="40" data-ph="blogCategoryPh" placeholder="Updates / Guide / Games"></div>
+    <div><label data-i="blogExcerpt">Chhota summary (optional)</label>
+     <input id="blogExcerpt" maxlength="300" data-ph="blogExcerptPh" placeholder="Khaali chhodo to content se khud ban jayega"></div>
+   </div>
+   <label data-i="blogCover">Cover photo</label>
+   <input type="file" id="blogCoverFile" accept="image/png,image/jpeg,image/webp" onchange="blogCoverFileChanged(this)">
+   <input id="blogCover" data-ph="blogCoverPh" placeholder="ya cover image URL https://…" oninput="blogCoverTextChanged()" style="margin-top:6px">
+   <img id="blogCoverPreview" alt="">
+   <button type="button" class="btn sm secondary" id="blogCoverClear" onclick="clearBlogCover()" style="display:none;margin-top:6px" data-i="blogCoverRemove">Cover hatao</button>
+   <p class="muted small" data-i="blogCoverHint">Photo chuno to khud chhoti (resize/compress) ho jayegi. Sirf https URL ya photo chalegi.</p>
+   <label data-i="blogContent">Post ka content</label>
+   <textarea id="blogContent" rows="9" maxlength="20000" data-ph="blogContentPh" placeholder="Yahan post likho. Naya paragraph ke liye khaali line chhodo."></textarea>
+   <div class="row" style="margin-top:10px">
+    <label class="blogcheck"><input type="checkbox" id="blogPublished"> <span data-i="blogPublishNow">Publish karo (app mein dikhe)</span></label>
+    <label class="blogcheck"><input type="checkbox" id="blogPinned"> <span data-i="blogPinNow">Pin karo (sabse upar dikhe)</span></label>
+   </div>
+   <div class="blogbtns">
+    <button class="btn" id="blogSaveBtn" onclick="saveBlogPost()" data-i="blogSave">Post save karo</button>
+    <button class="btn secondary" id="blogCancelBtn" onclick="cancelEditBlog()" style="display:none" data-i="cancel">Cancel</button>
+   </div>
+  </div>
+  <div class="card"><h3 data-i="blogAll">Saare blog posts</h3>
+   <div id="blogAdminList"><p class="muted">…</p></div>
+   <button class="btn sm secondary" onclick="loadBlogAdmin()" data-i="refresh">↻ Refresh</button></div>
+ </section>
+
  <section id="view-settings" class="view"><h1 data-i="settings">Settings</h1>
   <div class="card">
    <label data-i="appName">App name</label><input id="setAppName" value="Gaming Hub">
@@ -661,7 +707,7 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
 // Backend Worker URL. Khali = DEMO mode.
 const API_BASE = "https://gaming-hub-api.roshanik-gaminghub.workers.dev";
 const tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
+if (tg && tg.initData) { try{ tg.ready(); tg.expand(); }catch(e){} } // browser mein WebApp object hota hai par initData nahi
 let initData = (tg && tg.initData) ? tg.initData : "";
 if (!initData) { try { initData = sessionStorage.getItem('gh_initdata') || ""; } catch(e) {} }
 // Combined login: website par owner email session se bhi admin khulta hai
@@ -846,7 +892,7 @@ const STR = {
  promoDisabled:["Promo code band kar diya","Promo code disabled"],
  saved:["✅ Save ho gaya","✅ Saved"],
  openFromBotT:["Admin panel bot ke andar se kholo","Open the admin panel from inside the bot"],
- openFromBot:["Admin panel bot ke andar se kholo — Gaming Hub app → Profile → 👑 Admin Panel. Browser mein seedha kholne se Telegram pehchan nahi milti, isliye data nahi dikhta.","Open the admin panel from inside the bot — Gaming Hub app → Profile → 👑 Admin Panel. Opening it directly in a browser gives no Telegram identity, so no data loads."],
+ openFromBot:["Admin panel owner ke liye hai. Telegram mein Gaming Hub app → Profile → 👑 Admin Panel se kholo, ya browser mein pehle website par owner email se login karo (email owner Telegram se linked hona chahiye) phir ye panel kholo — dono jagah same panel chalega.","This panel is owner-only. Open it in Telegram via Gaming Hub app → Profile → 👑 Admin Panel, or in the browser first login on the website with the owner email (linked to the owner Telegram), then open this panel — the same panel works in both places."],
  openBot:["🤖 Bot Kholo","🤖 Open Bot"],
  backToApp:["‹ App par wapas","‹ Back to App"],
  analytics:["Analytics (pichhle 7 din)","Analytics (last 7 days)"],
@@ -1010,6 +1056,43 @@ const STR = {
  bannerTextPh:["🎮 Play games, complete tasks, earn FC!","🎮 Play games, complete tasks, earn FC!"],
  prevPage:["Pichhla page (Back)","Previous page (Back)"],
  nextPage:["Agla page (Next)","Next page"],
+ blog:["Blog","Blog"],
+ blogSub:["Blog post banao, publish karo — published post app aur website par sabko dikhega. Content plain text hai, HTML nahi chalega.","Create and publish blog posts — published posts are visible to everyone in the app and on the website. Content is plain text, HTML will not work."],
+ blogNew:["Naya blog post banao","Create a new blog post"],
+ blogEditTitle:["✏️ Post edit kar rahe ho — badlo, phir Save dabao","✏️ Editing post — change it, then tap Save"],
+ blogTitle:["Post ka title","Post title"],
+ blogTitlePh:["e.g. Naya Game Aa Gaya","e.g. A New Game Has Arrived"],
+ blogCategoryPh:["Updates / Guide / Games","Updates / Guide / Games"],
+ blogExcerpt:["Chhota summary (optional)","Short summary (optional)"],
+ blogExcerptPh:["Khaali chhodo to content se khud ban jayega","Leave empty to auto-create from content"],
+ blogCover:["Cover photo","Cover photo"],
+ blogCoverPh:["ya cover image URL https://…","or cover image URL https://…"],
+ blogCoverRemove:["Cover hatao","Remove cover"],
+ blogCoverHint:["Photo chuno to khud chhoti (resize/compress) ho jayegi. Sirf https URL ya photo chalegi.","Pick a photo and it auto-resizes/compresses. Only an https URL or a photo works."],
+ blogCoverTooBig:["Cover photo bahut badi hai — chhoti photo chuno","Cover photo is too large — pick a smaller photo"],
+ blogCoverBad:["Cover sahi nahi hai — photo ya https image URL do","Invalid cover — give a photo or an https image URL"],
+ blogContent:["Post ka content","Post content"],
+ blogContentPh:["Yahan post likho. Naya paragraph ke liye khaali line chhodo.","Write the post here. Leave a blank line for a new paragraph."],
+ blogPublishNow:["Publish karo (app mein dikhe)","Publish (visible in app)"],
+ blogPinNow:["Pin karo (sabse upar dikhe)","Pin (shown at the top)"],
+ blogSave:["Post save karo","Save Post"],
+ blogSaveChanges:["💾 Changes Save Karo — Live","💾 Save Changes — Live"],
+ blogAll:["Saare blog posts","All blog posts"],
+ blogEmpty:["Abhi koi blog post nahi hai.","No blog posts yet."],
+ blogPublishedPill:["● PUBLISHED","● PUBLISHED"],
+ blogDraftPill:["● DRAFT","● DRAFT"],
+ blogPinnedPill:["📌 PINNED","📌 PINNED"],
+ blogEdit:["✏️ Edit","✏️ Edit"],
+ blogDelete:["🗑️ Delete","🗑️ Delete"],
+ blogPublish:["✅ Publish karo","✅ Publish"],
+ blogUnpublish:["⏸️ Unpublish karo","⏸️ Unpublish"],
+ blogPin:["📌 Pin karo","📌 Pin"],
+ blogUnpin:["📌 Unpin karo","📌 Unpin"],
+ blogSaved:["✅ Post save ho gaya","✅ Post saved"],
+ blogDeleted:["🗑️ Post delete ho gaya","🗑️ Post deleted"],
+ blogConfirmDelete:["Ye blog post delete kar dein? App se turant hat jayega.","Delete this blog post? It will disappear from the app immediately."],
+ blogFill:["Title aur content dono zaroori hain","Title and content are both required"],
+ blogInvalid:["Post save nahi hua — title/content/category/cover check karo (HTML tag nahi chalega)","Post not saved — check title/content/category/cover (HTML tags are not allowed)"],
  darkTheme:["Dark theme","Dark theme"],
  lightTheme:["Light theme","Light theme"],
 };
@@ -1099,6 +1182,7 @@ function setLang(lang){
   if (lastWeekly) loadWeekly();
   if (lastFlags) loadFlags();
   if (lastEventsPolls) renderEventsPolls(lastEventsPolls);
+  if (lastBlogPosts) renderBlogAdmin(lastBlogPosts);
   try { ifaceRenderTemplates(); } catch(e) {}
   applyAdminI18n();
 }
@@ -1222,6 +1306,7 @@ function show(name){
   if (name==='flags') loadFlags();
   if (name==='referrals') loadReferrals();
   if (name==='events') loadEventsPolls();
+  if (name==='blog') loadBlogAdmin();
   window.scrollTo(0,0);
 }
 
@@ -2159,6 +2244,170 @@ async function closePoll(id){
 }
 
 // ---------- Boot ----------
+
+// ---------- Blog admin (CRUD -> /api/admin/blog*) ----------
+let lastBlogPosts = null, editingBlogId = null, uploadedBlogCover = '';
+function blogCoverValue(){
+  if (uploadedBlogCover) return uploadedBlogCover;
+  return $('blogCover').value.trim() || null;
+}
+function paintBlogCover(val){
+  const img = $('blogCoverPreview'); if (!img) return;
+  const v = String(val || '');
+  if (/^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(v)){
+    img.onerror = () => { img.style.display = 'none'; };
+    img.src = v; img.style.display = 'block';
+  } else { img.removeAttribute('src'); img.style.display = 'none'; }
+  $('blogCoverClear').style.display =
+    (uploadedBlogCover || $('blogCover').value.trim()) ? '' : 'none';
+}
+function blogCoverTextChanged(){ uploadedBlogCover = ''; paintBlogCover(blogCoverValue()); }
+function clearBlogCover(){
+  uploadedBlogCover = ''; $('blogCover').value = ''; $('blogCoverFile').value = '';
+  paintBlogCover('');
+}
+function blogCoverFileChanged(input){
+  const file = input.files && input.files[0]; if (!file) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)){ toast(t('blogCoverBad')); input.value=''; return; }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    try{
+      // 16:9 center-crop, 960px se shuru, quality/size ghata kar cap ke andar.
+      let w = 960, quality = 0.82, data = '';
+      for (let attempt = 0; attempt < 8; attempt++){
+        const h = Math.round(w * 9 / 16);
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        const srcRatio = img.naturalWidth / img.naturalHeight, dstRatio = 16 / 9;
+        let sw = img.naturalWidth, sh = img.naturalHeight;
+        if (srcRatio > dstRatio) sw = Math.round(sh * dstRatio);
+        else sh = Math.round(sw / dstRatio);
+        ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2,
+          sw, sh, 0, 0, w, h);
+        data = c.toDataURL('image/jpeg', quality);
+        if (data.length <= 170000) break;
+        quality -= 0.14;
+        if (quality < 0.4){ w = Math.max(480, w - 160); quality = 0.7; }
+      }
+      URL.revokeObjectURL(url);
+      if (!data || data.length > 178000){ toast(t('blogCoverTooBig')); input.value=''; return; }
+      uploadedBlogCover = data; $('blogCover').value = '';
+      paintBlogCover(uploadedBlogCover);
+    }catch(e){ URL.revokeObjectURL(url); toast(t('blogCoverBad')); }
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast(t('blogCoverBad')); input.value=''; };
+  img.src = url;
+}
+async function loadBlogAdmin(){
+  if (DEMO){ renderBlogAdmin([]); return; }
+  try{
+    const r = await api('/api/admin/blog');
+    lastBlogPosts = r.posts || [];
+    renderBlogAdmin(lastBlogPosts);
+  }catch(e){ showErr(e); }
+}
+function renderBlogAdmin(posts){
+  const box = $('blogAdminList'); if (!box) return;
+  if (!posts || !posts.length){
+    box.innerHTML = `<p class="muted">${t('blogEmpty')}</p>`; return;
+  }
+  box.innerHTML = posts.map(p => {
+    const cover = /^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(p.cover_url || '')
+      ? `<img class="blogthumb" alt="" src="${esc(p.cover_url)}" onerror="this.outerHTML='<div class=&quot;blogthumb&quot;>📰</div>'">`
+      : '<div class="blogthumb">📰</div>';
+    return `<div class="blogrow">${cover}
+     <div style="flex:1;min-width:200px">
+      <b data-no-i18n>${esc(p.title)}</b>
+      <div class="muted small"><span data-no-i18n>${esc(p.category || 'Updates')} • ${esc(String(p.created_at || '').slice(0,10))}</span>
+       <span class="pill ${p.is_published ? 'live' : 'pend'}">${p.is_published ? t('blogPublishedPill') : t('blogDraftPill')}</span>
+       ${p.is_pinned ? `<span class="pill pend">${t('blogPinnedPill')}</span>` : ''}</div>
+      <div class="muted small" data-no-i18n>${esc(p.excerpt || '')}</div>
+      <div class="blogbtns">
+       <button class="btn sm gold" onclick="editBlogPost(${Number(p.id)})">${t('blogEdit')}</button>
+       <button class="btn sm ${p.is_published ? 'secondary' : ''}" onclick="toggleBlogPost(${Number(p.id)},'is_published',${p.is_published ? 'false' : 'true'})">${p.is_published ? t('blogUnpublish') : t('blogPublish')}</button>
+       <button class="btn sm secondary" onclick="toggleBlogPost(${Number(p.id)},'is_pinned',${p.is_pinned ? 'false' : 'true'})">${p.is_pinned ? t('blogUnpin') : t('blogPin')}</button>
+       <button class="btn sm danger" onclick="deleteBlogPost(${Number(p.id)})">${t('blogDelete')}</button>
+      </div>
+     </div></div>`;
+  }).join('');
+}
+function editBlogPost(id){
+  const p = (lastBlogPosts || []).find(x => Number(x.id) === Number(id)); if (!p) return;
+  editingBlogId = Number(p.id);
+  $('blogTitle').value = p.title || '';
+  $('blogCategory').value = p.category || 'Updates';
+  $('blogExcerpt').value = p.excerpt || '';
+  $('blogContent').value = p.content || '';
+  $('blogPublished').checked = !!p.is_published;
+  $('blogPinned').checked = !!p.is_pinned;
+  uploadedBlogCover = /^data:image\//i.test(p.cover_url || '') ? p.cover_url : '';
+  $('blogCover').value = uploadedBlogCover ? '' : (p.cover_url || '');
+  $('blogCoverFile').value = ''; paintBlogCover(p.cover_url || '');
+  $('blogSaveBtn').textContent = t('blogSaveChanges');
+  $('blogFormTitle').textContent = t('blogEditTitle') + ' — ' + (p.title || '');
+  $('blogCancelBtn').style.display = '';
+  const card = $('blogFormCard');
+  if (card) card.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function cancelEditBlog(){
+  editingBlogId = null;
+  $('blogTitle').value = ''; $('blogCategory').value = '';
+  $('blogExcerpt').value = ''; $('blogContent').value = '';
+  $('blogPublished').checked = false; $('blogPinned').checked = false;
+  clearBlogCover();
+  $('blogSaveBtn').textContent = t('blogSave');
+  $('blogFormTitle').textContent = t('blogNew');
+  $('blogCancelBtn').style.display = 'none';
+}
+async function saveBlogPost(){
+  const body = {
+    title: $('blogTitle').value.trim(),
+    category: $('blogCategory').value.trim() || 'Updates',
+    excerpt: $('blogExcerpt').value.trim(),
+    content: $('blogContent').value.trim(),
+    cover_url: blogCoverValue(),
+    is_published: $('blogPublished').checked,
+    is_pinned: $('blogPinned').checked,
+  };
+  if (!body.title || !body.content){ toast(t('blogFill')); return; }
+  if (body.cover_url && !(/^https:\/\//i.test(body.cover_url)
+      || (/^data:image\/(png|jpeg|webp);base64,/i.test(body.cover_url)
+          && body.cover_url.length <= 180000))){
+    toast(t('blogCoverBad')); return;
+  }
+  if (DEMO){ toast(t('demoAction')); return; }
+  const btn = $('blogSaveBtn'); btn.disabled = true;
+  try{
+    if (editingBlogId) body.id = editingBlogId;
+    await api('/api/admin/blog', { method:'POST', body: JSON.stringify(body) });
+    toast(t('blogSaved'));
+    cancelEditBlog(); loadBlogAdmin();
+  }catch(e){
+    toast(e.message === 'invalid_blog_post' ? t('blogInvalid') : t('fail') + e.message);
+  }
+  btn.disabled = false;
+}
+async function toggleBlogPost(id, field, value){
+  if (DEMO){ toast(t('demoAction')); return; }
+  try{
+    await api('/api/admin/blog/toggle',
+      { method:'POST', body: JSON.stringify({ id, [field]: value }) });
+    toast(t('blogSaved')); loadBlogAdmin();
+  }catch(e){ toast(t('fail') + e.message); }
+}
+async function deleteBlogPost(id){
+  const p = (lastBlogPosts || []).find(x => Number(x.id) === Number(id));
+  if (!confirm((p ? ('“' + p.title + '”\n') : '') + t('blogConfirmDelete'))) return;
+  if (DEMO){ toast(t('demoAction')); return; }
+  try{
+    await api('/api/admin/blog/delete',
+      { method:'POST', body: JSON.stringify({ id }) });
+    if (editingBlogId === Number(id)) cancelEditBlog();
+    toast(t('blogDeleted')); loadBlogAdmin();
+  }catch(e){ toast(t('fail') + e.message); }
+}
+
 async function loadAll(){
   if(DEMO) return;
   try{ const r=await api('/api/admin/stats'); renderStats(r.stats);
