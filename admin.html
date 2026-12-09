@@ -854,7 +854,13 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
    </div>
    <label>🔐 Google Login Client ID</label>
    <input id="setGoogleClientId" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off">
-   <p class="muted">Google Cloud Console se Web Client ID yahan paste karke Save karo — website/APK mein Google login chalu ho jayega. Client Secret yahan/chat mein kabhi mat daalo, uski zaroorat hi nahi hai.</p>
+   <p class="muted"><b>Google login chalu karne ke steps (sirf ek baar, apne Google account se):</b><br>
+   1) <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">console.cloud.google.com/apis/credentials</a> kholo, upar project banao/chuno (naam: Mayur Cash).<br>
+   2) Left menu <b>OAuth consent screen</b> → External → App name <b>Mayur Cash</b>, apna email daalo → Save.<br>
+   3) <b>Credentials</b> → <b>+ Create Credentials</b> → <b>OAuth client ID</b> → Application type: <b>Web application</b>.<br>
+   4) <b>Authorized JavaScript origins</b> mein sirf ye daalo: <b>https://roshanik-bit.github.io</b> → Create.<br>
+   5) Jo <b>Client ID</b> mile (…apps.googleusercontent.com) wo upar paste karke <b>Save</b> dabao. Bas — Google dabane par Gmail account choose karne ka option aayega.<br>
+   ⚠️ Client Secret yahan/chat mein kabhi mat daalo, uski zaroorat hi nahi hai.</p>
    <label>📣 <span data-i="announcement">Announcement (app mein dikhega)</span></label>
    <textarea id="setAnnouncement" rows="2" data-ph="announcementPh" placeholder="Announcement likho — khaali chhodo to kuch nahi dikhega"></textarea>
    <p class="muted" data-i="announcementHint">Announcement save karte hi app ke Home par banner dikhega. Khaali chhodo to banner hat jayega.</p>

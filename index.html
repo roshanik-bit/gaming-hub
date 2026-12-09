@@ -2224,9 +2224,16 @@ html[data-theme="dark"] .authcard{background:#fff;color:#14251a}
 .authcard h1{font-size:30px;margin:2px 0 0;text-align:center}
 .authcard .gc-gold,html[data-theme="dark"] .authcard .gc-gold,html[data-theme="light"] .authcard .gc-gold{color:#14251a!important}.authcard .gc-cash,html[data-theme="dark"] .authcard .gc-cash{color:#16a34a!important}.authcard h1{color:#14251a}
 .authsub{text-align:center;color:#5b6b60;margin:3px 0 16px;font-size:14px;font-weight:600}
-#googleLoginNote{display:none!important}
-#googleLoginBox{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 10px}
-.googleplaceholder{width:100%;border:1px solid #d9e2dc;background:#fff;color:#222;border-radius:14px;padding:14px;font-weight:800;font-size:15px;cursor:pointer}
+#googleLoginNote{display:none;color:#8a6d1a;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;text-align:center}
+#googleLoginNote.show{display:block}
+#googleLoginBox{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:12px 0 10px}
+#googleSignInBtn{width:100%}#googleSignInBtn>div{width:100%!important}
+.googleplaceholder{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px solid #d9e2dc;background:#fff;color:#1f2937;border-radius:14px;padding:15px 14px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.googleplaceholder svg{width:22px;height:22px;flex:0 0 auto}
+.authcard .tgbtn{margin-top:0}
+#mobileOtpPanel .phonerow{display:flex;gap:8px;margin-top:8px}
+#mobileOtpPanel .phonerow input{flex:1;margin-top:0;min-width:0}
+#mobileOtpPanel .phonerow button{flex:0 0 auto;width:auto;margin-top:0;padding:11px 14px}
 .authcard .tgbtn{width:100%;border-radius:14px;padding:14px;font-size:15px;margin:0}
 .authotpbtn{border-radius:14px;padding:13px;font-size:15px;background:#f0fdf4;border-color:#bbf7d0;color:#14532d}
 .authchannel{margin-top:14px}
@@ -2263,11 +2270,13 @@ html[data-theme="dark"] .authcard{background:#fff;color:#14251a}
   <div class="tgwait" id="tgLoginWait" role="status"></div>
   <button type="button" class="authotpbtn" id="mobileOtpBtn" onclick="toggleMobileOtp()">📱 Mobile Code se Login</button>
   <div class="authotppanel" id="mobileOtpPanel">
-   <div class="muted small">SMS OTP jald — abhi Telegram code se login karo.</div>
-   <input id="otpPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="Mobile number (SMS OTP jald)" style="display:none">
-   <button type="button" class="btn secondary" style="display:none" onclick="requestSmsOtp()">OTP Bhejo</button>
+   <label for="otpPhone" style="margin-top:0">📱 Mobile Number</label>
+   <div class="phonerow">
+    <input id="otpPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10 digit mobile number">
+    <button type="button" class="btn" id="otpPhoneBtn" onclick="requestSmsOtp()">Code Lo</button>
+   </div>
    <div class="muted small" id="smsOtpNote" style="margin-top:6px"></div>
-   <button type="button" class="btn" onclick="getTelegramOtpCode()">✈️ Telegram se Code Lo</button>
+   <button type="button" class="btn secondary" style="margin-top:8px" onclick="getTelegramOtpCode()">✈️ Telegram se Code Lo</button>
    <input id="otpBotCode" maxlength="16" placeholder="MAYUR-XXXX code daalo" autocomplete="one-time-code" autocapitalize="characters" style="text-transform:uppercase;text-align:center;letter-spacing:1px">
    <button type="button" class="btn" style="margin-top:8px" onclick="submitOtpBotCode()">✅ Login Karo</button>
    <div id="otpBotCodeErr" style="color:#e5484d;font-size:12px;margin-top:6px"></div>
@@ -4034,7 +4043,7 @@ async function onGoogleCredential(resp){
       : L('✅ Google se login ho gaya — welcome to Mayur Cash!','✅ Logged in with Google — welcome to Mayur Cash!'));
     refreshLive(true); scheduleRealtime();
   }catch(e){
-    if (note){ note.style.display=''; note.textContent = '⚠️ ' + L(
+    if (note){ note.classList.add('show'); note.textContent = '⚠️ ' + L(
       'Google login nahi hua — dobara try karo ya email se login karo.',
       'Google login failed — try again or login with email.'); }
   }
@@ -4048,11 +4057,9 @@ async function initGoogleLogin(){
     const r = await fetch(API_BASE + '/api/auth/google/config');
     const cfg = await r.json().catch(() => ({}));
     if (!cfg.configured || !cfg.client_id){
-      if (box && !box.innerHTML) box.innerHTML = '<button type="button" class="googleplaceholder" onclick="googleComingSoon()">G&nbsp;&nbsp;' +
-        L('Continue with Google','Continue with Google') + '</button>';
-      if (note){ note.style.display=''; note.textContent = L(
-        'Google login jald aa raha hai.',
-        'Google login coming soon.'); }
+      if (box && !box.innerHTML) box.innerHTML = '<button type="button" class="googleplaceholder" onclick="googleComingSoon()" aria-label="Continue with Google">'
+        + '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>'
+        + '<span>' + L('Continue with Google','Continue with Google') + '</span></button>';
       return;
     }
     await new Promise((resolve, reject) => {
@@ -4066,19 +4073,26 @@ async function initGoogleLogin(){
       callback: onGoogleCredential, auto_select: false, cancel_on_tap_outside: true });
     google.accounts.id.renderButton(box, { type:'standard', theme:'outline',
       size:'large', text:'continue_with', shape:'pill', logo_alignment:'left',
-      width: Math.min(320, Math.max(240, box.clientWidth || 300)) });
+      width: Math.min(400, Math.max(280, box.clientWidth || 340)) });
     googleLoginReady = true;
   }catch(e){ /* GIS load na ho to email/Telegram login barkarar */ }
 }
 function googleComingSoon(){ const n=document.getElementById('googleLoginNote');
-  if(n){n.style.display='';n.textContent=L('Google login jald aa raha hai.','Google login coming soon.');} }
+  if(n){n.classList.add('show');n.textContent=L('Google setup baaki hai — abhi Telegram / Mobile Code se login karo.','Google setup pending — login with Telegram / Mobile Code for now.');}
+  toast(L('Google setup baaki hai','Google setup pending')); }
 function toggleMobileOtp(){ const p=document.getElementById('mobileOtpPanel');
-  if(p) p.classList.toggle('show'); }
+  if(p) p.classList.toggle('show');
+  const ph=document.getElementById('otpPhone');
+  try{ if(ph && !ph.value) ph.value=localStorage.getItem('gh_mobile_number')||''; }catch(e){}
+  if(p && p.classList.contains('show') && ph) setTimeout(()=>ph.focus(),60); }
 function requestSmsOtp(){ const n=document.getElementById('smsOtpNote');
-  const ph=(document.getElementById('otpPhone')||{}).value||'';
-  if(n) n.textContent = ph.replace(/\D/g,'').length>=10
-    ? L('SMS OTP service abhi connect nahi hai, isliye OTP nahi bheja gaya. Neeche Telegram se code lo — wahi mobile login hai.','SMS OTP service is not connected yet, so no OTP was sent. Get a Telegram code below — that is the mobile login.')
-    : L('Sahi mobile number daalo. SMS OTP service abhi connect nahi hai — Telegram code se login karo.','Enter a valid mobile number. SMS OTP is not connected yet — login with a Telegram code.'); }
+  const inp=document.getElementById('otpPhone');
+  const digits=((inp||{}).value||'').replace(/\D/g,'').slice(-10);
+  if(digits.length!==10){ if(n) n.textContent=L('Sahi 10 digit mobile number daalo.','Enter a valid 10-digit mobile number.'); if(inp) inp.focus(); return; }
+  if(inp) inp.value=digits;
+  try{ localStorage.setItem('gh_mobile_number',digits); }catch(e){}
+  if(n) n.textContent=L('Number save ho gaya ✅ SMS OTP jald — abhi Telegram code se login karo, code neeche daalo.','Number saved ✅ SMS OTP coming soon — login with a Telegram code below.');
+  getTelegramOtpCode(); }
 function getTelegramOtpCode(){ openExternal('https://t.me/'+BOT_USERNAME,{telegram:true,keepPage:true});
   const n=document.getElementById('smsOtpNote');
   if(n) n.textContent=L('Bot khul gaya — wahan /login bhejo ya 📱 App Login Code dabao, code yahan daalo.','Bot opened — send /login or tap 📱 App Login Code there, then enter the code here.'); }
@@ -4120,22 +4134,14 @@ function isApkApp(){
   }catch(e){ return false; }
 }
 function setupAuthOrder(){
-  // APK mein email login upar/prominent (bot par jaana hi nahi padega),
-  // Telegram button neeche option ke roop mein.
-  if (!isApkApp()) return;
+  // Order hamesha: Google -> Telegram -> Mobile -> Email (sabse neeche).
   const card = document.querySelector('.authcard');
-  const emailBlock = document.getElementById('authEmailBlock');
   const emailForm = document.getElementById('authEmailForm');
-  const tgBtn = document.getElementById('tgLoginBtn');
   const divider = document.getElementById('authDivider');
-  if (!card || !emailForm || !tgBtn) return;
-  card.classList.add('emailfirst');
-  if (divider) divider.textContent = L('ya Telegram se','or with Telegram');
-  card.insertBefore(emailForm, tgBtn);
-  if (emailBlock) card.insertBefore(emailBlock, emailForm);
-  if (divider) card.insertBefore(divider, tgBtn);
-  const email = document.getElementById('authEmail');
-  if (email) email.placeholder = 'you@example.com';
+  if (!card || !emailForm) return;
+  card.classList.remove('emailfirst');
+  if (divider){ divider.textContent = L('ya email se','or with email'); card.appendChild(divider); }
+  card.appendChild(emailForm);
 }
 function tgLoginWaitShow(html){
   const box = document.getElementById('tgLoginWait');
