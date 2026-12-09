@@ -841,12 +841,28 @@ html[data-theme="light"] .bottomnav button.active{background:#ede9fe}
   .card{padding:11px}
   .btn.smallbtn{padding:7px 9px}
 }
+
+/* ===== Interface customize (admin panel templates + manual) ===== */
+:root{--btn-radius:13px;--tile-scale:1}
+body{background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--purple) 55%,transparent) 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--purple) 72%,#000),var(--purple) 55%,var(--pink))}
+.btn{border-radius:var(--btn-radius)}
+.card{border-radius:var(--radius-lg)}
+.sqart{min-height:calc(44px * var(--tile-scale));border-radius:calc(var(--radius-lg) - 4px)}
+.sqname{font-size:calc(13px * var(--tile-scale))}
+.custombanner{display:none;margin:0 0 10px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--card);box-shadow:var(--shadow-card)}
+.custombanner.show{display:block}
+.custombanner img{width:100%;max-height:180px;object-fit:cover;display:block}
+.custombanner .cbtext{padding:10px 12px;font-weight:850;font-size:14px}
+.applogo{display:none;width:38px;height:38px;border-radius:11px;object-fit:cover;flex:none;border:1px solid var(--border)}
+.applogo.show{display:block}
 </style></head><body>
 <div class="wrap">
 <header class="top">
  <div class="toprow">
+  <img id="appLogo" class="applogo" alt="" data-no-i18n>
   <span id="avatar" onclick="show('profilesettings')" role="button" aria-label="Profile Settings" style="cursor:pointer"></span>
-  <div class="grow"><div class="topwelcome">Welcome to Gaming Hub</div><div class="namerow"><b id="tgName" data-no-i18n>Guest Player</b><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
+  <div class="grow"><div class="topwelcome" id="appWelcome">Welcome to Gaming Hub</div><div class="namerow"><b id="tgName" data-no-i18n>Guest Player</b><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
   <div class="topactions">
    <div class="pill" id="coinPillWrap"><span class="coin">🪙</span><span id="coinPill">0</span></div>
    <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
@@ -871,6 +887,7 @@ html[data-theme="light"] .bottomnav button.active{background:#ede9fe}
 
 <!-- HOME -->
 <section id="view-home" class="view active">
+ <div class="custombanner" id="customBanner"><img id="customBannerImg" alt="" data-no-i18n style="display:none"><div class="cbtext" id="customBannerText" data-no-i18n style="display:none"></div></div>
  <div class="hometileswrap">
   <div class="row between hometileshead"><h2>🎮 Games</h2><span class="glowbadge" data-no-i18n>🔥 LIVE</span></div>
   <div class="hometiles">
@@ -897,7 +914,7 @@ html[data-theme="light"] .bottomnav button.active{background:#ede9fe}
   <div id="adminGameTilesHome"></div>
   </div>
  </div>
- <div class="hero"><div class="small">🎮 GAMING HUB</div><h1>Play games. Earn coins. 🎁</h1>
+ <div class="hero"><div class="small" id="heroTitle" data-no-i18n>🎮 GAMING HUB</div><h1 id="heroTagline">Play games. Earn coins. 🎁</h1>
  <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
  <div class="herometa">
   <div class="hm"><div class="hmlabel">🔥 Daily Streak</div><div class="hmvalue" id="streak">0 days</div></div>
@@ -921,10 +938,10 @@ html[data-theme="light"] .bottomnav button.active{background:#ede9fe}
   <button class="card gamecard" onclick="show('yono')"><div class="thumb yono">🎲<span class="statuschip soon" data-no-i18n>SOON</span></div><b>Yono Game</b><div class="muted small">Game details</div></button>
  </div>
 
- <button class="notifbanner" onclick="show('exchange')" aria-label="Dollar Exchange"><span class="nicon" id="dollarBannerIcon">🔒</span><span class="grow"><b id="dollarBannerTitle">💵 Dollar Exchange — Level 100 par khulega</b><span class="nsub" id="dollarBannerSub">Tumhara level 1/100 — level badhao, dollar exchange khulega</span><span class="nbar"><i id="dollarBannerBar" style="width:1%"></i></span></span><span class="nchev">›</span></button>
+ <button class="notifbanner" id="dollarBanner" onclick="show('exchange')" aria-label="Dollar Exchange"><span class="nicon" id="dollarBannerIcon">🔒</span><span class="grow"><b id="dollarBannerTitle">💵 Dollar Exchange — Level 100 par khulega</b><span class="nsub" id="dollarBannerSub">Tumhara level 1/100 — level badhao, dollar exchange khulega</span><span class="nbar"><i id="dollarBannerBar" style="width:1%"></i></span></span><span class="nchev">›</span></button>
 
 
- <div class="card mystery">
+ <div class="card mystery" id="leaderboardCard">
   <div class="row between"><h3 style="margin:0">🏆 Top Players</h3><span class="glowbadge">LEADERBOARD</span></div>
   <div class="lbtabs" role="tablist" aria-label="Leaderboard period">
    <button class="fchip active" id="lbTabAll" onclick="setLbPeriod('all')">All-Time</button>
@@ -1620,7 +1637,76 @@ function applyAppSettings(a){
   };
   renderAnnouncement();
   renderMaintenance();
+  applyInterfaceConfig(a.interface_config);
 }
+
+// ===== Interface customize: admin templates/manual config live apply =====
+state.interfaceSig = '';
+function ifaceHex(v, dflt){ return /^#[0-9a-fA-F]{6}$/.test(String(v||'').trim()) ? String(v).trim().toLowerCase() : dflt; }
+function ifaceImg(v){ const raw=String(v||'').trim();
+  if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(raw) && raw.length<=180000) return raw;
+  if (/^https:\/\//i.test(raw) && raw.length<=2048) return raw;
+  return ''; }
+function ifaceLuminance(hex){ const n=parseInt(hex.slice(1),16);
+  const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  return (0.2126*r+0.7152*g+0.0722*b)/255; }
+function applyInterfaceConfig(cfg){
+  if (!cfg || typeof cfg!=='object') return;
+  const sig = JSON.stringify(cfg);
+  if (sig === state.interfaceSig) return;
+  state.interfaceSig = sig;
+  try{ localStorage.setItem('gh_interface', sig); }catch(e){}
+  const primary=ifaceHex(cfg.primary,'#7c3aed'), accent=ifaceHex(cfg.accent,'#ec4899');
+  const bg=ifaceHex(cfg.bg,'#070714'), card=ifaceHex(cfg.card,'#171733');
+  const root=document.documentElement, st=root.style;
+  const light = ifaceLuminance(bg) > 0.55;
+  st.setProperty('--purple',primary); st.setProperty('--purple2',primary);
+  st.setProperty('--pink',accent);
+  st.setProperty('--bg',bg); st.setProperty('--bg2',bg);
+  st.setProperty('--card',card); st.setProperty('--card2',card); st.setProperty('--surface',card);
+  st.setProperty('--text', light ? '#1b1b33' : '#ffffff');
+  st.setProperty('--muted', light ? '#5b5a7d' : '#a5a3c7');
+  st.setProperty('--border', light ? '#d8d5ef' : '#33335f');
+  st.setProperty('--border-soft', light ? '#e7e5f6' : '#26264d');
+  const radius=Math.max(0,Math.min(28,Math.floor(Number(cfg.radius)||16)));
+  st.setProperty('--radius',radius+'px'); st.setProperty('--radius-lg',radius+'px');
+  st.setProperty('--btn-radius',Math.max(0,radius-3)+'px');
+  const tile=Math.max(80,Math.min(120,Math.floor(Number(cfg.tile)||100)));
+  st.setProperty('--tile-scale',String(tile/100));
+  const title=String(cfg.title||'Gaming Hub').trim().slice(0,40)||'Gaming Hub';
+  const tagline=String(cfg.tagline||'').trim().slice(0,80);
+  document.title=title;
+  const welcome=document.getElementById('appWelcome');
+  if (welcome){ welcome.textContent='Welcome to '+title; welcome.setAttribute('data-no-i18n',''); }
+  const ht=document.getElementById('heroTitle');
+  if (ht) ht.textContent='🎮 '+title.toUpperCase();
+  const hg=document.getElementById('heroTagline');
+  if (hg && tagline){ hg.textContent=tagline; hg.setAttribute('data-no-i18n',''); }
+  const logo=document.getElementById('appLogo'), logoSrc=ifaceImg(cfg.logo);
+  if (logo){ if (logoSrc){ if (logo.getAttribute('src')!==logoSrc) logo.src=logoSrc; logo.classList.add('show'); }
+    else { logo.classList.remove('show'); logo.removeAttribute('src'); } }
+  const banner=document.getElementById('customBanner');
+  const bImg=document.getElementById('customBannerImg'), bTxt=document.getElementById('customBannerText');
+  const bSrc=ifaceImg(cfg.banner_image), bText=String(cfg.banner_text||'').trim().slice(0,120);
+  if (banner){
+    if (bImg){ if (bSrc){ if (bImg.getAttribute('src')!==bSrc) bImg.src=bSrc; bImg.style.display=''; }
+      else { bImg.style.display='none'; bImg.removeAttribute('src'); } }
+    if (bTxt){ bTxt.textContent=bText; bTxt.style.display=bText?'':'none'; }
+    banner.classList.toggle('show', !!(bSrc||bText));
+  }
+  const sec=(cfg.sections&&typeof cfg.sections==='object')?cfg.sections:{};
+  const showSec=(id,on)=>{ const el=document.getElementById(id); if(el) el.style.display=on?'':'none'; };
+  showSec('miningHome', sec.mining!==false);
+  showSec('miningTasks', sec.mining!==false);
+  showSec('leaderboardCard', sec.leaderboard!==false);
+  showSec('pollHome', sec.poll!==false);
+  showSec('downloadCardHome', sec.download!==false);
+  showSec('dollarBanner', sec.dollar!==false);
+  state.interfaceSections=sec;
+}
+try{ const cachedIface=localStorage.getItem('gh_interface');
+  if (cachedIface) applyInterfaceConfig(JSON.parse(cachedIface)); }catch(e){}
+
 function renderMaintenance(){
   const box = document.getElementById('maintenanceBanner');
   if (box) box.classList.toggle('show', !!(state.settings && state.settings.maintenance));

@@ -173,6 +173,28 @@ html[data-theme="light"] .btn.deletebtn{background:#fef2f2;color:#b91c1c;border-
   .card{padding:14px}
   td,th{padding:8px 6px}
 }
+
+/* ===== Interface Customize ===== */
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:10px 0}
+.tplbtn{border:2px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;color:#fff;text-align:left;font:inherit;min-height:74px}
+.tplbtn b{display:block;font-size:13px}.tplbtn span{font-size:11px;opacity:.85}
+.tplbtn.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,197,66,.4)}
+.colorrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.colorrow input[type=color]{width:100%;height:46px;padding:3px;cursor:pointer}
+.ifacepreview{max-width:360px;margin:0 auto;border:1px solid var(--line);overflow:hidden}
+.ifacepreview .pvbanner img{width:100%;max-height:130px;object-fit:cover;display:block}
+.ifacepreview .pvbannertext{padding:9px 12px;font-weight:850}
+.ifacepreview .pvbody{padding:14px}
+.ifacepreview .pvhead{display:flex;gap:10px;align-items:center}
+.ifacepreview .pvlogo{width:42px;height:42px;border-radius:11px;object-fit:cover;display:none}
+.ifacepreview .pvtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ifacepreview .pvtile{aspect-ratio:1;display:grid;place-items:center;font-weight:900;text-align:center;padding:8px}
+.ifacepreview .pvbtn{display:block;width:100%;border:0;color:#fff;font-weight:900;padding:12px;cursor:pointer;font:inherit}
+.ifacepreview .pvsec{font-size:12px;opacity:.85;margin-top:10px;line-height:1.7}
+.secgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.secgrid label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer}
+.secgrid input{width:auto;min-height:auto}
+input[type=range]{width:100%}
 </style></head><body>
 <div class="lang" aria-label="Language">
  <button data-lang-btn="hinglish" onclick="setLang('hinglish')">Hinglish</button>
@@ -199,6 +221,7 @@ html[data-theme="light"] .btn.deletebtn{background:#fef2f2;color:#b91c1c;border-
   <button data-v="weekly" onclick="show('weekly')">🏆 <span data-i="weekly">Weekly Prize</span></button>
   <button data-v="flags" onclick="show('flags')">🛡️ <span data-i="flags">Anti-Fraud</span></button>
   <button data-v="events" onclick="show('events')">🏆 <span data-i="eventsPolls">Events / Polls</span></button>
+  <button data-v="interface" onclick="show('interface')">🎨 <span data-i="ifaceCustomize">Interface Customize</span></button>
   <button data-v="settings" onclick="show('settings')">⚙️ <span data-i="settings">Settings</span></button>
  </nav>
  <div class="ownerbadge">👑 <b data-i="ownerOnly">Owner only</b><br><span data-i="backendVerified">Backend verified</span></div>
@@ -472,6 +495,52 @@ html[data-theme="light"] .btn.deletebtn{background:#fef2f2;color:#b91c1c;border-
    <br><button class="btn gold" onclick="createPoll()" data-i="pollMake">🗳️ Poll banao</button>
   </div>
   <div class="card"><h3 data-i="pollList">Polls</h3><div id="pollsList"><p class="muted">…</p></div></div>
+ </section>
+
+
+ <section id="view-interface" class="view"><h1 data-i="ifaceCustomize">Interface Customize</h1>
+  <p class="muted" data-i="ifaceSub">Template chuno ya manually rang, banner, logo aur sections badlo. Save karte hi app mein live apply hoga.</p>
+  <div class="card"><h3 data-i="ifaceTemplates">Templates — ek tap mein apply</h3>
+   <div class="tplgrid" id="ifaceTemplates"></div>
+  </div>
+  <div class="row">
+   <div class="card">
+    <h3 data-i="ifaceManual">Manual Customize</h3>
+    <div class="colorrow">
+     <div><label data-i="ifacePrimary">Primary rang</label><input type="color" id="ifacePrimary" oninput="ifaceManual()"></div>
+     <div><label data-i="ifaceAccent">Accent rang</label><input type="color" id="ifaceAccent" oninput="ifaceManual()"></div>
+     <div><label data-i="ifaceBg">Background rang</label><input type="color" id="ifaceBg" oninput="ifaceManual()"></div>
+     <div><label data-i="ifaceCard">Card rang</label><input type="color" id="ifaceCard" oninput="ifaceManual()"></div>
+    </div>
+    <label data-i="ifaceTitle">App title</label><input id="ifaceTitle" maxlength="40" oninput="ifacePreview()">
+    <label data-i="ifaceTagline">Tagline</label><input id="ifaceTagline" maxlength="80" oninput="ifacePreview()">
+    <label data-i="ifaceBannerText">Banner text</label><input id="ifaceBannerText" maxlength="120" oninput="ifacePreview()">
+    <label data-i="ifaceBannerImg">Banner photo upload</label>
+    <input type="file" id="ifaceBannerFile" accept="image/png,image/jpeg,image/webp" onchange="ifaceImageFile(this,'banner')">
+    <input id="ifaceBannerUrl" placeholder="https://… banner image URL (optional)" oninput="ifaceImageUrl('banner')">
+    <label data-i="ifaceLogo">Logo upload</label>
+    <input type="file" id="ifaceLogoFile" accept="image/png,image/jpeg,image/webp" onchange="ifaceImageFile(this,'logo')">
+    <input id="ifaceLogoUrl" placeholder="https://… logo image URL (optional)" oninput="ifaceImageUrl('logo')">
+    <label><span data-i="ifaceRadius">Button golai</span>: <b id="ifaceRadiusVal">16</b>px</label>
+    <input type="range" id="ifaceRadius" min="0" max="28" step="1" oninput="ifacePreview()">
+    <label><span data-i="ifaceTile">Game tile size</span>: <b id="ifaceTileVal">100</b>%</label>
+    <input type="range" id="ifaceTile" min="80" max="120" step="5" oninput="ifacePreview()">
+    <h3 data-i="ifaceSections">Sections dikhao / chhupao</h3>
+    <div class="secgrid">
+     <label><input type="checkbox" id="ifaceSecMining" onchange="ifacePreview()"> ⛏️ <span data-i="ifaceMining">Mining</span></label>
+     <label><input type="checkbox" id="ifaceSecLeaderboard" onchange="ifacePreview()"> 🏆 Leaderboard</label>
+     <label><input type="checkbox" id="ifaceSecPoll" onchange="ifacePreview()"> 🗳️ Poll</label>
+     <label><input type="checkbox" id="ifaceSecDownload" onchange="ifacePreview()"> 📲 <span data-i="ifaceDownload">Download App</span></label>
+     <label><input type="checkbox" id="ifaceSecDollar" onchange="ifacePreview()"> 💵 <span data-i="ifaceDollar">Dollar banner</span></label>
+    </div>
+    <br><button class="btn" onclick="saveInterface()" data-i="ifaceSave">💾 Save karo — App mein live</button>
+    <button class="btn secondary" onclick="resetInterface()" data-i="ifaceReset">↩️ Default par wapas</button>
+   </div>
+   <div class="card"><h3 data-i="ifacePreview">Live Preview</h3>
+    <div class="ifacepreview" id="ifacePreviewBox"></div>
+    <p class="muted" data-i="ifacePreviewHint">Ye preview hai — Save dabane par asli app aisa dikhega.</p>
+   </div>
+  </div>
  </section>
 
  <section id="view-settings" class="view"><h1 data-i="settings">Settings</h1>
@@ -786,6 +855,33 @@ const STR = {
  retentionD1:["D1 retention","D1 retention"],
  retentionD7:["D7 retention","D7 retention"],
  cohortNote:["pichhle 30 din ke naye users mein se","of new users from the last 30 days"],
+ ifaceCustomize:["Interface Customize","Interface Customize"],
+ ifaceSub:["Template chuno ya manually rang, banner, logo aur sections badlo. Save karte hi app mein live apply hoga.","Pick a template or manually change colours, banner, logo and sections. Saving applies it live in the app."],
+ ifaceTemplates:["Templates — ek tap mein apply","Templates — apply in one tap"],
+ ifaceManual:["Manual Customize","Manual Customize"],
+ ifacePrimary:["Primary rang","Primary colour"],
+ ifaceAccent:["Accent rang","Accent colour"],
+ ifaceBg:["Background rang","Background colour"],
+ ifaceCard:["Card rang","Card colour"],
+ ifaceTitle:["App title","App title"],
+ ifaceTagline:["Tagline","Tagline"],
+ ifaceBannerText:["Banner text","Banner text"],
+ ifaceBannerImg:["Banner photo upload","Banner image upload"],
+ ifaceLogo:["Logo upload","Logo upload"],
+ ifaceRadius:["Button golai","Button radius"],
+ ifaceTile:["Game tile size","Game tile size"],
+ ifaceSections:["Sections dikhao / chhupao","Show / hide sections"],
+ ifaceMining:["Mining","Mining"],
+ ifaceDownload:["Download App","Download App"],
+ ifaceDollar:["Dollar banner","Dollar banner"],
+ ifaceSave:["💾 Save karo — App mein live","💾 Save — live in app"],
+ ifaceReset:["↩️ Default par wapas","↩️ Reset to default"],
+ ifacePreview:["Live Preview","Live Preview"],
+ ifacePreviewHint:["Ye preview hai — Save dabane par asli app aisa dikhega.","This is a preview — the real app will look like this after Save."],
+ ifaceSaved:["✅ Interface save ho gaya — app mein live hai","✅ Interface saved — live in the app"],
+ ifaceResetDone:["✅ Default interface wapas aa gaya","✅ Default interface restored"],
+ ifaceImgBad:["Photo sahi nahi hai — PNG/JPG/WebP chuno","Invalid image — choose PNG/JPG/WebP"],
+ ifaceImgBig:["Photo bahut badi hai — chhoti photo chuno","Image too large — choose a smaller image"],
  dauChart:["Roz ke active users (14 din)","Daily active users (14 days)"],
 };
 let curLang = 'hinglish';
@@ -843,6 +939,7 @@ function show(name){
   if (name==='ludo') loadLudo();
   if (name==='activity') loadActivity();
   if (name==='settings') loadSettings();
+  if (name==='interface') loadInterface();
   if (name==='broadcast'){ loadBroadcast(); loadReminderStats(); }
   if (name==='weekly') loadWeekly();
   if (name==='flags') loadFlags();
@@ -1303,6 +1400,151 @@ async function loadSettings(){
   }catch(e){ showErr(e); }
 }
 
+
+
+// ---------- Interface Customize (templates + manual) ----------
+const IFACE_TEMPLATES = [
+ ['purple','🟣 Purple Neon',{primary:'#7c3aed',accent:'#ec4899',bg:'#070714',card:'#171733'}],
+ ['gold','👑 Royal Gold',{primary:'#d97706',accent:'#fbbf24',bg:'#140f02',card:'#241a05'}],
+ ['emerald','💚 Emerald',{primary:'#059669',accent:'#34d399',bg:'#02120c',card:'#06231a'}],
+ ['sapphire','💙 Sapphire Blue',{primary:'#2563eb',accent:'#38bdf8',bg:'#020617',card:'#0b1e3f'}],
+ ['ruby','❤️ Ruby Red',{primary:'#dc2626',accent:'#fb7185',bg:'#160404',card:'#2a0a0a'}],
+ ['midnight','🌑 Midnight Black',{primary:'#475569',accent:'#94a3b8',bg:'#000000',card:'#111827'}],
+ ['light','☀️ Light Clean',{primary:'#7c3aed',accent:'#ec4899',bg:'#f3f2fa',card:'#ffffff'}],
+];
+const IFACE_DEFAULT = { template:'purple', primary:'#7c3aed', accent:'#ec4899',
+  bg:'#070714', card:'#171733', title:'Gaming Hub', tagline:'Play games. Earn coins. 🎁',
+  banner_text:'', banner_image:'', logo:'', radius:16, tile:100,
+  sections:{mining:true,leaderboard:true,poll:true,download:true,dollar:true} };
+let ifaceCfg = JSON.parse(JSON.stringify(IFACE_DEFAULT));
+let ifaceLoaded = false;
+function ifaceCollect(){
+  ifaceCfg.primary=$('ifacePrimary').value; ifaceCfg.accent=$('ifaceAccent').value;
+  ifaceCfg.bg=$('ifaceBg').value; ifaceCfg.card=$('ifaceCard').value;
+  ifaceCfg.title=$('ifaceTitle').value.trim().slice(0,40)||'Gaming Hub';
+  ifaceCfg.tagline=$('ifaceTagline').value.trim().slice(0,80);
+  ifaceCfg.banner_text=$('ifaceBannerText').value.trim().slice(0,120);
+  ifaceCfg.radius=Number($('ifaceRadius').value)||0;
+  ifaceCfg.tile=Number($('ifaceTile').value)||100;
+  ifaceCfg.sections={ mining:$('ifaceSecMining').checked,
+    leaderboard:$('ifaceSecLeaderboard').checked, poll:$('ifaceSecPoll').checked,
+    download:$('ifaceSecDownload').checked, dollar:$('ifaceSecDollar').checked };
+  return ifaceCfg;
+}
+function ifaceFill(){
+  $('ifacePrimary').value=ifaceCfg.primary; $('ifaceAccent').value=ifaceCfg.accent;
+  $('ifaceBg').value=ifaceCfg.bg; $('ifaceCard').value=ifaceCfg.card;
+  $('ifaceTitle').value=ifaceCfg.title||''; $('ifaceTagline').value=ifaceCfg.tagline||'';
+  $('ifaceBannerText').value=ifaceCfg.banner_text||'';
+  $('ifaceBannerUrl').value=/^https:\/\//i.test(ifaceCfg.banner_image||'')?ifaceCfg.banner_image:'';
+  $('ifaceLogoUrl').value=/^https:\/\//i.test(ifaceCfg.logo||'')?ifaceCfg.logo:'';
+  $('ifaceRadius').value=ifaceCfg.radius??16; $('ifaceTile').value=ifaceCfg.tile??100;
+  const sec=ifaceCfg.sections||{};
+  $('ifaceSecMining').checked=sec.mining!==false;
+  $('ifaceSecLeaderboard').checked=sec.leaderboard!==false;
+  $('ifaceSecPoll').checked=sec.poll!==false;
+  $('ifaceSecDownload').checked=sec.download!==false;
+  $('ifaceSecDollar').checked=sec.dollar!==false;
+  ifacePreview();
+}
+function ifaceRenderTemplates(){
+  $('ifaceTemplates').innerHTML = IFACE_TEMPLATES.map(([id,name,c])=>
+    `<button class="tplbtn ${ifaceCfg.template===id?'on':''}" onclick="applyIfaceTemplate('${id}')"
+      style="background:linear-gradient(135deg,${c.bg},${c.primary} 60%,${c.accent})">
+      <b>${esc(name)}</b><span>${c.primary} • ${c.accent}</span></button>`).join('');
+}
+function applyIfaceTemplate(id){
+  const tpl=IFACE_TEMPLATES.find(x=>x[0]===id); if(!tpl) return;
+  ifaceCollect(); Object.assign(ifaceCfg, tpl[2]); ifaceCfg.template=id;
+  ifaceFill();
+}
+function ifaceManual(){ ifaceCfg.template='custom'; ifacePreview(); }
+function ifacePreview(){
+  ifaceCollect(); ifaceRenderTemplates();
+  $('ifaceRadiusVal').textContent=ifaceCfg.radius;
+  $('ifaceTileVal').textContent=ifaceCfg.tile;
+  const c=ifaceCfg, light=/^#f/i.test(c.bg);
+  const txt=light?'#1b1b33':'#fff', mut=light?'#5b5a7d':'#a5a3c7';
+  const sec=c.sections;
+  const secLine=[sec.mining?'⛏️ Mining':null,sec.leaderboard?'🏆 Leaderboard':null,
+    sec.poll?'🗳️ Poll':null,sec.download?'📲 Download':null,sec.dollar?'💵 Dollar':null]
+    .filter(Boolean).join(' • ');
+  $('ifacePreviewBox').style.cssText=`background:${c.bg};color:${txt};border-radius:${c.radius}px`;
+  $('ifacePreviewBox').innerHTML =
+    (c.banner_image?`<div class="pvbanner"><img alt="" src="${esc(c.banner_image)}"></div>`:'')
+    + (c.banner_text?`<div class="pvbannertext" style="background:${c.card}">${esc(c.banner_text)}</div>`:'')
+    + `<div class="pvbody"><div class="pvhead">`
+    + (c.logo?`<img class="pvlogo" style="display:block" alt="" src="${esc(c.logo)}">`:'')
+    + `<div><b>${esc(c.title)}</b><div style="color:${mut};font-size:12px">${esc(c.tagline)}</div></div></div>`
+    + `<div class="pvtiles">
+        <div class="pvtile" style="background:${c.card};border-radius:${c.radius}px;font-size:${13*c.tile/100}px">🔥<br>Free Fire</div>
+        <div class="pvtile" style="background:${c.card};border-radius:${c.radius}px;font-size:${13*c.tile/100}px">🪖<br>PUBG</div>
+       </div>`
+    + `<button class="pvbtn" style="background:linear-gradient(90deg,${c.primary},${c.accent});border-radius:${Math.max(0,c.radius-3)}px">🎮 Kholo</button>`
+    + `<div class="pvsec" style="color:${mut}">${esc(secLine)}</div></div>`;
+}
+function ifaceImageUrl(kind){
+  const v=$(kind==='banner'?'ifaceBannerUrl':'ifaceLogoUrl').value.trim();
+  if (kind==='banner') ifaceCfg.banner_image=v; else ifaceCfg.logo=v;
+  ifacePreview();
+}
+function ifaceImageFile(input,kind){
+  const file=input.files&&input.files[0]; if(!file) return;
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type)){ toast(t('ifaceImgBad')); input.value=''; return; }
+  const url=URL.createObjectURL(file), img=new Image();
+  img.onload=()=>{
+    try{
+      const cap=kind==='banner'?170000:110000;
+      let w=kind==='banner'?900:256, quality=0.82, data='';
+      for(let attempt=0;attempt<7;attempt++){
+        const ratio=kind==='banner'?(7/16):1;
+        const h=Math.round(w*ratio), c=document.createElement('canvas');
+        c.width=w; c.height=h; const ctx=c.getContext('2d');
+        const srcRatio=img.naturalWidth/img.naturalHeight, dstRatio=w/h;
+        let sw,sh,sx,sy;
+        if(srcRatio>dstRatio){ sh=img.naturalHeight; sw=sh*dstRatio; sx=(img.naturalWidth-sw)/2; sy=0; }
+        else { sw=img.naturalWidth; sh=sw/dstRatio; sx=0; sy=(img.naturalHeight-sh)/2; }
+        ctx.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+        data=c.toDataURL('image/jpeg',quality);
+        if(data.length<=cap) break;
+        quality-=0.14; if(quality<0.4){ w=Math.max(160,Math.round(w*0.75)); quality=0.7; }
+      }
+      URL.revokeObjectURL(url);
+      if(!data||data.length>cap+8000){ toast(t('ifaceImgBig')); input.value=''; return; }
+      if(kind==='banner'){ ifaceCfg.banner_image=data; $('ifaceBannerUrl').value=''; }
+      else { ifaceCfg.logo=data; $('ifaceLogoUrl').value=''; }
+      ifacePreview();
+    }catch(e){ URL.revokeObjectURL(url); toast(t('ifaceImgBad')); }
+  };
+  img.onerror=()=>{ URL.revokeObjectURL(url); toast(t('ifaceImgBad')); input.value=''; };
+  img.src=url;
+}
+async function loadInterface(){
+  ifaceFill();
+  if(DEMO||ifaceLoaded) return;
+  try{ const r=await api('/api/admin/settings'); const raw=(r.settings||{}).interface_config;
+    if(raw){ const parsed=typeof raw==='string'?JSON.parse(raw):raw;
+      ifaceCfg={...JSON.parse(JSON.stringify(IFACE_DEFAULT)),...parsed,
+        sections:{...IFACE_DEFAULT.sections,...(parsed.sections||{})}};
+      ifaceFill(); }
+    ifaceLoaded=true;
+  }catch(e){ showErr(e); }
+}
+async function saveInterface(){
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ await api('/api/admin/settings',{method:'POST',
+      body:JSON.stringify({settings:{interface_config:ifaceCollect()}})});
+    toast(t('ifaceSaved'));
+  }catch(e){ toast(t('fail')+e.message); }
+}
+async function resetInterface(){
+  ifaceCfg=JSON.parse(JSON.stringify(IFACE_DEFAULT)); ifaceFill();
+  if(DEMO){ toast(t('demoAction')); return; }
+  try{ await api('/api/admin/settings',{method:'POST',
+      body:JSON.stringify({settings:{interface_config:ifaceCfg}})});
+    toast(t('ifaceResetDone'));
+  }catch(e){ toast(t('fail')+e.message); }
+}
 
 // ---------- Broadcast / Reminders / Weekly / Anti-Fraud ----------
 let lastBroadcasts=null, lastWeekly=null, lastFlags=null;
