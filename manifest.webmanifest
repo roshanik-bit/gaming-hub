@@ -1,14 +1,14 @@
 {
-  "name": "Gaming Hub",
-  "short_name": "Gaming Hub",
+  "name": "Play Mint",
+  "short_name": "Play Mint",
   "description": "Play games, complete tasks, mining, promo codes aur FC coins kamao — browser aur Telegram dono mein same account.",
   "lang": "hi-Latn",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#070714",
-  "theme_color": "#7c3aed",
+  "background_color": "#f4fbf7",
+  "theme_color": "#0aa66e",
   "icons": [
     {
       "src": "icon-192.png",

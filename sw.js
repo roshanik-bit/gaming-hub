@@ -1,11 +1,12 @@
-// Gaming Hub service worker — app shell cache (mobile + desktop PWA)
-const CACHE = 'gaming-hub-v5';
+// Play Mint service worker — app shell cache (mobile + desktop PWA)
+const CACHE = 'gaming-hub-v6';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './GamingHub-Install.html',
   './icon-192.png',
+  './play-mint-logo.png',
   './icon-512.png',
   './dp1.jpg', './dp2.jpg', './dp3.jpg', './dp4.jpg',
   './dp5.jpg', './dp6.jpg', './dp7.jpg', './dp8.jpg'

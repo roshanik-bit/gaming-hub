@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gaming Hub — Admin Panel</title>
+<title>Play Mint — Admin Panel</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t;var _l=localStorage.getItem('gh_lang')==='en'?'en':'hinglish';document.documentElement.dataset.lang=_l;document.documentElement.lang=_l==='en'?'en':'hi-Latn'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#070714;--bg2:#0d0d24;--card:#141432;--card2:#1b1b40;--line:#2a2a55;--purp:#7c3aed;--pink:#ec4899;--gold:#fbbf24;--txt:#fff;--mut:#a5a3c7;--ok:#34d399;--bad:#f87171}
-body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a1454 0,var(--bg) 55%);color:var(--txt);display:flex;min-height:100vh;font-size:14px}
-aside{width:224px;background:rgba(13,13,36,.92);border-right:1px solid var(--line);padding:18px 12px;flex:none;position:sticky;top:0;height:100vh}
-.logo{font-size:19px;font-weight:900;margin:2px 8px;background:linear-gradient(90deg,#c4b5fd,#f9a8d4,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root{--bg:#07130e;--bg2:#0c1f16;--card:#0f2119;--card2:#143025;--line:#1f4032;--purp:#0aa66e;--pink:#10d98a;--gold:#fbbf24;--txt:#fff;--mut:#a7c4b5;--ok:#10d98a;--bad:#f87171}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#0a3d2a 0,var(--bg) 55%);color:var(--txt);display:flex;min-height:100vh;font-size:14px}
+aside{width:224px;background:rgba(10,26,19,.92);border-right:1px solid var(--line);padding:18px 12px;flex:none;position:sticky;top:0;height:100vh}
+.logo{font-size:19px;font-weight:900;margin:2px 8px;background:linear-gradient(90deg,#a7f3d0,#10d98a,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mut);font-size:12px;margin:2px 8px 16px}
 aside nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#c7c5e8;padding:11px 12px;border-radius:12px;cursor:pointer;font-size:14px;margin:2px 0}
 aside nav button.active{background:linear-gradient(90deg,var(--purp),var(--pink));color:#fff;font-weight:800;box-shadow:0 4px 18px rgba(168,85,247,.35)}
@@ -70,12 +70,12 @@ button{font-family:inherit}button:focus-visible,input:focus-visible,select:focus
 .theme{position:fixed;top:10px;right:96px;z-index:70;display:flex;gap:2px;background:rgba(13,13,36,.85);border:1px solid var(--line);border-radius:999px;padding:2px}
 .theme button{border:0;background:none;color:var(--mut);padding:4px 7px;border-radius:999px;cursor:pointer;font-size:11px;line-height:1.2}
 .theme button.on{background:linear-gradient(90deg,var(--purp),var(--pink));color:#fff}
-html[data-theme="light"]{--bg:#f3f2fa;--bg2:#e9e7f7;--card:#ffffff;--card2:#f8f7ff;--line:#d8d5ef;--gold:#b45309;--txt:#1b1b33;--mut:#5b5a7d;--ok:#15803d;--bad:#dc2626;color-scheme:light}
-html[data-theme="light"] body{background:radial-gradient(900px 500px at 80% -10%,#ddd6fe 0,var(--bg) 55%)}
+html[data-theme="light"]{--bg:#f4fbf7;--bg2:#e6f5ec;--card:#ffffff;--card2:#f0faf4;--line:#cfe8da;--gold:#b45309;--txt:#10231a;--mut:#466354;--ok:#0a8a5f;--bad:#dc2626;color-scheme:light}
+html[data-theme="light"] body{background:radial-gradient(900px 500px at 80% -10%,#c9f2dd 0,var(--bg) 55%)}
 html[data-theme="light"] aside{background:rgba(255,255,255,.94)}
 html[data-theme="light"] aside nav button{color:#3d3c5e}
 html[data-theme="light"] aside nav button.active{color:#fff}
-html[data-theme="light"] .logo{background:linear-gradient(90deg,#7c3aed,#db2777,#d97706);-webkit-background-clip:text;background-clip:text}
+html[data-theme="light"] .logo{background:linear-gradient(90deg,#047857,#0aa66e,#d97706);-webkit-background-clip:text;background-clip:text}
 html[data-theme="light"] .ownerbadge{background:#fffbeb;border-color:#fcd34d;color:#92400e}
 html[data-theme="light"] .stat b{color:var(--txt)}
 html[data-theme="light"] .stat.gold b{color:var(--gold)}
@@ -272,7 +272,7 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
  <button data-theme-btn="light" onclick="setTheme('light')" aria-label="Light theme">☀️</button>
 </div>
 <aside>
- <div class="logo">🎮 GAMING HUB</div><p class="sub" data-i="adminPanel">Admin Panel</p>
+ <div class="logo"><img src="play-mint-logo.png" alt="" data-no-i18n style="width:26px;height:26px;border-radius:8px;object-fit:cover;vertical-align:-7px;margin-right:6px">PLAY MINT</div><p class="sub" data-i="adminPanel">Admin Panel</p>
  <nav>
   <div class="navgroup" data-i="navOverview">Overview</div>
   <button data-v="dashboard" class="active" onclick="show('dashboard')">📊 <span data-i="dashboard">Dashboard</span></button>
@@ -310,14 +310,14 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
  <div id="noAuthCard" class="card" style="display:none;text-align:center;padding:26px 18px">
   <div style="font-size:40px">👑</div>
   <h1 data-i="openFromBotT">Admin panel bot ke andar se kholo</h1>
-  <p class="muted" data-i="openFromBot">Admin panel bot ke andar se kholo, ya website par owner email se login karke app se aao — Gaming Hub app → Profile → 👑 Admin Panel.</p>
+  <p class="muted" data-i="openFromBot">Admin panel bot ke andar se kholo, ya website par owner email se login karke app se aao — Play Mint app → Profile → 👑 Admin Panel.</p>
   <p><a class="btn" style="display:inline-block;text-decoration:none" href="https://t.me/GamingHubOfficialBot" data-i="openBot">🤖 Bot Kholo</a></p>
   <p><button class="btn secondary" onclick="location.href='index.html'" data-i="backToApp">‹ App par wapas</button></p>
  </div>
 
  <section id="view-dashboard" class="view active">
   <h1 data-i="welcome">Welcome Back! 👋</h1>
-  <p class="muted" data-i="welcomeSub">Aaj Gaming Hub mein kya ho raha hai, ye raha.</p>
+  <p class="muted" data-i="welcomeSub">Aaj Play Mint mein kya ho raha hai, ye raha.</p>
   <div class="grid" id="statsGrid"></div>
   <div class="card"><h3>📈 <span data-i="analytics">Analytics (pichhle 7 din)</span></h3>
    <div id="analyticsBox"><p class="muted">…</p></div>
@@ -694,7 +694,7 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
    <input id="controlSearch" data-ph="controlSearchPh" placeholder="e.g. mining, blog, promo, maintenance…" oninput="filterControl(this.value)">
    <div id="controlGroups"><p class="muted">…</p></div>
    <label data-i="ctlWelcomeText">Welcome text (app ke upar dikhega, khaali = default)</label>
-   <input id="ctlWelcomeText" maxlength="80" data-ph="ctlWelcomePh" placeholder="Welcome to Gaming Hub">
+   <input id="ctlWelcomeText" maxlength="80" data-ph="ctlWelcomePh" placeholder="Welcome to Play Mint">
    <label data-i="ctlMaintMsg">Maintenance message (maintenance ON ho tab dikhega, khaali = default)</label>
    <textarea id="ctlMaintMsg" rows="2" maxlength="200" data-ph="ctlMaintPh" placeholder="App mein sudhaar chal raha hai…"></textarea>
    <br><button class="btn" onclick="saveControl()" data-i="controlSave">💾 Control Save Karo — App Mein Live</button>
@@ -707,8 +707,8 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
 
  <section id="view-settings" class="view"><h1 data-i="settings">Settings</h1>
   <div class="card">
-   <label data-i="appName">App name</label><input id="setAppName" value="Gaming Hub">
-   <label data-i="welcomeMsg">Welcome message</label><input id="setWelcome" value="Welcome to Gaming Hub">
+   <label data-i="appName">App name</label><input id="setAppName" value="Play Mint">
+   <label data-i="welcomeMsg">Welcome message</label><input id="setWelcome" value="Welcome to Play Mint">
    <label data-i="channelUser">Telegram channel username (bina @)</label><input id="setChannel" placeholder="GamingHubOfficialChannel">
    <label data-i="supportLink">Support link</label><input id="setSupport" placeholder="https://t.me/...">
    <div class="row">
@@ -813,7 +813,7 @@ const STR = {
  controlSearch:["Settings / feature search karo","Search settings / features"],
  controlSearchPh:["e.g. mining, blog, promo, maintenance…","e.g. mining, blog, promo, maintenance…"],
  ctlWelcomeText:["Welcome text (app ke upar dikhega, khaali = default)","Welcome text (shown at the top of the app, empty = default)"],
- ctlWelcomePh:["Welcome to Gaming Hub","Welcome to Gaming Hub"],
+ ctlWelcomePh:["Welcome to Play Mint","Welcome to Play Mint"],
  ctlMaintMsg:["Maintenance message (maintenance ON ho tab dikhega, khaali = default)","Maintenance message (shown when maintenance is ON, empty = default)"],
  ctlMaintPh:["App mein sudhaar chal raha hai…","The app is being improved…"],
  controlSave:["💾 Control Save Karo — App Mein Live","💾 Save Control — Live in App"],
@@ -828,7 +828,7 @@ const STR = {
  backendVerified:["Backend verified","Backend verified"],
  demoText:["Backend connected nahi hai. Numbers demo hain, asli data nahi.","Backend is not connected. Numbers are demo, not real data."],
  welcome:["Welcome Back! 👋","Welcome Back! 👋"],
- welcomeSub:["Aaj Gaming Hub mein kya ho raha hai, ye raha.","Here is what is happening in Gaming Hub today."],
+ welcomeSub:["Aaj Play Mint mein kya ho raha hai, ye raha.","Here is what is happening in Play Mint today."],
  userMgmt:["User Management","User Management"],
  userMgmtSub:["Users dekho, coins manage karo.","View users and manage coins."],
  viewUsers:["Users dekho","View Users"],
@@ -951,7 +951,7 @@ const STR = {
  promoDisabled:["Promo code band kar diya","Promo code disabled"],
  saved:["✅ Save ho gaya","✅ Saved"],
  openFromBotT:["Admin panel bot ke andar se kholo","Open the admin panel from inside the bot"],
- openFromBot:["Admin panel owner ke liye hai. Telegram mein Gaming Hub app → Profile → 👑 Admin Panel se kholo, ya browser mein pehle website par owner email se login karo (email owner Telegram se linked hona chahiye) phir ye panel kholo — dono jagah same panel chalega.","This panel is owner-only. Open it in Telegram via Gaming Hub app → Profile → 👑 Admin Panel, or in the browser first login on the website with the owner email (linked to the owner Telegram), then open this panel — the same panel works in both places."],
+ openFromBot:["Admin panel owner ke liye hai. Telegram mein Play Mint app → Profile → 👑 Admin Panel se kholo, ya browser mein pehle website par owner email se login karo (email owner Telegram se linked hona chahiye) phir ye panel kholo — dono jagah same panel chalega.","This panel is owner-only. Open it in Telegram via Play Mint app → Profile → 👑 Admin Panel, or in the browser first login on the website with the owner email (linked to the owner Telegram), then open this panel — the same panel works in both places."],
  openBot:["🤖 Bot Kholo","🤖 Open Bot"],
  backToApp:["‹ App par wapas","‹ Back to App"],
  analytics:["Analytics (pichhle 7 din)","Analytics (last 7 days)"],
@@ -1431,7 +1431,7 @@ async function exportUsersCsv(){
     const blob=await r.blob();
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');
-    a.href=url; a.download='gaming-hub-users.csv';
+    a.href=url; a.download='play-mint-users.csv';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(url), 4000);
     toast(t('exportDone'));
@@ -1808,8 +1808,8 @@ async function disablePromo(code){
 async function loadSettings(){
   if(DEMO) return;
   try{ const r=await api('/api/admin/settings'); const st=r.settings||{};
-    if(st.app_name) $('setAppName').value=st.app_name;
-    if(st.welcome_message) $('setWelcome').value=st.welcome_message;
+    if(st.app_name) $('setAppName').value=/^gaming hub$/i.test(st.app_name.trim())?'Play Mint':st.app_name;
+    if(st.welcome_message) $('setWelcome').value=/^welcome to gaming hub$/i.test(st.welcome_message.trim())?'Welcome to Play Mint':st.welcome_message;
     if(st.channel_username!==undefined) $('setChannel').value=st.channel_username;
     if(st.support_link!==undefined) $('setSupport').value=st.support_link;
     if(st.referral_reward) $('setRefReward').value=st.referral_reward;
@@ -1940,6 +1940,7 @@ const IFACE_FONTS = {
   condensed:'"Arial Narrow","Roboto Condensed","Segoe UI",system-ui,sans-serif',
   mono:'ui-monospace,"SF Mono",Consolas,"Roboto Mono",monospace' };
 const IFACE_TEMPLATES = [
+ ['playmint','🪙 Play Mint',{primary:'#0aa66e',accent:'#10d98a',bg:'#f4fbf7',card:'#ffffff',btn_from:'#047857',btn_to:'#0aa66e',banner_from:'#065f46',banner_to:'#0aa66e',radius:20,tile:100,font:'rounded',header_style:'minimal',nav_style:'floating',tile_style:'solid',glow:25}],
  ['purple','🟣 Purple Neon',{primary:'#7c3aed',accent:'#ec4899',bg:'#070714',card:'#171733',btn_from:'#7c3aed',btn_to:'#db2777',banner_from:'#2e1065',banner_to:'#be185d',radius:16,tile:100,font:'default',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:60}],
  ['gold','👑 Royal Gold',{primary:'#d97706',accent:'#fbbf24',bg:'#140f02',card:'#241a05',btn_from:'#92400e',btn_to:'#b45309',banner_from:'#451a03',banner_to:'#92400e',radius:14,tile:100,font:'condensed',header_style:'solid',nav_style:'bar',tile_style:'solid',glow:40}],
  ['emerald','💚 Emerald',{primary:'#059669',accent:'#34d399',bg:'#02120c',card:'#06231a',btn_from:'#047857',btn_to:'#059669',banner_from:'#022c22',banner_to:'#047857',radius:16,tile:100,font:'rounded',header_style:'glass',nav_style:'pill',tile_style:'glass',glow:45}],
@@ -1955,19 +1956,19 @@ const IFACE_TEMPLATES = [
  ['ice','🧊 Ice',{primary:'#0284c7',accent:'#67e8f9',bg:'#eef7ff',card:'#ffffff',btn_from:'#0369a1',btn_to:'#0891b2',banner_from:'#0c4a6e',banner_to:'#0284c7',radius:20,tile:100,font:'rounded',header_style:'glass',nav_style:'floating',tile_style:'glass',glow:25}],
  ['candy','🍬 Candy',{primary:'#ec4899',accent:'#a855f7',bg:'#fff5fa',card:'#ffffff',btn_from:'#db2777',btn_to:'#9333ea',banner_from:'#9d174d',banner_to:'#7e22ce',radius:24,tile:105,font:'rounded',header_style:'gradient',nav_style:'pill',tile_style:'gradient',glow:55}],
 ];
-const IFACE_DEFAULT = { template:'purple', primary:'#7c3aed', accent:'#ec4899',
-  bg:'#070714', card:'#171733', btn_from:'#7c3aed', btn_to:'#db2777',
-  banner_from:'#2e1065', banner_to:'#be185d', title:'Gaming Hub',
+const IFACE_DEFAULT = { template:'playmint', primary:'#0aa66e', accent:'#10d98a',
+  bg:'#f4fbf7', card:'#ffffff', btn_from:'#047857', btn_to:'#0aa66e',
+  banner_from:'#065f46', banner_to:'#0aa66e', title:'Play Mint',
   tagline:'Play games. Earn coins. 🎁',
   banner_text:'',
-  banner_image:'', logo:'', radius:16, tile:100,
-  font:'default', header_style:'gradient', nav_style:'pill',
-  tile_style:'gradient', glow:60,
+  banner_image:'', logo:'', radius:20, tile:100,
+  font:'rounded', header_style:'minimal', nav_style:'floating',
+  tile_style:'solid', glow:25,
   sections:{mining:true,leaderboard:true,poll:true,download:true,dollar:true} };
 // Purana saved theme-name banner text ("🟣 Purple Neon — play games...")
 // saaf karo — banner text sirf admin ke manually likhne par dikhega.
 function ifaceCleanBannerText(v){ const s=String(v||'').trim().slice(0,120);
-  return /^(?:\S+\s+)?(?:Purple Neon|Royal Gold|Emerald|Sapphire(?: Blue)?|Ruby Red|Midnight(?: Black)?|Light Clean|Cyberpunk|Ocean|Sunset|Forest|Galaxy|Ice|Candy)\s+—\s+play games, complete tasks, earn coins!$/i.test(s) ? '' : s; }
+  return /^(?:\S+\s+)?(?:Play Mint|Purple Neon|Royal Gold|Emerald|Sapphire(?: Blue)?|Ruby Red|Midnight(?: Black)?|Light Clean|Cyberpunk|Ocean|Sunset|Forest|Galaxy|Ice|Candy)\s+—\s+play games, complete tasks, earn coins!$/i.test(s) ? '' : s; }
 // Safed text gradient par padha jaye: zyada halka rang app ki tarah gehra karo
 function ifaceMixHex(a,b,t){ const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);
   const ch=sh=>Math.round(((pa>>sh)&255)*(1-t)+((pb>>sh)&255)*t);
@@ -2001,7 +2002,7 @@ function ifaceCollect(){
   ifaceCfg.nav_style=$('ifaceNavStyle').value;
   ifaceCfg.tile_style=$('ifaceTileStyle').value;
   ifaceCfg.glow=Math.max(0,Math.min(100,Number($('ifaceGlow').value)||0));
-  ifaceCfg.title=$('ifaceTitle').value.trim().slice(0,40)||'Gaming Hub';
+  ifaceCfg.title=$('ifaceTitle').value.trim().slice(0,40)||'Play Mint';
   ifaceCfg.tagline=$('ifaceTagline').value.trim().slice(0,80);
   ifaceCfg.banner_text=ifaceCleanBannerText($('ifaceBannerText').value);
   ifaceCfg.radius=Number($('ifaceRadius').value)||0;
@@ -2157,6 +2158,17 @@ async function loadInterface(){
       if(parsed.banner_from===undefined) ifaceCfg.banner_from=ifaceCfg.primary;
       if(parsed.banner_to===undefined) ifaceCfg.banner_to=ifaceCfg.accent;
       ifaceCfg.banner_text=ifaceCleanBannerText(parsed.banner_text);
+      if(/^gaming hub$/i.test(String(ifaceCfg.title||'').trim())) ifaceCfg.title='Play Mint'; // legacy rebrand
+      // Untouched purana default (Purple Neon + Gaming Hub title) -> Play Mint theme;
+      // admin ka saved custom template/title/logo/banner barkarar rehta hai.
+      if(parsed.template==='purple' && /^gaming hub$/i.test(String(parsed.title||'').trim())
+        && !parsed.logo && !parsed.banner_image && !ifaceCleanBannerText(parsed.banner_text)
+        && String(parsed.primary||'').toLowerCase()==='#7c3aed'
+        && String(parsed.accent||'').toLowerCase()==='#ec4899'
+        && String(parsed.bg||'').toLowerCase()==='#070714'
+        && String(parsed.card||'').toLowerCase()==='#171733'){
+        const keep={title:ifaceCfg.title,tagline:ifaceCfg.tagline,sections:ifaceCfg.sections};
+        ifaceCfg={...JSON.parse(JSON.stringify(IFACE_DEFAULT)),...keep}; }
       ifaceFill(); }
     ifaceLoaded=true;
   }catch(e){ showErr(e); }
