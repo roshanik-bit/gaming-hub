@@ -1596,26 +1596,30 @@ h3{font-size:13.5px;font-weight:750;letter-spacing:-.005em}
 @media(max-width:1023px){#view-home.active{display:flex;flex-direction:column}}
 .hometileshead{margin-top:18px}
 .hometiles{gap:10px;margin-top:8px}
-.sqtile{aspect-ratio:1/.84;padding:9px;border-radius:16px}
-.sqart{border-radius:12px;box-shadow:inset 0 1px 0 #ffffff30}
+/* Game logo square: art/logo hamesha 1:1 square, tile compact professional */
+.sqtile{aspect-ratio:auto;padding:9px;border-radius:16px}
+.sqart{aspect-ratio:1/1;flex:none;width:100%;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff30}
+.sqart .fflogo.lg .fftext{font-size:19px}.sqart .fflogo.lg svg{width:26px;height:31px}
 .sqname{font-size:13.5px;font-weight:800;margin-top:8px}
 .sqsub{font-size:10.5px;margin-top:2px}
 .sqbtns{gap:6px;margin-top:8px}
 .sqbtns .btn{padding:7px 4px;font-size:11.5px;min-height:34px;box-shadow:none}
-.snakeart .snakeemoji{font-size:42px}
-.admingameart .agemoji,.admingameart .aginitial{font-size:40px}
-.gamelogo{padding:6px 10px;border-radius:11px;box-shadow:0 4px 12px #00000045}
-.gamelogo .gicon{font-size:24px}
-.gamelogo .gtext{font-size:15px}
+.snakeart .snakeemoji{font-size:64px}
+.admingameart .agemoji,.admingameart .aginitial{font-size:64px}
+.gamelogo{padding:9px 12px;border-radius:12px;box-shadow:0 4px 12px #00000045}
+.gamelogo .gicon{font-size:36px}
+.gamelogo .gtext{font-size:17px}
 .gamecard{box-shadow:0 1px 2px rgba(16,24,40,.05)}
-.gamecard .thumb{height:34px;border-radius:10px;font-size:19px;margin-bottom:5px}
+.gamecard .thumb{height:auto;aspect-ratio:1/1;border-radius:12px;font-size:52px;margin-bottom:7px}
+#gamesList .task .ic{width:56px;height:56px;aspect-ratio:1/1;border-radius:13px;overflow:hidden;flex:none}
+#gamesList .task .ic .gamelogo.sm,#gamesList .task .ic .fflogo.sm{transform:scale(.78)}
 html[data-theme="light"] body{background:linear-gradient(180deg,#fffdf6,var(--bg))}
 html[data-theme="light"] .card,html[data-theme="light"] .sqtile,html[data-theme="light"] .gamecard{
  background:#ffffff;border:1px solid #e7e5da;box-shadow:0 1px 3px rgba(16,24,40,.05)}
 html[data-theme="light"] .mystery{background:linear-gradient(135deg,#ffffff,#f3faf5);border-color:#e2ead9}
 html[data-theme="light"] .walletstrip{background:#ffffff;border-color:#e7e5da}
 html[data-theme="light"] .mttile{background:#f7fbf7;border-color:#dde8dc}
-@media(min-width:1024px){.sqtile{aspect-ratio:1/.9}.hometiles{gap:12px}}
+@media(min-width:1024px){.hometiles{gap:12px}.sqart .fflogo.lg .fftext{font-size:21px}}
 @media(max-width:360px){.wrap{padding-left:10px;padding-right:10px}.sqtile{padding:8px}}
 
 
@@ -5666,7 +5670,7 @@ function renderGames(){
     return;
   }
   box.innerHTML = games.map(g=>`
-   <div class="card"><div class="task"><div class="ic" style="${['FFLOGO','PUBGLOGO','BGMILOGO'].includes(g[0])?'width:auto;height:auto;background:transparent;font-size:26px':'font-size:26px'}">${g[0]==='FFLOGO'?FF_LOGO_SM:g[0]==='PUBGLOGO'?PUBG_LOGO_SM:g[0]==='BGMILOGO'?BGMI_LOGO_SM:g[0]}</div>
+   <div class="card"><div class="task"><div class="ic" style="font-size:30px">${g[0]==='FFLOGO'?FF_LOGO_SM:g[0]==='PUBGLOGO'?PUBG_LOGO_SM:g[0]==='BGMILOGO'?BGMI_LOGO_SM:g[0]}</div>
    <div class="grow"><b>${g[1]}</b><div class="muted small">${g[2]}</div></div>
    <button class="starbtn${favs.includes(g[3])?' fav':''}" aria-label="Favorite" aria-pressed="${favs.includes(g[3])}" onclick="toggleFav('${g[3]}')">${favs.includes(g[3])?'★':'☆'}</button>
    <button class="btn smallbtn" onclick="show('${g[3]}')">${g[5]||'Play'}</button>${['freefire','pubg','bgmi'].includes(g[3])?`<a class="btn smallbtn" href="${g[3]==='bgmi'?'https://in-url.globh.com/url/noD8edmL5CsKnD':g[3]==='pubg'?'https://play.google.com/store/apps/details?id=com.tencent.ig':'https://play.google.com/store/apps/details?id=com.dts.freefiremax'}" target="_blank" rel="noopener" onclick="return openGameDirect(event,'${g[3]}')">🎮 Kholo</a>`:''}</div>
