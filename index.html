@@ -1553,6 +1553,93 @@ html[data-theme="light"] .usdbal{color:#047857}
 @media(min-width:1024px){#view-wallet>.convertcard{grid-column:1/-1}.walletstrip{grid-column:1/-1}}
 
 
+
+/* ===== Gold Cash halka professional interface (games niche) =====
+   Home order: welcome/hero -> growth -> mystery/tasks -> mining ->
+   games (compact) -> dollar -> baaki. Koi feature remove nahi.
+   Light saaf/soft, dark glazing iske baad wali layer se barkarar. */
+body{font-size:13px;line-height:1.45;letter-spacing:0}
+.wrap{padding-left:12px;padding-right:12px}
+h2{font-size:15px;font-weight:800;letter-spacing:-.01em;margin:18px 0 4px}
+h3{font-size:13.5px;font-weight:750;letter-spacing:-.005em}
+.muted{line-height:1.45}
+.card{border-radius:16px;padding:12px;margin-top:12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.btn{box-shadow:0 4px 12px color-mix(in srgb,var(--purple) 22%,transparent);font-weight:750}
+.glowbadge{animation:none;box-shadow:none;font-weight:800;letter-spacing:.3px}
+.hero{margin-top:12px;padding:14px;border-radius:18px;box-shadow:0 8px 22px rgba(10,166,110,.20)}
+.hero h1{font-size:18px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.heronote{opacity:.88}
+.walletstrip{margin-top:12px;padding:10px 12px;border-radius:14px;box-shadow:none}
+.notifbanner{box-shadow:none;margin-top:12px}
+.notifbanner:before{animation:none;opacity:.35}
+.mystery:before{animation:none;opacity:.4}
+.mystery::after{animation:none;opacity:.45;text-shadow:none}
+.mysterytrail{margin-top:12px;padding:11px 12px}
+.mttile{padding:8px 4px 7px;border-radius:12px}
+.mttile .mtic{font-size:18px;filter:none}
+.mtgate{border-radius:10px}
+#view-home>*{order:20}
+#view-home>#customBanner{order:0}
+#view-home>.hero{order:1}
+#view-home>#homeProgress{order:2}
+#view-home>#announcementBanner{order:3}
+#view-home>#growthHome{order:4}
+#view-home>#mysteryTrail{order:5}
+#view-home>#miningHome{order:6}
+#view-home>#pollHome{order:7}
+#view-home>.hometileswrap{order:8}
+#view-home>.homeaurhead{order:9}
+#view-home>.homeaursub{order:10}
+#view-home>.homeaurgrid{order:11}
+#view-home>#homeDollarStrip{order:12}
+#view-home>#dollarBanner{order:13}
+@media(max-width:1023px){#view-home.active{display:flex;flex-direction:column}}
+.hometileshead{margin-top:18px}
+.hometiles{gap:10px;margin-top:8px}
+.sqtile{aspect-ratio:1/.84;padding:9px;border-radius:16px}
+.sqart{border-radius:12px;box-shadow:inset 0 1px 0 #ffffff30}
+.sqname{font-size:13.5px;font-weight:800;margin-top:8px}
+.sqsub{font-size:10.5px;margin-top:2px}
+.sqbtns{gap:6px;margin-top:8px}
+.sqbtns .btn{padding:7px 4px;font-size:11.5px;min-height:34px;box-shadow:none}
+.snakeart .snakeemoji{font-size:42px}
+.admingameart .agemoji,.admingameart .aginitial{font-size:40px}
+.gamelogo{padding:6px 10px;border-radius:11px;box-shadow:0 4px 12px #00000045}
+.gamelogo .gicon{font-size:24px}
+.gamelogo .gtext{font-size:15px}
+.gamecard{box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.gamecard .thumb{height:34px;border-radius:10px;font-size:19px;margin-bottom:5px}
+html[data-theme="light"] body{background:linear-gradient(180deg,#fffdf6,var(--bg))}
+html[data-theme="light"] .card,html[data-theme="light"] .sqtile,html[data-theme="light"] .gamecard{
+ background:#ffffff;border:1px solid #e7e5da;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+html[data-theme="light"] .mystery{background:linear-gradient(135deg,#ffffff,#f3faf5);border-color:#e2ead9}
+html[data-theme="light"] .walletstrip{background:#ffffff;border-color:#e7e5da}
+html[data-theme="light"] .mttile{background:#f7fbf7;border-color:#dde8dc}
+@media(min-width:1024px){.sqtile{aspect-ratio:1/.9}.hometiles{gap:12px}}
+@media(max-width:360px){.wrap{padding-left:10px;padding-right:10px}.sqtile{padding:8px}}
+
+
+/* Home progress: aaj/level/next reward/shop/convert — saaf goal card */
+.progresscard{padding:12px}
+.proghead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.proghead h3{margin:0}
+.progbal{font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.progtoday{margin-top:10px}
+.progrow{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.progrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.progbar{height:7px;border-radius:999px;background:var(--surface2);overflow:hidden;margin:6px 0 4px}
+.progbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--purple),var(--gold));transition:width .5s}
+.proggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.progtile{text-align:left;font:inherit;color:var(--text);cursor:pointer;background:var(--surface);
+ border:1px solid var(--border);border-radius:13px;padding:9px 10px;min-width:0}
+.progtile:active{transform:scale(.98)}
+.progtile .plabel{font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}
+.progtile .pvalue{font-size:13.5px;font-weight:850;margin-top:2px;line-height:1.3}
+.progtile .psub{font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.progtile .progbar{margin-bottom:0}
+html[data-theme="light"] .progtile{background:#fbfbf7;border-color:#e7e5da}
+html[data-theme="light"] .progbar{background:#eceadf}
+
 /* ===== Gold Cash dark glazing (premium glass + mint glow; dark only) ===== */
 @keyframes pmGlazeSheen{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
 html[data-theme="dark"] body{background:
@@ -1719,6 +1806,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <span class="wsconvert" id="homeDollarBadge">🔒 Level 100</span><span class="wschev" aria-hidden="true">›</span>
  </button>
  <div id="growthHome"></div>
+ <div id="homeProgress"></div>
  <div class="hero"><div class="small" id="heroTitle" data-no-i18n><span class="gc-word"><span class="gc-gold">Gold</span> <span class="gc-cash">Cash</span></span></div><h1 id="heroTagline">Play games. Earn coins. 🎁</h1>
  <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
  <div class="herometa">
@@ -1732,8 +1820,8 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
 
  <div id="pollHome"></div>
  <div id="miningHome"></div>
- <h2>Aur Games</h2><p class="muted">Apna game chuno</p>
- <div class="grid2">
+ <h2 class="homeaurhead">Aur Games</h2><p class="muted homeaursub">Apna game chuno</p>
+ <div class="grid2 homeaurgrid">
   <button class="card gamecard" onclick="show('teenpatti')"><div class="thumb tp">🃏<span class="statuschip free" data-no-i18n>FREE</span></div><b>Teen Patti</b><div class="muted small">Free practice only</div></button>
   <button class="card gamecard" onclick="show('yono')"><div class="thumb yono">🎲<span class="statuschip soon" data-no-i18n>SOON</span></div><b>Yono Game</b><div class="muted small">Game details</div></button>
  </div>
@@ -4559,7 +4647,74 @@ function renderMysteryTrail(){
     + '</div>';
   if (box._html !== html){ box._html = html; box.innerHTML = html; }
 }
+
+// ===== Home progress goal card: user ko saaf dikhe yaha kya kar sakte hain.
+// Saare number asal state se — aaj ki earning, level, agla reward,
+// shop ki sabse sasti kharid, convert goal. Cash ka koi vaada nahi.
+function renderHomeProgress(){
+  const box=document.getElementById('homeProgress'); if(!box) return;
+  const bal=Math.max(0,Number(state.balance)||0);
+  const lvl=Math.max(1,Number(state.level)||1);
+  const target=dailyTarget(), earned=todayEarned();
+  const leftToday=Math.max(0,target-earned);
+  const todayPct=Math.min(100,Math.round(earned/target*100));
+  const lvlPct=Math.max(0,Math.min(100,Number(state.xpPct)||0));
+  const toNext=Math.max(0,Number(state.xpToNext)||0);
+  const si=streakInfoLocal();
+  const cands=[
+    {done:isClaimed('daily_checkin'),icon:'📅',name:L('Daily Check-in','Daily Check-in'),
+     amt:si.today_day===7?'110–200 GC':'+'+(si.reward_today ?? STREAK_REWARDS[si.today_day-1])+' GC',act:"goTaskSection('checkinBtn')"},
+    {done:isClaimed('chest'),icon:'🎁',name:L('Mystery Chest','Mystery Chest'),amt:'110–200 GC',act:"goTaskSection('chestCard')"},
+    {done:isClaimed('spin'),icon:'🎡',name:L('Daily Spin','Daily Spin'),amt:'20–150 GC',act:"goTaskSection('spinCard')"},
+    {done:isClaimed('daily_quiz'),icon:'❓',name:L('Daily Quiz','Daily Quiz'),amt:'+40 GC',act:"show('tasks')"}];
+  if(typeof miningState!=='undefined' && miningState && miningState.status==='ready')
+    cands.unshift({done:false,icon:'⛏️',name:L('Mining Ready','Mining Ready'),amt:'200–300 GC',act:"show('mining')"});
+  const next=cands.find(c=>!c.done);
+  let shopHtml='';
+  try{
+    const items=((state.shop&&state.shop.items)||(typeof SHOP_CATALOG_DEMO!=='undefined'?SHOP_CATALOG_DEMO:[]))
+      .filter(i=>i && Number(i.price)>0 && ((state.shopInventory||{})[i.id]||0) < (Number(i.max_owned)||1))
+      .sort((a,b)=>a.price-b.price);
+    const afford=items.find(i=>bal>=i.price), soon=items[0];
+    if(afford) shopHtml='<div class="pvalue">'+afford.icon+' '+escAttr(afford.name)+'</div>'
+      +'<div class="psub">'+L('Abhi kharid sakte ho','You can buy this now')+' • '+fmtCount(afford.price)+' GC</div>';
+    else if(soon) shopHtml='<div class="pvalue">'+soon.icon+' '+escAttr(soon.name)+'</div>'
+      +'<div class="psub">'+L('Sirf ','Just ')+fmtCount(soon.price-bal)+' GC '+L('aur, phir kharid sakte ho','more, then you can buy it')+' • '+fmtCount(soon.price)+' GC</div>';
+  }catch(e){}
+  if(!shopHtml) shopHtml='<div class="pvalue">🛒 '+L('GC Shop','GC Shop')+'</div><div class="psub">'
+    +L('Frame, badge, boost kharido','Buy frames, badges, boosts')+'</div>';
+  const dol=gateDollar(), dolLeft=Math.max(0,dol-lvl);
+  const html='<div class="card progresscard">'
+    +'<div class="proghead"><h3>🎯 '+L('Tumhara Goal','Your Goal')+'</h3>'
+    +'<span class="progbal" data-no-i18n>'+fmtCount(bal)+' GC</span></div>'
+    +'<div class="progtoday"><div class="progrow"><span>'+L('Aaj kama sakte ho','You can earn today')+'</span>'
+    +'<b data-no-i18n>'+fmtCount(earned)+' / '+fmtCount(target)+' GC</b></div>'
+    +'<div class="progbar" aria-hidden="true"><i style="width:'+todayPct+'%"></i></div>'
+    +'<div class="muted small">'+(leftToday>0
+        ? L('Target tak aur ','')+fmtCount(leftToday)+' GC '+L('baaki hai — tasks karke kamao','to go — complete tasks to earn')
+        : L('🎉 Aaj ka target poora ho gaya!','🎉 Today\'s target is complete!'))
+    +' '+L('(luck wala reward pakka nahi)','(luck rewards are not guaranteed)')+'</div></div>'
+    +'<div class="proggrid">'
+    +'<button class="progtile" onclick="show(\'profile\')"><div class="plabel">⭐ '+L('Level Progress','Level Progress')+'</div>'
+    +'<div class="pvalue">'+L('Level','Level')+' '+lvl+'</div>'
+    +'<div class="psub">'+(toNext>0?L('Agla level: ','Next level: ')+fmtCount(toNext)+' GC '+L('aur kamao','more to earn'):L('Agla level paas hai','Next level is close'))+'</div>'
+    +'<div class="progbar" aria-hidden="true"><i style="width:'+lvlPct+'%"></i></div></button>'
+    +'<button class="progtile" onclick="'+(next?next.act:"show('tasks')")+'"><div class="plabel">🎁 '+L('Agla Reward','Next Reward')+'</div>'
+    +(next?'<div class="pvalue">'+next.icon+' '+next.name+'</div><div class="psub" data-no-i18n>'+next.amt+'</div>'
+          :'<div class="pvalue">✅ '+L('Aaj ke reward ho gaye','Today\'s rewards done')+'</div><div class="psub">'+L('Kal naye reward milenge','New rewards tomorrow')+'</div>')
+    +'</button>'
+    +'<button class="progtile" onclick="show(\'wallet\')"><div class="plabel">🛒 '+L('Shop mein kharido','Buy in Shop')+'</div>'+shopHtml+'</button>'
+    +'<button class="progtile" onclick="show(\'exchange\')"><div class="plabel">💵 '+L('Convert Goal','Convert Goal')+'</div>'
+    +'<div class="pvalue">'+L('Dollar Exchange','Dollar Exchange')+' • '+L('Coming Soon','Coming Soon')+'</div>'
+    +'<div class="psub">'+(dolLeft>0?L('Level ','Level ')+lvl+'/'+dol+' — '+dolLeft+' '+L('level aur','levels to go')
+        :L('Level poora — launch ka intezaar karo','Level complete — waiting for launch'))
+    +'. '+L('Rate launch par batayenge, cash ka vaada nahi.','Rate at launch, no cash promise.')+'</div></button>'
+    +'</div></div>';
+  if(box._html!==html){box._html=html;box.innerHTML=html;}
+}
+
 function render(){ try{ renderDpCard(); }catch(e){}
+  try{ renderHomeProgress(); }catch(e){}
   try{ renderMysteryTrail(); }catch(e){}
   renderBalance();
   updateLevelUI();
@@ -7059,6 +7214,7 @@ function applyShop(shop){
   if(shop.equipped) state.cosmetics = shop.equipped;
   if(shop.wallet){ state.balance=shop.wallet.available_balance; state.earned=shop.wallet.total_earned; }
   renderShop(); updateSpinBtn(); renderMyAvatar();
+  try{ renderHomeProgress(); }catch(e){}
   try{ renderMining(); }catch(e){}
 }
 async function loadShop(silent){
