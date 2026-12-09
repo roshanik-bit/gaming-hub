@@ -1056,7 +1056,7 @@ html[data-theme="light"] .lockoverlay{background:linear-gradient(160deg,#ffffff8
 .streak .sday.day7.claimed::after{display:none}
 html[data-theme="light"] .streak .sday.day7{background:linear-gradient(150deg,#fef3c7,#fde68a)}
 html[data-theme="light"] .streak .sday.day7.claimed{background:#f1f0fa}
-/* Spin wheel: ? segment (20 FC, 315-360deg) gold highlight */
+/* Spin wheel: ? segment (150 FC, 315-360deg) gold highlight */
 .wheel{background:conic-gradient(color-mix(in srgb,var(--purple) 88%,#000) 0 45deg,color-mix(in srgb,var(--purple) 58%,#000) 45deg 90deg,color-mix(in srgb,var(--purple2) 85%,#000) 90deg 135deg,color-mix(in srgb,var(--purple) 70%,#000) 135deg 180deg,color-mix(in srgb,var(--purple) 88%,#000) 180deg 225deg,color-mix(in srgb,var(--purple) 58%,#000) 225deg 270deg,color-mix(in srgb,var(--purple2) 85%,#000) 270deg 315deg,#b45309 315deg 360deg);border-color:color-mix(in srgb,var(--purple) 55%,#000);box-shadow:0 0 34px color-mix(in srgb,var(--purple) 48%,transparent),0 0 14px color-mix(in srgb,var(--gold) 34%,transparent)}
 .wheel span.mystery-seg{color:#fde68a!important;font-size:19px!important;text-shadow:0 0 10px #fbbf24,0 1px 2px #000;animation:mystWiggle 1.7s ease-in-out infinite}
 .wheel.claimed span.mystery-seg{animation:none;text-shadow:none}
@@ -1252,7 +1252,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
    <button data-theme-btn="light" onclick="setTheme('light')" aria-label="Light theme">☀️</button>
   </div>
  </div>
-<div id="maintenanceBanner" class="maintbanner" role="alert">🛠️ <b>Maintenance Mode</b> — <span>App mein sudhaar chal raha hai. Kuch der ke liye claims band hain, balance aur history dikh raha hai. Thodi der baad phir try karo.</span></div>
+<div id="maintenanceBanner" class="maintbanner" role="alert">🛠️ <b>Maintenance Mode</b> — <span id="maintenanceText">App mein sudhaar chal raha hai. Kuch der ke liye claims band hain, balance aur history dikh raha hai. Thodi der baad phir try karo.</span></div>
 <div id="demoBanner" class="demo" style="display:none">⚠️ <b>DEMO MODE</b> — Backend abhi connected nahi hai. Dikh raha balance/tasks sirf design preview hai, asli coins ya transaction nahi.</div>
 
 <!-- HOME -->
@@ -1279,7 +1279,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   </div>
   <div class="card sqtile" id="homeFallbackTile">
    <button class="sqart snakeart" onclick="show('snake')" aria-label="Snake"><span class="statuschip" data-no-i18n>LIVE</span><span class="snakeemoji" data-no-i18n aria-hidden="true">🐍</span></button>
-   <div class="sqname">Snake</div><div class="sqsub">Roz 50 FC tak kamao</div>
+   <div class="sqname">Snake</div><div class="sqsub">Roz 150 FC tak kamao</div>
    <div class="sqbtns"><button class="btn" onclick="show('snake')">🐍 Khelo</button><button class="btn secondary" onclick="show('moregames')">🎮 Aur Games</button></div>
   </div>
   </div>
@@ -1288,7 +1288,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
  <div class="herometa">
   <div class="hm"><div class="hmlabel">🔥 Daily Streak</div><div class="hmvalue" id="streak">0 days</div></div>
-  <div class="hm"><div class="hmlabel">⭐ <span id="levelText">Level 1</span></div><div class="hmvalue"><span id="heroXp">0 / 7 XP</span></div>
+  <div class="hm"><div class="hmlabel">⭐ <span id="levelText">Level 1</span></div><div class="hmvalue"><span id="heroXp" data-no-i18n>0 / 4 XP</span></div>
   <div class="progress"><i id="xpBar" style="width:0%"></i></div></div>
  </div></div>
 
@@ -1466,7 +1466,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div id="miningTasks"></div>
  <div class="card joincard" id="joinCard">
   <span class="glowbadge">📣 SABSE PEHLE YE KARO</span>
-  <h3 style="margin-top:5px">Pehle Channel Join Karo <span class="reward">+20 🪙</span></h3>
+  <h3 style="margin-top:5px">Pehle Channel Join Karo <span class="reward">+50 🪙</span></h3>
   <div class="muted small" id="joinStatus">Channel join + verify karte hi baaki saare tasks active ho jayenge. Bina join kiye tasks locked rahenge 🔒</div>
   <div class="stepbtns">
    <button class="btn" id="joinBtn" onclick="joinChannel()"><span class="stepnum">1</span>Join Channel</button>
@@ -1475,8 +1475,8 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="muted small" style="margin-top:7px">🤖 Bot ko <b>/start</b> karne par bhi naye tasks aur updates milenge — @GamingHubOfficialBot</div>
   <div class="muted small" id="joinDemoNote" style="display:none;margin-top:4px">👀 DEMO preview: design dekhne ke liye hai — asli channel verification backend live hone ke baad hogi, abhi koi fake verified ya reward nahi milega.</div>
  </div>
- <div class="card mystery"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE FC</span></div>
-  <p class="muted small" style="margin:4px 0 8px">Channel par mile promo code yahan daalo — 20/30/50/100 FC tak mil sakta hai. Har ghante channel par naya code post hota hai, jaldi redeem karo!</p>
+ <div class="card mystery" id="promoCard"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE FC</span></div>
+  <p class="muted small" style="margin:4px 0 8px">Channel par mile promo code yahan daalo — 50/100/150/200 FC tak mil sakta hai. Har ghante channel par naya code post hota hai, jaldi redeem karo!</p>
   <div id="promoTimer" data-no-i18n style="display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px"></div>
   <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off" oninput="validatePromoBtn()"><button class="btn smallbtn claimed lockedbtn" id="promoBtn" onclick="redeemPromo()" disabled aria-disabled="true">Redeem</button></div>
   <button class="btn" style="width:100%;margin:10px 0 2px;padding:13px 12px;font-size:14px;background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899);box-shadow:0 10px 24px #f9731666" onclick="openPromoChannel()">🎟️ Get Promo Code — Channel se lao</button></div>
@@ -1487,7 +1487,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div id="squadBox"></div>
  <div id="taskList"></div>
  <div class="lockedwrap" id="quizWrap"><div class="card" id="quizCard"><h3>❓ Daily Quiz</h3><p id="quizQ" class="muted">Quiz load karne ke liye button dabao.</p><div id="quizOpts"></div>
- <button class="btn secondary" id="quizBtn" onclick="loadQuiz()">Quiz shuru karo (+10 FC)</button></div>
+ <button class="btn secondary" id="quizBtn" onclick="loadQuiz()">Quiz shuru karo (+40 FC)</button></div>
  <div class="tasklock" id="quizLock"><div><div class="lock">🔒</div><b class="small">Channel join karne ke baad active hoga</b></div></div></div>
  <div class="card mystery" id="chestCard"><div class="row">
   <div class="chestbox" id="chestBox">🎁<b>?</b></div>
@@ -1510,15 +1510,15 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="card mystery" id="vaultCard">
    <span class="glowbadge">🔐 REWARD VAULT</span>
    <h3 style="margin-top:4px">Locked Vault</h3>
-   <div class="vaultbar" role="progressbar" aria-label="Vault progress" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" id="vaultBarWrap"><i id="vaultBar" style="width:0%"></i></div>
+   <div class="vaultbar" role="progressbar" aria-label="Vault progress" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="0" id="vaultBarWrap"><i id="vaultBar" style="width:0%"></i></div>
    <div class="small" id="vaultText">Vault tak pahuchne ke liye coins jama karo</div>
-   <div class="muted small">500 FC par Vault khulega — andar kya milega, woh Admin/backend decide karega.</div>
+   <div class="muted small">2000 FC par Vault khulega — andar kya milega, woh Admin/backend decide karega.</div>
   </div>
  </div>
 
- <div class="card"><h3>🔥 Daily Streak</h3><div class="muted small" style="margin-bottom:7px">Roz aao, aag jalti rahegi — <b style="color:var(--gold)">Day 7 par bada Mystery ? box</b> tumhara intezaar kar raha hai. Ek din miss kiya to streak Day 1 se phir shuru hogi!</div>
+ <div class="card" id="checkinCard"><h3>🔥 Daily Streak</h3><div class="muted small" style="margin-bottom:7px">Roz aao, aag jalti rahegi — <b style="color:var(--gold)">Day 7 par bada Mystery ? box</b> tumhara intezaar kar raha hai. Ek din miss kiya to streak Day 1 se phir shuru hogi!</div>
  <div class="streakstatus" id="streakStatus">Aaj Day 1 ka claim hai</div><div class="streak" id="streakCards"></div>
- <button class="btn" style="margin-top:12px" id="checkinBtn" onclick="checkin()">Day 1 Claim Karo +10 FC</button></div>
+ <button class="btn" style="margin-top:12px" id="checkinBtn" onclick="checkin()">Day 1 Claim Karo +30 FC</button></div>
 
  <div class="card wheelwrap" id="spinCard"><h3>🎡 Spin it to win it</h3><div class="pointer">▼</div>
  <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Ek segment <b style="color:var(--gold)">? Mystery</b> hai — wahan ruka to surprise! Result backend decide karega.</p>
@@ -1548,7 +1548,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="muted small" id="shopInventory" style="margin-top:7px"></div>
   <div class="shopgrid" id="shopGrid"><p class="muted small">Shop load ho raha hai…</p></div>
  </div>
- <div class="card secretcard" style="cursor:pointer" onclick="show('diamond')"><span class="glowbadge" id="walletDiamondBadge">🔒 LEVEL 50</span>
+ <div class="card secretcard" id="walletDiamondCard" style="cursor:pointer" onclick="show('diamond')"><span class="glowbadge" id="walletDiamondBadge">🔒 LEVEL 50</span>
   <h3 style="margin-top:5px">💎 Diamond Redeem</h3>
   <div class="gatebar"><i id="walletDiamondBar" style="width:2%"></i></div>
   <div class="gatelock" id="walletDiamondText">🔒 Level 50 par khulega — tumhara level 1/50</div>
@@ -1557,7 +1557,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   </div>
   <p class="muted small" style="margin-top:8px">FC points se diamond redeem ka option jald aa raha hai. Rate launch par announce hoga.</p>
   <button class="btn" style="margin-top:8px" onclick="show('diamond')">Redeem Kholo ›</button></div>
- <div class="card secretcard" style="cursor:pointer" onclick="show('uc')"><span class="glowbadge" id="walletUcBadge">🔒 LEVEL 50</span>
+ <div class="card secretcard" id="walletUcCard" style="cursor:pointer" onclick="show('uc')"><span class="glowbadge" id="walletUcBadge">🔒 LEVEL 50</span>
   <h3 style="margin-top:5px">🪖 UC Exchange</h3>
   <div class="gatebar"><i id="walletUcBar" style="width:2%"></i></div>
   <div class="gatelock" id="walletUcText">🔒 Level 50 par khulega — tumhara level 1/50</div>
@@ -1566,7 +1566,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   </div>
   <p class="muted small" style="margin-top:8px">FC points se PUBG Mobile aur BGMI dono ke liye UC convert karne ka option jald aa raha hai. Rate launch par announce hoga.</p>
   <button class="btn" style="margin-top:8px" onclick="show('uc')">UC Exchange Kholo ›</button></div>
- <div class="card secretcard" style="cursor:pointer" onclick="show('exchange')"><span class="glowbadge" id="walletDollarBadge">🔒 LEVEL 100</span>
+ <div class="card secretcard" id="walletDollarCard" style="cursor:pointer" onclick="show('exchange')"><span class="glowbadge" id="walletDollarBadge">🔒 LEVEL 100</span>
   <h3 style="margin-top:5px">💵 Dollar Exchange</h3>
   <div class="gatebar"><i id="walletDollarBar" style="width:1%"></i></div>
   <div class="gatelock" id="walletDollarText">🔒 Level 100 par khulega — tumhara level 1/100</div>
@@ -1684,7 +1684,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <button class="btn secondary" style="margin-top:9px" onclick="createLudo(true)">🤖 Computer ke saath Khelo</button>
   <div class="row" style="margin-top:12px"><input id="ludoJoinCode" maxlength="6" placeholder="Room code daalo" style="text-transform:uppercase">
   <button class="btn smallbtn" style="flex:none" onclick="joinLudo()">Join Karo</button></div>
-  <p class="muted small" style="margin:9px 0 0">Multiplayer jeet: <b style="color:var(--gold)">+50 FC</b> • Computer se jeet: <b style="color:var(--gold)">+20 FC</b> • Roz zyada se zyada 3 jeet par reward</p>
+  <p class="muted small" style="margin:9px 0 0">Multiplayer jeet: <b style="color:var(--gold)">+150 FC</b> • Computer se jeet: <b style="color:var(--gold)">+50 FC</b> • Roz zyada se zyada 3 jeet par reward</p>
  </div>
  <div id="ludoRoom" style="display:none">
   <div class="card">
@@ -1728,11 +1728,11 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
 <!-- SNAKE (More Games live game) -->
 <section id="view-snake" class="view">
  <button class="btn secondary smallbtn" onclick="show('moregames')">‹ Wapas</button>
- <h2>🐍 Snake</h2><p class="muted">Khana khao, snake lamba karo. Har khana = 2 FC, ek game max 50 FC, roz max 50 FC (3 claim). Reward server cap se milega.</p>
+ <h2>🐍 Snake</h2><p class="muted">Khana khao, snake lamba karo. Har khana = 5 FC, ek game max 150 FC, roz max 150 FC (3 claim). Reward server cap se milega.</p>
  <div class="card center">
   <div class="row between"><span class="muted small">Score</span><b id="snakeScore" data-no-i18n>0</b>
   <span class="muted small">Best</span><b id="snakeBest" data-no-i18n>0</b>
-  <span class="muted small">Aaj ke FC</span><b id="snakeToday" data-no-i18n>0/50</b></div>
+  <span class="muted small">Aaj ke FC</span><b id="snakeToday" data-no-i18n>0/150</b></div>
   <canvas id="snakeCanvas" width="340" height="340" aria-label="Snake game"></canvas>
   <div class="muted small" id="snakeStatus">Start dabao, phir arrow / swipe se snake ghumao</div>
   <button class="btn" id="snakeStartBtn" style="margin-top:10px" onclick="startSnake()">▶️ Snake Shuru Karo</button>
@@ -2106,7 +2106,7 @@ let state = { isAdmin:false, level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, chann
 // Admin-managed app settings from /api/profile app_settings
 // {diamond_unlock_level, uc_unlock_level, dollar_unlock_level, daily_target_fc, announcement}.
 // Defaults match backend seeds; admin panel changes apply on next profile load.
-state.settings = { diamond:50, uc:50, dollar:100, target:100, announcement:'', maintenance:false, support:'' };
+state.settings = { diamond:50, uc:50, dollar:100, target:500, announcement:'', maintenance:false, support:'' };
 function posInt(v, dflt){ const n = Math.floor(Number(v)); return (Number.isFinite(n) && n>0) ? n : dflt; }
 function gateDiamond(){ return posInt(state.settings && state.settings.diamond, 50); }
 function gateUc(){ return posInt(state.settings && state.settings.uc, 50); }
@@ -2118,15 +2118,86 @@ function applyAppSettings(a){
     diamond: posInt(a.diamond_unlock_level, 50),
     uc: posInt(a.uc_unlock_level, 50),
     dollar: posInt(a.dollar_unlock_level, 100),
-    target: posInt(a.daily_target_fc, 100),
+    target: posInt(a.daily_target_fc, 500),
     announcement: typeof a.announcement === 'string' ? a.announcement.trim() : '',
     maintenance: a.maintenance_mode === true || String(a.maintenance_mode) === '1',
     support: (typeof a.support_link === 'string' && /^https:\/\//i.test(a.support_link.trim()))
-      ? a.support_link.trim() : ''
+      ? a.support_link.trim() : '',
+    welcome: typeof a.welcome_message === 'string' ? a.welcome_message.trim() : ''
   };
   renderAnnouncement();
   renderMaintenance();
   applyInterfaceConfig(a.interface_config);
+  applyFeatureConfig(a.feature_config);
+}
+
+// ===== Admin Full Control: feature toggles (app visibility) =====
+// Default sab ON. Admin OFF kare to section/nav chhup jata hai aur server
+// bhi claim rok deta hai. Config /api/profile app_settings.feature_config
+// se aata hai (polling par live update), login se pehle public endpoint se.
+const FEATURE_KEYS = ['mining','spin','quiz','chest','checkin','promo',
+  'ludo','snake','blog','poll','tournament','season_pass','squad','shop',
+  'gift','referral','leaderboard','mystery_trail','download',
+  'dollar','diamond','uc'];
+state.featureCfg = { features: Object.fromEntries(FEATURE_KEYS.map(k=>[k,true])),
+  texts: { welcome_text:'', maintenance_message:'' } };
+function featureOn(key){
+  const f = state.featureCfg && state.featureCfg.features;
+  return !f || f[key] !== false;
+}
+const FEATURE_ELEMENTS = {
+  mining:['miningHome','miningTasks'], spin:['spinCard'], quiz:['quizWrap'],
+  chest:['chestCard'], checkin:['checkinCard'], promo:['promoCard'],
+  poll:['pollHome'], tournament:['eventsBox'], season_pass:['seasonBox'],
+  squad:['squadBox'], shop:['shopCard'], gift:['giftBox'],
+  leaderboard:['leaderboardCard'], mystery_trail:['mysteryTrail'],
+  download:['downloadCardHome'], dollar:['dollarBanner','walletDollarCard'],
+  diamond:['walletDiamondCard','diamondGateCard'],
+  uc:['walletUcCard','ucGateCard'], snake:['homeFallbackTile'] };
+function applyFeatureConfig(cfg){
+  if (!cfg || typeof cfg !== 'object') return;
+  const fIn = (cfg.features && typeof cfg.features==='object') ? cfg.features : {};
+  const features = {};
+  FEATURE_KEYS.forEach(k=>{ features[k] = fIn[k] !== false; });
+  const tIn = (cfg.texts && typeof cfg.texts==='object') ? cfg.texts : {};
+  state.featureCfg = { features, texts: {
+    welcome_text: String(tIn.welcome_text||'').trim().slice(0,80),
+    maintenance_message: String(tIn.maintenance_message||'').trim().slice(0,200) } };
+  Object.entries(FEATURE_ELEMENTS).forEach(([key,ids])=>{
+    ids.forEach(id=>{ const el=document.getElementById(id);
+      if (el) el.style.display = features[key] ? '' : 'none'; });
+  });
+  // Nav + entry buttons (blog/referral)
+  document.querySelectorAll('[data-nav="blog"]').forEach(el=>{
+    el.style.display = features.blog ? '' : 'none'; });
+  document.querySelectorAll('[data-nav="referral"]').forEach(el=>{
+    el.style.display = features.referral ? '' : 'none'; });
+  document.querySelectorAll('button[onclick="show(\'blog\')"], .setrow[onclick="show(\'blog\')"]')
+    .forEach(el=>{ el.style.display = features.blog ? '' : 'none'; });
+  document.querySelectorAll('button[onclick="show(\'referral\')"]')
+    .forEach(el=>{ el.style.display = features.referral ? '' : 'none'; });
+  // Welcome / maintenance custom text (khaali = default text)
+  const welcomeTxt = state.featureCfg.texts.welcome_text ||
+    (state.settings && state.settings.welcome &&
+     state.settings.welcome !== 'Welcome to Gaming Hub'
+       ? state.settings.welcome : '');
+  const wel = document.getElementById('appWelcome');
+  if (wel && welcomeTxt){ wel.textContent = welcomeTxt;
+    wel.setAttribute('data-no-i18n',''); }
+  const maint = document.getElementById('maintenanceText');
+  if (maint && state.featureCfg.texts.maintenance_message){
+    maint.textContent = state.featureCfg.texts.maintenance_message;
+    maint.setAttribute('data-no-i18n',''); }
+  // Band feature ke view par khade ho to Home bhej do
+  const viewFeature = { blog:'blog', blogpost:'blog', referral:'referral',
+    ludo:'ludo', snake:'snake', diamond:'diamond', exchange:'dollar', uc:'uc' };
+  const active = document.querySelector('.view.active');
+  if (active && active.id){
+    const fk = viewFeature[active.id.replace('view-','')];
+    if (fk && !features[fk] && typeof show==='function') show('home');
+  }
+  try{ if (typeof renderGames==='function' &&
+    document.getElementById('gamesList')?.children.length) renderGames(); }catch(e){}
 }
 
 // ===== Interface customize: admin templates/manual config live apply =====
@@ -2276,12 +2347,12 @@ function applyInterfaceConfig(cfg, force){
   }
   const sec=(cfg.sections&&typeof cfg.sections==='object')?cfg.sections:{};
   const showSec=(id,on)=>{ const el=document.getElementById(id); if(el) el.style.display=on?'':'none'; };
-  showSec('miningHome', sec.mining!==false);
-  showSec('miningTasks', sec.mining!==false);
-  showSec('leaderboardCard', sec.leaderboard!==false);
-  showSec('pollHome', sec.poll!==false);
-  showSec('downloadCardHome', sec.download!==false);
-  showSec('dollarBanner', sec.dollar!==false);
+  showSec('miningHome', sec.mining!==false && (typeof featureOn!=='function'||featureOn('mining')));
+  showSec('miningTasks', sec.mining!==false && (typeof featureOn!=='function'||featureOn('mining')));
+  showSec('leaderboardCard', sec.leaderboard!==false && (typeof featureOn!=='function'||featureOn('leaderboard')));
+  showSec('pollHome', sec.poll!==false && (typeof featureOn!=='function'||featureOn('poll')));
+  showSec('downloadCardHome', sec.download!==false && (typeof featureOn!=='function'||featureOn('download')));
+  showSec('dollarBanner', sec.dollar!==false && (typeof featureOn!=='function'||featureOn('dollar')));
   state.interfaceSections=sec;
 }
 try{ const cachedIface=localStorage.getItem('gh_interface');
@@ -2294,7 +2365,10 @@ function loadPublicInterface(){
   if (!API_BASE) return;
   fetch(API_BASE + '/api/public/interface', {headers:{'content-type':'application/json'}})
     .then(r => r.ok ? r.json() : null)
-    .then(d => { if (d && d.interface_config) applyInterfaceConfig(d.interface_config); })
+    .then(d => { if (!d) return;
+      if (d.interface_config) applyInterfaceConfig(d.interface_config);
+      if (d.feature_config) applyFeatureConfig(d.feature_config);
+      if (d.maintenance_mode){ state.settings.maintenance = true; renderMaintenance(); } })
     .catch(()=>{});
 }
 loadPublicInterface();
@@ -3154,7 +3228,7 @@ function miningCardHtml(){
   const pct = mstate === 'mining-ready' ? 100 : m ? (m.progress_percent || 0) : 0;
   const boostTokens=(state.shopInventory||{}).mining_boost||0;
   if(boostTokens>0 && m && (m.status==='mining'||m.status==='ready'))
-    btn += '<button class="btn secondary" style="margin-top:7px" onclick="event.stopPropagation();useShopItem(\'mining_boost\')">🚀 Mining Boost Lagao (+50 FC, Token: '+boostTokens+')</button>';
+    btn += '<button class="btn secondary" style="margin-top:7px" onclick="event.stopPropagation();useShopItem(\'mining_boost\')">🚀 Mining Boost Lagao (+100 FC, Token: '+boostTokens+')</button>';
   if (miningBusy) // start/claim chal raha hai — button disabled dikhe, double-tap na ho
     btn = '<button class="btn" style="margin-top:9px" disabled aria-disabled="true" aria-busy="true">⏳ …</button>';
   return '<div class="card miningcard ' + mstate + '" role="button" tabindex="0" style="cursor:pointer" onclick="tapMining()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();tapMining()}"><div class="row">'
@@ -3314,6 +3388,12 @@ try{
   });
 }catch(e){ navBrowserOk=false; }
 function show(name){
+  const _vf = { blog:'blog', blogpost:'blog', referral:'referral', ludo:'ludo',
+    snake:'snake', diamond:'diamond', exchange:'dollar', uc:'uc' }[name];
+  if (_vf && typeof featureOn==='function' && !featureOn(_vf) && name!=='home'){
+    toast(L('Ye feature abhi Admin ne band kiya hai','This feature is currently turned off by Admin'));
+    if (name!=='home') name='home';
+  }
   const view=document.getElementById('view-'+name); if(!view) return;
   if (!navFromHistory) navRecord(name); else updateNavArrows();
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
@@ -3627,7 +3707,7 @@ function updateLevelUI(){
 // Daily streak: backend streak_info is the source of truth for which cycle
 // day today is, which days are claimed, and today's reward. The local
 // fallback only covers first paint / DEMO before the profile loads.
-const STREAK_REWARDS = [10,12,15,18,22,28,null]; // Day 7 = Mystery
+const STREAK_REWARDS = [30,35,40,45,50,60,null]; // Day 7 = Mystery
 function streakInfoLocal(){
   if (state.streakInfo) return state.streakInfo;
   const claimed = isClaimed('daily_checkin');
@@ -3669,7 +3749,7 @@ function renderStreak(){
   if (st) st.textContent = info.claimed_today
     ? '✅ Day '+info.today_day+' claimed — kal Day '+info.next_day+' ka claim hoga ('+streakRewardText(info.next_day,rewards)+')'
     : info.broken
-      ? '💔 Streak toot gaya — aaj Day 1 se phir shuru karo (+10 FC)'
+      ? '💔 Streak toot gaya — aaj Day 1 se phir shuru karo (+30 FC)'
       : '👉 Aaj Day '+info.today_day+' ka claim hai — '+streakRewardText(info.today_day,rewards);
   const btn = document.getElementById('checkinBtn');
   if (btn){
@@ -3686,11 +3766,11 @@ function renderStreak(){
   const hero = document.getElementById('streak');
   if (hero) hero.textContent = '🔥 ' + (info.streak_count||0) + ' din';
 }
-// ===== Daily 100 FC claim target =====
+// ===== Daily 500 FC claim target =====
 // Aaj ki asal earning wallet transactions se (IST din, backend today()
 // jaisa). Admin ke diye coins claim nahi hain, isliye gintee mein nahi.
-// "100 FC tak" hai, guarantee nahi — chest/spin luck par hai.
-// Target from admin app_settings daily_target_fc (default 100)
+// "500 FC tak" hai, guarantee nahi — chest/spin luck par hai.
+// Target from admin app_settings daily_target_fc (default 500)
 function txIstDay(t){
   if (!t || !t.created_at) return DEMO ? claimDayKey() : null;
   const raw = String(t.created_at);
@@ -3727,23 +3807,23 @@ function renderDailyTarget(){
   const rows = [
     {icon:'📅', name:'Daily Check-in',
      amt: checkinAmt>0 ? '+'+checkinAmt+' FC'
-       : si.today_day===7 ? '🎁 50–100 FC tak'
+       : si.today_day===7 ? '🎁 110–200 FC tak'
        : '+'+(si.reward_today ?? STREAK_REWARDS[si.today_day-1])+' FC',
      done:isClaimed('daily_checkin'), act:"goTaskSection('checkinBtn')"},
     {icon:'🎁', name:'Mystery Chest',
-     amt: chestAmt>0 ? '+'+chestAmt+' FC' : '5–50 FC tak',
+     amt: chestAmt>0 ? '+'+chestAmt+' FC' : '110–200 FC tak',
      done:isClaimed('chest'), act:"goTaskSection('chestCard')"},
     {icon:'🎡', name:'Daily Spin',
-     amt: spinAmt>0 ? '+'+spinAmt+' FC' : '1–20 FC tak',
+     amt: spinAmt>0 ? '+'+spinAmt+' FC' : '20–150 FC tak',
      done:isClaimed('spin'), act:"goTaskSection('spinCard')"},
     {icon:'❓', name:'Daily Quiz (sahi jawab par)',
-     amt: quizAmt>0 ? '+'+quizAmt+' FC' : isClaimed('daily_quiz') ? '0 FC' : '+10 FC',
+     amt: quizAmt>0 ? '+'+quizAmt+' FC' : isClaimed('daily_quiz') ? '0 FC' : '+40 FC',
      done:isClaimed('daily_quiz'), act:"show('tasks')"},
     {icon:'🎟️', name:'Promo Code (har ghante naya)',
-     amt: promoAmt>0 ? '+'+promoAmt+' FC' : '20–100 FC',
+     amt: promoAmt>0 ? '+'+promoAmt+' FC' : '50–200 FC',
      done:promoAmt>0, act:'openPromo()'},
     {icon:'🎮', name:'Game Activity Task',
-     amt: gameAmt>0 ? '+'+gameAmt+' FC' : '+15 FC',
+     amt: gameAmt>0 ? '+'+gameAmt+' FC' : '+40 FC',
      done:isClaimed('game_activity'), act:"show('tasks')"}
   ];
   const html = '<div class="card mystery">'
@@ -3775,7 +3855,7 @@ function renderDailyTarget(){
 function renderMysteryTrail(){
   const box = document.getElementById('mysteryTrail'); if(!box) return;
   const chestDone = isClaimed('chest'), spinDone = isClaimed('spin');
-  const bal = Math.max(0, Number(state.balance)||0), vaultTarget = 500;
+  const bal = Math.max(0, Number(state.balance)||0), vaultTarget = 2000;
   const vaultPct = Math.min(100, Math.round(bal/vaultTarget*100));
   const lvl = Math.max(1, Number(state.level)||1);
   const gates = [
@@ -3785,8 +3865,8 @@ function renderMysteryTrail(){
   const hints = [
     L('🎟️ <b>Surprise hint:</b> har ghante channel par naya promo code post hota hai — code Tasks mein daalo, FC tumhara.',
       '🎟️ <b>Surprise hint:</b> a new promo code is posted on the channel every hour — enter it in Tasks to claim FC.'),
-    L('🎁 <b>Surprise hint:</b> Mystery Chest ke andar 5–50 FC tak chhupa hai — kitna, woh khulne par hi pata chalega.',
-      '🎁 <b>Surprise hint:</b> the Mystery Chest hides 5–50 FC — how much, you will know only when it opens.'),
+    L('🎁 <b>Surprise hint:</b> Mystery Chest ke andar 110–200 FC tak chhupa hai — kitna, woh khulne par hi pata chalega.',
+      '🎁 <b>Surprise hint:</b> the Mystery Chest hides 110–200 FC — how much, you will know only when it opens.'),
     L('⛏️ <b>Surprise hint:</b> Mining timer poora karne par 200–300 FC tak milta hai — timer Home par hi hai.',
       '⛏️ <b>Surprise hint:</b> finishing the Mining timer gives 200–300 FC — the timer is right on Home.'),
     L('🎁 <b>Surprise hint:</b> streak ke Day 7 par Mystery ? box hai — roz check-in karke wahan tak pahuncho.',
@@ -3864,8 +3944,8 @@ function render(){ try{ renderDpCard(); }catch(e){}
   renderDailyMissions();
   renderRefTiers();
   renderStreak();
-  // Reward Vault near-goal progress (500 FC target, honest — reward backend/Admin decide karega)
-  const vaultTarget = 500, vaultLeft = Math.max(0, vaultTarget - state.balance);
+  // Reward Vault near-goal progress (2000 FC target, honest — reward backend/Admin decide karega)
+  const vaultTarget = 2000, vaultLeft = Math.max(0, vaultTarget - state.balance);
   const vb = document.getElementById('vaultBar'), vt = document.getElementById('vaultText');
   const vaultPct = Math.min(100, Math.round(state.balance / vaultTarget * 100));
   if (vb) vb.style.width = vaultPct + '%';
@@ -3888,18 +3968,18 @@ function render(){ try{ renderDpCard(); }catch(e){}
   validateUc();
 }
 const TASKS = [
- {slug:'daily_checkin',icon:'📅',name:'Daily Check-in',desc:'Roz check-in karo',reward:10,action:'checkin()',btn:'Claim'},
- {slug:'channel_join',icon:'📣',name:'Join Our Telegram Channel',desc:'Channel join karo aur Verify Join dabao',reward:20,action:'channelTask()',btn:'Verify Join'},
- {slug:'daily_quiz',icon:'❓',name:'Daily Quiz',desc:'Aaj ka quiz sahi jawab do',reward:10,action:"show('tasks');loadQuiz()",btn:'Start'},
- {slug:'game_activity',icon:'🎮',name:'Verified Game Activity',desc:'Verified activity complete karo',reward:15,action:"toast('Ye task backend verification se complete hoga')",btn:'Start'},
- {slug:'referral',icon:'👥',name:'Referral Completed',desc:'Dost qualifying task kare',reward:20,action:"show('referral')",btn:'Invite'},
- {slug:'visit_games',icon:'🎮',name:'Games Dekho',desc:'Aaj Games tab kholo',reward:5,action:"actionTask('visit_games',()=>show('games'),this)",btn:'Karo'},
- {slug:'open_ludo',icon:'🎲',name:'Ludo Kholo',desc:'Aaj Ludo game kholo',reward:5,action:"actionTask('open_ludo',()=>show('ludo'),this)",btn:'Karo'},
- {slug:'join_codes_channel',icon:'🎟️',name:'Free FC Codes Join Karo',desc:'Codes channel join karke verify karo',reward:10,action:"codesChannelTask()",btn:'Verify'},
- {slug:'share_referral',icon:'👥',name:'Dost ko Refer Karo',desc:'Link share karo, dost join kare tab +10 FC claim hoga',reward:10,action:"shareReferralTask(this)",btn:'Share'},
- {slug:'open_wallet',icon:'👛',name:'Wallet Dekho',desc:'Aaj apna Wallet kholo',reward:5,action:"actionTask('open_wallet',()=>show('wallet'),this)",btn:'Karo'},
- {slug:'open_freefire',icon:'🔥',name:'Free Fire Page Kholo',desc:'Aaj Free Fire page kholo',reward:5,action:"actionTask('open_freefire',()=>show('freefire'),this)",btn:'Karo'},
- {slug:'spin_quiz_combo',icon:'🏆',name:'Spin + Quiz Combo',desc:'Aaj spin aur quiz dono karo, phir claim',reward:15,action:"actionTask('spin_quiz_combo',null,this)",btn:'Claim'},
+ {slug:'daily_checkin',icon:'📅',name:'Daily Check-in',desc:'Roz check-in karo',reward:30,action:'checkin()',btn:'Claim'},
+ {slug:'channel_join',icon:'📣',name:'Join Our Telegram Channel',desc:'Channel join karo aur Verify Join dabao',reward:50,action:'channelTask()',btn:'Verify Join'},
+ {slug:'daily_quiz',icon:'❓',name:'Daily Quiz',desc:'Aaj ka quiz sahi jawab do',reward:40,action:"show('tasks');loadQuiz()",btn:'Start'},
+ {slug:'game_activity',icon:'🎮',name:'Verified Game Activity',desc:'Verified activity complete karo',reward:40,action:"toast('Ye task backend verification se complete hoga')",btn:'Start'},
+ {slug:'referral',icon:'👥',name:'Referral Completed',desc:'Dost qualifying task kare',reward:50,action:"show('referral')",btn:'Invite'},
+ {slug:'visit_games',icon:'🎮',name:'Games Dekho',desc:'Aaj Games tab kholo',reward:20,action:"actionTask('visit_games',()=>show('games'),this)",btn:'Karo'},
+ {slug:'open_ludo',icon:'🎲',name:'Ludo Kholo',desc:'Aaj Ludo game kholo',reward:20,action:"actionTask('open_ludo',()=>show('ludo'),this)",btn:'Karo'},
+ {slug:'join_codes_channel',icon:'🎟️',name:'Free FC Codes Join Karo',desc:'Codes channel join karke verify karo',reward:30,action:"codesChannelTask()",btn:'Verify'},
+ {slug:'share_referral',icon:'👥',name:'Dost ko Refer Karo',desc:'Link share karo, dost join kare tab +30 FC claim hoga',reward:30,action:"shareReferralTask(this)",btn:'Share'},
+ {slug:'open_wallet',icon:'👛',name:'Wallet Dekho',desc:'Aaj apna Wallet kholo',reward:20,action:"actionTask('open_wallet',()=>show('wallet'),this)",btn:'Karo'},
+ {slug:'open_freefire',icon:'🔥',name:'Free Fire Page Kholo',desc:'Aaj Free Fire page kholo',reward:20,action:"actionTask('open_freefire',()=>show('freefire'),this)",btn:'Karo'},
+ {slug:'spin_quiz_combo',icon:'🏆',name:'Spin + Quiz Combo',desc:'Aaj spin aur quiz dono karo, phir claim',reward:50,action:"actionTask('spin_quiz_combo',null,this)",btn:'Claim'},
 ];
 const _actionBusy = {};
 async function actionTask(slug, fn, btn){
@@ -4593,11 +4673,13 @@ function renderGames(){
   let games=[['FFLOGO','Free Fire','Play tasks and earn FC','freefire','free_fire'],
    ['PUBGLOGO','PUBG Mobile','UID save karo, daily tasks karo','pubg','pubg_mobile'],
    ['BGMILOGO','BGMI','UID save karo, daily tasks karo','bgmi','bgmi'],
-   ['🎲','Ludo Multiplayer','2-4 players, jeet par +50 FC','ludo',null],
+   ['🎲','Ludo Multiplayer','2-4 players, jeet par +150 FC','ludo',null],
    ['🃏','Teen Patti','Free practice only','teenpatti','teen_patti'],
    ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],
-   ['🐍','Snake','Khelo, score banao, roz 50 FC tak','snake',null,'Khelo'],
+   ['🐍','Snake','Khelo, score banao, roz 150 FC tak','snake',null,'Khelo'],
    ['❓','More Games','Snake live + 5 mystery games','moregames',null,'Dekho']];
+  games = games.filter(g=> (g[3]!=='ludo' || featureOn('ludo'))
+    && (g[3]!=='snake' || featureOn('snake')));
   if (favOnly) games = games.filter(g=>favs.includes(g[3]));
   if (gameQuery) games = games.filter(g=>(g[1]+' '+g[2]).toLowerCase().includes(gameQuery));
   const gameOrder = {freefire:0,pubg:1,bgmi:2,ludo:3,teenpatti:4,yono:5,snake:6,moregames:7};
@@ -4622,10 +4704,10 @@ function renderGames(){
    ${g[4]?`<div class="dlwrap" id="dl-games-${g[4]}"></div>`:''}</div>`).join('');
   renderDownloads(); // per-game + category buttons fresh bhar do
 }
-// Spin wheel: 8 segments, labels match backend prizes [1,2,4,5,7,8,10,20].
-// '?' segment is the 20 FC mystery jackpot. Segment i center is at
+// Spin wheel: 8 segments, labels match backend prizes [20,25,30,40,50,60,80,150].
+// '?' segment is the 150 FC mystery jackpot. Segment i center is at
 // theta = i*45+22.5 degrees clockwise from the top pointer.
-const SPIN_SEGMENTS = [1, 2, 4, 5, 7, 8, 10, 20];
+const SPIN_SEGMENTS = [20, 25, 30, 40, 50, 60, 80, 150];
 (function(){ const w=document.getElementById('wheel');
   SPIN_SEGMENTS.forEach((n,i)=>{
     const s=document.createElement('span');
@@ -4805,10 +4887,10 @@ async function saveUid(){
 }
 // ===== FREE FIRE TASKS (UID save ke baad khulte hain) =====
 const FF_TASKS_DEMO = [
- {slug:'ff_uid_bonus',icon:'🆔',name:'UID Bonus',desc:'Free Fire UID save karne ka bonus — sirf ek baar',reward:20,play_min_seconds:0},
- {slug:'ff_daily_play',icon:'🎮',name:'Daily Free Fire Play',desc:'Aaj Free Fire mein ek match khelo, phir claim karo',reward:10,play_min_seconds:600},
- {slug:'ff_booyah',icon:'🏆',name:'Booyah Challenge',desc:'Aaj ek match mein Booyah (jeet) karo, phir claim karo',reward:15,play_min_seconds:600},
- {slug:'ff_3matches',icon:'🔥',name:'3 Matches Challenge',desc:'Aaj Free Fire mein 3 match khelo, phir claim karo',reward:20,play_min_seconds:1500}];
+ {slug:'ff_uid_bonus',icon:'🆔',name:'UID Bonus',desc:'Free Fire UID save karne ka bonus — sirf ek baar',reward:50,play_min_seconds:0},
+ {slug:'ff_daily_play',icon:'🎮',name:'Daily Free Fire Play',desc:'Aaj Free Fire mein ek match khelo, phir claim karo',reward:30,play_min_seconds:600},
+ {slug:'ff_booyah',icon:'🏆',name:'Booyah Challenge',desc:'Aaj ek match mein Booyah (jeet) karo, phir claim karo',reward:40,play_min_seconds:600},
+ {slug:'ff_3matches',icon:'🔥',name:'3 Matches Challenge',desc:'Aaj Free Fire mein 3 match khelo, phir claim karo',reward:50,play_min_seconds:1500}];
 const FF_ICONS = {ff_uid_bonus:'🆔',ff_daily_play:'🎮',ff_booyah:'🏆',ff_3matches:'🔥'};
 let ffBusy = false;
 function ffClaimedLocal(){
@@ -5128,13 +5210,13 @@ async function claimFFTask(slug){
 // ===== PUBG Mobile / BGMI tasks (generic, Free Fire pattern) =====
 const BATTLE_GAMES = {
   pubg: { name:'PUBG Mobile', icon:'🪖', tasks:[
-    {slug:'pubg_uid_bonus',icon:'🆔',name:'UID Bonus',desc:'PUBG Mobile UID save karne ka bonus — sirf ek baar',reward:20,play_min_seconds:0},
-    {slug:'pubg_daily_play',icon:'🎮',name:'Daily PUBG Play',desc:'Aaj PUBG Mobile mein ek match khelo, phir claim karo',reward:10,play_min_seconds:600},
-    {slug:'pubg_chicken',icon:'🍗',name:'Chicken Dinner Challenge',desc:'Aaj PUBG Mobile mein Chicken Dinner (jeet) karo, phir claim karo',reward:15,play_min_seconds:900}]},
+    {slug:'pubg_uid_bonus',icon:'🆔',name:'UID Bonus',desc:'PUBG Mobile UID save karne ka bonus — sirf ek baar',reward:50,play_min_seconds:0},
+    {slug:'pubg_daily_play',icon:'🎮',name:'Daily PUBG Play',desc:'Aaj PUBG Mobile mein ek match khelo, phir claim karo',reward:30,play_min_seconds:600},
+    {slug:'pubg_chicken',icon:'🍗',name:'Chicken Dinner Challenge',desc:'Aaj PUBG Mobile mein Chicken Dinner (jeet) karo, phir claim karo',reward:40,play_min_seconds:900}]},
   bgmi: { name:'BGMI', icon:'🏆', tasks:[
-    {slug:'bgmi_uid_bonus',icon:'🆔',name:'UID Bonus',desc:'BGMI UID save karne ka bonus — sirf ek baar',reward:20,play_min_seconds:0},
-    {slug:'bgmi_daily_play',icon:'🎮',name:'Daily BGMI Play',desc:'Aaj BGMI mein ek match khelo, phir claim karo',reward:10,play_min_seconds:600},
-    {slug:'bgmi_winner',icon:'🏆',name:'Winner Challenge',desc:'Aaj BGMI mein ek match jeeto, phir claim karo',reward:15,play_min_seconds:900}]},
+    {slug:'bgmi_uid_bonus',icon:'🆔',name:'UID Bonus',desc:'BGMI UID save karne ka bonus — sirf ek baar',reward:50,play_min_seconds:0},
+    {slug:'bgmi_daily_play',icon:'🎮',name:'Daily BGMI Play',desc:'Aaj BGMI mein ek match khelo, phir claim karo',reward:30,play_min_seconds:600},
+    {slug:'bgmi_winner',icon:'🏆',name:'Winner Challenge',desc:'Aaj BGMI mein ek match jeeto, phir claim karo',reward:40,play_min_seconds:900}]},
 };
 const BATTLE_ICONS = {pubg_uid_bonus:'🆔',pubg_daily_play:'🎮',pubg_chicken:'🍗',
   bgmi_uid_bonus:'🆔',bgmi_daily_play:'🎮',bgmi_winner:'🏆'};
@@ -5887,15 +5969,15 @@ function downloadInstallFile(){
 // Prices/caps server decide karta hai; ye catalog sirf DEMO preview aur
 // pehle paint ke liye hai, /api/shop aate hi server wala lag jata hai.
 const SHOP_CATALOG_DEMO = [
-  {id:'extra_spin',icon:'🎡',price:50,max_owned:5,consumable:true,name:'Extra Spin Token',
-   desc:'Aaj ka spin ho gaya ho to ek aur spin — prize server decide karega (1–20 FC). Roz max 3 extra spin.'},
-  {id:'streak_freeze',icon:'🧊',price:100,max_owned:3,consumable:true,name:'Streak Freeze',
+  {id:'extra_spin',icon:'🎡',price:200,max_owned:5,consumable:true,name:'Extra Spin Token',
+   desc:'Aaj ka spin ho gaya ho to ek aur spin — prize server decide karega (20–150 FC). Roz max 3 extra spin.'},
+  {id:'streak_freeze',icon:'🧊',price:300,max_owned:3,consumable:true,name:'Streak Freeze',
    desc:'Ek din miss ho jaye to streak bacha lo — pehle arm karo ya miss ke agle din restore karo.'},
-  {id:'mining_boost',icon:'🚀',price:80,max_owned:3,consumable:true,name:'Mining Boost Token',
-   desc:'Chal rahi mining par lagao — claim par +50 FC extra milega (ek session par ek hi boost).'},
-  {id:'neon_frame',icon:'🌈',price:500,max_owned:1,consumable:false,name:'Neon Frame',
+  {id:'mining_boost',icon:'🚀',price:250,max_owned:3,consumable:true,name:'Mining Boost Token',
+   desc:'Chal rahi mining par lagao — claim par +100 FC extra milega (ek session par ek hi boost).'},
+  {id:'neon_frame',icon:'🌈',price:2000,max_owned:1,consumable:false,name:'Neon Frame',
    desc:'Special DP frame — level ke bina, shop se hamesha ke liye unlock.'},
-  {id:'vip_badge',icon:'👑',price:300,max_owned:1,consumable:false,name:'VIP Badge',
+  {id:'vip_badge',icon:'👑',price:1200,max_owned:1,consumable:false,name:'VIP Badge',
    desc:'Profile par special VIP badge — hamesha ke liye.'},
 ];
 state.shop = null; state.shopInventory = state.shopInventory || {}; state.badges = [];
@@ -6433,16 +6515,16 @@ function renderGift(){
     +L('Dost ko FC Gift Karo','Gift FC to a Friend')+'</h3><span class="glowbadge">'
     +L('KOI FEE NAHI','NO FEE')+'</span></div>'
     +'<p class="muted small" style="margin:5px 0 0">'
-    +L('Dost ka referral code, @username ya internal ID daalo. Ek gift 10–100 FC, roz ki limit tumhare VIP tier par hai. Gift kamai nahi gintee — leaderboard par asar nahi padega.',
-        'Enter your friend’s referral code, @username or internal ID. One gift is 10–100 FC; the daily limit depends on your VIP tier. Gifts do not count as earnings, so they never affect the leaderboard.')+'</p>'
+    +L('Dost ka referral code, @username ya internal ID daalo. Ek gift 20–500 FC, roz ki limit tumhare VIP tier par hai. Gift kamai nahi gintee — leaderboard par asar nahi padega.',
+        'Enter your friend’s referral code, @username or internal ID. One gift is 20–500 FC; the daily limit depends on your VIP tier. Gifts do not count as earnings, so they never affect the leaderboard.')+'</p>'
     +(DEMO||!g ? mlEmpty('🎁','DEMO preview: asli gift backend se jayega.','DEMO preview: real gifts go through the backend.')
       : '<div class="small" style="margin-top:8px">'+L('Aaj bheja','Sent today')
         +': <b data-no-i18n>'+g.sent_today+'/'+g.daily_cap+' FC</b> • '+L('Bacha','Left')
         +': <b data-no-i18n>'+g.remaining_today+' FC</b></div>'
         +'<input id="giftTo" style="margin-top:9px" placeholder="'
         +L('Referral code / @username / internal ID','Referral code / @username / internal ID')+'" autocomplete="off" oninput="validateGift()">'
-        +'<div class="linkrow" style="margin-top:8px"><input id="giftAmount" type="number" inputmode="numeric" min="10" max="100" placeholder="'
-        +L('FC amount (10–100)','FC amount (10–100)')+'" oninput="validateGift()">'
+        +'<div class="linkrow" style="margin-top:8px"><input id="giftAmount" type="number" inputmode="numeric" min="20" max="500" placeholder="'
+        +L('FC amount (20–500)','FC amount (20–500)')+'" oninput="validateGift()">'
         +'<button class="btn smallbtn claimed lockedbtn" id="giftSendBtn" onclick="sendGift()" disabled aria-disabled="true">🎁 '+L('Gift Bhejo','Send Gift')+'</button></div>'
         +'<div class="muted small" id="giftHint" style="margin-top:6px;display:none"></div>')
     +'</div>';
@@ -6451,7 +6533,7 @@ function renderGift(){
   if(aEl && prevAmt) aEl.value=prevAmt;
   validateGift();
 }
-// Gift button tabhi active jab dost + 10–100 FC + balance + aaj ki limit
+// Gift button tabhi active jab dost + 20–500 FC + balance + aaj ki limit
 // sab sahi hon; warna disabled (grey) + wajah hint mein.
 function validateGift(){
   const btn=document.getElementById('giftSendBtn');
@@ -6461,7 +6543,7 @@ function validateGift(){
   const g=state.ml && state.ml.gift;
   let msg='';
   if(!to) msg=L('Dost ka code/username/ID daalo','Enter your friend’s code/username/ID');
-  else if(!(amount>=10&&amount<=100)) msg=L('Gift 10–100 FC ke beech rakho','Keep the gift between 10–100 FC');
+  else if(!(amount>=20&&amount<=500)) msg=L('Gift 20–500 FC ke beech rakho','Keep the gift between 20–500 FC');
   else if(amount>(Number(state.balance)||0)) msg=L('Balance kam hai — itna FC gift nahi ho payega','Not enough balance for this gift');
   else if(g && g.remaining_today!=null && amount>g.remaining_today)
     msg=L('Aaj ki gift limit se zyada hai — sirf '+g.remaining_today+' FC bacha hai',
@@ -6481,7 +6563,7 @@ async function sendGift(){
   const to=((document.getElementById('giftTo')||{}).value||'').trim();
   const amount=Math.floor(Number((document.getElementById('giftAmount')||{}).value)||0);
   if(!to){ toast(L('Dost ka code/username/ID daalo','Enter your friend’s code/username/ID')); return; }
-  if(!(amount>=10&&amount<=100)){ toast(L('Gift 10–100 FC ke beech rakho','Keep the gift between 10–100 FC')); return; }
+  if(!(amount>=20&&amount<=500)){ toast(L('Gift 20–500 FC ke beech rakho','Keep the gift between 20–500 FC')); return; }
   if(amount>(Number(state.balance)||0)){ toast(L('Balance kam hai','Not enough balance')); return; }
   const _g=state.ml && state.ml.gift;
   if(_g && _g.remaining_today!=null && amount>_g.remaining_today){
@@ -6810,7 +6892,7 @@ const I18N = [
 ["🚪 Logout","🚪 Logout"],
 ["🐍 Snake live hai — 5 mystery games jald aa rahe hain","🐍 Snake is live — 5 mystery games coming soon"],
 ["🐍 Snake live hai — khelo, score banao, FC kamao. Baaki games ke naam abhi mystery hain ❓","🐍 Snake is live — play, score and earn FC. The other game names are still a mystery ❓"],
-["Khana khao, snake lamba karo. Har khana = 2 FC, ek game max 50 FC, roz max 50 FC (3 claim). Reward server cap se milega.","Eat food to grow the snake. Each food = 2 FC, max 50 FC per game, max 50 FC per day (3 claims). Rewards are capped by the server."],
+["Khana khao, snake lamba karo. Har khana = 5 FC, ek game max 150 FC, roz max 150 FC (3 claim). Reward server cap se milega.","Eat food to grow the snake. Each food = 5 FC, max 150 FC per game, max 150 FC per day (3 claims). Rewards are capped by the server."],
 ["Start dabao, phir arrow / swipe se snake ghumao","Tap Start, then steer with arrows / swipe"],
 ["▶️ Snake Shuru Karo","▶️ Start Snake"],
 ["Aaj ke FC","Today's FC"],
@@ -6896,7 +6978,7 @@ const I18N = [
 ["Free FC Codes Join Karo","Join Free FC Codes"],
 ["Codes channel join karke verify karo","Join the codes channel and verify"],
 ["Dost ko Refer Karo","Refer a Friend"],
-["Link share karo, dost join kare tab +10 FC claim hoga","Share the link — claim +10 FC after your friend joins"],
+["Link share karo, dost join kare tab +30 FC claim hoga","Share the link — claim +10 FC after your friend joins"],
 ["Abhi koi dost refer nahi hua — dost join kare tab claim hoga","No friend has joined through your referral yet — claim after a friend joins"],
 ["Pehle task wala kaam karo, phir claim hoga","Do the task action first, then you can claim"],
 ["Task record nahi hua — internet check karke dobara try karo","Could not record the task — check your connection and try again"],
@@ -7105,7 +7187,7 @@ const I18N = [
 ["🔐 REWARD VAULT","🔐 REWARD VAULT"],
 ["Locked Vault","Locked Vault"],
 ["Vault tak pahuchne ke liye coins jama karo","Collect coins to reach the Vault"],
-["500 FC par Vault khulega — andar kya milega, woh Admin/backend decide karega.","The Vault opens at 500 FC — what you get inside is decided by the Admin/backend."],
+["2000 FC par Vault khulega — andar kya milega, woh Admin/backend decide karega.","The Vault opens at 2000 FC — what you get inside is decided by the Admin/backend."],
 ["🎉 Vault khulne ke liye coins poore hain — andar ka reward backend/Admin activate karega.","🎉 You have enough coins to open the Vault — the reward inside will be activated by the backend/Admin."],
 ["Apna game chuno","Choose your game"],
 ["UID save karo, tasks karo","Save your UID, do tasks"],
@@ -7252,7 +7334,7 @@ const I18N = [
 ["👀 DEMO preview: design dekhne ke liye hai — asli channel verification backend live hone ke baad hogi, abhi koi fake verified ya reward nahi milega.","👀 DEMO preview: this is for viewing the design — real channel verification will happen once the backend is live; no fake verification or reward right now."],
 ["❓ Daily Quiz","❓ Daily Quiz"],
 ["Quiz load karne ke liye button dabao.","Press the button to load the quiz."],
-["Quiz shuru karo (+10 FC)","Start Quiz (+10 FC)"],
+["Quiz shuru karo (+40 FC)","Start Quiz (+40 FC)"],
 ["Channel join karne ke baad active hoga","Activates after joining the channel"],
 ["Daily Check-in","Daily Check-in"],
 ["Roz check-in karo","Check in daily"],
@@ -7379,7 +7461,7 @@ const I18N = [
 ["📜 Rules","📜 Rules"],
 ["6 aane par goti bahar aayegi. Dusre ki goti par pahunche to woh kat kar ghar jayegi (⭐ safe jagah par nahi kategi). 6, goti kaatne ya goti ghar pahunchne par ek aur turn milega. Chaaron gotiyan sabse pehle ghar pahunchane wala jeetega.","Roll a 6 to bring a token out. Land on an opponent's token to capture it back home (not on ⭐ safe cells). Rolling a 6, capturing, or reaching home gives an extra turn. First to bring all 4 tokens home wins."],
 ["🎲 Ludo — 2-4 Players","🎲 Ludo — 2-4 Players"],
-["Doston ke saath khelo, jeet par +50 FC","Play with friends, +50 FC for a win"],
+["Doston ke saath khelo, jeet par +150 FC","Play with friends, +150 FC for a win"],
 ["Ludo ke liye backend chahiye — DEMO mein nahi chalega","Ludo needs the backend — it will not run in DEMO"],
 ["Room nahi mila — naya room banao ya code check karo","Room not found — create a new room or check the code"],
 ["Doston ka intezaar hai…","Waiting for friends…"],
@@ -7461,8 +7543,8 @@ const I18N = [
 ["Promo Code (har ghante naya)","Promo Code (new every hour)"],
 ["Game Activity Task","Game Activity Task"],
 ["Redeem karne ke liye FC amount","FC amount to redeem"],
-["Har ghante channel par naya code aata hai — 20/30/50/100 FC tak mil sakta hai ›","A new code drops on the channel every hour — win up to 20/30/50/100 FC ›"],
-["Channel par mile promo code yahan daalo — 20/30/50/100 FC tak mil sakta hai. Har ghante channel par naya code post hota hai, jaldi redeem karo!","Enter the promo code from the channel here — win up to 20/30/50/100 FC. A new code is posted on the channel every hour, redeem quickly!"],
+["Har ghante channel par naya code aata hai — 50/100/150/200 FC tak mil sakta hai ›","A new code drops on the channel every hour — win up to 50/100/150/200 FC ›"],
+["Channel par mile promo code yahan daalo — 50/100/150/200 FC tak mil sakta hai. Har ghante channel par naya code post hota hai, jaldi redeem karo!","Enter the promo code from the channel here — win up to 50/100/150/200 FC. A new code is posted on the channel every hour, redeem quickly!"],
 ["🎟️ Naya code channel par aa gaya hoga — check karo!","🎟️ A new code should be on the channel now — check it!"],
 ["Hinglish ya English chuno","Choose Hinglish or English"],
 ["Level 50 par Diamond Redeem khulega — roz tasks karke XP kamao, level dheere-dheere badhega.","Diamond Redeem unlocks at Level 50 — earn XP from daily tasks; your level rises slowly."],
@@ -7481,7 +7563,7 @@ const I18N = [
 ["Tumne Ludo Kholo task kiya","You did the Open Ludo task"],
 ["Tumne Wallet Dekho task kiya","You did the Open Wallet task"],
 ["Tumne Free Fire Page Kholo task kiya","You did the Open Free Fire Page task"],
-["2-4 players, jeet par +50 FC","2-4 players, +50 FC for a win"],
+["2-4 players, jeet par +150 FC","2-4 players, +150 FC for a win"],
 ["✅ Sahi jawab! (DEMO — asli coins backend se milenge)","✅ Correct answer! (DEMO — real coins come from the backend)"],
 ["❌ Galat jawab — koi coin nahi mila","❌ Wrong answer — no coins given"],
 ["Aur Games", "More Games"],
@@ -7493,9 +7575,9 @@ const I18N = [
 ["🎲 Khelo", "🎲 Play"],
 ["🐍 Khelo", "🐍 Play"],
 ["🎮 Aur Games", "🎮 More Games"],
-["Roz 50 FC tak kamao", "Earn up to 50 FC daily"],
+["Roz 150 FC tak kamao", "Earn up to 150 FC daily"],
 ["👥 Room", "👥 Room"],
-["2-4 Players • jeet par +50 FC", "2-4 Players • +50 FC for a win"],
+["2-4 Players • jeet par +150 FC", "2-4 Players • +150 FC for a win"],
 ["UID save karo, daily tasks karo", "Save your UID, do daily tasks"],
 ["PUBG Mobile tasks complete karke FC coins kamao.", "Complete PUBG Mobile tasks to earn FC coins."],
 ["BGMI tasks complete karke FC coins kamao.", "Complete BGMI tasks to earn FC coins."],
@@ -7559,11 +7641,11 @@ const I18N = [
 ["Welcome tour", "Welcome tour"],
 ["Tasks khelo aur FC kamao", "Play tasks and earn FC"],
 ["Links verification baaki hai", "Links verification pending"],
-["Khelo, score banao, roz 50 FC tak", "Play, score, up to 50 FC daily"],
+["Khelo, score banao, roz 150 FC tak", "Play, score, up to 150 FC daily"],
 ["Snake live + 5 mystery games", "Snake live + 5 mystery games"],
-["Aaj ka spin ho gaya ho to ek aur spin — prize server decide karega (1–20 FC). Roz max 3 extra spin.", "One more spin after today's spin — the server decides the prize (1–20 FC). Max 3 extra spins a day."],
+["Aaj ka spin ho gaya ho to ek aur spin — prize server decide karega (20–150 FC). Roz max 3 extra spin.", "One more spin after today's spin — the server decides the prize (20–150 FC). Max 3 extra spins a day."],
 ["Ek din miss ho jaye to streak bacha lo — pehle arm karo ya miss ke agle din restore karo.", "Save your streak if you miss a day — arm it first or restore it the day after a miss."],
-["Chal rahi mining par lagao — claim par +50 FC extra milega (ek session par ek hi boost).", "Apply to running mining — +50 FC extra on claim (one boost per session)."],
+["Chal rahi mining par lagao — claim par +100 FC extra milega (ek session par ek hi boost).", "Apply to running mining — +50 FC extra on claim (one boost per session)."],
 ["Special DP frame — level ke bina, shop se hamesha ke liye unlock.", "Special DP frame — unlock forever from the shop, no level needed."],
 ["Profile par special VIP badge — hamesha ke liye.", "Special VIP badge on your profile — forever."],
 ["Aaj ki gift limit poori ho gayi", "Today's gift limit is complete"],
@@ -7572,7 +7654,7 @@ const I18N = [
 ["DEMO: DP preview lag gaya, asli save backend par hoga", "DEMO: DP preview applied; real saving happens on the backend"],
 ["DEMO: asli FC backend live hone par milega", "DEMO: real FC comes once the backend is live"],
 ["Dost ka code/username/ID daalo", "Enter your friend's code/username/ID"],
-["Gift 10–100 FC ke beech rakho", "Keep the gift between 10–100 FC"],
+["Gift 20–500 FC ke beech rakho", "Keep the gift between 20–500 FC"],
 ["Khud ko gift nahi kar sakte", "You cannot gift yourself"],
 ["Pehle channel join + verify karo", "Join + verify the channel first"],
 ["Session expire ho gaya — dobara login karo", "Session expired — log in again"],
@@ -7687,8 +7769,8 @@ const I18N_PATTERNS = [
  [/^✅ Day (\d+) claimed — tomorrow is the Day (\d+) claim \(\+(\d+) FC\)$/,"✅ Day $1 claimed — kal Day $2 ka claim hoga (+$3 FC)","✅ Day $1 claimed — tomorrow is the Day $2 claim (+$3 FC)"],
  [/^✅ Day (\d+) claimed — kal Day (\d+) ka claim hoga \(\? Mystery\)$/,"✅ Day $1 claimed — kal Day $2 ka claim hoga (? Mystery)","✅ Day $1 claimed — tomorrow is the Day $2 claim (? Mystery)"],
  [/^✅ Day (\d+) claimed — tomorrow is the Day (\d+) claim \(\? Mystery\)$/,"✅ Day $1 claimed — kal Day $2 ka claim hoga (? Mystery)","✅ Day $1 claimed — tomorrow is the Day $2 claim (? Mystery)"],
- [/^💔 Streak toot gaya — aaj Day 1 se phir shuru karo \(\+10 FC\)$/,"💔 Streak toot gaya — aaj Day 1 se phir shuru karo (+10 FC)","💔 Streak broken — restart from Day 1 today (+10 FC)"],
- [/^💔 Streak broken — restart from Day 1 today \(\+10 FC\)$/,"💔 Streak toot gaya — aaj Day 1 se phir shuru karo (+10 FC)","💔 Streak broken — restart from Day 1 today (+10 FC)"],
+ [/^💔 Streak toot gaya — aaj Day 1 se phir shuru karo \(\+10 FC\)$/,"💔 Streak toot gaya — aaj Day 1 se phir shuru karo (+30 FC)","💔 Streak broken — restart from Day 1 today (+10 FC)"],
+ [/^💔 Streak broken — restart from Day 1 today \(\+10 FC\)$/,"💔 Streak toot gaya — aaj Day 1 se phir shuru karo (+30 FC)","💔 Streak broken — restart from Day 1 today (+10 FC)"],
  [/^Aaj Day (\d+) ka claim hai$/,"Aaj Day $1 ka claim hai","Today is the Day $1 claim"],
  [/^Today is the Day (\d+) claim$/,"Aaj Day $1 ka claim hai","Today is the Day $1 claim"],
  [/^Day (\d+) claimed — kal Day (\d+)$/,"Day $1 claimed — kal Day $2","Day $1 claimed — tomorrow Day $2"],

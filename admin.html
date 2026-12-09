@@ -252,6 +252,16 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
 .blogcheck{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--txt)}
 .blogcheck input{width:auto}
 #blogCoverPreview{width:160px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:none;margin-top:8px}
+/* ===== Admin Full Control Center ===== */
+.navgroup{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 10px 4px}
+.ctlrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:7px 0;background:var(--surface2)}
+.ctlrow .grow{flex:1;min-width:0}
+.ctlrow input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--purp)}
+.ctlrow.off{opacity:.62}
+.ctlstate{font-size:11px;font-weight:900;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.ctlstate.on{color:#22c55e;border-color:#22c55e}
+.ctlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 14px}
+@media(max-width:760px){.navgroup{display:none}}
 </style></head><body>
 <div class="lang" aria-label="Language">
  <button data-lang-btn="hinglish" onclick="setLang('hinglish')">Hinglish</button>
@@ -264,22 +274,27 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
 <aside>
  <div class="logo">🎮 GAMING HUB</div><p class="sub" data-i="adminPanel">Admin Panel</p>
  <nav>
+  <div class="navgroup" data-i="navOverview">Overview</div>
   <button data-v="dashboard" class="active" onclick="show('dashboard')">📊 <span data-i="dashboard">Dashboard</span></button>
+  <button data-v="control" class="iface-nav" onclick="show('control')">🎛️ <span data-i="controlCenter">Full Control Center</span></button>
   <button data-v="interface" class="iface-nav" onclick="show('interface')">🎨 <span data-i="ifaceCustomize">Interface Customize</span></button>
-  <button data-v="users" onclick="show('users')">👥 <span data-i="users">Users</span></button>
-  <button data-v="coins" onclick="show('coins')">🪙 <span data-i="coins">Coins</span></button>
-  <button data-v="tasks" onclick="show('tasks')">✅ <span data-i="tasks">Tasks</span></button>
+  <div class="navgroup" data-i="navContent">Content / Games</div>
   <button data-v="games" onclick="show('games')">🔗 <span data-i="linksCats">Links / Categories</span></button>
-  <button data-v="promo" onclick="show('promo')">🎟️ <span data-i="promoCodes">Promo Codes</span></button>
   <button data-v="blog" onclick="show('blog')">📰 <span data-i="blog">Blog</span></button>
+  <button data-v="tasks" onclick="show('tasks')">✅ <span data-i="tasks">Tasks</span></button>
+  <button data-v="promo" onclick="show('promo')">🎟️ <span data-i="promoCodes">Promo Codes</span></button>
   <button data-v="freefire" onclick="show('freefire')">🔥 <span>Free Fire</span></button>
   <button data-v="ludo" onclick="show('ludo')">🎲 <span>Ludo</span></button>
-  <button data-v="activity" onclick="show('activity')">🔔 <span data-i="activityLog">Activity</span></button>
+  <button data-v="events" onclick="show('events')">🏆 <span data-i="eventsPolls">Events / Polls</span></button>
+  <div class="navgroup" data-i="navUsers">Users / Coins</div>
+  <button data-v="users" onclick="show('users')">👥 <span data-i="users">Users</span></button>
+  <button data-v="coins" onclick="show('coins')">🪙 <span data-i="coins">Coins</span></button>
   <button data-v="referrals" onclick="show('referrals')">🔗 <span data-i="referrals">Referrals</span></button>
-  <button data-v="broadcast" onclick="show('broadcast')">📣 <span data-i="broadcast">Broadcast</span></button>
   <button data-v="weekly" onclick="show('weekly')">🏆 <span data-i="weekly">Weekly Prize</span></button>
   <button data-v="flags" onclick="show('flags')">🛡️ <span data-i="flags">Anti-Fraud</span></button>
-  <button data-v="events" onclick="show('events')">🏆 <span data-i="eventsPolls">Events / Polls</span></button>
+  <button data-v="activity" onclick="show('activity')">🔔 <span data-i="activityLog">Activity</span></button>
+  <div class="navgroup" data-i="navSystem">System</div>
+  <button data-v="broadcast" onclick="show('broadcast')">📣 <span data-i="broadcast">Broadcast</span></button>
   <button data-v="settings" onclick="show('settings')">⚙️ <span data-i="settings">Settings</span></button>
  </nav>
  <div class="ownerbadge">👑 <b data-i="ownerOnly">Owner only</b><br><span data-i="backendVerified">Backend verified</span></div>
@@ -315,6 +330,9 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
    <div class="card"><h3>🔗 <span data-i="downloadMgmt">Download Links</span></h3>
     <p class="muted" data-i="downloadMgmtSub">Link add karo, users ke liye Download button ban jayega.</p>
     <button class="btn sm gold" onclick="show('games')" data-i="addDownload">Download add karo</button></div>
+   <div class="card"><h3>🎛️ <span data-i="controlCenter">Full Control Center</span></h3>
+    <p class="muted" data-i="controlDashSub">Pure app ke saare feature on/off, texts aur management ek jagah.</p>
+    <button class="btn sm gold" onclick="show('control')" data-i="controlOpen">🎛️ Control kholo</button></div>
    <div class="card"><h3>🎨 <span data-i="ifaceCustomize">Interface Customize</span></h3>
     <p class="muted" data-i="ifaceDashSub">App ke rang, template, banner, logo aur sections badlo — save karte hi live.</p>
     <button class="btn sm gold" onclick="show('interface')" data-i="ifaceOpen">🎨 Customize kholo</button></div>
@@ -435,11 +453,11 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
 
  <section id="view-promo" class="view"><h1>🎟️ <span data-i="promoCodes">Promo Codes</span></h1>
   <div class="card"><h3 data-i="promoCreate">Naya promo code banao</h3>
-   <p class="muted" data-i="promoSub">Code banao aur channel par post karo. Users app ke Tasks mein code daal kar FC points paayenge. Reward: 20/30/50/100 FC.</p>
+   <p class="muted" data-i="promoSub">Code banao aur channel par post karo. Users app ke Tasks mein code daal kar FC points paayenge. Reward: 50/100/150/200 FC.</p>
    <div class="row">
     <div><label data-i="rewardFc">Reward (FC)</label><select id="promoReward">
-      <option value="20">20 FC</option><option value="30">30 FC</option>
-      <option value="50">50 FC</option><option value="100">100 FC</option>
+      <option value="50">50 FC</option><option value="100" selected>100 FC</option>
+      <option value="150">150 FC</option><option value="200">200 FC</option>
      </select></div>
     <div><label data-i="promoMaxUses">Kitne users use kar sakte hain</label><input id="promoMaxUses" value="50" inputmode="numeric"></div>
     <div><label data-i="promoHours">Kitne ghante valid</label><input id="promoHours" value="2" inputmode="numeric"></div>
@@ -501,9 +519,9 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
   <p class="muted" data-i="weeklySub">Hafta Monday–Sunday (IST). Top 3 weekly earners ko prize — pehle winners record karo, phir pay karo ya user khud app se claim karega.</p>
   <div class="card"><h3 data-i="weeklyPrizes">Prize config (FC)</h3>
    <div class="row">
-    <div><label>🥇 Rank 1</label><input id="weeklyPrize1" value="500" inputmode="numeric"></div>
-    <div><label>🥈 Rank 2</label><input id="weeklyPrize2" value="300" inputmode="numeric"></div>
-    <div><label>🥉 Rank 3</label><input id="weeklyPrize3" value="100" inputmode="numeric"></div>
+    <div><label>🥇 Rank 1</label><input id="weeklyPrize1" value="2000" inputmode="numeric"></div>
+    <div><label>🥈 Rank 2</label><input id="weeklyPrize2" value="1200" inputmode="numeric"></div>
+    <div><label>🥉 Rank 3</label><input id="weeklyPrize3" value="600" inputmode="numeric"></div>
    </div>
    <br><button class="btn" onclick="saveWeeklyPrizes()" data-i="saveSettings">Settings save karo</button>
   </div>
@@ -533,9 +551,9 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
     <div><label data-i="eventEnd">Khatm (tumhare time par)</label><input id="evEnd" type="datetime-local"></div>
    </div>
    <div class="row">
-    <div><label>🥇 <span data-i="prizeFc">Prize (FC)</span></label><input id="evPrize1" value="500" inputmode="numeric"></div>
-    <div><label>🥈 <span data-i="prizeFc">Prize (FC)</span></label><input id="evPrize2" value="300" inputmode="numeric"></div>
-    <div><label>🥉 <span data-i="prizeFc">Prize (FC)</span></label><input id="evPrize3" value="100" inputmode="numeric"></div>
+    <div><label>🥇 <span data-i="prizeFc">Prize (FC)</span></label><input id="evPrize1" value="2000" inputmode="numeric"></div>
+    <div><label>🥈 <span data-i="prizeFc">Prize (FC)</span></label><input id="evPrize2" value="1200" inputmode="numeric"></div>
+    <div><label>🥉 <span data-i="prizeFc">Prize (FC)</span></label><input id="evPrize3" value="600" inputmode="numeric"></div>
    </div>
    <br><button class="btn gold" onclick="createEvent()" data-i="eventMake">🏆 Event banao</button>
   </div>
@@ -668,6 +686,25 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
    <button class="btn sm secondary" onclick="loadBlogAdmin()" data-i="refresh">↻ Refresh</button></div>
  </section>
 
+
+ <section id="view-control" class="view"><h1>🎛️ <span data-i="controlCenter">Full Control Center</span></h1>
+  <p class="muted" data-i="controlSub">Pure app ka control yahan hai — har feature on/off karo. OFF karne par woh section app mein chhup jayega aur server uska claim/action bhi rok dega. Reward amounts auto system mein fixed hain, yahan se edit nahi hote.</p>
+  <div class="card">
+   <label data-i="controlSearch">Settings / feature search karo</label>
+   <input id="controlSearch" data-ph="controlSearchPh" placeholder="e.g. mining, blog, promo, maintenance…" oninput="filterControl(this.value)">
+   <div id="controlGroups"><p class="muted">…</p></div>
+   <label data-i="ctlWelcomeText">Welcome text (app ke upar dikhega, khaali = default)</label>
+   <input id="ctlWelcomeText" maxlength="80" data-ph="ctlWelcomePh" placeholder="Welcome to Gaming Hub">
+   <label data-i="ctlMaintMsg">Maintenance message (maintenance ON ho tab dikhega, khaali = default)</label>
+   <textarea id="ctlMaintMsg" rows="2" maxlength="200" data-ph="ctlMaintPh" placeholder="App mein sudhaar chal raha hai…"></textarea>
+   <br><button class="btn" onclick="saveControl()" data-i="controlSave">💾 Control Save Karo — App Mein Live</button>
+   <button class="btn secondary" onclick="loadControl()" data-i="refresh">↻ Refresh</button>
+  </div>
+  <div class="card"><h3 data-i="controlManage">Baaki management (ek tap mein kholo)</h3>
+   <div class="ctlgrid" id="controlLinks"></div>
+  </div>
+ </section>
+
  <section id="view-settings" class="view"><h1 data-i="settings">Settings</h1>
   <div class="card">
    <label data-i="appName">App name</label><input id="setAppName" value="Gaming Hub">
@@ -675,15 +712,15 @@ html[data-theme="light"] .linkrow{background:var(--card2)}
    <label data-i="channelUser">Telegram channel username (bina @)</label><input id="setChannel" placeholder="GamingHubOfficialChannel">
    <label data-i="supportLink">Support link</label><input id="setSupport" placeholder="https://t.me/...">
    <div class="row">
-    <div><label data-i="refReward">Referral reward — dost bulane wale ko (FC)</label><input id="setRefReward" value="20" inputmode="numeric"></div>
-    <div><label data-i="refNewReward">Referral reward — naye dost ko (FC)</label><input id="setRefNewReward" value="20" inputmode="numeric"></div>
+    <div><label data-i="refReward">Referral reward — dost bulane wale ko (FC)</label><input id="setRefReward" value="50" inputmode="numeric"></div>
+    <div><label data-i="refNewReward">Referral reward — naye dost ko (FC)</label><input id="setRefNewReward" value="50" inputmode="numeric"></div>
    </div>
    <p class="muted" data-i="refBothHint">Dono reward tab milte hain jab naya dost channel join + verify kar le. Sirf ek baar.</p>
    <div class="row">
     <div><label>💎 <span data-i="diamondGate">Diamond unlock level</span></label><input id="setDiamondGate" value="50" inputmode="numeric"></div>
     <div><label>🪖 <span data-i="ucGate">UC unlock level (PUBG + BGMI)</span></label><input id="setUcGate" value="50" inputmode="numeric"></div>
     <div><label>💵 <span data-i="dollarGate">Dollar unlock level</span></label><input id="setDollarGate" value="100" inputmode="numeric"></div>
-    <div><label>🎯 <span data-i="dailyTarget">Daily target (FC)</span></label><input id="setDailyTarget" value="100" inputmode="numeric"></div>
+    <div><label>🎯 <span data-i="dailyTarget">Daily target (FC)</span></label><input id="setDailyTarget" value="500" inputmode="numeric"></div>
    </div>
    <label>📣 <span data-i="announcement">Announcement (app mein dikhega)</span></label>
    <textarea id="setAnnouncement" rows="2" data-ph="announcementPh" placeholder="Announcement likho — khaali chhodo to kuch nahi dikhega"></textarea>
@@ -765,6 +802,28 @@ const STR = {
  hiddenPill:["● BAND","● OFF"],
  referrals:["Referrals","Referrals"],
  settings:["Settings","Settings"],
+ navOverview:["Overview","Overview"],
+ navContent:["Content / Games","Content / Games"],
+ navUsers:["Users / Coins","Users / Coins"],
+ navSystem:["System","System"],
+ controlCenter:["Full Control Center","Full Control Center"],
+ controlDashSub:["Pure app ke saare feature on/off, texts aur management ek jagah.","Every app feature on/off, texts and management in one place."],
+ controlOpen:["🎛️ Control kholo","🎛️ Open Control"],
+ controlSub:["Pure app ka control yahan hai — har feature on/off karo. OFF karne par woh section app mein chhup jayega aur server uska claim/action bhi rok dega. Reward amounts auto system mein fixed hain, yahan se edit nahi hote.","Full app control lives here — turn every feature on/off. Turning one OFF hides it in the app and the server blocks its claims/actions too. Reward amounts are fixed in the auto system and are not edited here."],
+ controlSearch:["Settings / feature search karo","Search settings / features"],
+ controlSearchPh:["e.g. mining, blog, promo, maintenance…","e.g. mining, blog, promo, maintenance…"],
+ ctlWelcomeText:["Welcome text (app ke upar dikhega, khaali = default)","Welcome text (shown at the top of the app, empty = default)"],
+ ctlWelcomePh:["Welcome to Gaming Hub","Welcome to Gaming Hub"],
+ ctlMaintMsg:["Maintenance message (maintenance ON ho tab dikhega, khaali = default)","Maintenance message (shown when maintenance is ON, empty = default)"],
+ ctlMaintPh:["App mein sudhaar chal raha hai…","The app is being improved…"],
+ controlSave:["💾 Control Save Karo — App Mein Live","💾 Save Control — Live in App"],
+ controlManage:["Baaki management (ek tap mein kholo)","More management (open in one tap)"],
+ controlSaved:["✅ Control save ho gaya — app mein live hai","✅ Control saved — now live in the app"],
+ ctlOn:["ON","ON"], ctlOff:["OFF","OFF"],
+ ctlGroupEarn:["Kamai wale feature (Earn)","Earning features"],
+ ctlGroupGames:["Games","Games"],
+ ctlGroupSocial:["Social / Content","Social / Content"],
+ ctlGroupWallet:["Wallet / Exchange cards","Wallet / Exchange cards"],
  ownerOnly:["Owner only","Owner only"],
  backendVerified:["Backend verified","Backend verified"],
  demoText:["Backend connected nahi hai. Numbers demo hain, asli data nahi.","Backend is not connected. Numbers are demo, not real data."],
@@ -857,7 +916,7 @@ const STR = {
  pendingVer:["Pending Verifications","Pending Verifications"],
  promoCodes:["Promo Codes","Promo Codes"],
  promoCreate:["Naya promo code banao","Create a new promo code"],
- promoSub:["Code banao aur channel par post karo. Users app ke Tasks mein code daal kar FC points paayenge. Reward: 20/30/50/100 FC.","Create a code and post it on the channel. Users enter it in the app Tasks to get FC points. Rewards: 20/30/50/100 FC."],
+ promoSub:["Code banao aur channel par post karo. Users app ke Tasks mein code daal kar FC points paayenge. Reward: 50/100/150/200 FC.","Create a code and post it on the channel. Users enter it in the app Tasks to get FC points. Rewards: 50/100/150/200 FC."],
  promoMaxUses:["Kitne users use kar sakte hain","How many users can use it"],
  promoHours:["Kitne ghante valid","Valid for how many hours"],
  promoMake:["🎟️ Code banao","🎟️ Create code"],
@@ -1184,6 +1243,7 @@ function setLang(lang){
   if (lastEventsPolls) renderEventsPolls(lastEventsPolls);
   if (lastBlogPosts) renderBlogAdmin(lastBlogPosts);
   try { ifaceRenderTemplates(); } catch(e) {}
+  try { renderControl(); } catch(e) {}
   applyAdminI18n();
 }
 
@@ -1300,6 +1360,7 @@ function show(name){
   if (name==='ludo') loadLudo();
   if (name==='activity') loadActivity();
   if (name==='settings') loadSettings();
+  if (name==='control') loadControl();
   if (name==='interface') loadInterface();
   if (name==='broadcast'){ loadBroadcast(); loadReminderStats(); }
   if (name==='weekly') loadWeekly();
@@ -1764,6 +1825,108 @@ async function loadSettings(){
 }
 
 
+
+
+// ---------- Full Control Center (feature toggles + texts) ----------
+// Reward amounts yahan NAHI hain — woh auto system mein fixed hain.
+const FEATURE_DEFS = [
+ ['ctlGroupEarn', [
+   ['mining','⛏️ Mining','⛏️ Mining'], ['spin','🎡 Daily Spin','🎡 Daily Spin'],
+   ['quiz','❓ Daily Quiz','❓ Daily Quiz'], ['chest','🎁 Mystery Chest','🎁 Mystery Chest'],
+   ['checkin','📅 Daily Check-in / Streak','📅 Daily Check-in / Streak'],
+   ['promo','🎟️ Promo Code','🎟️ Promo Code'],
+   ['mystery_trail','🕵️ Mystery Trail / Secret hint','🕵️ Mystery Trail / Secret hints']]],
+ ['ctlGroupGames', [
+   ['ludo','🎲 Ludo Multiplayer','🎲 Ludo Multiplayer'],
+   ['snake','🐍 Snake','🐍 Snake'],
+   ['tournament','🏆 Tournament / Events','🏆 Tournament / Events'],
+   ['season_pass','🎫 Season Pass','🎫 Season Pass'],
+   ['squad','👥 Squad','👥 Squad']]],
+ ['ctlGroupSocial', [
+   ['blog','📰 Blog','📰 Blog'], ['poll','🗳️ Poll','🗳️ Poll'],
+   ['referral','👥 Referral (Refer & Earn)','👥 Referral (Refer & Earn)'],
+   ['leaderboard','🏆 Leaderboard','🏆 Leaderboard'],
+   ['download','📲 Download App card','📲 Download App card']]],
+ ['ctlGroupWallet', [
+   ['shop','🛒 FC Shop','🛒 FC Shop'], ['gift','🎁 Gift FC','🎁 Gift FC'],
+   ['dollar','💵 Dollar Exchange card','💵 Dollar Exchange card'],
+   ['diamond','💎 Diamond Redeem card','💎 Diamond Redeem card'],
+   ['uc','🪖 UC Exchange card','🪖 UC Exchange card']]],
+];
+let controlCfg = null;
+function controlDefaults(){
+  const features={}; FEATURE_DEFS.forEach(([,items])=>items.forEach(([k])=>features[k]=true));
+  return { features, texts:{ welcome_text:'', maintenance_message:'' } };
+}
+function renderControl(){
+  const box=$('controlGroups'); if(!box) return;
+  if(!controlCfg) controlCfg=controlDefaults();
+  const en = curLang==='en';
+  box.innerHTML = FEATURE_DEFS.map(([groupKey,items])=>
+    '<h3 style="margin:16px 0 4px">'+esc(t(groupKey))+'</h3>'
+    + items.map(([key,hing,enLabel])=>{
+        const on = controlCfg.features[key] !== false;
+        return '<div class="ctlrow'+(on?'':' off')+'" data-ctl-row data-search="'
+          + esc((key+' '+hing+' '+enLabel).toLowerCase()) + '">'
+          + '<div class="grow"><b>'+esc(en?enLabel:hing)+'</b></div>'
+          + '<span class="ctlstate'+(on?' on':'')+'">'+(on?t('ctlOn'):t('ctlOff'))+'</span>'
+          + '<input type="checkbox" id="ctl-'+key+'" '+(on?'checked':'')
+          + ' onchange="controlToggle(\''+key+'\',this.checked)" aria-label="'+esc(en?enLabel:hing)+'">'
+          + '</div>';
+      }).join('')
+  ).join('');
+  const links=[['interface','🎨 '+t('ifaceCustomize')],['games','🔗 '+t('linksCats')],
+    ['blog','📰 '+t('blog')],['tasks','✅ '+t('tasks')],['users','👥 '+t('users')],
+    ['coins','🪙 '+t('coins')],['promo','🎟️ '+t('promoCodes')],
+    ['broadcast','📣 '+t('broadcast')],['events','🏆 '+t('eventsPolls')],
+    ['weekly','🏆 '+t('weekly')],['flags','🛡️ '+t('flags')],
+    ['settings','⚙️ '+t('settings')+' (maintenance / announcement / level gates)']];
+  const lb=$('controlLinks');
+  if(lb) lb.innerHTML=links.map(([v,label])=>
+    '<div class="ctlrow" data-ctl-row data-search="'+esc((v+' '+label).toLowerCase())+'">'
+    +'<div class="grow"><b>'+esc(label)+'</b></div>'
+    +'<button class="btn sm secondary" onclick="show(\''+v+'\')">›</button></div>').join('');
+  const q=$('controlSearch'); if(q && q.value) filterControl(q.value);
+}
+function controlToggle(key,on){
+  if(!controlCfg) controlCfg=controlDefaults();
+  controlCfg.features[key]=!!on; renderControl();
+}
+function filterControl(q){
+  const needle=String(q||'').trim().toLowerCase();
+  document.querySelectorAll('[data-ctl-row]').forEach(row=>{
+    row.style.display = (!needle || (row.dataset.search||'').includes(needle)) ? '' : 'none';
+  });
+}
+async function loadControl(){
+  if(DEMO){ controlCfg=controlDefaults(); renderControl(); return; }
+  try{ const r=await api('/api/admin/settings');
+    const raw=(r.settings||{}).feature_config;
+    const parsed = raw ? (typeof raw==='string' ? JSON.parse(raw) : raw) : null;
+    controlCfg = controlDefaults();
+    if(parsed && parsed.features)
+      Object.keys(controlCfg.features).forEach(k=>{
+        if(parsed.features[k]!==undefined) controlCfg.features[k]=parsed.features[k]!==false; });
+    if(parsed && parsed.texts) controlCfg.texts={
+      welcome_text:String(parsed.texts.welcome_text||''),
+      maintenance_message:String(parsed.texts.maintenance_message||'') };
+    $('ctlWelcomeText').value=controlCfg.texts.welcome_text;
+    $('ctlMaintMsg').value=controlCfg.texts.maintenance_message;
+    renderControl();
+  }catch(e){ showErr(e); }
+}
+async function saveControl(){
+  if(DEMO){ toast(t('demoAction')); return; }
+  if(!controlCfg) controlCfg=controlDefaults();
+  FEATURE_DEFS.forEach(([,items])=>items.forEach(([k])=>{
+    const el=$('ctl-'+k); if(el) controlCfg.features[k]=el.checked; }));
+  controlCfg.texts={ welcome_text:$('ctlWelcomeText').value.trim().slice(0,80),
+    maintenance_message:$('ctlMaintMsg').value.trim().slice(0,200) };
+  try{ await api('/api/admin/settings',{method:'POST',
+      body:JSON.stringify({settings:{feature_config:controlCfg}})});
+    toast(t('controlSaved')); renderControl();
+  }catch(e){ toast(t('fail')+e.message); }
+}
 
 // ---------- Interface Customize (full theme templates + manual) ----------
 // Har theme PURA theme hai: rang + button/banner gradient +
