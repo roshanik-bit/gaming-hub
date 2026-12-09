@@ -1,7 +1,7 @@
 {
   "name": "Mayur Cash",
   "short_name": "Mayur Cash",
-  "description": "Play games, complete tasks, mining, promo codes aur MC coins kamao — browser aur Telegram dono mein same account.",
+  "description": "Play games, complete tasks, mining, promo codes aur Mayur Coins kamao — browser aur Telegram dono mein same account.",
   "lang": "hi-Latn",
   "start_url": "./index.html",
   "scope": "./",
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "name": "Refer & Earn MC",
+      "name": "Refer & Earn Mayur Coin",
       "short_name": "Refer",
       "url": "./index.html?view=referral",
       "icons": [

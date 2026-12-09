@@ -387,7 +387,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
   <div class="navgroup" data-i="navUsers">Users / Coins</div>
   <button data-v="users" onclick="show('users')">👥 <span data-i="users">Users</span></button>
   <button data-v="coins" onclick="show('coins')"><span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><path class="cgem" d="M12 6.1 15.9 10 12 17.9 8.1 10Z"/><path class="cgemtop" d="M8.1 10h7.8L12 6.1Z"/><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/></svg></span> <span data-i="coins">Coins</span></button>
-  <button data-v="shop" onclick="show('shop')">🛒 <span data-i="shopPrices">MC Shop Prices</span></button>
+  <button data-v="shop" onclick="show('shop')">🛒 <span data-i="shopPrices">Mayur Coin Shop Prices</span></button>
   <button data-v="referrals" onclick="show('referrals')">🔗 <span data-i="referrals">Referrals</span></button>
   <button data-v="growth" onclick="show('growth')">🚀 <span data-i="growth">Growth / Followers</span></button>
   <button data-v="weekly" onclick="show('weekly')">🏆 <span data-i="weekly">Weekly Prize</span></button>
@@ -468,11 +468,11 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
   </div>
  </section>
 
- <section id="view-shop" class="view"><h1 data-i="shopPrices">MC Shop Prices</h1>
-  <p class="muted" data-i="shopPricesSub">Shop ke saare items, prices aur asli sales — prices server par fixed hain, yahan sirf view hai. MC non-cash points hain.</p>
+ <section id="view-shop" class="view"><h1 data-i="shopPrices">Mayur Coin Shop Prices</h1>
+  <p class="muted" data-i="shopPricesSub">Shop ke saare items, prices aur asli sales — prices server par fixed hain, yahan sirf view hai. Mayur Coin non-cash points hain.</p>
   <div class="grid" id="shopStatsGrid"></div>
   <div class="card tblwrap"><table><thead><tr>
-   <th>Item</th><th data-i="category">Category</th><th>Price (MC)</th><th>Max</th><th data-i="shopPurchases">Purchases</th><th data-i="shopOwners">Owners</th><th data-i="shopSink">MC Sink</th>
+   <th>Item</th><th data-i="category">Category</th><th>Price (Mayur Coin)</th><th>Max</th><th data-i="shopPurchases">Purchases</th><th data-i="shopOwners">Owners</th><th data-i="shopSink">Mayur Coin Sink</th>
   </tr></thead><tbody id="shopBody"><tr><td colspan="7" class="muted">…</td></tr></tbody></table></div>
   <p><button class="btn sm secondary" onclick="loadShopAdmin()" data-i="refresh">↻ Refresh</button></p>
  </section>
@@ -485,7 +485,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
    </div>
    <label data-i="description">Description</label><input id="taskDesc">
    <div class="row">
-    <div><label data-i="rewardFc">Reward (MC)</label><input id="taskReward" inputmode="numeric" placeholder="10"></div>
+    <div><label data-i="rewardFc">Reward (Mayur Coin)</label><input id="taskReward" inputmode="numeric" placeholder="10"></div>
     <div><label data-i="dailyLimit">Daily limit</label><input id="taskLimit" inputmode="numeric" value="1"></div>
     <div><label>Status</label><select id="taskActive">
      <option value="1" data-i="active">Active</option><option value="0" data-i="inactive">Inactive</option></select></div>
@@ -563,11 +563,11 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
 
  <section id="view-promo" class="view"><h1>🎟️ <span data-i="promoCodes">Promo Codes</span></h1>
   <div class="card"><h3 data-i="promoCreate">Naya promo code banao</h3>
-   <p class="muted" data-i="promoSub">Code banao aur channel par post karo. Users app ke Tasks mein code daal kar MC points paayenge. Reward: 50/100/150/200 MC.</p>
+   <p class="muted" data-i="promoSub">Code banao aur channel par post karo. Users app ke Tasks mein code daal kar Mayur Coin points paayenge. Reward: 50/100/150/200 Mayur Coin.</p>
    <div class="row">
-    <div><label data-i="rewardFc">Reward (MC)</label><select id="promoReward">
-      <option value="50">50 MC</option><option value="100" selected>100 MC</option>
-      <option value="150">150 MC</option><option value="200">200 MC</option>
+    <div><label data-i="rewardFc">Reward (Mayur Coin)</label><select id="promoReward">
+      <option value="50">50 Mayur Coin</option><option value="100" selected>100 Mayur Coin</option>
+      <option value="150">150 Mayur Coin</option><option value="200">200 Mayur Coin</option>
      </select></div>
     <div><label data-i="promoMaxUses">Kitne users use kar sakte hain</label><input id="promoMaxUses" value="50" inputmode="numeric"></div>
     <div><label data-i="promoHours">Kitne ghante valid</label><input id="promoHours" value="2" inputmode="numeric"></div>
@@ -596,14 +596,14 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
  <section id="view-activity" class="view"><h1>🔔 <span data-i="activityLog">Activity Log</span></h1>
   <p class="muted" data-i="activitySub">Sab users ke haal ke claims aur coin changes (sirf admin ko dikhta hai).</p>
   <div class="card tblwrap"><table><thead><tr>
-   <th data-i="userCol">User</th><th>Type</th><th>MC</th><th data-i="description">Description</th><th data-i="date">Date</th>
+   <th data-i="userCol">User</th><th>Type</th><th>Mayur Coin</th><th data-i="description">Description</th><th data-i="date">Date</th>
   </tr></thead><tbody id="activityBody"></tbody></table></div>
   <button class="btn sm secondary" onclick="loadActivity()" data-i="refresh">↻ Refresh</button>
  </section>
 
  <section id="view-referrals" class="view"><h1 data-i="referrals">Referrals</h1>
   <div class="card tblwrap"><table><thead><tr>
-   <th data-i="referrer">Referrer</th><th data-i="referred">Referred</th><th>Status</th><th data-i="rewardFc">Reward (MC)</th><th data-i="date">Date</th>
+   <th data-i="referrer">Referrer</th><th data-i="referred">Referred</th><th>Status</th><th data-i="rewardFc">Reward (Mayur Coin)</th><th data-i="date">Date</th>
   </tr></thead><tbody id="refBody"></tbody></table></div>
  </section>
 
@@ -615,7 +615,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
    <div id="growthChecklist"><p class="muted">…</p></div></div>
   <div class="card"><h3 data-i="growthTemplates">📣 Channel Post Templates (copy karke post karo)</h3>
    <div id="growthTemplates"><p class="muted">…</p></div></div>
-  <div class="card"><h3 data-i="contestPrizes">🏆 Invite Contest Prize config (MC)</h3>
+  <div class="card"><h3 data-i="contestPrizes">🏆 Invite Contest Prize config (Mayur Coin)</h3>
    <div class="row">
     <div><label>🥇 Rank 1</label><input id="contestPrize1" value="3000" inputmode="numeric"></div>
     <div><label>🥈 Rank 2</label><input id="contestPrize2" value="2000" inputmode="numeric"></div>
@@ -647,7 +647,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
 
  <section id="view-weekly" class="view"><h1>🏆 <span data-i="weekly">Weekly Prize</span></h1>
   <p class="muted" data-i="weeklySub">Hafta Monday–Sunday (IST). Top 3 weekly earners ko prize — pehle winners record karo, phir pay karo ya user khud app se claim karega.</p>
-  <div class="card"><h3 data-i="weeklyPrizes">Prize config (MC)</h3>
+  <div class="card"><h3 data-i="weeklyPrizes">Prize config (Mayur Coin)</h3>
    <div class="row">
     <div><label>🥇 Rank 1</label><input id="weeklyPrize1" value="2000" inputmode="numeric"></div>
     <div><label>🥈 Rank 2</label><input id="weeklyPrize2" value="1200" inputmode="numeric"></div>
@@ -670,7 +670,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
 
 
  <section id="view-events" class="view"><h1>🏆 <span data-i="eventsPolls">Events / Polls</span></h1>
-  <p class="muted" data-i="eventsSub">Tournament event banao — users Tasks mein join karenge, event ke dauraan ki kamai par leaderboard banega, khatm hone par Top 3 ko prize MC pay karo. Poll Home par dikhega, ek user ek vote.</p>
+  <p class="muted" data-i="eventsSub">Tournament event banao — users Tasks mein join karenge, event ke dauraan ki kamai par leaderboard banega, khatm hone par Top 3 ko prize Mayur Coin pay karo. Poll Home par dikhega, ek user ek vote.</p>
   <div class="card"><h3 data-i="eventCreate">Naya tournament event</h3>
    <label data-i="eventTitle">Event title</label>
    <input id="evTitle" maxlength="80" data-ph="eventTitlePh" placeholder="Weekend Tournament">
@@ -681,9 +681,9 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
     <div><label data-i="eventEnd">Khatm (tumhare time par)</label><input id="evEnd" type="datetime-local"></div>
    </div>
    <div class="row">
-    <div><label>🥇 <span data-i="prizeFc">Prize (MC)</span></label><input id="evPrize1" value="2000" inputmode="numeric"></div>
-    <div><label>🥈 <span data-i="prizeFc">Prize (MC)</span></label><input id="evPrize2" value="1200" inputmode="numeric"></div>
-    <div><label>🥉 <span data-i="prizeFc">Prize (MC)</span></label><input id="evPrize3" value="600" inputmode="numeric"></div>
+    <div><label>🥇 <span data-i="prizeFc">Prize (Mayur Coin)</span></label><input id="evPrize1" value="2000" inputmode="numeric"></div>
+    <div><label>🥈 <span data-i="prizeFc">Prize (Mayur Coin)</span></label><input id="evPrize2" value="1200" inputmode="numeric"></div>
+    <div><label>🥉 <span data-i="prizeFc">Prize (Mayur Coin)</span></label><input id="evPrize3" value="600" inputmode="numeric"></div>
    </div>
    <br><button class="btn gold" onclick="createEvent()" data-i="eventMake">🏆 Event banao</button>
   </div>
@@ -753,7 +753,7 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
     <input type="range" id="ifaceGlow" min="0" max="100" step="5" oninput="ifaceManual()">
     <label data-i="ifaceTitle">App title</label><input id="ifaceTitle" maxlength="40" oninput="ifacePreview()">
     <label data-i="ifaceTagline">Tagline</label><input id="ifaceTagline" maxlength="80" oninput="ifacePreview()">
-    <label data-i="ifaceBannerText">Banner text</label><input id="ifaceBannerText" maxlength="120" data-ph="bannerTextPh" placeholder="🎮 Play games, complete tasks, earn MC!" oninput="ifacePreview()">
+    <label data-i="ifaceBannerText">Banner text</label><input id="ifaceBannerText" maxlength="120" data-ph="bannerTextPh" placeholder="🎮 Play games, complete tasks, earn Mayur Coin!" oninput="ifacePreview()">
     <label data-i="ifaceBannerImg">Banner photo upload</label>
     <input type="file" id="ifaceBannerFile" accept="image/png,image/jpeg,image/webp" onchange="ifaceImageFile(this,'banner')">
     <input id="ifaceBannerUrl" data-ph="bannerUrlPh" placeholder="https://… banner image URL (optional)" oninput="ifaceImageUrl('banner')">
@@ -842,15 +842,15 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
    <label data-i="channelUser">Telegram channel username (bina @)</label><input id="setChannel" placeholder="GamingHubOfficialChannel">
    <label data-i="supportLink">Support link</label><input id="setSupport" placeholder="https://t.me/...">
    <div class="row">
-    <div><label data-i="refReward">Referral reward — dost bulane wale ko (MC)</label><input id="setRefReward" value="50" inputmode="numeric"></div>
-    <div><label data-i="refNewReward">Referral reward — naye dost ko (MC)</label><input id="setRefNewReward" value="50" inputmode="numeric"></div>
+    <div><label data-i="refReward">Referral reward — dost bulane wale ko (Mayur Coin)</label><input id="setRefReward" value="50" inputmode="numeric"></div>
+    <div><label data-i="refNewReward">Referral reward — naye dost ko (Mayur Coin)</label><input id="setRefNewReward" value="50" inputmode="numeric"></div>
    </div>
    <p class="muted" data-i="refBothHint">Dono reward tab milte hain jab naya dost channel join + verify kar le. Sirf ek baar.</p>
    <div class="row">
     <div><label>💎 <span data-i="diamondGate">Diamond unlock level</span></label><input id="setDiamondGate" value="50" inputmode="numeric"></div>
     <div><label>🪖 <span data-i="ucGate">UC unlock level (PUBG + BGMI)</span></label><input id="setUcGate" value="50" inputmode="numeric"></div>
     <div><label>💵 <span data-i="dollarGate">Dollar unlock level</span></label><input id="setDollarGate" value="100" inputmode="numeric"></div>
-    <div><label>🎯 <span data-i="dailyTarget">Daily target (MC)</span></label><input id="setDailyTarget" value="500" inputmode="numeric"></div>
+    <div><label>🎯 <span data-i="dailyTarget">Daily target (Mayur Coin)</span></label><input id="setDailyTarget" value="500" inputmode="numeric"></div>
    </div>
    <label>🔐 Google Login Client ID</label>
    <input id="setGoogleClientId" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off">
@@ -901,13 +901,13 @@ const STR = {
  dashboard:["Dashboard","Dashboard"],
  users:["Users","Users"],
  coins:["Coins","Coins"],
- shopPrices:["MC Shop Prices","MC Shop Prices"],
- shopPricesSub:["Shop ke saare items, prices aur asli sales — prices server par fixed hain, yahan sirf view hai. MC non-cash points hain.","All shop items, prices and real sales — prices are fixed on the server, this is a view only. MC are non-cash points."],
+ shopPrices:["Mayur Coin Shop Prices","Mayur Coin Shop Prices"],
+ shopPricesSub:["Shop ke saare items, prices aur asli sales — prices server par fixed hain, yahan sirf view hai. Mayur Coin non-cash points hain.","All shop items, prices and real sales — prices are fixed on the server, this is a view only. Mayur Coin are non-cash points."],
  shopPurchases:["Purchases","Purchases"],
  shopOwners:["Owners","Owners"],
- shopSink:["MC Sink","MC Sink"],
+ shopSink:["Mayur Coin Sink","Mayur Coin Sink"],
  shopTotalPurchases:["Total Purchases","Total Purchases"],
- shopTotalSink:["Total MC Sink","Total MC Sink"],
+ shopTotalSink:["Total Mayur Coin Sink","Total Mayur Coin Sink"],
  shopMysteryOpens:["Mystery Box Opens","Mystery Box Opens"],
  shopMysteryRewards:["Mystery Rewards Diye","Mystery Rewards Given"],
  tasks:["Tasks","Tasks"],
@@ -926,7 +926,7 @@ const STR = {
  removeLogo:["Logo hatao","Remove logo"],
  logoTooBig:["Logo photo bahut badi hai — chhoti photo chuno","Logo photo is too large — pick a smaller photo"],
  logoBad:["Logo sahi nahi hai — photo, https image URL ya emoji do","Invalid logo — give a photo, https image URL or emoji"],
- catWhere:["🎮 Games = Home top 1:1 tile + Games tab top + game page + Tasks mein daily task (5 min khelo, +30 MC) • 📲 Apps = Download App card • 🔗 Social = Settings + Home neeche • 🎁 Offers = Tasks • 📌 Other = Home neeche","🎮 Games = Home top 1:1 tile + Games tab top + game page + daily task in Tasks (play 5 min, +30 MC) • 📲 Apps = Download App card • 🔗 Social = Settings + Home bottom • 🎁 Offers = Tasks • 📌 Other = Home bottom"],
+ catWhere:["🎮 Games = Home top 1:1 tile + Games tab top + game page + Tasks mein daily task (5 min khelo, +30 Mayur Coin) • 📲 Apps = Download App card • 🔗 Social = Settings + Home neeche • 🎁 Offers = Tasks • 📌 Other = Home neeche","🎮 Games = Home top 1:1 tile + Games tab top + game page + daily task in Tasks (play 5 min, +30 Mayur Coin) • 📲 Apps = Download App card • 🔗 Social = Settings + Home bottom • 🎁 Offers = Tasks • 📌 Other = Home bottom"],
  allCatLinks:["Saare category links — Customize / Edit / Delete","All category links — Customize / Edit / Delete"],
  customizeHint:["Neeche har link par ✏️ Customize / Edit, Band/Chalu aur 🗑️ Delete button hai — naam, logo, link, button text, category sab badal sakte ho. Naya link sabse upar aayega — ⬆️ Upar / ⬇️ Niche se order adjust karo.","Every link below has ✏️ Customize / Edit, Disable/Enable and 🗑️ Delete buttons — change name, logo, link, button text and category. A new link appears at the top — adjust order with ⬆️ Up / ⬇️ Down."],
  saveChanges:["💾 Changes Save Karo — App Mein Live","💾 Save Changes — Live in App"],
@@ -949,7 +949,7 @@ const STR = {
  growthSub:["Asli followers badhao — fake followers/bots kabhi nahi. Join tasks, weekly invite contest aur roz ke channel posts se growth hoga.","Grow real followers — never fake followers/bots. Growth comes from join tasks, the weekly invite contest and daily channel posts."],
  growthChecklist:["✅ Growth Checklist (roz / hafte ke kaam)","✅ Growth Checklist (daily / weekly actions)"],
  growthTemplates:["📣 Channel Post Templates (copy karke post karo)","📣 Channel Post Templates (copy and post)"],
- contestPrizes:["🏆 Invite Contest Prize config (MC)","🏆 Invite Contest Prize config (MC)"],
+ contestPrizes:["🏆 Invite Contest Prize config (Mayur Coin)","🏆 Invite Contest Prize config (Mayur Coin)"],
  contestStandings:["🏆 Invite Contest Standings","🏆 Invite Contest Standings"],
  contestWinners:["Contest Winners","Contest Winners"],
  growthCopy:["📋 Copy karo","📋 Copy"], growthCopied:["Copy ho gaya — channel par paste karo","Copied — paste it in the channel"],
@@ -1007,7 +1007,7 @@ const STR = {
  taskForm:["Task banao / edit karo","Create / edit task"],
  taskName:["Task name","Task name"],
  description:["Description","Description"],
- rewardFc:["Reward (MC)","Reward (MC)"],
+ rewardFc:["Reward (Mayur Coin)","Reward (Mayur Coin)"],
  dailyLimit:["Daily limit","Daily limit"],
  active:["Active","Active"],
  inactive:["Inactive","Inactive"],
@@ -1031,7 +1031,7 @@ const STR = {
  welcomeMsg:["Welcome message","Welcome message"],
  channelUser:["Telegram channel username (bina @)","Telegram channel username (without @)"],
  supportLink:["Support link","Support link"],
- refReward:["Referral reward — dost bulane wale ko (MC)","Referral reward — to the inviter (MC)"],
+ refReward:["Referral reward — dost bulane wale ko (Mayur Coin)","Referral reward — to the inviter (Mayur Coin)"],
  maintenance:["Maintenance mode","Maintenance mode"],
  saveSettings:["Settings save karo","Save Settings"],
  cancel:["Cancel","Cancel"],
@@ -1069,7 +1069,7 @@ const STR = {
  pendingVer:["Pending Verifications","Pending Verifications"],
  promoCodes:["Promo Codes","Promo Codes"],
  promoCreate:["Naya promo code banao","Create a new promo code"],
- promoSub:["Code banao aur channel par post karo. Users app ke Tasks mein code daal kar MC points paayenge. Reward: 50/100/150/200 MC.","Create a code and post it on the channel. Users enter it in the app Tasks to get MC points. Rewards: 50/100/150/200 MC."],
+ promoSub:["Code banao aur channel par post karo. Users app ke Tasks mein code daal kar Mayur Coin points paayenge. Reward: 50/100/150/200 Mayur Coin.","Create a code and post it on the channel. Users enter it in the app Tasks to get Mayur Coin points. Rewards: 50/100/150/200 Mayur Coin."],
  promoMaxUses:["Kitne users use kar sakte hain","How many users can use it"],
  promoHours:["Kitne ghante valid","Valid for how many hours"],
  promoMake:["🎟️ Code banao","🎟️ Create code"],
@@ -1095,7 +1095,7 @@ const STR = {
  diamondGate:["Diamond unlock level","Diamond unlock level"],
  ucGate:["UC unlock level (PUBG + BGMI)","UC unlock level (PUBG + BGMI)"],
  dollarGate:["Dollar unlock level","Dollar unlock level"],
- dailyTarget:["Daily target (MC)","Daily target (MC)"],
+ dailyTarget:["Daily target (Mayur Coin)","Daily target (Mayur Coin)"],
  announcement:["Announcement (app mein dikhega)","Announcement (shown in app)"],
  announcementPh:["Announcement likho — khaali chhodo to kuch nahi dikhega","Write an announcement — leave empty to hide"],
  enable:["Chalu karo","Enable"],
@@ -1109,7 +1109,7 @@ const STR = {
  backToApp:["‹ App par wapas","‹ Back to App"],
  analytics:["Analytics (pichhle 7 din)","Analytics (last 7 days)"],
  chartNewUsers:["Naye users / din","New users / day"],
- chartCoins:["Diye gaye MC / din","MC given / day"],
+ chartCoins:["Diye gaye Mayur Coin / din","Mayur Coin given / day"],
  chartClaims:["Claims / din","Claims / day"],
  analyticsEmpty:["Chart ke liye data nahi mila — naya Worker deploy karne par asli 7 din ka data dikhega.","No chart data yet — deploy the new Worker to see real 7-day data."],
  exportCsv:["⬇️ Users CSV Export Karo","⬇️ Export Users CSV"],
@@ -1122,7 +1122,7 @@ const STR = {
  channelJoinedUsers:["Channel join kiye users","Channel-joined users"],
  codesJoinedUsers:["Codes channel join kiye users","Codes-channel-joined users"],
  channelNotJoinedUsers:["Channel join NAHI kiye users","Users NOT channel-joined"],
- coinsToday:["Aaj diye MC","MC given today"],
+ coinsToday:["Aaj diye Mayur Coin","Mayur Coin given today"],
  claimsTodayStat:["Aaj ke claims","Claims today"],
  badgesClaimed:["Claim hue badges","Badges claimed"],
  ludoWins:["Ludo jeet","Ludo wins"],
@@ -1146,7 +1146,7 @@ const STR = {
  optedUsers:["Opt-in users","Opted-in users"],
  weekly:["Weekly Prize","Weekly Prize"],
  weeklySub:["Hafta Monday–Sunday (IST). Top 3 weekly earners ko prize — pehle winners record karo, phir pay karo ya user khud app se claim karega.","Week is Monday–Sunday (IST). Top 3 weekly earners win prizes — record the winners first, then pay them or let users claim in the app."],
- weeklyPrizes:["Prize config (MC)","Prize config (MC)"],
+ weeklyPrizes:["Prize config (Mayur Coin)","Prize config (Mayur Coin)"],
  weeklyStandings:["Standings","Standings"],
  weeklyRecord:["🏆 Pichhle hafte ke winners record karo","🏆 Record last week's winners"],
  weeklyWinners:["Winners","Winners"],
@@ -1162,17 +1162,17 @@ const STR = {
  flagResolve:["Resolve karo","Resolve"],
  flagResolved:["✅ Flag resolve ho gaya","✅ Flag resolved"],
  openFlags:["Khule flags","Open flags"],
- refNewReward:["Referral reward — naye dost ko (MC)","Referral reward — to the new friend (MC)"],
+ refNewReward:["Referral reward — naye dost ko (Mayur Coin)","Referral reward — to the new friend (Mayur Coin)"],
  refBothHint:["Dono reward tab milte hain jab naya dost channel join + verify kar le. Sirf ek baar.","Both rewards are paid when the new friend joins + verifies the channel. Once only."],
  promoUsedStat:["Promo use hue","Promo redemptions"],
  eventsPolls:["Events / Polls","Events / Polls"],
- eventsSub:["Tournament event banao — users Tasks mein join karenge, event ke dauraan ki kamai par leaderboard banega, khatm hone par Top 3 ko prize MC pay karo. Poll Home par dikhega, ek user ek vote.","Create a tournament event — users join in Tasks, the leaderboard counts earnings during the event, and you pay prize MC to the Top 3 after it ends. Polls show on Home, one vote per user."],
+ eventsSub:["Tournament event banao — users Tasks mein join karenge, event ke dauraan ki kamai par leaderboard banega, khatm hone par Top 3 ko prize Mayur Coin pay karo. Poll Home par dikhega, ek user ek vote.","Create a tournament event — users join in Tasks, the leaderboard counts earnings during the event, and you pay prize Mayur Coin to the Top 3 after it ends. Polls show on Home, one vote per user."],
  eventCreate:["Naya tournament event","New tournament event"],
  eventTitle:["Event title","Event title"],
  eventTitlePh:["Weekend Tournament","Weekend Tournament"],
  eventStart:["Shuru (tumhare time par)","Starts (your time)"],
  eventEnd:["Khatm (tumhare time par)","Ends (your time)"],
- prizeFc:["Prize (MC)","Prize (MC)"],
+ prizeFc:["Prize (Mayur Coin)","Prize (Mayur Coin)"],
  eventMake:["🏆 Event banao","🏆 Create event"],
  eventList:["Events","Events"],
  eventCreated:["✅ Event ban gaya — users Tasks mein join kar sakte hain","✅ Event created — users can join in Tasks"],
@@ -1267,7 +1267,7 @@ const STR = {
  confirmWord:["Confirm","Confirm"],
  bannerUrlPh:["https://… banner image URL (optional)","https://… banner image URL (optional)"],
  logoUrlPh:["https://… logo image URL (optional)","https://… logo image URL (optional)"],
- bannerTextPh:["🎮 Play games, complete tasks, earn MC!","🎮 Play games, complete tasks, earn MC!"],
+ bannerTextPh:["🎮 Play games, complete tasks, earn Mayur Coin!","🎮 Play games, complete tasks, earn Mayur Coin!"],
  prevPage:["Pichhla page (Back)","Previous page (Back)"],
  nextPage:["Agla page (Next)","Next page"],
  blog:["Blog","Blog"],
@@ -1624,7 +1624,7 @@ function confirmCoins(){
   const id=$('coinTgId').value.trim(), amt=Number($('coinAmount').value), reason=$('coinReason').value.trim();
   if(!id || !amt || !reason){ toast(t('fillAll')); return; }
   $('confirmTitle').textContent=t('confirmCoinsT');
-  $('confirmText').textContent=`${amt>0?'+':''}${amt} MC → ${id.startsWith('#') ? 'User '+id : 'Telegram ID '+id} • ${reason}`;
+  $('confirmText').textContent=`${amt>0?'+':''}${amt} Mayur Coin → ${id.startsWith('#') ? 'User '+id : 'Telegram ID '+id} • ${reason}`;
   $('confirmModal').style.display='flex';
   $('confirmYes').onclick=()=>{ closeConfirm(); adjustCoins(); };
 }
@@ -1851,7 +1851,7 @@ async function createPromo(){
     toast(t('promoDone'));
     $('promoNew').innerHTML =
      `<div class="linkrow" style="margin-top:12px"><div><b style="font-size:22px;letter-spacing:1px">${esc(r.code)}</b><br>
-      <span class="muted">+${esc(r.reward_fc)} MC • 0/${esc(r.max_uses)} ${t('promoUsed')} • ${t('promoExpires')} ${esc(r.expires_at)} UTC</span></div>
+      <span class="muted">+${esc(r.reward_fc)} Mayur Coin • 0/${esc(r.max_uses)} ${t('promoUsed')} • ${t('promoExpires')} ${esc(r.expires_at)} UTC</span></div>
       <button class="btn sm gold" onclick="copyPromo('${esc(r.code)}')">${t('promoCopy')}</button></div>`;
     loadPromos();
   }catch(e){ toast(t('fail')+e.message); }
@@ -1867,7 +1867,7 @@ function renderPromos(promos){
   $('promoList').innerHTML = promos.length ? promos.map(x=>{
     const dead = !x.is_active || x.expires_at<=now || x.used_count>=x.max_uses;
     return `<div class="linkrow"><div><b>${esc(x.code)}</b> <span class="pill ${dead?'pend':'live'}">${dead?t('promoExpired'):t('live')}</span><br>
-     <span class="muted">+${esc(x.reward_fc)} MC • ${esc(x.used_count)}/${esc(x.max_uses)} ${t('promoUsed')} • ${t('promoExpires')} ${esc(x.expires_at)} UTC</span></div>
+     <span class="muted">+${esc(x.reward_fc)} Mayur Coin • ${esc(x.used_count)}/${esc(x.max_uses)} ${t('promoUsed')} • ${t('promoExpires')} ${esc(x.expires_at)} UTC</span></div>
      <div style="display:flex;gap:6px"><button class="btn sm secondary" onclick="copyPromo('${esc(x.code)}')">${t('promoCopy')}</button>
      ${x.is_active?`<button class="btn sm danger" onclick="disablePromo('${esc(x.code)}')">${t('disable')}</button>`:''}</div></div>`;}).join('')
    : `<p class="muted">${t('promoNone')}</p>`;
@@ -1913,7 +1913,7 @@ async function loadTasks(){
   try{ const r=await api('/api/admin/tasks');
     $('taskList').innerHTML=(r.tasks||[]).map(x=>
      `<div class="linkrow"><div><b>${esc(x.name)}</b> <span class="pill ${x.is_active?'live':'pend'}">${x.is_active?t('active'):t('inactive')}</span><br>
-      <span class="muted">${esc(x.slug)} • +${esc(x.reward)} MC • ${esc(x.completions_today)} ${t('claimsToday')} • Σ ${esc(x.completions_total)}</span></div>
+      <span class="muted">${esc(x.slug)} • +${esc(x.reward)} Mayur Coin • ${esc(x.completions_today)} ${t('claimsToday')} • Σ ${esc(x.completions_total)}</span></div>
       <button class="btn sm secondary" onclick="editTask(${Number(x.id)},'${esc(x.slug)}','${esc(x.name)}',${Number(x.reward)},${Number(x.daily_limit)},${x.is_active?1:0})">✏️</button></div>`).join('')
      || `<p class="muted">${t('noData')}</p>`;
   }catch(e){ $('taskList').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
@@ -1942,13 +1942,13 @@ async function loadFreeFire(){
       <span class="muted">${esc(x.slug)} • ${esc(x.claims_today)} ${t('claimsToday')} • Σ ${esc(x.claims_total)}</span></div>
       <div style="display:flex;gap:6px;align-items:center">
        <input id="ffReward${Number(x.id)}" value="${esc(x.reward)}" inputmode="numeric" style="width:76px;padding:8px">
-       <button class="btn sm" onclick="saveFfReward(${Number(x.id)},'${esc(x.slug)}','${esc(x.name)}',${Number(x.daily_limit)},${x.is_active?1:0})">MC</button>
+       <button class="btn sm" onclick="saveFfReward(${Number(x.id)},'${esc(x.slug)}','${esc(x.name)}',${Number(x.daily_limit)},${x.is_active?1:0})">Mayur Coin</button>
        <button class="btn sm ${x.is_active?'danger':'secondary'}" onclick="toggleTask(${Number(x.id)},'${esc(x.slug)}','${esc(x.name)}',${Number(x.reward)},${Number(x.daily_limit)},${x.is_active?0:1})">${x.is_active?t('disable'):t('enable')}</button>
       </div></div>`).join('') || `<p class="muted">${t('noData')}</p>`;
     const tbl=(rows,cols)=>rows.length?`<div class="tblwrap"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`:`<div class="emptystate">📭<br>${t('noData')}</div>`;
     $('ffClaims').innerHTML=tbl((r.claims||[]).map(c=>
-     `<tr><td>${esc(c.first_name||'')} <span class="muted">@${esc(c.username||'-')}</span></td><td>${esc(c.name)}</td><td>+${esc(c.reward)} MC</td><td>${esc(c.free_fire_uid||'-')}</td><td>${esc(c.created_at)}</td></tr>`),
-     [t('userCol'),'Task','MC','UID',t('date')]);
+     `<tr><td>${esc(c.first_name||'')} <span class="muted">@${esc(c.username||'-')}</span></td><td>${esc(c.name)}</td><td>+${esc(c.reward)} Mayur Coin</td><td>${esc(c.free_fire_uid||'-')}</td><td>${esc(c.created_at)}</td></tr>`),
+     [t('userCol'),'Task','Mayur Coin','UID',t('date')]);
     $('ffSessions').innerHTML=tbl((r.play_sessions||[]).map(c=>
      `<tr><td>${esc(c.first_name||'')} <span class="muted">@${esc(c.username||'-')}</span></td><td>${esc(c.slug)}</td><td>${esc(c.free_fire_uid||'-')}</td><td>${esc(c.started_at)} UTC</td></tr>`),
      [t('userCol'),'Task','UID',t('date')]);
@@ -1958,7 +1958,7 @@ async function loadLudo(){
   if(DEMO) return;
   try{ const r=await api('/api/admin/ludo');
     $('ludoWinners').innerHTML=(r.winners||[]).length?(r.winners).map(w=>
-     `<div class="linkrow"><div>🏆 <b>${esc(w.winner_name)}</b> <span class="muted">room ${esc(w.code)} • +${esc(w.reward_amount)} MC • ${esc((w.updated_at||'').slice(0,16))}</span></div></div>`).join('')
+     `<div class="linkrow"><div>🏆 <b>${esc(w.winner_name)}</b> <span class="muted">room ${esc(w.code)} • +${esc(w.reward_amount)} Mayur Coin • ${esc((w.updated_at||'').slice(0,16))}</span></div></div>`).join('')
      : `<p class="muted">${t('noData')}</p>`;
     $('ludoRooms').innerHTML=(r.rooms||[]).length?
      `<table><thead><tr><th>Code</th><th>Status</th><th>Host</th><th>Players</th><th>Winner</th><th>${t('date')}</th></tr></thead><tbody>`+
@@ -2023,7 +2023,7 @@ const FEATURE_DEFS = [
    ['leaderboard','🏆 Leaderboard','🏆 Leaderboard'],
    ['download','📲 Download App card','📲 Download App card']]],
  ['ctlGroupWallet', [
-   ['shop','🛒 MC Shop','🛒 MC Shop'], ['gift','🎁 Gift MC','🎁 Gift MC'],
+   ['shop','🛒 Mayur Coin Shop','🛒 Mayur Coin Shop'], ['gift','🎁 Gift Mayur Coin','🎁 Gift Mayur Coin'],
    ['dollar','💵 Dollar Exchange card','💵 Dollar Exchange card'],
    ['diamond','💎 Diamond Redeem card','💎 Diamond Redeem card'],
    ['uc','🪖 UC Exchange card','🪖 UC Exchange card']]],
@@ -2424,7 +2424,7 @@ function weeklyRowsHtml(rows){
   if(!rows || !rows.length) return `<p class="muted">${t('noData')}</p>`;
   return rows.map(x=>`<div class="linkrow"><div><b>#${esc(x.rank)}</b> ${esc(x.first_name||'Player')}
     <span class="muted">@${esc(x.username||'-')}</span></div>
-    <span class="pill live">${esc(x.weekly_earned)} MC</span></div>`).join('');
+    <span class="pill live">${esc(x.weekly_earned)} Mayur Coin</span></div>`).join('');
 }
 async function loadWeekly(){
   if(DEMO) return;
@@ -2441,8 +2441,8 @@ async function loadWeekly(){
     $('weeklyWinners').innerHTML=(r.winners||[]).map(w=>
      `<div class="linkrow"><div style="flex:2;min-width:200px"><b>${esc(w.week_start)} • #${esc(w.rank)}</b>
        ${esc(w.first_name||'Player')} <span class="muted">@${esc(w.username||'-')} • ${esc(w.telegram_id)}</span><br>
-       <span class="muted">${esc(w.weekly_earned)} MC ${t('thisWeek').toLowerCase()} • ${esc(w.status)}</span></div>
-      <span class="pill ${w.status==='pending'?'pend':'live'}">🏆 ${esc(w.prize)} MC</span>
+       <span class="muted">${esc(w.weekly_earned)} Mayur Coin ${t('thisWeek').toLowerCase()} • ${esc(w.status)}</span></div>
+      <span class="pill ${w.status==='pending'?'pend':'live'}">🏆 ${esc(w.prize)} Mayur Coin</span>
       ${w.status==='pending'?`<button class="btn sm gold" onclick="payWeekly('${esc(w.week_start)}',${Number(w.rank)})">${t('weeklyPay')}</button>`:''}
       </div>`).join('') || `<p class="muted">${t('weeklyNone')}</p>`;
   }catch(e){ $('weeklyStandings').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
@@ -2467,7 +2467,7 @@ async function payWeekly(weekStart, rank){
   if(DEMO){ toast(t('demoAction')); return; }
   try{ const r=await api('/api/admin/weekly/pay',{method:'POST',
       body:JSON.stringify({week_start:weekStart, rank})});
-    toast(t('weeklyPaid')+' — '+r.prize+' MC');
+    toast(t('weeklyPaid')+' — '+r.prize+' Mayur Coin');
     loadWeekly();
   }catch(e){ toast(t('fail')+e.message); }
 }
@@ -2508,7 +2508,7 @@ async function loadGrowth(){
       +`<h4>${t('lastWeek')} (${esc(r.previous_week.start)} → ${esc(r.previous_week.end)})</h4>`
       +growthRowsHtml(r.previous_week.standings);
     $('growthWinners').innerHTML=(r.winners||[]).map(w=>
-     `<div class="linkrow"><div style="flex:2;min-width:200px"><b>${esc(w.week_start)} • #${esc(w.rank)}</b> ${esc(w.first_name||'Player')} <span class="muted">@${esc(w.username||'-')} • ${esc(w.qualified)} qualified • ${esc(w.status)}</span></div><span class="pill ${w.status==='pending'?'pend':'live'}">🏆 ${esc(w.prize)} MC</span></div>`).join('')
+     `<div class="linkrow"><div style="flex:2;min-width:200px"><b>${esc(w.week_start)} • #${esc(w.rank)}</b> ${esc(w.first_name||'Player')} <span class="muted">@${esc(w.username||'-')} • ${esc(w.qualified)} qualified • ${esc(w.status)}</span></div><span class="pill ${w.status==='pending'?'pend':'live'}">🏆 ${esc(w.prize)} Mayur Coin</span></div>`).join('')
      || `<p class="muted">${curLang==='en'?'No winners yet.':'Abhi koi winner nahi hai.'}</p>`;
   }catch(e){ $('growthStandings').innerHTML=`<p class="muted">${t('fail')}${esc(e.message)}</p>`; }
 }
@@ -2598,9 +2598,9 @@ function renderEventsPolls(r){
      <span class="pill ${ev.status==='active'?'live':'pend'}">${esc(ev.status)}</span><br>
      <span class="muted">${esc(fmtAdminDt(ev.starts_at))} → ${esc(fmtAdminDt(ev.ends_at))}
      • 👥 ${esc(ev.participants)} ${t('participants')}
-     • 🥇 ${esc(ev.prize_1)} 🥈 ${esc(ev.prize_2)} 🥉 ${esc(ev.prize_3)} MC</span>
+     • 🥇 ${esc(ev.prize_1)} 🥈 ${esc(ev.prize_2)} 🥉 ${esc(ev.prize_3)} Mayur Coin</span>
      ${(ev.leaders||[]).map(l=>`<br><span class="muted">#${esc(l.rank)} ${esc(l.first_name)}
-       @${esc(l.username||'-')} — ${esc(l.event_earned)} MC</span>`).join('')}
+       @${esc(l.username||'-')} — ${esc(l.event_earned)} Mayur Coin</span>`).join('')}
     </div>
     <span>${ev.status!=='paid'?`<button class="btn sm gold" onclick="payEvent(${Number(ev.id)})">${t('eventPay')}</button>`:''}
     ${ev.status==='active'?`<button class="btn sm secondary" onclick="closeEvent(${Number(ev.id)})">${t('eventClose')}</button>`:''}</span>
@@ -2829,16 +2829,16 @@ async function loadShopAdmin(){
     const cats={}; (r.categories||[]).forEach(c=>cats[c.id]=c.icon+' '+c.name);
     $('shopStatsGrid').innerHTML=[
       ['🛒','shopTotalPurchases',r.totals?.purchases||0],
-      [COIN_ICON,'shopTotalSink',(r.totals?.gc_sink||0)+' MC'],
+      [COIN_ICON,'shopTotalSink',(r.totals?.gc_sink||0)+' Mayur Coin'],
       ['🎁','shopMysteryOpens',r.mystery?.opens||0],
-      ['🎲','shopMysteryRewards',(r.mystery?.rewards_given||0)+' MC'],
+      ['🎲','shopMysteryRewards',(r.mystery?.rewards_given||0)+' Mayur Coin'],
     ].map(([ic,k,v])=>'<div class="card stat"><div class="muted">'+ic+' '+esc(t(k))+'</div><b>'+esc(v)+'</b></div>').join('');
     $('shopBody').innerHTML=(r.items||[]).map(it=>
       '<tr><td>'+esc(it.icon)+' <b>'+esc(it.name)+'</b><div class="muted small">'+esc(it.id)+(it.slot?' • '+esc(it.slot):'')+'</div></td>'
       +'<td>'+esc(cats[it.category]||it.category||'')+'</td>'
-      +'<td><b>'+esc(it.price)+' MC</b></td><td>'+esc(it.max_owned)+'</td>'
+      +'<td><b>'+esc(it.price)+' Mayur Coin</b></td><td>'+esc(it.max_owned)+'</td>'
       +'<td>'+esc(it.purchases)+'</td><td>'+esc(it.owners)+'</td>'
-      +'<td>'+esc(it.gc_sink)+' MC</td></tr>').join('')
+      +'<td>'+esc(it.gc_sink)+' Mayur Coin</td></tr>').join('')
       || '<tr><td colspan="7" class="muted">—</td></tr>';
   }catch(e){ showErr(e); }
 }
