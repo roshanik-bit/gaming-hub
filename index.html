@@ -1991,6 +1991,53 @@ h1,h2,h3{font-weight:700}
  .hometiles .sqname,#adminGamesGrid .sqname,#gamesList .task b,.photolist .taskwallrow .twname{font-size:14px}
 }
 @media(min-width:1024px){.hometiles,.homeaurgrid{grid-template-columns:1fr 1fr}}
+
+/* ===== Hero photo jaisa: safed card + orange milestone strip ===== */
+.hero{background:#ffffff!important;color:#17251b;padding:0!important;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18);border:2px solid #f5c542}
+html[data-theme="dark"] .hero{background:#ffffff!important;color:#17251b}
+.hero::after{display:none!important}
+.herotop{display:flex;align-items:center;gap:11px;padding:12px 12px 11px}
+.herologo{flex:none;width:62px;height:62px;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block}
+.heromain{flex:1;min-width:0}
+#heroTitle{font-size:17px;font-weight:700;color:#17251b;line-height:1.15}
+.hero .gc-gold,html[data-theme="dark"] .hero .gc-gold{color:#17251b}
+.hero .gc-cash,html[data-theme="dark"] .hero .gc-cash{color:#0a9d58}
+.hero h1{font-size:13px;font-weight:600;color:#5b6b60;margin:3px 0 0;line-height:1.3}
+.herosub{font-size:11.5px;font-weight:500;color:#6b7a6e;margin:2px 0 0;line-height:1.3}
+.heroshare{flex:none;border:0;cursor:pointer;font:inherit;color:#ffffff;background:linear-gradient(180deg,#34c759,#12a150);border-radius:999px;padding:8px 15px;text-align:center;line-height:1.25;box-shadow:0 6px 16px rgba(18,161,80,.32)}
+.heroshare span{display:block;font-size:12px;font-weight:600}
+.heroshare b{display:block;font-size:14px;font-weight:700;white-space:nowrap}
+.heroshare:active{transform:scale(.97)}
+.heroorange{background:linear-gradient(180deg,#ff9a2e,#f97316);padding:12px 10px 12px;border-top:2px solid #f5c542}
+.hero .refmilestrip{background:transparent;border:0;border-radius:0;padding:0 2px;margin:0}
+.hero .tms .tmscoins{font-size:30px;filter:drop-shadow(0 3px 4px rgba(124,45,18,.35))}
+.hero .tms.locked .tmscoins{filter:none;opacity:1}
+.hero .tms .tmsreward{background:#3f2d04;color:#ffd54d;font-weight:700;font-size:11px;padding:3px 8px}
+.hero .tms.claimed .tmsreward{background:#047857;color:#d1fae5}
+.hero .tms.claimable .tmsreward{background:#0aa66e;color:#ffffff}
+.hero .tms .tmslabel{color:#ffffff;font-weight:600;font-size:10.5px}
+.hero .tmsdots{color:#7c2d12;font-weight:700}
+.herosharehead{display:flex;align-items:center;gap:10px;margin:13px 2px 0;color:#fff7e0;font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.herosharehead:before,.herosharehead:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.45)}
+.heroshareRow{display:flex;gap:8px;margin-top:9px}
+.heroshareRow .btn{flex:1;width:auto;margin:0;min-height:44px;border-radius:999px;font-weight:700;font-size:13px;padding:8px 6px;white-space:nowrap}
+.heroshareRow .btn.secondary{background:#fff7e0!important;color:#7c2d12;border:0}
+.herobelow{padding:2px 12px 12px}
+.hero .heronote{color:#6b7a6e;font-size:11px;margin:9px 0 0;line-height:1.4}
+.hero .heroupd{color:#17251b;background:#eef9f0;border:1px solid #d7ecd9;margin-top:9px}
+.hero .heroupd .huicon{background:#ffffff}
+.hero .heroupd .hutitle{font-weight:700}
+.hero .heroupd .husub{color:#6b7a6e;opacity:1}
+.hero .heroupd .hulevel{color:#14532d;background:#ffffff;border-color:#d7ecd9;font-weight:700}
+.hero .heroupd .hudots i{background:#cfe6d2}
+.hero .heroupd .hudots i.on{background:#f59e0b}
+.hero .herometa{margin-top:9px}
+.hero .herometa .hm{background:#eef9f0;border:1px solid #d7ecd9}
+.hero .herometa .hmlabel{color:#6b7a6e;font-weight:700}
+.hero .herometa .hmvalue{color:#17251b;font-weight:700}
+.hero .herometa .hmvalue .xpsub{color:#6b7a6e}
+.hero .progress{background:#d7ecd9}
+@media(max-width:380px){.herologo{width:54px;height:54px}.herotop{gap:9px;padding:10px}.heroshare{padding:7px 12px}.hero .tms .tmscoins{font-size:25px}.heroshareRow .btn{font-size:12px}}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Gold Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Gold Cash.</p></noscript>
 <div class="wrap">
@@ -2108,7 +2155,19 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  </button>
  <div id="growthHome"></div>
  <div id="homeProgress"></div>
- <div class="hero"><div class="small" id="heroTitle" data-no-i18n><span class="gc-word"><span class="gc-gold">Gold</span> <span class="gc-cash">Cash</span></span></div><h1 id="heroTagline">Play games. Earn coins. 🎁</h1>
+ <div class="hero">
+ <div class="herotop">
+  <img class="herologo" src="gold-cash-logo.png" alt="Gold Cash logo" data-no-i18n>
+  <div class="heromain"><div class="small" id="heroTitle" data-no-i18n><span class="gc-word"><span class="gc-gold">Gold</span> <span class="gc-cash">Cash</span></span></div><h1 id="heroTagline">Play games. Earn coins. 🎁</h1>
+  <p class="herosub">Dost bulao, dono ko GC pao</p></div>
+  <button class="heroshare" type="button" onclick="shareNative()" aria-label="Share"><span>Share</span><b data-no-i18n><span class="gc-coin" aria-hidden="true"></span><span id="heroShareGc">+50 GC</span></b></button>
+ </div>
+ <div class="heroorange">
+  <div id="homeMileStrip"></div>
+  <div class="herosharehead">Doston ke saath share karo</div>
+  <div class="heroshareRow"><button class="btn sharebtn wa" type="button" onclick="shareWhatsApp()">🟢 WhatsApp</button><button class="btn sharebtn tg" type="button" onclick="shareTelegram()">✈️ Telegram</button><button class="btn secondary" type="button" onclick="shareNative()">📤 More Share</button></div>
+ </div>
+ <div class="herobelow">
  <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
  <button class="heroupd" id="heroUpdateStrip" onclick="heroUpdateTap()" aria-label="Diamond Redeem update">
   <span class="huicon" id="heroUpdIcon" aria-hidden="true">💎</span>
@@ -2122,7 +2181,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="hm"><div class="hmlabel">🔥 Daily Streak</div><div class="hmvalue" id="streak">0 days</div></div>
   <div class="hm"><div class="hmlabel">⭐ <span id="levelText">Level 1</span></div><div class="hmvalue"><span id="heroXp" data-no-i18n>0 / 1,000 GC</span></div>
   <div class="progress"><i id="xpBar" style="width:0%"></i></div></div>
- </div></div>
+ </div></div></div>
 
  <div id="mysteryTrail"></div>
  <div class="annbanner" id="announcementBanner" style="display:none" role="status"><span class="annicon">📣</span><span class="grow"><b>Announcement</b><span class="anntext" id="announcementText" data-no-i18n></span></span></div>
@@ -7480,6 +7539,8 @@ function renderRefTiers(){
     'Friend joins + verifies, you both get rewarded.');
   const chip=document.getElementById('refRewardChip');
   if(chip && rw) chip.textContent = '🎁 +'+rw.referrer+' / +'+rw.new_user+' GC';
+  const hsg=document.getElementById('heroShareGc');
+  if(hsg && rw) hsg.textContent = '+'+rw.referrer+' GC';
   const serverMs = (prog && Array.isArray(prog.milestones)) ? prog.milestones : null;
   const milestones = REF_MILESTONES.map(m=>{
     const sm = serverMs ? serverMs.find(x=>Number(x.n)===m.n) : null;
@@ -7500,9 +7561,10 @@ function renderRefTiers(){
       : '<div class="refnext">🎉 ' + L('Saare milestones poore!','All milestones complete!') + '</div>';
   }
   const strip=document.getElementById('refMileStrip');
-  if(strip){
+  const homeStrip=document.getElementById('homeMileStrip');
+  if(strip || homeStrip){
     const stripMs=[1,5,20,50].map(n=>milestones.find(m=>m.n===n)).filter(Boolean);
-    strip.innerHTML='<div class="refmilestrip" role="list" aria-label="Referral milestones">'
+    const stripHtml='<div class="refmilestrip" role="list" aria-label="Referral milestones">'
       + stripMs.map((m,i)=>{
           const cls=m.claimed?'claimed':m.claimable?'claimable':'locked';
           const inner='<div class="tmscoins" aria-hidden="true">🪙🪙</div>'
@@ -7514,7 +7576,9 @@ function renderRefTiers(){
             : '<div class="tms '+cls+'" role="listitem">'+inner+'</div>';
           return (i?'<span class="tmsdots" aria-hidden="true">•••</span>':'')+cell;
         }).join('')
-      +'</div><p class="refstripnote">'
+      +'</div>';
+    if(homeStrip) homeStrip.innerHTML=stripHtml;
+    if(strip) strip.innerHTML=stripHtml+'<p class="refstripnote">'
       +L('Qualified dost = channel join + verify. Har milestone ek baar claim hota hai — claimable milestone par tap karo.',
          'Qualified friend = channel join + verify. Each milestone claims once — tap a claimable milestone.')
       +'</p>';
@@ -9601,6 +9665,7 @@ const I18N = [
 ["Roz ke free rewards Home par milenge — check-in, mystery chest aur spin.","Daily free rewards are on Home — check-in, mystery chest and spin."],
 ["Dost ko invite karo, GC kamao","Invite friends, earn GC"],
 ["Doston ke saath share karo","Share with friends"],
+["Dost bulao, dono ko GC pao","Invite friends, you both get GC"],
 ["Coins pakdo, score banao","Catch coins, build your score"],
 ["Referral missions aur invite link yahan hai ›","Referral missions and your invite link are here ›"],
 ["‹ Wapas","‹ Back"],
