@@ -1422,6 +1422,28 @@ html[data-theme="dark"] .refmiles .gatebar{background:#24513c}
 @media(min-width:1024px){#view-referral>.refhead,#view-referral>.refmiles,#view-referral>#refListCard{grid-column:1/-1}}
 
 
+
+/* ===== Play Mint wallet icon (proper SVG, purse emoji nahi) ===== */
+.wicon{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0;vertical-align:-.18em}
+.wicon svg{width:1.12em;height:1.12em;display:block}
+.wicon .wcard{fill:#f2b705}.wicon .wstripe{fill:#c98a04}
+.wicon .wbody{fill:#0aa66e}.wicon .wpocket{fill:#047857}
+.wicon .wcoin{fill:#ffd54d;stroke:#fff6d8;stroke-width:.7}
+.wicon .wfold{stroke:#ffffff59;stroke-width:1;stroke-linecap:round}
+html[data-theme="dark"] .wicon .wbody{fill:#12c07f}
+html[data-theme="dark"] .wicon .wpocket{fill:#065f46}
+html[data-theme="dark"] .wicon .wcard{fill:#fbbf24}
+.walletbtn .wicon svg{width:19px;height:19px}
+.wsicon svg{width:25px;height:25px}
+.bottomnav button .wicon{display:flex;justify-content:center;height:20px;margin:0 auto 1px}
+.bottomnav button .wicon svg{width:20px;height:20px}
+.sidebar button .wicon svg{width:21px;height:21px;margin:0 auto}
+#view-wallet>h2 .wicon{margin-right:7px;vertical-align:-.22em}
+#view-wallet>h2 .wicon svg{width:26px;height:26px}
+.tx .wicon{margin-right:6px}
+.tx .wicon svg{width:19px;height:19px}
+.task .ic .wicon svg,.tic2 .wicon svg{width:27px;height:27px}
+
 /* ===== Wallet menu + Convert Coming Soon + Home strip ===== */
 .walletstrip{display:flex;align-items:center;gap:9px;width:100%;margin-top:9px;padding:9px 12px;cursor:pointer;
   text-align:left;font:inherit;color:var(--text);border-radius:15px;border:1px solid var(--border);
@@ -1513,7 +1535,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="topactions">
    <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" title="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
    <button class="iconbtn gearbtn" id="headerSettingsBtn" type="button" aria-label="App Settings" title="Settings" onclick="openAppSettings()">⚙️</button>
-   <button class="pill walletbtn" id="coinPillWrap" type="button" aria-label="Wallet" title="Wallet" onclick="show('wallet')"><span aria-hidden="true">👛</span><span class="coin" aria-hidden="true">🪙</span><span id="coinPill" data-no-i18n>0</span></button>
+   <button class="pill walletbtn" id="coinPillWrap" type="button" aria-label="Wallet" title="Wallet" onclick="show('wallet')"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span><span class="coin" aria-hidden="true">🪙</span><span id="coinPill" data-no-i18n>0</span></button>
   </div>
  </div>
 </header>
@@ -1563,7 +1585,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   </div>
  </div>
  <button class="walletstrip" onclick="show('wallet')" aria-label="Wallet">
-  <span class="wsicon" aria-hidden="true">👛</span>
+  <span class="wsicon wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span>
   <span class="wsmain"><b>Wallet</b><span class="coinBal" data-no-i18n>0 FC</span></span>
   <span class="wsconvert">🔄 Convert • Coming Soon</span><span class="wschev" aria-hidden="true">›</span>
  </button>
@@ -1817,7 +1839,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
 </section>
 
 <!-- WALLET -->
-<section id="view-wallet" class="view"><h2>👛 Wallet</h2><p class="muted">Coins non-cash promotional points hain — cash/deposit/withdrawal nahi.</p>
+<section id="view-wallet" class="view"><h2><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span>Wallet</h2><p class="muted">Coins non-cash promotional points hain — cash/deposit/withdrawal nahi.</p>
  <div class="card convertcard" id="convertCard">
   <div class="row between"><h3 style="margin:0">🔄 Convert</h3><span class="glowbadge">COMING SOON</span></div>
   <p class="muted small" style="margin:5px 0 0">FC convert options jald aa rahe hain. Rate launch par announce hoga — abhi koi rate pakka nahi hai.</p>
@@ -2098,7 +2120,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="tx"><span>Free Fire UID</span><b id="pUid">—</b></div>
   <div class="tx"><span>Referral Code</span><b id="pRefCode">—</b></div>
   <div class="tx"><span>Registration Date</span><b id="pReg">—</b></div>
-  <div class="tx" style="cursor:pointer" onclick="show('wallet')"><span>👛 Wallet</span><span><b class="coinBal">0 FC</b> ›</span></div>
+  <div class="tx" style="cursor:pointer" onclick="show('wallet')"><span><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span>Wallet</span><span><b class="coinBal">0 FC</b> ›</span></div>
   <div class="tx" style="cursor:pointer" onclick="openAppSettings('profile')"><span>⚙️ App Settings</span><span>›</span></div>
   <div class="tx" style="cursor:pointer" onclick="show('profilesettings')"><span>👤 Profile Settings</span><span>›</span></div>
   <div class="tx" style="cursor:pointer" onclick="show('help')"><span>❓ Help / FAQ</span><span>›</span></div>
@@ -2295,7 +2317,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span>Home</button>
  <button data-nav="games" onclick="show('games')"><span>🎮</span>Games</button>
  <button data-nav="tasks" onclick="show('tasks')"><span>✅</span>Tasks</button>
- <button data-nav="wallet" onclick="show('wallet')"><span>👛</span>Wallet</button>
+ <button data-nav="wallet" onclick="show('wallet')"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span>Wallet</button>
  <button data-nav="referral" onclick="show('referral')"><span>👥</span>Refer</button>
  <button data-nav="profile" onclick="show('profile')"><span>👤</span>Profile</button>
  <div class="sidedivider"></div>
@@ -2306,7 +2328,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span><em>Home</em></button>
  <button data-nav="games" onclick="show('games')"><span>🎮</span><em>Games</em></button>
  <button data-nav="tasks" onclick="show('tasks')"><span>✅</span><em>Tasks</em></button>
- <button data-nav="wallet" onclick="show('wallet')"><span>👛</span><em>Wallet</em></button>
+ <button data-nav="wallet" onclick="show('wallet')"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span><em>Wallet</em></button>
  <button data-nav="referral" onclick="show('referral')"><span>👥</span><em>Refer</em></button>
  <button data-nav="profile" onclick="show('profile')"><span>👤</span><em>Profile</em></button>
 </nav>
@@ -4392,6 +4414,7 @@ function render(){ try{ renderDpCard(); }catch(e){}
   validateDiamond();
   validateUc();
 }
+const WALLET_ICON = '<span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span>';
 const TASKS = [
  {slug:'daily_checkin',icon:'📅',name:'Daily Check-in',desc:'Roz check-in karo',reward:30,action:'checkin()',btn:'Claim'},
  {slug:'channel_join',icon:'📣',name:'Join Our Telegram Channel',desc:'Channel join karo aur Verify Join dabao',reward:50,action:'channelTask()',btn:'Verify Join'},
@@ -4402,7 +4425,7 @@ const TASKS = [
  {slug:'open_ludo',icon:'🎲',name:'Ludo Kholo',desc:'Aaj Ludo game kholo',reward:20,action:"actionTask('open_ludo',()=>show('ludo'),this)",btn:'Karo'},
  {slug:'join_codes_channel',icon:'🎟️',name:'Free FC Codes Join Karo',desc:'Codes channel join karke verify karo',reward:30,action:"codesChannelTask()",btn:'Verify'},
  {slug:'share_referral',icon:'👥',name:'Dost ko Refer Karo',desc:'Link share karo, dost join kare tab +30 FC claim hoga',reward:30,action:"shareReferralTask(this)",btn:'Share'},
- {slug:'open_wallet',icon:'👛',name:'Wallet Dekho',desc:'Aaj apna Wallet kholo',reward:20,action:"actionTask('open_wallet',()=>show('wallet'),this)",btn:'Karo'},
+ {slug:'open_wallet',icon:WALLET_ICON,name:'Wallet Dekho',desc:'Aaj apna Wallet kholo',reward:20,action:"actionTask('open_wallet',()=>show('wallet'),this)",btn:'Karo'},
  {slug:'open_freefire',icon:'🔥',name:'Free Fire Page Kholo',desc:'Aaj Free Fire page kholo',reward:20,action:"actionTask('open_freefire',()=>show('freefire'),this)",btn:'Karo'},
  {slug:'spin_quiz_combo',icon:'🏆',name:'Spin + Quiz Combo',desc:'Aaj spin aur quiz dono karo, phir claim',reward:50,action:"actionTask('spin_quiz_combo',null,this)",btn:'Claim'},
 ];
@@ -4841,7 +4864,7 @@ const ACTIVITY_TEXT = {
   open_ludo: ['🎲', 'ne Ludo Kholo task kiya'],
   join_codes_channel: ['🎟️', 'Free FC Codes channel join kiya'],
   share_referral: ['🔗', 'ne Referral Link share kiya'],
-  open_wallet: ['👛', 'ne Wallet Dekho task kiya'],
+  open_wallet: ['🪙', 'ne Wallet Dekho task kiya'],
   open_freefire: ['🔥', 'ne Free Fire Page Kholo task kiya'],
   spin_quiz_combo: ['🏆', 'ne Spin + Quiz Combo complete kiya']
 };
@@ -7577,7 +7600,7 @@ const TOUR_STEPS=[
   {icon:'🏆', hing:'Tournament, Season aur Squad', en:'Tournament, Season and Squad',
    dhing:'Tasks mein tournament join karo, free Season Pass ke 30 level claim karo, aur doston ke saath squad banao.',
    den:'In Tasks, join tournaments, claim the free 30-level Season Pass, and build a squad with friends.'},
-  {icon:'👛', hing:'Wallet aur gift', en:'Wallet and gifts',
+  {icon:WALLET_ICON, hing:'Wallet aur gift', en:'Wallet and gifts',
    dhing:'Wallet mein balance, FC Shop aur dost ko FC gift milega. Profile mein tumhara VIP tier aur share card hai.',
    den:'Your Wallet has your balance, the FC Shop and FC gifts for friends. Your VIP tier and share card are in Profile.'},
 ];
@@ -8246,7 +8269,7 @@ const I18N = [
 ["Saare tasks active ho gaye hain — ab coins kamao 🎉","All tasks are active now — go earn coins 🎉"],
 ["✅ Joined","✅ Joined"],
 ["✅ Verified","✅ Verified"],
-["👛 Wallet","👛 Wallet"],
+
 ["Coins non-cash promotional points hain — cash/deposit/withdrawal/transfer nahi.","Coins are non-cash promotional points — no cash/deposit/withdrawal/transfer."],
 ["Available Balance","Available Balance"],
 ["Total Redeemed","Total Redeemed"],
