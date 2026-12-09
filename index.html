@@ -1443,6 +1443,13 @@ html[data-theme="light"] .wsconvert{color:#047857;background:#d9f2e4}
 .convertopt .coicon{font-size:24px;line-height:1.15}
 .convertopt b{font-size:13px}
 .convertopt .colock{color:var(--muted);font-size:10.5px;font-weight:800;white-space:nowrap}
+.usdrow{display:flex;align-items:center;gap:10px;margin-top:9px;padding:10px 12px;cursor:pointer;
+  background:linear-gradient(90deg,#10d98a1c,transparent 70%),var(--surface);
+  border:1px solid var(--border);border-radius:14px}
+.usdicon{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(135deg,#0aa66e,#047857);color:#fff;font-size:19px;font-weight:900}
+.usdbal{font-size:20px;font-weight:900;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+html[data-theme="light"] .usdbal{color:#047857}
 @media(max-width:360px){.wsconvert{font-size:9.5px;padding:4px 7px}.convertopt b{font-size:12px}}
 @media(min-width:1024px){#view-wallet>.convertcard{grid-column:1/-1}.walletstrip{grid-column:1/-1}}
 
@@ -1564,7 +1571,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
  <div class="herometa">
   <div class="hm"><div class="hmlabel">🔥 Daily Streak</div><div class="hmvalue" id="streak">0 days</div></div>
-  <div class="hm"><div class="hmlabel">⭐ <span id="levelText">Level 1</span></div><div class="hmvalue"><span id="heroXp" data-no-i18n>0 / 4 XP</span></div>
+  <div class="hm"><div class="hmlabel">⭐ <span id="levelText">Level 1</span></div><div class="hmvalue"><span id="heroXp" data-no-i18n>0 / 1,000 FC</span></div>
   <div class="progress"><i id="xpBar" style="width:0%"></i></div></div>
  </div></div>
 
@@ -1702,7 +1709,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <h2>💎 Diamond Redeem</h2><p class="muted" id="diamondGateSub">🔒 Level 50 par khulega</p>
  <div class="card" id="diamondGateCard"><div class="row between"><b id="diamondGateTitle">🔒 Diamond Redeem locked hai</b><span class="badge" id="diamondGateBadge">Level 1/50</span></div>
  <div class="gatebar"><i id="diamondGateBar" style="width:2%"></i></div>
- <div class="gatelock" id="diamondGateText">Level 50 par Diamond Redeem khulega — roz tasks karke XP kamao, level dheere-dheere badhega.</div></div>
+ <div class="gatelock" id="diamondGateText">Level 50 par Diamond Redeem khulega — roz tasks karke FC kamao, level dheere-dheere badhega.</div></div>
  <div class="card mystery"><span class="glowbadge" id="diamondBadge">🔒 LEVEL 50</span>
   <div class="row between" style="margin-top:8px"><span class="muted">Tumhara balance</span><b class="coin" data-no-i18n>🪙 <span class="coinBal">0 FC</span></b></div>
   <div class="exbox">
@@ -1817,7 +1824,12 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="convertopts">
    <button class="convertopt" onclick="show('diamond')"><span class="coicon">💎</span><b>Diamond</b><span class="colock" id="convertDiamondLvl">🔒 Level 50</span></button>
    <button class="convertopt" onclick="show('uc')"><span class="coicon">🪖</span><b>UC</b><span class="colock" id="convertUcLvl">🔒 Level 50</span></button>
-   <button class="convertopt" onclick="show('exchange')"><span class="coicon">💵</span><b>Dollar</b><span class="colock" id="convertDollarLvl">🔒 Level 100</span></button>
+   <button class="convertopt" onclick="show('exchange')"><span class="coicon">💵</span><b>Dollar (USD)</b><span class="colock" id="convertDollarLvl">🔒 Level 100</span></button>
+  </div>
+  <div class="usdrow" onclick="show('exchange')" role="button" aria-label="USD balance">
+   <span class="usdicon">$</span>
+   <span class="grow"><b>USD Balance</b><span class="muted small" style="display:block">Dollar convert — Coming Soon, rate launch par announce hoga</span></span>
+   <b class="usdbal" data-no-i18n>$0.00</b>
   </div>
  </div>
  <div class="grid2">
@@ -1856,7 +1868,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="gatebar"><i id="walletDollarBar" style="width:1%"></i></div>
   <div class="gatelock" id="walletDollarText">🔒 Level 100 par khulega — tumhara level 1/100</div>
   <div class="blurred">
-   <div class="diateaser"><span>$</span><div class="grow"><b>???? Dollars</b><div class="muted small">??? FC mein</div></div><span class="reward">?</span></div>
+   <div class="diateaser"><span>$</span><div class="grow"><b data-no-i18n>$0.00 USD</b><div class="muted small">USD balance — convert Coming Soon</div></div><span class="reward">?</span></div>
   </div>
   <p class="muted small" style="margin-top:8px">Apne FC points ko exchange karne ka option jald aa raha hai.</p>
   <p class="muted small">Abhi FC sirf app ke points hain, exchange launch par details milengi.</p>
@@ -1877,7 +1889,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <h2>💵 Dollar Exchange</h2><p class="muted" id="exchangeGateSub">🔒 Level 100 par khulega</p>
  <div class="card" id="exchangeGateCard"><div class="row between"><b id="exchangeGateTitle">🔒 Dollar Exchange locked hai</b><span class="badge" id="exchangeGateBadge">Level 1/100</span></div>
  <div class="gatebar"><i id="exchangeGateBar" style="width:1%"></i></div>
- <div class="gatelock" id="exchangeGateText">Level 100 par Dollar Exchange khulega — roz tasks karke XP kamao, level dheere-dheere badhega.</div></div>
+ <div class="gatelock" id="exchangeGateText">Level 100 par Dollar Exchange khulega — roz tasks karke FC kamao, level dheere-dheere badhega.</div></div>
  <div class="card mystery"><span class="glowbadge" id="exchangeBadge">🔒 LEVEL 100</span>
   <div class="row between" style="margin-top:8px"><span class="muted">Tumhara balance</span><b class="coin" data-no-i18n>🪙 <span class="coinBal">0 FC</span></b></div>
   <div class="exbox">
@@ -1893,7 +1905,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="exarrow">⬇️</div>
   <div class="exbox">
    <div class="muted small">Tumhe milega</div>
-   <div class="row between"><span class="exreceive" data-no-i18n>$ ????</span><span class="badge">🔒 Coming Soon</span></div>
+   <div class="row between"><span class="exreceive" data-no-i18n>$0.00 USD</span><span class="badge">🔒 Coming Soon</span></div>
    <div class="muted small" style="margin-top:5px">Rate launch par announce hoga</div>
   </div>
   <div class="exhint" id="exHint"><span>Balance kam hai, aur FC kamao</span>
@@ -1911,7 +1923,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <h2>🪖 UC Exchange</h2><p class="muted" id="ucGateSub">🔒 Level 50 par khulega</p>
  <div class="card" id="ucGateCard"><div class="row between"><b id="ucGateTitle">🔒 UC Exchange locked hai</b><span class="badge" id="ucGateBadge">Level 1/50</span></div>
  <div class="gatebar"><i id="ucGateBar" style="width:2%"></i></div>
- <div class="gatelock" id="ucGateText">Level 50 par UC Exchange khulega — roz tasks karke XP kamao, level dheere-dheere badhega.</div></div>
+ <div class="gatelock" id="ucGateText">Level 50 par UC Exchange khulega — roz tasks karke FC kamao, level dheere-dheere badhega.</div></div>
  <div class="card mystery"><span class="glowbadge" id="ucBadge">🔒 LEVEL 50</span>
   <div class="row between" style="margin-top:8px"><span class="muted">Tumhara balance</span><b class="coin" data-no-i18n>🪙 <span class="coinBal">0 FC</span></b></div>
   <div class="exbox">
@@ -2065,7 +2077,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div><b id="pEarn">0</b><div class="muted small">Earn</div></div></div>
   <button class="btn" style="margin-top:12px" onclick="show('tasks')">Earn More ›</button></div>
  <button class="btn" id="adminPanelBtn" style="display:none;margin-bottom:12px;background:linear-gradient(90deg,#d97706,#fbbf24);color:#1a1205" onclick="openAdmin()">👑 Admin Panel</button>
- <div class="card"><h3>My Level</h3><p class="muted small" id="xpText">Level 1 • 0 XP</p>
+ <div class="card"><h3>My Level</h3><p class="muted small" id="xpText">Level 1 • 0 FC earned • agla level 1,000 FC aur kamao</p>
  <div class="progress"><i id="profileXpBar" style="width:0%"></i></div>
  <p class="muted small" id="profileGateText" style="margin:6px 0 0">💎 Diamond Redeem: Level 50 par khulega • 🪖 UC Exchange: Level 50 par khulega • 💵 Dollar Exchange: Level 100 par khulega</p></div>
  <div id="vipBox"></div>
@@ -2214,7 +2226,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   </div>
   <button class="btn secondary" id="dpRemoveBtn" style="margin-top:8px;display:none" onclick="removeManualDp()">↩️ Telegram DP wapas</button>
   <p class="muted small" id="dpStatus" style="margin-top:8px"></p></div>
- <div class="card"><h3>⭐ My Level</h3><p class="muted small" id="psXpText">Level 1 • 0 XP</p>
+ <div class="card"><h3>⭐ My Level</h3><p class="muted small" id="psXpText">Level 1 • 0 FC earned • agla level 1,000 FC aur kamao</p>
   <div class="progress"><i id="psXpBar" style="width:0%"></i></div>
   <div class="tx" style="margin-top:6px"><span>Registration Date</span><b id="psReg">—</b></div></div>
  <div class="card"><h3>🔥 Free Fire UID</h3>
@@ -2396,7 +2408,7 @@ function setSessionToken(t){
 }
 
 // Demo state — clearly labelled, kabhi asli transaction nahi dikhayenge
-let state = { isAdmin:false, level:1, xp:0, xpNext:7, xpToNext:7, xpPct:0, channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, appLinks:[], balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
+let state = { isAdmin:false, level:1, xp:0, xpNext:1000, xpToNext:1000, xpPct:0, xpCur:0, xpNeed:1000, channelJoined:false, doneSlugs:[], claimed:{}, downloads:{}, appLinks:[], balance: DEMO ? 100 : 0, earned: DEMO ? 150 : 0, redeemed: DEMO ? 50 : 0,
   streak: DEMO ? 2 : 0, streakInfo: null, uid: '', ffTasks: null,
   gameUids: { pubg:'', bgmi:'' }, battleTasks: { pubg:null, bgmi:null }, refCode: DEMO ? 'DEMO123' : '', refLoading: !DEMO, refError: false, tx: DEMO ? [
     {description:'Daily Check-in (DEMO)', amount:10}, {description:'Channel Join (DEMO)', amount:20},
@@ -4055,13 +4067,13 @@ function updateLevelUI(){
   const lt=document.getElementById('levelText'); if(lt) lt.textContent='Level '+lvl;
   const hl=document.getElementById('headerLevel'); if(hl) hl.textContent='⭐ LV '+lvl;
   const xt=document.getElementById('xpText');
-  if(xt) xt.textContent='Level '+lvl+' • '+(Number(state.xp)||0)+' XP • agla level '+(Number(state.xpToNext)||0)+' XP baad';
+  if(xt) xt.textContent='Level '+lvl+' • '+fmtCount(Number(state.earned)||Number(state.xp)||0)+' FC earned • agla level '+fmtCount(Number(state.xpToNext)||0)+' FC aur kamao';
   const pct=Math.max(0,Math.min(100,Number(state.xpPct)||0));
   const xb=document.getElementById('xpBar'); if(xb) xb.style.width=pct+'%';
   const hx=document.getElementById('heroXp');
   if(hx){
     const cur = Number(state.xpCur)||0, need = Number(state.xpNeed)||0;
-    hx.textContent = need > 0 ? cur + ' / ' + need + ' XP' : (Number(state.xp)||0) + ' XP';
+    hx.textContent = need > 0 ? fmtCount(cur) + ' / ' + fmtCount(need) + ' FC' : fmtCount(Number(state.earned)||0) + ' FC';
   }
   const pb=document.getElementById('profileXpBar'); if(pb) pb.style.width=pct+'%';
   const set=(id,txt)=>{const e=document.getElementById(id); if(e) e.textContent=txt;};
@@ -4080,7 +4092,7 @@ function updateLevelUI(){
   set('diamondGateBadge', 'Level '+Math.min(lvl,DIA)+'/'+DIA);
   set('diamondGateText', diaOpen
     ? 'Level '+DIA+' poora ho gaya — redeem options neeche hain. Asli diamonds ka vaada nahi hai, launch par Admin enable karega.'
-    : 'Level '+DIA+' par Diamond Redeem khulega — tumhara level '+lvl+'/'+DIA+'. Roz tasks karke XP kamao, level dheere-dheere badhega.');
+    : 'Level '+DIA+' par Diamond Redeem khulega — tumhara level '+lvl+'/'+DIA+'. Roz tasks karke FC kamao, level dheere-dheere badhega.');
   bar('diamondGateBar',DIA);
   set('diamondBadge', diaOpen ? '💎 COMING SOON' : '🔒 LEVEL '+DIA);
   const UC = gateUc(), ucOpen = lvl>=UC;
@@ -4094,7 +4106,7 @@ function updateLevelUI(){
   set('ucGateBadge', 'Level '+Math.min(lvl,UC)+'/'+UC);
   set('ucGateText', ucOpen
     ? 'Level '+UC+' poora ho gaya — PUBG Mobile aur BGMI dono ke UC options neeche hain. Asli UC ka vaada nahi hai, launch par Admin enable karega.'
-    : 'Level '+UC+' par UC Exchange khulega — tumhara level '+lvl+'/'+UC+'. Roz tasks karke XP kamao, level dheere-dheere badhega.');
+    : 'Level '+UC+' par UC Exchange khulega — tumhara level '+lvl+'/'+UC+'. Roz tasks karke FC kamao, level dheere-dheere badhega.');
   bar('ucGateBar',UC);
   set('ucBadge', ucOpen ? '🪖 COMING SOON' : '🔒 LEVEL '+UC);
   const dolOpen = lvl>=DOL;
@@ -4113,7 +4125,7 @@ function updateLevelUI(){
   set('exchangeGateBadge', 'Level '+Math.min(lvl,DOL)+'/'+DOL);
   set('exchangeGateText', dolOpen
     ? 'Level '+DOL+' poora ho gaya — exchange launch par rate announce hoga, abhi koi rate ka vaada nahi hai.'
-    : 'Level '+DOL+' par Dollar Exchange khulega — tumhara level '+lvl+'/'+DOL+'. Roz tasks karke XP kamao, level dheere-dheere badhega.');
+    : 'Level '+DOL+' par Dollar Exchange khulega — tumhara level '+lvl+'/'+DOL+'. Roz tasks karke FC kamao, level dheere-dheere badhega.');
   set('exchangeBadge', dolOpen ? '💵 COMING SOON' : '🔒 LEVEL '+DOL);
   bar('exchangeGateBar',DOL);
   set('profileGateText', '💎 Diamond Redeem: Level '+DIA+' par khulega • 🪖 UC Exchange: Level '+UC+' par khulega • 💵 Dollar Exchange: Level '+DOL+' par khulega');
@@ -6581,12 +6593,14 @@ function applyProfile(r){
   if (_gu) state.gameUids = { pubg:_gu.pubg||'', bgmi:_gu.bgmi||'' };
   document.getElementById('pReg').textContent=(r.user.created_at||'').slice(0,10)||'—';
   state.level = r.level ?? r.user.level ?? 1;
-  state.xp = r.xp ?? r.user.xp ?? 0;
-  state.xpNext = r.xp_next_level ?? 0;
-  state.xpToNext = r.xp_to_next ?? 0;
-  state.xpPct = (r.xp_progress && r.xp_progress.percent) ?? 0;
-  state.xpCur = (r.xp_progress && r.xp_progress.current) ?? 0;
-  state.xpNeed = (r.xp_progress && r.xp_progress.needed) ?? 0;
+  // Level = lifetime FC earned (1000 FC = Level 2); xp_* legacy alias hai.
+  const _lp = r.level_progress || r.xp_progress || {};
+  state.xp = r.total_earned ?? r.xp ?? state.earned ?? 0;
+  state.xpNext = r.earned_next_level ?? r.xp_next_level ?? 0;
+  state.xpToNext = r.earned_to_next ?? r.xp_to_next ?? 0;
+  state.xpPct = _lp.percent ?? 0;
+  state.xpCur = _lp.current ?? 0;
+  state.xpNeed = _lp.needed ?? 0;
   if (r.channel_joined || r.user.channel_joined) state.channelJoined=true;
   state.isAdmin = !!r.is_admin;
   state.auth = r.auth || { email:r.user.email || null,
@@ -8076,7 +8090,6 @@ const I18N = [
 ["💵 Dollar Exchange","💵 Dollar Exchange"],
 ["💵 Dollar Exchange — Coming Soon!","💵 Dollar Exchange — Coming Soon!"],
 ["FC points ko dollars mein exchange karna jald aa raha hai","Exchanging FC points for dollars is coming soon"],
-["???? Dollars","???? Dollars"],
 ["Apne FC points ko exchange karne ka option jald aa raha hai.","The option to exchange your FC points is coming soon."],
 ["Apne FC points ko dollars mein exchange karne ka option jald aa raha hai. 💵 🔒","The option to exchange your FC points for dollars is coming soon. 💵 🔒"],
 ["Abhi FC sirf app ke points hain, exchange launch par details milengi.","FC are only in-app points right now; details will be shared when exchange launches."],
@@ -8265,7 +8278,7 @@ const I18N = [
 ["👥 Mere Dost","👥 My Friends"],["⏳ Link ban raha hai…","⏳ Creating your link…"],
 ["🎁 +50 FC","🎁 +50 FC"],["Wallet","Wallet"],["🔄 Convert • Coming Soon","🔄 Convert • Coming Soon"],
 ["🔄 Convert","🔄 Convert"],["FC convert options jald aa rahe hain. Rate launch par announce hoga — abhi koi rate pakka nahi hai.","FC convert options are coming soon. The rate will be announced at launch — no rate is promised yet."],
-["Diamond","Diamond"],["UC","UC"],["Dollar","Dollar"],
+["Diamond","Diamond"],["UC","UC"],["Dollar","Dollar"],["Dollar (USD)","Dollar (USD)"],["USD Balance","USD Balance"],["USD balance","USD balance"],["Dollar convert — Coming Soon, rate launch par announce hoga","Dollar convert — Coming Soon, the rate will be announced at launch"],["USD balance — convert Coming Soon","USD balance — convert Coming Soon"],
 ["Coins non-cash promotional points hain — cash/deposit/withdrawal nahi.","Coins are non-cash promotional points — no cash, deposit or withdrawal."],["Play Mint invite","Play Mint invite"],["📋 Copy","📋 Copy"],
 ["✈️ Invite Friend","✈️ Invite Friend"],["WhatsApp","WhatsApp"],["📤 Share","📤 Share"],
 ["Tumhara referral code:","Your referral code:"],
@@ -8383,7 +8396,7 @@ const I18N = [
 ["🔒 UC Exchange locked hai","🔒 UC Exchange is locked"],
 ["🔓 UC Exchange khul gaya","🔓 UC Exchange unlocked"],
 ["🔓 Level 50 poora — UC Exchange khul gaya","🔓 Level 50 reached — UC Exchange unlocked"],
-["Level 50 par UC Exchange khulega — roz tasks karke XP kamao, level dheere-dheere badhega.","UC Exchange unlocks at Level 50 — earn XP from daily tasks; your level rises slowly."],
+["Level 50 par UC Exchange khulega — roz tasks karke FC kamao, level dheere-dheere badhega.","UC Exchange unlocks at Level 50 — earn FC from daily tasks; your level rises slowly."],
 ["Level 50 poora ho gaya — PUBG Mobile aur BGMI dono ke UC options neeche hain. Asli UC ka vaada nahi hai, launch par Admin enable karega.","Level 50 reached — UC options for both PUBG Mobile and BGMI are below. No promise of real UC; Admin will enable it at launch."],
 ["Kis game ke liye UC chahiye?","Which game do you want UC for?"],
 ["🪖 PUBG Mobile","🪖 PUBG Mobile"],
@@ -8434,8 +8447,8 @@ const I18N = [
 ["Channel par mile promo code yahan daalo — 50/100/150/200 FC tak mil sakta hai. Har ghante channel par naya code post hota hai, jaldi redeem karo!","Enter the promo code from the channel here — win up to 50/100/150/200 FC. A new code is posted on the channel every hour, redeem quickly!"],
 ["🎟️ Naya code channel par aa gaya hoga — check karo!","🎟️ A new code should be on the channel now — check it!"],
 ["Hinglish ya English chuno","Choose Hinglish or English"],
-["Level 50 par Diamond Redeem khulega — roz tasks karke XP kamao, level dheere-dheere badhega.","Diamond Redeem unlocks at Level 50 — earn XP from daily tasks; your level rises slowly."],
-["Level 100 par Dollar Exchange khulega — roz tasks karke XP kamao, level dheere-dheere badhega.","Dollar Exchange unlocks at Level 100 — earn XP from daily tasks; your level rises slowly."],
+["Level 50 par Diamond Redeem khulega — roz tasks karke FC kamao, level dheere-dheere badhega.","Diamond Redeem unlocks at Level 50 — earn FC from daily tasks; your level rises slowly."],
+["Level 100 par Dollar Exchange khulega — roz tasks karke FC kamao, level dheere-dheere badhega.","Dollar Exchange unlocks at Level 100 — earn FC from daily tasks; your level rises slowly."],
 ["• Computer se jeet:","• Win vs Computer:"],
 ["• Roz zyada se zyada 3 jeet par reward","• Rewards on up to 3 wins per day"],
 ["🎁 Referral Milestone Rewards","🎁 Referral Milestone Rewards"],
@@ -8691,13 +8704,13 @@ const I18N_PATTERNS = [
  [/^Your rank: #(\d+) • (\d+) FC$/,"Tumhari rank: #$1 • $2 FC","Your rank: #$1 • $2 FC"],
  [/^👥 ([\d,]+) players joined$/,"👥 $1 players joined","👥 $1 players joined"],
  [/^👥 ([\d,]+) players joined • 📣 ([\d,]+) channel members$/,"👥 $1 players joined • 📣 $2 channel members","👥 $1 players joined • 📣 $2 channel members"],
- [/^Level (\d+) • (\d+) XP • agla level (\d+) XP baad$/,"Level $1 • $2 XP • agla level $3 XP baad","Level $1 • $2 XP • next level in $3 XP"],
+ [/^Level (\d+) • ([\d,]+) FC earned • agla level ([\d,]+) FC aur kamao$/,"Level $1 • $2 FC earned • agla level $3 FC aur kamao","Level $1 • $2 FC earned • earn $3 more FC for next level"],
  [/^Level (\d+)\/(\d+)$/,"Level $1/$2","Level $1/$2"],
  [/^Tumhara level (\d+)\/(\d+) — level badhao, dollar exchange khulega$/,"Tumhara level $1/$2 — level badhao, dollar exchange khulega","Your level $1/$2 — level up to unlock dollar exchange"],
  [/^🔒 Level 50 par khulega — tumhara level (\d+)\/(\d+)$/,"🔒 Level 50 par khulega — tumhara level $1/$2","🔒 Unlocks at Level 50 — your level $1/$2"],
  [/^🔒 Level 100 par khulega — tumhara level (\d+)\/(\d+)$/,"🔒 Level 100 par khulega — tumhara level $1/$2","🔒 Unlocks at Level 100 — your level $1/$2"],
- [/^Level 50 par Diamond Redeem khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level 50 par Diamond Redeem khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","Diamond Redeem unlocks at Level 50 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
- [/^Level 100 par Dollar Exchange khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke XP kamao, level dheere-dheere badhega.","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
+ [/^Level 50 par Diamond Redeem khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke FC kamao, level dheere-dheere badhega\.$/,"Level 50 par Diamond Redeem khulega — tumhara level $1/$2. Roz tasks karke FC kamao, level dheere-dheere badhega.","Diamond Redeem unlocks at Level 50 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
+ [/^Level 100 par Dollar Exchange khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke FC kamao, level dheere-dheere badhega\.$/,"Level 100 par Dollar Exchange khulega — tumhara level $1/$2. Roz tasks karke FC kamao, level dheere-dheere badhega.","Dollar Exchange unlocks at Level 100 — your level $1/$2. Earn XP from daily tasks; your level rises slowly."],
  [/^Target tak aur (\d+) FC baaki hai$/,"Target tak aur $1 FC baaki hai","$1 FC more to reach the target"],
  [/^(\d+) FC more to reach the target$/,"Target tak aur $1 FC baaki hai","$1 FC more to reach the target"],
  [/^(\d+)–(\d+) FC tak$/,"$1–$2 FC tak","up to $1–$2 FC"],
@@ -8712,14 +8725,14 @@ const I18N_PATTERNS = [
  [/^🔓 Level (\d+) poora — exchange launch jald aa raha hai$/,"🔓 Level $1 poora — exchange launch jald aa raha hai","🔓 Level $1 reached — exchange launch coming soon"],
  [/^Level (\d+) poora ho gaya — redeem options neeche hain\. Asli diamonds ka vaada nahi hai, launch par Admin enable karega\.$/,"Level $1 poora ho gaya — redeem options neeche hain. Asli diamonds ka vaada nahi hai, launch par Admin enable karega.","Level $1 reached — redeem options are below. No promise of real diamonds; Admin will enable it at launch."],
  [/^Level (\d+) poora ho gaya — exchange launch par rate announce hoga, abhi koi rate ka vaada nahi hai\.$/,"Level $1 poora ho gaya — exchange launch par rate announce hoga, abhi koi rate ka vaada nahi hai.","Level $1 reached — the rate will be announced at exchange launch, no rate is promised yet."],
- [/^Level (\d+) par Diamond Redeem khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level $1 par Diamond Redeem khulega — tumhara level $2/$3. Roz tasks karke XP kamao, level dheere-dheere badhega.","Diamond Redeem unlocks at Level $1 — your level $2/$3. Earn XP from daily tasks; your level rises slowly."],
- [/^Level (\d+) par Dollar Exchange khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level $1 par Dollar Exchange khulega — tumhara level $2/$3. Roz tasks karke XP kamao, level dheere-dheere badhega.","Dollar Exchange unlocks at Level $1 — your level $2/$3. Earn XP from daily tasks; your level rises slowly."],
+ [/^Level (\d+) par Diamond Redeem khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke FC kamao, level dheere-dheere badhega\.$/,"Level $1 par Diamond Redeem khulega — tumhara level $2/$3. Roz tasks karke FC kamao, level dheere-dheere badhega.","Diamond Redeem unlocks at Level $1 — your level $2/$3. Earn XP from daily tasks; your level rises slowly."],
+ [/^Level (\d+) par Dollar Exchange khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke FC kamao, level dheere-dheere badhega\.$/,"Level $1 par Dollar Exchange khulega — tumhara level $2/$3. Roz tasks karke FC kamao, level dheere-dheere badhega.","Dollar Exchange unlocks at Level $1 — your level $2/$3. Earn XP from daily tasks; your level rises slowly."],
  [/^💵 Dollar Exchange — Level (\d+) par khulega$/,"💵 Dollar Exchange — Level $1 par khulega","💵 Dollar Exchange — Unlocks at Level $1"],
  [/^💎 Diamond Redeem: Level (\d+) par khulega • 💵 Dollar Exchange: Level (\d+) par khulega$/,"💎 Diamond Redeem: Level $1 par khulega • 💵 Dollar Exchange: Level $2 par khulega","💎 Diamond Redeem: unlocks at Level $1 • 💵 Dollar Exchange: unlocks at Level $2"],
  [/^💎 Diamond Redeem: Level (\d+) par khulega • 🪖 UC Exchange: Level (\d+) par khulega • 💵 Dollar Exchange: Level (\d+) par khulega$/,"💎 Diamond Redeem: Level $1 par khulega • 🪖 UC Exchange: Level $2 par khulega • 💵 Dollar Exchange: Level $3 par khulega","💎 Diamond Redeem: unlocks at Level $1 • 🪖 UC Exchange: unlocks at Level $2 • 💵 Dollar Exchange: unlocks at Level $3"],
  [/^🔓 Level (\d+) poora — UC Exchange khul gaya$/,"🔓 Level $1 poora — UC Exchange khul gaya","🔓 Level $1 reached — UC Exchange unlocked"],
  [/^🔓 Level (\d+) poora — UC launch jald aa raha hai$/,"🔓 Level $1 poora — UC launch jald aa raha hai","🔓 Level $1 reached — UC launch coming soon"],
- [/^Level (\d+) par UC Exchange khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke XP kamao, level dheere-dheere badhega\.$/,"Level $1 par UC Exchange khulega — tumhara level $2/$3. Roz tasks karke XP kamao, level dheere-dheere badhega.","UC Exchange unlocks at Level $1 — your level $2/$3. Earn XP from daily tasks; your level rises slowly."],
+ [/^Level (\d+) par UC Exchange khulega — tumhara level (\d+)\/(\d+)\. Roz tasks karke FC kamao, level dheere-dheere badhega\.$/,"Level $1 par UC Exchange khulega — tumhara level $2/$3. Roz tasks karke FC kamao, level dheere-dheere badhega.","UC Exchange unlocks at Level $1 — your level $2/$3. Earn XP from daily tasks; your level rises slowly."],
  [/^Level (\d+) poora ho gaya — PUBG Mobile aur BGMI dono ke UC options neeche hain\. Asli UC ka vaada nahi hai, launch par Admin enable karega\.$/,"Level $1 poora ho gaya — PUBG Mobile aur BGMI dono ke UC options neeche hain. Asli UC ka vaada nahi hai, launch par Admin enable karega.","Level $1 reached — UC options for both PUBG Mobile and BGMI are below. No promise of real UC; Admin will enable it at launch."],
  [/^🎯 Aaj (\d+) FC tak claim karo$/,"🎯 Aaj $1 FC tak claim karo","🎯 Claim up to $1 FC today"],
  [/^🎉 Aaj ka (\d+) FC target poora ho gaya!$/,"🎉 Aaj ka $1 FC target poora ho gaya!","🎉 Today's $1 FC target is complete!"],
@@ -8730,8 +8743,8 @@ const I18N_PATTERNS = [
  [/^Spin (✅|⏳) • Quiz (✅|⏳) — finish both, then claim$/,"Spin $1 • Quiz $2 — dono poore karke claim karo","Spin $1 • Quiz $2 — finish both, then claim"],
  [/^⭐ Level (\d+)$/,"⭐ Level $1","⭐ Level $1"],
  [/^Premium DP Logo (\d+) Level (\d+)$/,"Premium DP Logo $1 Level $2","Premium DP Logo $1 Level $2"],
- [/^Level (\d+) • (\d+) XP • agla level (\d+) XP baad$/,"Level $1 • $2 XP • agla level $3 XP baad","Level $1 • $2 XP • next level in $3 XP"],
- [/^Level (\d+) • (\d+) XP • next level in (\d+) XP$/,"Level $1 • $2 XP • agla level $3 XP baad","Level $1 • $2 XP • next level in $3 XP"],
+ [/^Level (\d+) • ([\d,]+) FC earned • agla level ([\d,]+) FC aur kamao$/,"Level $1 • $2 FC earned • agla level $3 FC aur kamao","Level $1 • $2 FC earned • earn $3 more FC for next level"],
+ [/^Level (\d+) • ([\d,]+) FC earned • earn ([\d,]+) more FC for next level$/,"Level $1 • $2 FC earned • agla level $3 FC aur kamao","Level $1 • $2 FC earned • earn $3 more FC for next level"],
  [/^✅ Day (\d+) Claimed — kal Day (\d+)$/,"✅ Day $1 Claimed — kal Day $2","✅ Day $1 Claimed — Day $2 tomorrow"],
  [/^🎟️ Extra Spin Karo \(Token: (\d+)\)$/,"🎟️ Extra Spin Karo (Token: $1)","🎟️ Use Extra Spin (Tokens: $1)"],
  [/^🎟️ Use Extra Spin \(Tokens: (\d+)\)$/,"🎟️ Extra Spin Karo (Token: $1)","🎟️ Use Extra Spin (Tokens: $1)"],
