@@ -983,6 +983,15 @@ html[data-theme="light"] .bottomnav button.active{background:var(--surface2)}
 .tgwait .tgcodein{width:150px;text-align:center;text-transform:uppercase;letter-spacing:1px;font-weight:800;padding:9px;border-radius:10px;border:1px solid var(--border,#8884);background:var(--card);color:var(--text)}
 @keyframes tgspin{to{transform:rotate(360deg)}}
 .authcard.emailfirst .tgbtn{opacity:.92}
+.authchannel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.authchannel button{border:1px solid color-mix(in srgb,var(--green,#16a34a) 45%,transparent);background:color-mix(in srgb,var(--green,#16a34a) 12%,var(--card));color:var(--text);border-radius:12px;padding:11px 8px;font-weight:800;font-size:13px;cursor:pointer}
+.authotpbtn{width:100%;margin-top:10px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;padding:12px;font-weight:800;cursor:pointer}
+.authotppanel{display:none;margin-top:10px;border:1px dashed var(--border);border-radius:12px;padding:12px;text-align:left;font-size:13px;line-height:1.5}
+.authotppanel.show{display:block}
+.authotppanel input{width:100%;box-sizing:border-box;margin-top:8px;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700}
+.authrefbox{display:none;margin-top:12px;border-radius:14px;padding:12px;background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;text-align:center}
+.authrefbox.show{display:block}.authrefbox a{display:block;margin-top:9px;background:#f59e0b;color:#111;text-decoration:none;font-weight:900;border-radius:11px;padding:12px}
+.googleplaceholder{border:1px solid var(--border);background:#fff;color:#333;border-radius:999px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer}
 .apkemailnote{display:none;background:color-mix(in srgb,var(--green,#16a34a) 13%,var(--card));border:1px solid color-mix(in srgb,var(--green,#16a34a) 45%,transparent);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:13px;text-align:center;line-height:1.5}
 .authcard.emailfirst .apkemailnote{display:block}
 .acctrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border-soft,var(--surface2));font-size:13px}
@@ -2241,6 +2250,23 @@ input,select,textarea{padding:8px 10px;font-size:12.5px}
    <div id="googleSignInBtn"></div>
    <div class="muted small center" id="googleLoginNote" style="display:none"></div>
   </div>
+  <div class="authrefbox" id="authRefBox"></div>
+  <div class="authchannel" aria-label="Channel join">
+   <button type="button" onclick="openExternal(CHANNEL_LINK,{telegram:true})">📣 Channel Join<br><small>+50 MC verify par</small></button>
+   <button type="button" onclick="openExternal(PROMO_CHANNEL_LINK,{telegram:true})">🎟️ Free MC Codes<br><small>+30 MC verify par</small></button>
+  </div>
+  <button type="button" class="authotpbtn" id="mobileOtpBtn" onclick="toggleMobileOtp()">📱 Mobile OTP / Telegram Code se Login</button>
+  <div class="authotppanel" id="mobileOtpPanel">
+   <b>📱 Mobile par code se login</b>
+   <div class="muted small" style="margin-top:5px">SMS OTP abhi chalu nahi hai — fake OTP nahi bhejte. Abhi Telegram bot se mobile par code lo, wahi OTP jaisa kaam karega.</div>
+   <input id="otpPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="Mobile number (SMS OTP jald)">
+   <button type="button" class="btn secondary" style="margin-top:8px" onclick="requestSmsOtp()">OTP Bhejo</button>
+   <div class="muted small" id="smsOtpNote" style="margin-top:6px"></div>
+   <button type="button" class="btn" style="margin-top:10px" onclick="getTelegramOtpCode()">✈️ Telegram se Code Lo (/login)</button>
+   <input id="otpBotCode" maxlength="12" placeholder="MC-XXXX code daalo" autocomplete="one-time-code" autocapitalize="characters" style="text-transform:uppercase;text-align:center;letter-spacing:1px">
+   <button type="button" class="btn" style="margin-top:8px" onclick="submitOtpBotCode()">✅ Code se Login Karo</button>
+   <div id="otpBotCodeErr" style="color:#e5484d;font-size:12px;margin-top:6px"></div>
+  </div>
   <div class="authdivider" id="authDivider">ya email se</div>
   <div id="authEmailForm">
   <div class="authtabs" role="tablist">
@@ -3233,7 +3259,7 @@ function renderRefLink(){
   const p=document.getElementById('pRefCode'); if (p) p.textContent = ok ? state.refCode : '—';
   const ps=document.getElementById('psRefCode'); if (ps) ps.value = ok ? state.refCode : '';
   const inp=document.getElementById('refLink');
-  if (inp) inp.value = ok ? shareBotLink() : '';
+  if (inp) inp.value = ok ? shareMainLink() : '';
   // Display short Mayur Cash type; copy/share asal bot link hi jata hai
   // (username badalne tak t.me/GamingHubOfficialBot?start=CODE).
   const disp=document.getElementById('refLinkDisplay');
@@ -3901,6 +3927,7 @@ function showAuthGate(){
   try{ setupAuthOrder(); }catch(e){}
   if (showGate && tgLoginPending()) tgLoginStartPolling();
   if (showGate) initGoogleLogin();
+  if (showGate) { try{ renderAuthRefBox(); }catch(e){} }
   if (showGate) {
     try{
       const ref = new URLSearchParams(location.search).get('ref')
@@ -4015,9 +4042,11 @@ async function initGoogleLogin(){
     const r = await fetch(API_BASE + '/api/auth/google/config');
     const cfg = await r.json().catch(() => ({}));
     if (!cfg.configured || !cfg.client_id){
+      if (box && !box.innerHTML) box.innerHTML = '<button type="button" class="googleplaceholder" onclick="googleComingSoon()">G&nbsp;&nbsp;' +
+        L('Continue with Google','Continue with Google') + '</button>';
       if (note){ note.style.display=''; note.textContent = L(
-        'Google login jald aa raha hai — abhi email ya Telegram se login karo.',
-        'Google login is coming soon — for now login with email or Telegram.'); }
+        'Google login setup baaki hai — abhi email, Telegram ya code se login karo.',
+        'Google login setup is pending — for now login with email, Telegram or code.'); }
       return;
     }
     await new Promise((resolve, reject) => {
@@ -4034,6 +4063,46 @@ async function initGoogleLogin(){
       width: Math.min(320, Math.max(240, box.clientWidth || 300)) });
     googleLoginReady = true;
   }catch(e){ /* GIS load na ho to email/Telegram login barkarar */ }
+}
+function googleComingSoon(){ const n=document.getElementById('googleLoginNote');
+  if(n){n.style.display='';n.textContent=L('⚠️ Google login abhi chalu nahi hai — email ya Telegram code se login karo.','⚠️ Google login is not active yet — login with email or Telegram code.');} }
+function toggleMobileOtp(){ const p=document.getElementById('mobileOtpPanel');
+  if(p) p.classList.toggle('show'); }
+function requestSmsOtp(){ const n=document.getElementById('smsOtpNote');
+  const ph=(document.getElementById('otpPhone')||{}).value||'';
+  if(n) n.textContent = ph.replace(/\D/g,'').length>=10
+    ? L('SMS OTP service abhi connect nahi hai, isliye OTP nahi bheja gaya. Neeche Telegram se code lo — wahi mobile login hai.','SMS OTP service is not connected yet, so no OTP was sent. Get a Telegram code below — that is the mobile login.')
+    : L('Sahi mobile number daalo. SMS OTP service abhi connect nahi hai — Telegram code se login karo.','Enter a valid mobile number. SMS OTP is not connected yet — login with a Telegram code.'); }
+function getTelegramOtpCode(){ openExternal('https://t.me/'+BOT_USERNAME,{telegram:true,keepPage:true});
+  const n=document.getElementById('smsOtpNote');
+  if(n) n.textContent=L('Bot khul gaya — wahan /login bhejo ya 📱 App Login Code dabao, code yahan daalo.','Bot opened — send /login or tap 📱 App Login Code there, then enter the code here.'); }
+async function submitOtpBotCode(){
+  const inp=document.getElementById('otpBotCode'), err=document.getElementById('otpBotCodeErr');
+  const code=(inp&&inp.value||'').trim().toUpperCase(); if(!code) return;
+  try{
+    const r=await fetch(API_BASE+'/api/auth/telegram/status',{method:'POST',
+      headers:{'content-type':'application/json'},
+      signal:AbortSignal.timeout?AbortSignal.timeout(15000):undefined,
+      body:JSON.stringify({code})});
+    const data=await r.json().catch(()=>({}));
+    if(r.ok&&data.status==='confirmed'&&data.token){
+      setSessionToken(data.token); showAuthGate();
+      toast(L('✅ Code se login ho gaya — welcome to Mayur Cash!','✅ Logged in with code — welcome to Mayur Cash!'));
+      refreshLive(true); scheduleRealtime(); return;
+    }
+    if(err) err.textContent=L('❌ Code galat ya expire ho gaya. Bot se naya code lo (/login).','❌ Wrong or expired code. Get a new code from the bot (/login).');
+  }catch(e){ if(err) err.textContent=L('⚠️ Network problem — dobara try karo.','⚠️ Network problem — try again.'); }
+}
+function renderAuthRefBox(){
+  const box=document.getElementById('authRefBox'); if(!box) return;
+  let ref=''; try{ ref=(new URLSearchParams(location.search).get('ref')||localStorage.getItem('gh_pending_ref')||'').slice(0,32); }catch(e){}
+  if(!ref){ box.classList.remove('show'); box.innerHTML=''; return; }
+  box.classList.add('show');
+  box.innerHTML='🎁 <b>'+L('Dost ne bulaya hai!','A friend invited you!')+'</b><br><small>'
+    +L('Referral code auto lag gaya hai: ','Referral code applied automatically: ')+'<b data-no-i18n></b></small>'
+    +'<a href="MayurCash.apk" download="MayurCash.apk">📲 '+L('Mayur Cash App Download Karo','Download Mayur Cash App')+'</a>'
+    +'<small>'+L('App install karke yahi code register/login me rahega. Ya neeche bot/channel join karo.','Install the app and this code stays for register/login. Or join the bot/channel below.')+'</small>';
+  const b=box.querySelector('b[data-no-i18n]'); if(b) b.textContent=ref;
 }
 let tgLoginTimer = null, tgLoginBusy = false;
 function isApkApp(){
@@ -8992,6 +9061,9 @@ function renderVip(){
 // Website link (?ref=) sirf browser ke liye chhota secondary option hai.
 function shareWebLink(){ return SITE_URL + '?ref=' + encodeURIComponent(state.refCode || ''); }
 function shareBotLink(){ return 'https://t.me/' + BOT_USERNAME + '?start=' + encodeURIComponent(state.refCode || ''); }
+// Referral landing: dost ko seedha app download + bot join + code auto mile.
+function shareLandingLink(){ return SITE_URL + 'download.html?ref=' + encodeURIComponent(state.refCode || ''); }
+function shareMainLink(){ return shareLandingLink(); }
 function copyWebRef(e){ if(e) e.preventDefault(); if(!needRefCode()) return false;
   recordEvent('share_referral'); copyText(shareWebLink());
   toast('🌐 ' + L('Website link copy ho gaya (browser ke liye)','Website link copied (for browser)'));
@@ -9022,7 +9094,10 @@ function shareTextVariants(){
 }
 function shareTextCurrent(){
   const v = shareTextVariants();
-  return v[Math.abs(_shareVariant) % v.length];
+  let lang='hinglish'; try{ lang=localStorage.getItem('gh_lang')||'hinglish'; }catch(e){}
+  return v[Math.abs(_shareVariant) % v.length] + (lang==='en'
+    ? '\n📲 Download the app from this link — referral code is applied automatically:'
+    : '\n📲 Is link se app download karo — referral code apne aap lag jayega:');
 }
 function shareTextAdvance(){
   _shareVariant++;
@@ -9037,7 +9112,7 @@ function shareCardText(){
     + '⭐ Level ' + state.level + (tier ? ' • ' + tier : '') + '\n'
     + '🪙 ' + L('Kul kamai', 'Total earned') + ': ' + state.earned + ' MC\n'
     + '👥 ' + L('Mera referral code', 'My referral code') + ': ' + state.refCode + '\n'
-    + shareBotLink();
+    + shareMainLink();
 }
 function shareButtonsHTML(){
   return '<div class="sharegrid">'
@@ -9091,14 +9166,14 @@ function copyShareCard(){
 function copyShareLink(){
   if(!needRefCode()) return;
   recordEvent('share_referral');
-  copyText(shareBotLink());
-  toast('📋 ' + L('Telegram referral link copy ho gaya — dost seedha bot kholega', 'Telegram referral link copied — it opens the bot directly'));
+  copyText(shareMainLink());
+  toast('📋 ' + L('Referral download link copy ho gaya — dost app download karega, code auto lagega', 'Referral download link copied — friend downloads the app, code applies automatically'));
   shareTextAdvance();
 }
 function shareWhatsApp(){
   if(!needRefCode()) return;
   recordEvent('share_referral');
-  const text = shareTextCurrent() + '\n\n👉 ' + shareBotLink();
+  const text = shareTextCurrent() + '\n\n👉 ' + shareMainLink();
   shareTextAdvance();
   openExternal('https://wa.me/?text=' + encodeURIComponent(text));
 }
@@ -9107,7 +9182,7 @@ function shareTelegram(){
   recordEvent('share_referral');
   const text = shareTextCurrent();
   shareTextAdvance();
-  openExternal('https://t.me/share/url?url=' + encodeURIComponent(shareBotLink())
+  openExternal('https://t.me/share/url?url=' + encodeURIComponent(shareMainLink())
     + '&text=' + encodeURIComponent(text), {telegram: true});
 }
 
@@ -9117,12 +9192,12 @@ function shareFacebook(){
   const text = shareTextCurrent();
   shareTextAdvance();
   openExternal('https://www.facebook.com/sharer/sharer.php?u='
-    + encodeURIComponent(shareBotLink()) + '&quote=' + encodeURIComponent(text));
+    + encodeURIComponent(shareMainLink()) + '&quote=' + encodeURIComponent(text));
 }
 function shareInstagram(){
   if(!needRefCode()) return;
   recordEvent('share_referral');
-  const full = shareTextCurrent() + '\n\n👉 ' + shareBotLink();
+  const full = shareTextCurrent() + '\n\n👉 ' + shareMainLink();
   shareTextAdvance();
   copyText(full);
   toast('📸 ' + L('Text copy ho gaya — Instagram mein paste karo', 'Text copied — paste it in Instagram'));
@@ -9216,7 +9291,7 @@ function shareNative(){
   // modal ke andar pehla option hai (browser mein wahi kaam karega).
   let text = 'Mayur Cash', url = 'https://t.me/' + BOT_USERNAME;
   try{ text = shareTextCurrent() || text; }catch(e){}
-  try{ if (hasRefCode()) url = shareBotLink(); }catch(e){}
+  try{ if (hasRefCode()) url = shareMainLink(); }catch(e){}
   if (!hasRefCode()){ try{ needRefCode(); }catch(e){} }
   try{ recordEvent('share_referral'); }catch(e){}
   try{ shareTextAdvance(); }catch(e){}
@@ -9388,7 +9463,7 @@ function drawShareCard(ctx, W, H, photo, logoImg){
   ctx.fillText('🪙 Mayur Cash invite', 70, 1158);
   ctx.fillStyle = '#466354'; ctx.font = '600 25px system-ui, sans-serif';
   ctx.fillText('t.me/' + BOT_USERNAME + '?start=' + (state.refCode || ''), 70, 1206);
-  const qr = ghQrMatrix(shareBotLink());
+  const qr = ghQrMatrix(shareMainLink());
   if (qr){
     const box = 256, qx = W-70-box, qy = 1006;
     ctx.fillStyle = '#ffffff'; roundRectPath(ctx, qx, qy, box, box, 26); ctx.fill();
@@ -9452,7 +9527,7 @@ async function shareCardImage(){
   if (!blob){ toast(L('Card nahi ban paya — dobara try karo', 'Card could not be created — try again')); return; }
   const file = new File([blob], 'gold-cash-' + (state.refCode || 'card') + '.png',
     {type: 'image/png'});
-  const text = shareTextCurrent() + '\n\n👉 ' + shareBotLink();
+  const text = shareTextCurrent() + '\n\n👉 ' + shareMainLink();
   if (navigator.canShare && navigator.canShare({files: [file]})){
     shareTextAdvance();
     try{ await navigator.share({title: 'Mayur Cash', text, files: [file]}); return; }
