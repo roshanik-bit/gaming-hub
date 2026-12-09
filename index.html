@@ -144,8 +144,8 @@ h2{margin:14px 0 2px;font-size:16px}h3{margin:0 0 6px;font-size:14px}
 .exreceive{font-size:24px;font-weight:900;color:var(--gold);filter:blur(4px);opacity:.65;user-select:none}
 .exhint{display:none;margin-top:9px;padding:9px;border-radius:11px;background:#451a0355;border:1px solid #f59e0b;color:#fde68a;font-size:12px}
 .langcorner{flex:none;display:flex;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px}.langcorner button{border:0;background:none;color:var(--muted);border-radius:999px;padding:4px 7px;font-size:10.5px;font-weight:800;cursor:pointer;line-height:1}.langcorner button.active{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff}
-.activitypop{position:fixed;left:max(10px,calc(50% - 230px));bottom:calc(74px + env(safe-area-inset-bottom));z-index:19;max-width:min(320px,calc(100vw - 20px));background:var(--surface2);border:1px solid var(--purple2);border-radius:13px;padding:9px 12px;font-size:12.5px;box-shadow:0 12px 28px #00000088;pointer-events:none;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s}
-.activitypop.show{opacity:1;transform:translateY(0)}
+.activitypop{cursor:pointer;position:fixed;left:max(10px,calc(50% - 230px));bottom:calc(74px + env(safe-area-inset-bottom));z-index:19;max-width:min(320px,calc(100vw - 20px));background:var(--surface2);border:1px solid var(--purple2);border-radius:13px;padding:9px 12px;font-size:12.5px;box-shadow:0 12px 28px #00000088;pointer-events:none;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s}
+.activitypop.show{opacity:1;transform:translateY(0);pointer-events:auto}
 .activitypop b{color:var(--gold)}
 .membercount{margin:2px 0 4px;font-size:11.5px;color:var(--muted)}
 .membercount b{color:#fff}
@@ -1652,12 +1652,6 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="annbanner" id="announcementBanner" style="display:none" role="status"><span class="annicon">📣</span><span class="grow"><b>Announcement</b><span class="anntext" id="announcementText" data-no-i18n></span></span></div>
 
  <div id="pollHome"></div>
- <div class="grid2">
-  <div class="card stat gold"><div class="muted">Available Coins</div><b id="availCoins">0 FC</b></div>
-  <div class="card stat"><div class="muted">Total Earned</div><b id="totalEarned">0 FC</b></div>
- </div>
-
-
  <div id="miningHome"></div>
  <h2>Aur Games</h2><p class="muted">Apna game chuno</p>
  <div class="grid2">
@@ -1697,10 +1691,6 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <button class="btn" style="margin-top:10px" id="downloadBtnHome" onclick="installApp()">📲 Download / Install Karo</button>
   <a class="btn secondary dlfilebtn" href="GamingHub-Install.html" download="GamingHub-Install.html">⬇️ Install File Download Karo</a>
   <div class="dlwrap" data-cat-links="apps"></div>
- <div class="dlrows">
-  <div class="dlrow" aria-disabled="true"><span>🤖 Android APK — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
-  <div class="dlrow" aria-disabled="true"><span>🍎 iOS App — Coming Soon 🔒</span><span class="soon">COMING SOON</span></div>
- </div>
  </div>
  <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:var(--text)" onclick="show('blog')">
   <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#065f46,#0aa66e);border:1px dashed var(--gold)">📰</div>
@@ -2407,7 +2397,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  </div>
 </div>
 <div class="tourmodal" id="tourModal" role="dialog" aria-modal="true" aria-label="Welcome tour"><div class="tourbox" id="tourBox"></div></div>
-<div class="activitypop" id="activityPop" aria-live="polite"></div>
+<div class="activitypop" id="activityPop" aria-live="polite" role="button" aria-label="Band Karo" onclick="dismissActivityPop()"></div>
 
 <script>
 // ===== CONFIG =====
@@ -3299,9 +3289,17 @@ async function logoutAccount(){
   renderAccount();
 }
 showAuthGate();
-function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block';
+let _toastTimer=null, _toastLast='', _toastLastAt=0;
+function toast(msg){ const t=document.getElementById('toast'); if(!t) return;
+  const now=Date.now();
+  if(msg===_toastLast && now-_toastLastAt<2500 && t.style.display==='block') return; // same toast repeat = spam, skip
+  _toastLast=msg; _toastLastAt=now;
+  t.textContent=msg; t.style.display='block';
   try{ if(typeof beep==='function' && /\+\d+ FC|claim/i.test(msg)) beep(); }catch(e){}
-  setTimeout(()=>t.style.display='none',3200); }
+  clearTimeout(_toastTimer); _toastTimer=setTimeout(()=>t.style.display='none',3200); }
+// Offline/online: chup-chaap fail hone ke bajaye ek saaf message
+window.addEventListener('offline', ()=>toast(L('📴 Internet band hai — connection wapas aate hi app khud refresh hoga','📴 You are offline — the app will refresh when the connection returns')));
+window.addEventListener('online', ()=>toast(L('✅ Internet wapas aa gaya','✅ Back online')));
 
 // ===== Server action events (POST /api/events) =====
 // Backend inhi events se verify karta hai ki visit/open/share wala kaam
@@ -4422,8 +4420,6 @@ function render(){ try{ renderDpCard(); }catch(e){}
   renderBalance();
   updateLevelUI();
   renderMyAvatar();
-  document.getElementById('availCoins').textContent = state.balance + ' FC';
-  document.getElementById('totalEarned').textContent = state.earned + ' FC';
   document.querySelectorAll('.coinBal').forEach(e=>e.textContent = state.balance + ' FC');
   document.getElementById('wEarned').textContent = state.earned + ' FC';
   document.getElementById('wRedeemed').textContent = state.redeemed + ' FC';
@@ -4968,7 +4964,11 @@ const ACTIVITY_TEXT_ME = {
   event_prize: ['Tumhe Event prize mila', 'You got an Event prize']
 };
 const activitySeen = new Set();
-let activityQueue = [], activityFirstLoad = true, activityLastShown = 0, activityHideTimer = null;
+let activityQueue = [], activityFirstLoad = true, activityLastShown = 0, activityHideTimer = null, activityShownCount = 0;
+// Anti-spam: popup kabhi-kabhi hi dikhe, screen par chipka na rahe.
+const ACTIVITY_MIN_GAP_MS = 90000;   // do popup ke beech kam se kam 90s
+const ACTIVITY_SESSION_MAX = 6;      // ek session mein zyada se zyada 6 popup
+const ACTIVITY_MAX_AGE_MS = 30*60*1000; // 30 min se purani activity popup mein nahi
 function fmtCount(n){ return Number(n).toLocaleString('en-IN'); }
 function showActivityPop(ev){
   if (typeof prefs!=='undefined' && !prefs.popup) return false;
@@ -4989,13 +4989,22 @@ function showActivityPop(ev){
   pop.classList.add('show');
   activityLastShown = Date.now();
   clearTimeout(activityHideTimer);
-  activityHideTimer = setTimeout(()=>pop.classList.remove('show'), 4500);
+  activityShownCount++;
+  activityHideTimer = setTimeout(()=>pop.classList.remove('show'), 4000);
   return true;
+}
+function dismissActivityPop(){
+  const pop=document.getElementById('activityPop'); if(pop) pop.classList.remove('show');
+  clearTimeout(activityHideTimer); activityQueue=[]; // band kiya to queue bhi saaf
+  activityLastShown = Date.now(); // agla popup poore gap ke baad hi
 }
 function pumpActivityQueue(){
   if (typeof prefs!=='undefined' && !prefs.popup){ activityQueue=[]; return; }
   if (!activityQueue.length || document.hidden) return;
-  if (Date.now() - activityLastShown < 20000) return; // ek popup har ~25s poll par
+  if (activityShownCount >= ACTIVITY_SESSION_MAX){ activityQueue=[]; return; }
+  const _toastEl = document.getElementById('toast');
+  if (_toastEl && _toastEl.style.display==='block') return; // toast ke upar popup nahi
+  if (Date.now() - activityLastShown < ACTIVITY_MIN_GAP_MS) return;
   const ev = activityQueue.shift();
   if (!showActivityPop(ev)) pumpActivityQueue();
 }
@@ -5125,13 +5134,22 @@ async function loadActivity(){
       activitySeen.add(key);
       return true;
     });
+    if (activitySeen.size > 300){ // lambe session mein memory na badhe
+      for (const k of activitySeen){ activitySeen.delete(k); if (activitySeen.size <= 150) break; }
+    }
     if (activityFirstLoad){
       activityFirstLoad = false;
-      // Pehli baar sirf sabse nayi asal activity dikhao, purani queue nahi.
-      if (fresh.length) activityQueue.push(fresh[0]);
+      // App khulte hi popup nahi — pehli load sirf baseline hai (seen mark ho gaya).
     } else {
-      // Nayi activity purani-se-nayi kram mein queue karo.
-      activityQueue.push(...fresh.slice().reverse());
+      // Sirf taazi asal activity, aur queue mein sabse naye 2 hi rakho —
+      // purane popup ek ke baad ek chipke rehne se spam lagta hai.
+      const nowMs = Date.now();
+      const timely = fresh.filter(ev=>{
+        const t = Date.parse(String(ev.created_at||'').replace(' ','T') + (String(ev.created_at||'').includes('Z')?'':'Z'));
+        return !Number.isFinite(t) || (nowMs - t) <= ACTIVITY_MAX_AGE_MS;
+      });
+      activityQueue.push(...timely.slice(0,2).reverse());
+      if (activityQueue.length > 2) activityQueue = activityQueue.slice(-2);
     }
     pumpActivityQueue();
   }catch(e){ /* silent: popup/count na aaye to app waise hi chalega */ }
