@@ -555,7 +555,7 @@ html[data-theme="light"] .miningbar{background:#00000014}
   .view.active>*{min-width:0}
   .view.active>.card,.view.active>button.card,.view.active>.notifbanner{margin-top:0}
   .view.active>h2,.view.active>.hero,.view.active>.fftopcard,.view.active>.annbanner,.view.active>.grid2,.view.active>.grid3,
-  .view.active>#miningHome,.view.active>#miningTasks,.view.active>#dailyTargetHome,.view.active>#dailyTargetTasks,
+  .view.active>#miningHome,.view.active>#miningTasks,.view.active>#dailyTargetTasks,.view.active>#dailyMissionsTasks,
   .view.active>#taskList,.view.active>#gamesList,.view.active>#moreGamesList,.view.active>#ffTasksCard,
   .view.active>.ffhead,.view.active>.profilepic{grid-column:1/-1}
   .view.active>p.muted{grid-column:1/-1;margin:-8px 0 0}
@@ -708,8 +708,6 @@ html[data-theme="light"] .ach{background:#f4f2fd}
  </div>
 
 
- <div id="dailyMissionsHome"></div>
- <div id="achievementsHome"></div>
  <div id="miningHome"></div>
  <h2>Games</h2><p class="muted">Apna game chuno</p>
  <div class="grid3">
@@ -727,12 +725,6 @@ html[data-theme="light"] .ach{background:#f4f2fd}
 
  <button class="notifbanner" onclick="show('exchange')" aria-label="Dollar Exchange"><span class="nicon" id="dollarBannerIcon">🔒</span><span class="grow"><b id="dollarBannerTitle">💵 Dollar Exchange — Level 100 par khulega</b><span class="nsub" id="dollarBannerSub">Tumhara level 1/100 — level badhao, dollar exchange khulega</span><span class="nbar"><i id="dollarBannerBar" style="width:1%"></i></span></span><span class="nchev">›</span></button>
 
- <button class="card" style="width:100%;text-align:left;cursor:pointer" onclick="openPromo()"><span class="glowbadge">🎟️ PROMO CODE</span>
-  <h3 style="margin-top:5px">Channel wala promo code redeem karo</h3>
-  <div class="muted small" id="promoHomeSub">Har ghante channel par naya code aata hai — 20/30/50/100 FC tak mil sakta hai ›</div></button>
- <button class="btn secondary" style="width:100%;margin:-4px 0 10px" onclick="openPromoChannel()">📣 Channel par Code Dhundho</button>
-
- <div id="dailyTargetHome"></div>
 
  <div class="card mystery">
   <div class="row between"><h3 style="margin:0">🏆 Top Players</h3><span class="glowbadge">LEADERBOARD</span></div>
@@ -742,40 +734,6 @@ html[data-theme="light"] .ach{background:#f4f2fd}
   <div class="lbme" id="lbMe" style="display:none"></div>
  </div>
 
- <div class="card mystery" id="chestCard"><div class="row">
-  <div class="chestbox" id="chestBox">🎁<b>?</b></div>
-  <div class="grow"><span class="glowbadge">DAILY MYSTERY</span>
-  <h3 style="margin-top:4px">Aaj ka Mystery Chest</h3>
-  <div class="muted small" id="chestText">Band chest ke andar kya hai? Khol kar dekho — andar ka reward sirf khulne par dikhega.</div></div>
- </div>
- <button class="btn" style="margin-top:9px" id="chestBtn" onclick="openChest()">🔓 Chest Kholna Hai</button>
- <div class="muted small" id="chestResult" style="margin-top:6px"></div></div>
-
- <div class="grid2">
-  <div class="card secretcard">
-   <div class="blurred"><h3>🕵️ Secret Drop</h3><div class="reward">+??? 🪙</div>
-   <div class="muted small">Chhupa hua bonus task yahan hai…</div></div>
-   <div class="lockoverlay" id="secretOverlay"><div><div class="lock" id="secretLock">🔒</div>
-   <b class="small">Aaj ka Secret Task</b>
-   <div class="muted small" id="secretText">Telegram channel join karne ke baad khulega</div>
-   <button class="btn smallbtn" id="secretBtn" style="margin-top:6px" onclick="show('tasks')">Pehle Channel Join Karo</button></div></div>
-  </div>
-  <div class="card mystery">
-   <span class="glowbadge">🔐 REWARD VAULT</span>
-   <h3 style="margin-top:4px">Locked Vault</h3>
-   <div class="vaultbar"><i id="vaultBar" style="width:0%"></i></div>
-   <div class="small" id="vaultText">Vault tak pahuchne ke liye coins jama karo</div>
-   <div class="muted small">500 FC par Vault khulega — andar kya milega, woh Admin/backend decide karega.</div>
-  </div>
- </div>
-
- <div class="card"><h3>🔥 Daily Streak</h3><div class="muted small" style="margin-bottom:7px">Roz aao, aag jalti rahegi — <b style="color:var(--gold)">Day 7 par bada Mystery ? box</b> tumhara intezaar kar raha hai. Ek din miss kiya to streak Day 1 se phir shuru hogi!</div>
- <div class="streakstatus" id="streakStatus">Aaj Day 1 ka claim hai</div><div class="streak" id="streakCards"></div>
- <button class="btn" style="margin-top:12px" id="checkinBtn" onclick="checkin()">Day 1 Claim Karo +10 FC</button></div>
-
- <div class="card wheelwrap" id="spinCard"><h3>🎡 Spin it to win it</h3><div class="pointer">▼</div>
- <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Ek segment <b style="color:var(--gold)">? Mystery</b> hai — wahan ruka to surprise! Result backend decide karega.</p>
- <button class="btn" id="spinBtn" onclick="spin()">Spin now</button></div>
  <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('moregames')">
   <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#26264d,#3b0764);border:1px dashed var(--gold)">❓</div>
   <div class="grow"><span class="glowbadge">COMING SOON</span>
@@ -889,17 +847,45 @@ html[data-theme="light"] .ach{background:#f4f2fd}
   <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise GH-XXXXXX)" style="text-transform:uppercase" autocomplete="off"><button class="btn smallbtn" id="promoBtn" onclick="redeemPromo()">Redeem</button></div>
   <button class="btn" style="width:100%;margin:10px 0 2px;padding:13px 12px;font-size:14px;background:linear-gradient(90deg,#f59e0b,#f97316,#ec4899);box-shadow:0 10px 24px #f9731666" onclick="openPromoChannel()">🎟️ Get Promo Code — Channel se lao</button></div>
  <div id="dailyTargetTasks"></div>
+ <div id="dailyMissionsTasks"></div>
  <div id="taskList"></div>
  <div class="lockedwrap" id="quizWrap"><div class="card" id="quizCard"><h3>❓ Daily Quiz</h3><p id="quizQ" class="muted">Quiz load karne ke liye button dabao.</p><div id="quizOpts"></div>
  <button class="btn secondary" id="quizBtn" onclick="loadQuiz()">Quiz shuru karo (+10 FC)</button></div>
  <div class="tasklock" id="quizLock"><div><div class="lock">🔒</div><b class="small">Channel join karne ke baad active hoga</b></div></div></div>
- <div class="card"><h3>🎁 Daily Rewards</h3>
-  <p class="muted small" style="margin:4px 0 8px">Roz ke free rewards Home par milenge — check-in, mystery chest aur spin.</p>
-  <div class="stepbtns">
-   <button class="btn secondary" onclick="goHomeSection('checkinBtn')">✅ Check-in</button>
-   <button class="btn secondary" onclick="goHomeSection('chestCard')">🎁 Chest</button>
-   <button class="btn secondary" onclick="goHomeSection('spinCard')">🎡 Spin</button>
-  </div></div>
+ <div class="card mystery" id="chestCard"><div class="row">
+  <div class="chestbox" id="chestBox">🎁<b>?</b></div>
+  <div class="grow"><span class="glowbadge">DAILY MYSTERY</span>
+  <h3 style="margin-top:4px">Aaj ka Mystery Chest</h3>
+  <div class="muted small" id="chestText">Band chest ke andar kya hai? Khol kar dekho — andar ka reward sirf khulne par dikhega.</div></div>
+ </div>
+ <button class="btn" style="margin-top:9px" id="chestBtn" onclick="openChest()">🔓 Chest Kholna Hai</button>
+ <div class="muted small" id="chestResult" style="margin-top:6px"></div></div>
+
+ <div class="grid2">
+  <div class="card secretcard">
+   <div class="blurred"><h3>🕵️ Secret Drop</h3><div class="reward">+??? 🪙</div>
+   <div class="muted small">Chhupa hua bonus task yahan hai…</div></div>
+   <div class="lockoverlay" id="secretOverlay"><div><div class="lock" id="secretLock">🔒</div>
+   <b class="small">Aaj ka Secret Task</b>
+   <div class="muted small" id="secretText">Telegram channel join karne ke baad khulega</div>
+   <button class="btn smallbtn" id="secretBtn" style="margin-top:6px" onclick="show('tasks')">Pehle Channel Join Karo</button></div></div>
+  </div>
+  <div class="card mystery">
+   <span class="glowbadge">🔐 REWARD VAULT</span>
+   <h3 style="margin-top:4px">Locked Vault</h3>
+   <div class="vaultbar"><i id="vaultBar" style="width:0%"></i></div>
+   <div class="small" id="vaultText">Vault tak pahuchne ke liye coins jama karo</div>
+   <div class="muted small">500 FC par Vault khulega — andar kya milega, woh Admin/backend decide karega.</div>
+  </div>
+ </div>
+
+ <div class="card"><h3>🔥 Daily Streak</h3><div class="muted small" style="margin-bottom:7px">Roz aao, aag jalti rahegi — <b style="color:var(--gold)">Day 7 par bada Mystery ? box</b> tumhara intezaar kar raha hai. Ek din miss kiya to streak Day 1 se phir shuru hogi!</div>
+ <div class="streakstatus" id="streakStatus">Aaj Day 1 ka claim hai</div><div class="streak" id="streakCards"></div>
+ <button class="btn" style="margin-top:12px" id="checkinBtn" onclick="checkin()">Day 1 Claim Karo +10 FC</button></div>
+
+ <div class="card wheelwrap" id="spinCard"><h3>🎡 Spin it to win it</h3><div class="pointer">▼</div>
+ <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Ek segment <b style="color:var(--gold)">? Mystery</b> hai — wahan ruka to surprise! Result backend decide karega.</p>
+ <button class="btn" id="spinBtn" onclick="spin()">Spin now</button></div>
  <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:#fff" onclick="show('referral')">
   <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#14532d,#7c3aed)">👥</div>
   <div class="grow"><span class="glowbadge">REFER &amp; EARN</span>
@@ -1764,8 +1750,7 @@ function fmtCountdown(ms){
 function startPromoTimer(until){
   const box = document.getElementById('promoTimer'),
         inp = document.getElementById('promoCode'),
-        btn = document.getElementById('promoBtn'),
-        home = document.getElementById('promoHomeSub');
+        btn = document.getElementById('promoBtn');
   if (!box) return;
   try{ localStorage.setItem('gh_promo_until', String(until)); }catch(e){}
   clearInterval(promoTimerInt);
@@ -1777,7 +1762,6 @@ function startPromoTimer(until){
       box.style.display = 'block';
       box.textContent = trText('🎟️ Naya code channel par aa gaya hoga — check karo!');
       try{ if(prefs.promoRemind) toast('🎟️ Naya promo code channel par aa gaya — Get Promo dabao!'); }catch(e){}
-      if (home) home.textContent = trText('🎟️ Naya code channel par aa gaya hoga — check karo!');
       if (inp) inp.disabled = false;
       if (btn){ btn.disabled = false; btn.textContent = trText('Redeem'); }
       return;
@@ -1956,7 +1940,7 @@ function show(name){
   if (name==='referral') renderRefTiers();
   if (name==='wallet') renderTxList();
 }
-function goHomeSection(id){ show('home'); setTimeout(()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
+function goTaskSection(id){ show('tasks'); setTimeout(()=>{ const e=document.getElementById(id); if(e) e.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
 function setExchangeAmount(amount){
   const inp=document.getElementById('exAmount'); if(!inp) return;
   inp.value=amount; validateExchange();
@@ -2174,13 +2158,13 @@ function renderDailyTarget(){
      amt: checkinAmt>0 ? '+'+checkinAmt+' FC'
        : si.today_day===7 ? '🎁 50–100 FC tak'
        : '+'+(si.reward_today ?? STREAK_REWARDS[si.today_day-1])+' FC',
-     done:isClaimed('daily_checkin'), act:"goHomeSection('checkinBtn')"},
+     done:isClaimed('daily_checkin'), act:"goTaskSection('checkinBtn')"},
     {icon:'🎁', name:'Mystery Chest',
      amt: chestAmt>0 ? '+'+chestAmt+' FC' : '5–50 FC tak',
-     done:isClaimed('chest'), act:"goHomeSection('chestCard')"},
+     done:isClaimed('chest'), act:"goTaskSection('chestCard')"},
     {icon:'🎡', name:'Daily Spin',
      amt: spinAmt>0 ? '+'+spinAmt+' FC' : '1–20 FC tak',
-     done:isClaimed('spin'), act:"goHomeSection('spinCard')"},
+     done:isClaimed('spin'), act:"goTaskSection('spinCard')"},
     {icon:'❓', name:'Daily Quiz (sahi jawab par)',
      amt: quizAmt>0 ? '+'+quizAmt+' FC' : isClaimed('daily_quiz') ? '0 FC' : '+10 FC',
      done:isClaimed('daily_quiz'), act:"show('tasks')"},
@@ -2207,7 +2191,7 @@ function renderDailyTarget(){
     + '</div>'
     + '<p class="muted small" style="margin:7px 0 0">Sab claim karne par '+DAILY_TARGET+' FC tak (ya zyada) ho sakta hai — chest aur spin ka reward luck par hai, pakka vaada nahi.</p>'
     + '</div>';
-  ['dailyTargetHome','dailyTargetTasks'].forEach(id=>{
+  ['dailyTargetTasks'].forEach(id=>{
     const box = document.getElementById(id);
     if (box && box._html !== html){ box._html = html; box.innerHTML = html; }
   });
@@ -3459,7 +3443,6 @@ async function loadAchievements(){
 }
 function renderAchievements(){
   const box = document.getElementById('achievementsBox');
-  const home = document.getElementById('achievementsHome');
   const badge = document.getElementById('achBadge');
   const list = state.achievements;
   if (DEMO){
@@ -3469,7 +3452,6 @@ function renderAchievements(){
       + '</p><div class="achgrid">' + ACH_DEFS.map(d =>
         '<div class="ach"><span class="aic">'+d.icon+'</span><b>'+L(d.hing,d.en)+'</b>'
         + '<div class="muted small">'+L(d.dhing,d.den)+'</div></div>').join('') + '</div>';
-    if (home) home.innerHTML = '';
     return;
   }
   if (!list){
@@ -3477,22 +3459,12 @@ function renderAchievements(){
       + L('Achievements abhi load nahi hue.','Achievements could not load yet.')
       + '<br><button class="btn smallbtn" style="margin-top:8px" onclick="loadAchievements().catch(()=>{})">'
       + L('Phir try karo','Try again') + '</button></div>';
-    if (home) home.innerHTML = '';
     return;
   }
   const claimed = list.filter(a=>a.claimed).length;
   const claimable = list.filter(a=>a.unlocked && !a.claimed).length;
   if (badge) badge.textContent = claimed + '/' + list.length + ' ' + L('CLAIMED','CLAIMED');
-  if (home){
-    home.innerHTML = '<button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:var(--text)" onclick="show(\'profile\')">'
-      + '<div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#451a03,#7c3aed)">🏅</div>'
-      + '<div class="grow"><span class="glowbadge">ACHIEVEMENTS</span>'
-      + '<h3 style="margin-top:4px">' + L('Mere Badges','My Badges') + ' — ' + claimed + '/' + list.length + '</h3>'
-      + '<div class="muted small">' + (claimable > 0
-          ? '🎉 ' + claimable + ' ' + L('badge claim ke liye taiyaar hai — tap karo!','badge(s) ready to claim — tap!')
-          : L('Milestone poora karo, badge khulega aur FC claim milega.','Complete milestones to unlock badges and claim FC.'))
-      + '</div></div><span style="color:var(--gold);font-weight:900">›</span></div></button>';
-  }
+
   if (!box) return;
   box.innerHTML = '<div class="achgrid">' + list.map(a=>{
     const d = ACH_DEFS.find(x=>x.id===a.id) || {icon:'🏅',hing:a.id,en:a.id,dhing:'',den:''};
@@ -3532,19 +3504,19 @@ async function claimAchievement(id, btn){
   }
 }
 function renderDailyMissions(){
-  const box = document.getElementById('dailyMissionsHome'); if(!box) return;
+  const box = document.getElementById('dailyMissionsTasks'); if(!box) return;
   const server = {};
   if (state.dailyMissions && Array.isArray(state.dailyMissions.items))
     state.dailyMissions.items.forEach(i=>{ server[i.id] = !!i.done; });
   const items = [
     {id:'checkin', icon:'📅', hing:'Daily Check-in', en:'Daily Check-in',
-     done: !!server.checkin || isClaimed('daily_checkin'), act:"goHomeSection('checkinBtn')"},
+     done: !!server.checkin || isClaimed('daily_checkin'), act:"goTaskSection('checkinBtn')"},
     {id:'quiz', icon:'❓', hing:'Daily Quiz', en:'Daily Quiz',
      done: !!server.quiz || isClaimed('daily_quiz'), act:"show('tasks')"},
     {id:'spin', icon:'🎡', hing:'Daily Spin', en:'Daily Spin',
-     done: !!server.spin || isClaimed('spin'), act:"goHomeSection('spinCard')"},
+     done: !!server.spin || isClaimed('spin'), act:"goTaskSection('spinCard')"},
     {id:'chest', icon:'🎁', hing:'Mystery Chest', en:'Mystery Chest',
-     done: !!server.chest || isClaimed('chest'), act:"goHomeSection('chestCard')"},
+     done: !!server.chest || isClaimed('chest'), act:"goTaskSection('chestCard')"},
     {id:'promo', icon:'🎟️', hing:'Promo Code', en:'Promo Code',
      done: !!server.promo || todayAmountOf(['promo'])>0, act:'openPromo()'},
   ];
