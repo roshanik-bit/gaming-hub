@@ -999,6 +999,78 @@ html[data-iface-tile="glass"] .moregame{
   html[data-iface-nav="minimal"] .sidebar button.active{background:transparent;color:var(--purple)}
   html[data-iface-header="solid"] .top,html[data-iface-header="glass"] .top{padding:10px 12px}
 }
+
+/* ===== Mystery v2 (halka lalach, honest): theme-var tint + sparkle/glow =====
+   Sirf asal mechanics ka teaser — koi fake winner/count/countdown nahi.
+   Rang --purple/--pink/--gold/--card vars se, isliye 14 interface
+   templates + dark/light dono mein apne aap match hota hai. */
+@keyframes mystTwinkle{0%,100%{opacity:.25;transform:scale(.8) rotate(0)}50%{opacity:.95;transform:scale(1.15) rotate(20deg)}}
+@keyframes mystRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@keyframes mystSweep{0%{transform:translateX(-110%)}60%,100%{transform:translateX(110%)}}
+@keyframes mystWiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.08)}}
+.mystery{background:radial-gradient(220px 120px at 85% 0,color-mix(in srgb,var(--purple) 38%,transparent),transparent 65%),radial-gradient(180px 110px at 0 110%,color-mix(in srgb,var(--pink) 22%,transparent),transparent 65%),linear-gradient(135deg,color-mix(in srgb,var(--purple) 26%,var(--card)),var(--card) 62%,color-mix(in srgb,var(--pink) 14%,var(--card)));border-color:color-mix(in srgb,var(--purple) 65%,var(--border))}
+.mystery::after{content:"✦";position:absolute;top:7px;right:11px;font-size:13px;color:var(--gold);opacity:.8;pointer-events:none;animation:mystTwinkle 2.6s ease-in-out infinite;text-shadow:0 0 8px color-mix(in srgb,var(--gold) 80%,transparent)}
+.mystery.claimed-card::after{display:none}
+html[data-theme="light"] .mystery{background:radial-gradient(220px 120px at 85% 0,color-mix(in srgb,var(--purple) 16%,transparent),transparent 65%),linear-gradient(135deg,color-mix(in srgb,var(--purple) 9%,#fff),#fff 62%,color-mix(in srgb,var(--pink) 8%,#fff));border-color:color-mix(in srgb,var(--purple) 38%,var(--border));color:var(--text)}
+/* Chest: halo ring + ? badge wiggle (claimed par band) */
+.chestbox:not(.claimed){animation:pulseGlow 1.8s infinite,floaty 2.6s ease-in-out infinite,mystRing 2.2s ease-out infinite}
+.chestbox:not(.claimed) b{animation:mystWiggle 1.9s ease-in-out infinite}
+.chestbox.opening{animation:shakeBox .7s ease-in-out 2}
+/* Secret / blurred locked rewards: gehra blur, lock glow */
+.secretcard .blurred{filter:blur(6px) saturate(1.25);opacity:.5}
+.lockoverlay{background:linear-gradient(160deg,color-mix(in srgb,var(--bg) 42%,transparent),color-mix(in srgb,var(--purple) 30%,transparent))}
+html[data-theme="light"] .lockoverlay{background:linear-gradient(160deg,#ffffff8c,color-mix(in srgb,var(--purple) 14%,#ffffffb3))}
+.lockoverlay .lock,.tasklock .lock{filter:drop-shadow(0 0 9px color-mix(in srgb,var(--gold) 75%,transparent))}
+/* Vault + level-gate bars: shimmer sweep fill par */
+.vaultbar i,.gatebar i,.notifbanner .nbar i{position:relative;overflow:hidden}
+.vaultbar i::after,.gatebar i::after,.notifbanner .nbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#ffffffa6 50%,transparent 70%);transform:translateX(-110%);animation:mystSweep 2.8s ease-in-out infinite}
+.vault-near{border-color:var(--gold)!important;box-shadow:0 0 16px color-mix(in srgb,var(--gold) 38%,transparent)}
+.vault-ready{border-color:var(--gold)!important;box-shadow:0 0 20px color-mix(in srgb,var(--gold) 50%,transparent)}
+/* Streak Day 7 mystery box: dashed gold + ? corner badge */
+.streak .sday.day7{position:relative;border:1.5px dashed var(--gold);background:linear-gradient(150deg,color-mix(in srgb,var(--gold) 26%,var(--card)),color-mix(in srgb,var(--pink) 16%,var(--card)))}
+.streak .sday.day7::after{content:"?";position:absolute;top:-6px;right:-4px;width:15px;height:15px;border-radius:50%;background:var(--gold);color:#451a03;font-size:10px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 9px color-mix(in srgb,var(--gold) 85%,transparent);animation:mystWiggle 2s ease-in-out infinite}
+.streak .sday.day7.claimed{border-style:solid;border-color:var(--border);background:var(--surface)}
+.streak .sday.day7.claimed::after{display:none}
+html[data-theme="light"] .streak .sday.day7{background:linear-gradient(150deg,#fef3c7,#fde68a)}
+html[data-theme="light"] .streak .sday.day7.claimed{background:#f1f0fa}
+/* Spin wheel: ? segment (20 FC, 315-360deg) gold highlight */
+.wheel{background:conic-gradient(color-mix(in srgb,var(--purple) 88%,#000) 0 45deg,color-mix(in srgb,var(--purple) 58%,#000) 45deg 90deg,color-mix(in srgb,var(--purple2) 85%,#000) 90deg 135deg,color-mix(in srgb,var(--purple) 70%,#000) 135deg 180deg,color-mix(in srgb,var(--purple) 88%,#000) 180deg 225deg,color-mix(in srgb,var(--purple) 58%,#000) 225deg 270deg,color-mix(in srgb,var(--purple2) 85%,#000) 270deg 315deg,#b45309 315deg 360deg);border-color:color-mix(in srgb,var(--purple) 55%,#000);box-shadow:0 0 34px color-mix(in srgb,var(--purple) 48%,transparent),0 0 14px color-mix(in srgb,var(--gold) 34%,transparent)}
+.wheel span.mystery-seg{color:#fde68a!important;font-size:19px!important;text-shadow:0 0 10px #fbbf24,0 1px 2px #000;animation:mystWiggle 1.7s ease-in-out infinite}
+.wheel.claimed span.mystery-seg{animation:none;text-shadow:none}
+/* Mystery game tiles (????) */
+.moregame.locked{position:relative;overflow:hidden;border-style:dashed;border-color:color-mix(in srgb,var(--gold) 55%,var(--border))}
+.moregame.locked .thumb{background:radial-gradient(90px 60px at 50% 0,color-mix(in srgb,var(--purple) 42%,transparent),transparent 70%),linear-gradient(135deg,var(--surface2),color-mix(in srgb,var(--purple) 34%,var(--card)));border:1px dashed color-mix(in srgb,var(--gold) 65%,transparent)}
+.moregame .qmark{font-size:24px;font-weight:900;color:var(--gold);text-shadow:0 0 12px color-mix(in srgb,var(--gold) 80%,transparent);animation:mystTwinkle 2.4s ease-in-out infinite;display:inline-block}
+.moregame.locked:active{transform:scale(.97)}
+/* Home Mystery Trail: compact 3-tile strip + level-gate chips (real progress) */
+.mysterytrail{margin-top:10px;padding:10px 11px}
+.mysterytrail::after{display:none}
+.mthead{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.mthead b{font-size:13.5px}
+.mthead .glowbadge{margin-left:auto}
+.mtgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.mttile{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:9px 4px 8px;border-radius:13px;border:1px solid color-mix(in srgb,var(--purple) 45%,var(--border));background:linear-gradient(160deg,color-mix(in srgb,var(--purple) 20%,var(--surface)),var(--surface));color:var(--text);cursor:pointer;font:inherit;position:relative;overflow:hidden}
+.mttile:active{transform:scale(.97)}
+.mttile .mtic{font-size:21px;line-height:1.15;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--gold) 55%,transparent))}
+.mttile .mtname{font-size:11px;font-weight:900;line-height:1.2}
+.mttile .mtst{font-size:10px;color:var(--gold);font-weight:800;line-height:1.25}
+.mttile.done{border-color:var(--border);background:var(--surface);opacity:.72}
+.mttile.done .mtic{filter:grayscale(.85)}
+.mttile.done .mtst{color:var(--muted)}
+.mtbar{width:100%;height:5px;border-radius:999px;background:color-mix(in srgb,var(--text) 14%,transparent);overflow:hidden;margin-top:3px}
+.mtbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--purple2),var(--gold));transition:width .6s}
+.mtgates{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
+.mtgate{padding:6px 8px;border-radius:11px;border:1px dashed color-mix(in srgb,var(--gold) 45%,var(--border));background:color-mix(in srgb,var(--gold) 7%,var(--surface));cursor:pointer;color:var(--text);font:inherit;text-align:left}
+.mtgate:active{transform:scale(.97)}
+.mtgate .mtgname{font-size:10.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtgate .mtglvl{font-size:10px;color:var(--muted);font-weight:700}
+.mtgate.open{border-style:solid;border-color:color-mix(in srgb,var(--green) 55%,var(--border))}
+.mthint{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.4}
+.mthint b{color:var(--gold)}
+@media(max-width:360px){.mttile .mtname{font-size:10.5px}.mtgate{padding:6px}.mtgate .mtgname{font-size:10px}}
+/* Animations off (setting) + reduced motion: naye effects bhi band */
+body.noanim .mystery::after,body.noanim .chestbox,body.noanim .chestbox b,body.noanim .vaultbar i::after,body.noanim .gatebar i::after,body.noanim .notifbanner .nbar i::after,body.noanim .streak .sday.day7::after,body.noanim .wheel span.mystery-seg,body.noanim .moregame .qmark{animation:none!important}
+@media (prefers-reduced-motion:reduce){.mystery::after,.chestbox,.chestbox b,.vaultbar i::after,.gatebar i::after,.notifbanner .nbar i::after,.streak .sday.day7::after,.wheel span.mystery-seg,.moregame .qmark,.mttile,.mtgate{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="wrap">
 <!-- COMBINED LOGIN: website par (Telegram ke bahar) dikhta hai -->
@@ -1100,6 +1172,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <div class="progress"><i id="xpBar" style="width:0%"></i></div></div>
  </div></div>
 
+ <div id="mysteryTrail"></div>
  <div class="annbanner" id="announcementBanner" style="display:none" role="status"><span class="annicon">📣</span><span class="grow"><b>Announcement</b><span class="anntext" id="announcementText" data-no-i18n></span></span></div>
 
  <div id="pollHome"></div>
@@ -1307,10 +1380,10 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
    <div class="muted small" id="secretText">Telegram channel join karne ke baad khulega</div>
    <button class="btn smallbtn" id="secretBtn" style="margin-top:6px" onclick="show('tasks')">Pehle Channel Join Karo</button></div></div>
   </div>
-  <div class="card mystery">
+  <div class="card mystery" id="vaultCard">
    <span class="glowbadge">🔐 REWARD VAULT</span>
    <h3 style="margin-top:4px">Locked Vault</h3>
-   <div class="vaultbar"><i id="vaultBar" style="width:0%"></i></div>
+   <div class="vaultbar" role="progressbar" aria-label="Vault progress" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0" id="vaultBarWrap"><i id="vaultBar" style="width:0%"></i></div>
    <div class="small" id="vaultText">Vault tak pahuchne ke liye coins jama karo</div>
    <div class="muted small">500 FC par Vault khulega — andar kya milega, woh Admin/backend decide karega.</div>
   </div>
@@ -3331,7 +3404,69 @@ function renderDailyTarget(){
     if (box && box._html !== html){ box._html = html; box.innerHTML = html; }
   });
 }
+
+// ===== Mystery Trail (Home): asal state ka teaser — chest/spin claimed
+// state, Vault balance progress aur level gates, sab real data se.
+// Koi fake winner/count/countdown/scarcity nahi; hint roz ke hisaab se
+// asal features (promo/chest/mining/Day 7) ki taraf ishara karta hai.
+function renderMysteryTrail(){
+  const box = document.getElementById('mysteryTrail'); if(!box) return;
+  const chestDone = isClaimed('chest'), spinDone = isClaimed('spin');
+  const bal = Math.max(0, Number(state.balance)||0), vaultTarget = 500;
+  const vaultPct = Math.min(100, Math.round(bal/vaultTarget*100));
+  const lvl = Math.max(1, Number(state.level)||1);
+  const gates = [
+    {icon:'💎', name:L('Diamond','Diamond'), need:gateDiamond(), view:'diamond'},
+    {icon:'🪖', name:'UC', need:gateUc(), view:'uc'},
+    {icon:'💵', name:'Dollar', need:gateDollar(), view:'exchange'}];
+  const hints = [
+    L('🎟️ <b>Surprise hint:</b> har ghante channel par naya promo code post hota hai — code Tasks mein daalo, FC tumhara.',
+      '🎟️ <b>Surprise hint:</b> a new promo code is posted on the channel every hour — enter it in Tasks to claim FC.'),
+    L('🎁 <b>Surprise hint:</b> Mystery Chest ke andar 5–50 FC tak chhupa hai — kitna, woh khulne par hi pata chalega.',
+      '🎁 <b>Surprise hint:</b> the Mystery Chest hides 5–50 FC — how much, you will know only when it opens.'),
+    L('⛏️ <b>Surprise hint:</b> Mining timer poora karne par 200–300 FC tak milta hai — timer Home par hi hai.',
+      '⛏️ <b>Surprise hint:</b> finishing the Mining timer gives 200–300 FC — the timer is right on Home.'),
+    L('🎁 <b>Surprise hint:</b> streak ke Day 7 par Mystery ? box hai — roz check-in karke wahan tak pahuncho.',
+      '🎁 <b>Surprise hint:</b> Day 7 of the streak has a Mystery ? box — check in daily to reach it.')];
+  const hint = hints[Math.floor(Date.now()/86400000) % hints.length];
+  const tile = (done, icon, name, st, act, bar) =>
+    '<button class="mttile'+(done?' done':'')+'" onclick="'+act+'">'
+    + '<span class="mtic" aria-hidden="true">'+icon+'</span>'
+    + '<span class="mtname">'+name+'</span>'
+    + '<span class="mtst">'+st+'</span>'
+    + (bar==null?'':'<span class="mtbar" aria-hidden="true"><i style="width:'+bar+'%"></i></span>')
+    + '</button>';
+  const html = '<div class="card mystery mysterytrail">'
+    + '<div class="mthead"><b>'+L('✨ Aaj ke Mystery','✨ Today\'s Mysteries')+'</b>'
+    + '<span class="glowbadge" data-no-i18n>? ? ?</span></div>'
+    + '<div class="mtgrid">'
+    + tile(chestDone,'🎁',L('Mystery Chest','Mystery Chest'),
+        chestDone ? '✅ '+L('Claimed','Claimed') : L('Band hai — kholo ?','Locked — open it ?'),
+        "goTaskSection('chestCard')", null)
+    + tile(spinDone,'🎡',L('Spin ? Segment','Spin ? Segment'),
+        spinDone ? '✅ '+L('Claimed','Claimed') : L('? par ruka to surprise','Land on ? for a surprise'),
+        "goTaskSection('spinCard')", null)
+    + tile(bal>=vaultTarget,'🔐',L('Locked Vault','Locked Vault'),
+        bal>=vaultTarget ? L('Coins poore hain','Coins complete')
+          : bal+' / '+vaultTarget+' FC',
+        "show('tasks')", vaultPct)
+    + '</div>'
+    + '<div class="mtgates">'
+    + gates.map(g=>{
+        const open = lvl>=g.need;
+        const pct = Math.min(100, Math.round(lvl/g.need*100));
+        return '<button class="mtgate'+(open?' open':'')+'" onclick="show(\''+g.view+'\')">'
+          + '<div class="mtgname">'+g.icon+' '+g.name+' '+(open?'🔓':'🔒')+'</div>'
+          + '<div class="mtglvl">'+L('Level','Level')+' '+Math.min(lvl,g.need)+'/'+g.need+'</div>'
+          + '<div class="mtbar" aria-hidden="true"><i style="width:'+pct+'%"></i></div></button>';
+      }).join('')
+    + '</div>'
+    + '<div class="mthint">'+hint+'</div>'
+    + '</div>';
+  if (box._html !== html){ box._html = html; box.innerHTML = html; }
+}
 function render(){ try{ renderDpCard(); }catch(e){}
+  try{ renderMysteryTrail(); }catch(e){}
   renderBalance();
   updateLevelUI();
   renderMyAvatar();
@@ -3369,7 +3504,13 @@ function render(){ try{ renderDpCard(); }catch(e){}
   // Reward Vault near-goal progress (500 FC target, honest — reward backend/Admin decide karega)
   const vaultTarget = 500, vaultLeft = Math.max(0, vaultTarget - state.balance);
   const vb = document.getElementById('vaultBar'), vt = document.getElementById('vaultText');
-  if (vb) vb.style.width = Math.min(100, Math.round(state.balance / vaultTarget * 100)) + '%';
+  const vaultPct = Math.min(100, Math.round(state.balance / vaultTarget * 100));
+  if (vb) vb.style.width = vaultPct + '%';
+  const vbw = document.getElementById('vaultBarWrap');
+  if (vbw) vbw.setAttribute('aria-valuenow', String(Math.min(vaultTarget, Math.max(0, state.balance))));
+  const vcard = document.getElementById('vaultCard');
+  if (vcard){ vcard.classList.toggle('vault-ready', vaultLeft<=0);
+    vcard.classList.toggle('vault-near', vaultLeft>0 && vaultPct>=80); }
   if (vt) vt.innerHTML = vaultLeft > 0
     ? 'Sirf <b style="color:var(--gold)">' + vaultLeft + ' FC</b> aur, phir Vault khulega! (' + state.balance + '/' + vaultTarget + ' FC)'
     : '🎉 Vault khulne ke liye coins poore hain — andar ka reward backend/Admin activate karega.';
@@ -4027,7 +4168,7 @@ function renderMoreGames(){
   box.innerHTML = MORE_GAMES.map(g=>{
     const live = g.status==='live' && g.name;
     return `<button class="card moregame${live?'':' locked'}" onclick="moreGameTap('${g.id}')">
-     <div class="thumb">${live?g.icon:'❓'}</div>
+     <div class="thumb">${live?g.icon:'<span class="qmark" aria-hidden="true">?</span>'}</div>
      <b${live?'':' class="qname"'}>${live?g.name:'???? Game'}</b>
      <div>${live?'<span class="badge green">Play</span>':'<span class="badge">🔒 Coming Soon</span>'}</div></button>`;
   }).join('');
@@ -4104,7 +4245,7 @@ const SPIN_SEGMENTS = [1, 2, 4, 5, 7, 8, 10, 20];
   SPIN_SEGMENTS.forEach((n,i)=>{
     const s=document.createElement('span');
     s.textContent = n===20 ? '?' : n;
-    if(n===20){s.style.color='var(--gold)';s.style.fontSize='17px';}
+    if(n===20){s.className='mystery-seg';s.setAttribute('aria-label','Mystery segment');}
     const theta=i*45+22.5;
     s.style.transform=`rotate(${theta-90}deg) translate(64px,-8px) rotate(${90-theta}deg)`;
     w.appendChild(s); }); })();
@@ -7007,7 +7148,12 @@ const I18N = [
 ["Tumne BGMI UID Bonus liya", "You claimed the BGMI UID Bonus"],
 ["Tumne BGMI Daily Play task kiya", "You did the BGMI Daily Play task"],
 ["Tumne BGMI Winner Challenge complete kiya", "You completed the BGMI Winner Challenge"],
-["Claim karo","Claim"]
+["Claim karo","Claim"],
+["✨ Aaj ke Mystery","✨ Today's Mysteries"],
+["Band hai — kholo ?","Locked — open it ?"],
+["Spin ? Segment","Spin ? Segment"],
+["? par ruka to surprise","Land on ? for a surprise"],
+["Coins poore hain","Coins complete"]
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, english]
 const I18N_PATTERNS = [
@@ -7165,7 +7311,7 @@ function setLang(lang){
     b.classList.toggle('active', b.dataset.langBtn===lang));
   applyI18n();
   try{ updateNavArrows(); }catch(e){}
-  try{ renderDailyMissions(); renderAchievements(); renderGames(); renderTxList(); renderRefTiers(); renderFFTasks(); renderBattleTasks('pubg'); renderBattleTasks('bgmi'); renderShop(); setLbPeriod(lbPeriod); updateSpinBtn(); renderMediumLow(); renderSnakeHud(); }catch(e){}
+  try{ renderDailyMissions(); renderAchievements(); renderGames(); renderTxList(); renderRefTiers(); renderFFTasks(); renderBattleTasks('pubg'); renderBattleTasks('bgmi'); renderShop(); setLbPeriod(lbPeriod); updateSpinBtn(); renderMediumLow(); renderSnakeHud(); renderMysteryTrail(); }catch(e){}
 }
 // Translate toast messages too
 const _toastOrig = toast;
