@@ -1435,6 +1435,10 @@ html[data-theme="light"] .joinmodal{background:rgba(6,17,12,.45)}
 .joinbox .jclose{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:6px;line-height:1}
 .joinbox .btn.jhighlight{animation:joinPulse 1s ease-in-out 3;box-shadow:0 0 0 3px #10d98a}
 @keyframes joinPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+/* More Share chooser: Telegram WebView mein native sheet na khule to app options */
+.sharechooser{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sharechooser .btn{margin:0;padding:13px 8px;font-size:14px}
+.sharechooser .wide{grid-column:1/-1}
 .growthsteps{display:grid;gap:7px;margin:9px 0}
 .growthstep{display:flex;gap:9px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:9px 11px}
 .growthstep .gic{font-size:19px;flex:none}.growthstep b{font-size:13.5px}
@@ -2422,6 +2426,15 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  </div>
 </div>
 <div class="joinmodal" id="joinModal" role="dialog" aria-modal="true" aria-label="Channel join" onclick="if(event.target===this)dismissJoinPopup()"><div class="joinbox" id="joinBox"></div></div>
+<div class="dlmodal" id="shareModal" role="dialog" aria-modal="true" aria-label="More Share" onclick="if(event.target===this)closeShareChooser()">
+ <div class="dlbox">
+  <h3>📤 More Share</h3>
+  <p class="muted small" id="shareModalSub" style="margin:0">Apna app chuno — link wahi bhejega:</p>
+  <div class="sharechooser" id="shareChooserBtns"></div>
+  <p class="muted small" id="shareModalNote" style="margin:10px 0 0"></p>
+  <button class="btn secondary" style="margin-top:12px" onclick="closeShareChooser()">Band Karo</button>
+ </div>
+</div>
 <div class="tourmodal" id="tourModal" role="dialog" aria-modal="true" aria-label="Welcome tour"><div class="tourbox" id="tourBox"></div></div>
 <div class="activitypop" id="activityPop" aria-live="polite" role="button" aria-label="Band Karo" onclick="dismissActivityPop()"></div>
 
@@ -7523,7 +7536,7 @@ function shareStudioHTML(withPreview){
     + (withPreview ? '<canvas class="shareCanvasPreview" width="1080" height="1350" aria-label="Share card preview"></canvas>' : '')
     + '<div class="sharemeta"><h3>🪙 ' + L('Share Card', 'Share Card') + '</h3>'
     + '<p class="shareTextPreview"></p>'
-    + '<p class="muted small" style="margin:8px 0 0">📤 ' + L('More Share dabao — phone ke saare apps (Instagram, Facebook sab) wahi se khulenge, card ke saath.', 'Tap More Share — all apps on your phone (Instagram, Facebook and more) open from there, with your card.') + '</p>'
+    + '<p class="muted small" style="margin:8px 0 0">📤 ' + L('More Share dabao — phone ke saare apps khulenge, na khule to app list aa jayegi.', 'Tap More Share — your phone apps will open, or an app list will appear.') + '</p>'
     + '</div></div></div>';
 }
 let _shareSig = '';
@@ -7582,30 +7595,72 @@ function shareTelegram(){
   openExternal('https://t.me/share/url?url=' + encodeURIComponent(shareBotLink())
     + '&text=' + encodeURIComponent(text), {telegram: true});
 }
+let _shareChooser = {text:'', url:''};
+function closeShareChooser(){
+  const m = document.getElementById('shareModal');
+  if (m) m.classList.remove('show');
+}
+function shareChooserGo(kind){
+  const text = _shareChooser.text, url = _shareChooser.url;
+  const full = text + '\n\n👉 ' + url;
+  if (kind === 'copy'){
+    copyText(full);
+    toast('📋 ' + L('Link copy ho gaya — jahan chaho paste karo', 'Link copied — paste it anywhere'));
+    closeShareChooser(); return;
+  }
+  if (kind === 'instagram'){
+    // Instagram ka web share link nahi hota: text copy + Instagram kholo, paste karna hai
+    copyText(full);
+    toast('📸 ' + L('Text copy ho gaya — Instagram mein paste karo', 'Text copied — paste it in Instagram'));
+    closeShareChooser();
+    openExternal('https://www.instagram.com/');
+    return;
+  }
+  closeShareChooser();
+  if (kind === 'whatsapp') openExternal('https://wa.me/?text=' + encodeURIComponent(full));
+  else if (kind === 'telegram') openExternal('https://t.me/share/url?url=' + encodeURIComponent(url)
+    + '&text=' + encodeURIComponent(text), {telegram: true});
+  else if (kind === 'facebook') openExternal('https://www.facebook.com/sharer/sharer.php?u='
+    + encodeURIComponent(url) + '&quote=' + encodeURIComponent(text));
+  else if (kind === 'x') openExternal('https://twitter.com/intent/tweet?text='
+    + encodeURIComponent(text) + '&url=' + encodeURIComponent(url));
+}
+function openShareChooser(text, url){
+  _shareChooser = {text, url};
+  const sub = document.getElementById('shareModalSub');
+  const note = document.getElementById('shareModalNote');
+  const box = document.getElementById('shareChooserBtns');
+  if (sub) sub.textContent = L('Apna app chuno — link wahi bhejega:', 'Choose your app — the link will be sent there:');
+  if (note) note.textContent = '📸 ' + L('Instagram ke liye text copy hoga, wahan paste kar dena.',
+    'For Instagram the text will be copied — paste it there.');
+  if (box) box.innerHTML =
+      '<button class="btn sharebtn wa" onclick="shareChooserGo(\'whatsapp\')">🟢 WhatsApp</button>'
+    + '<button class="btn sharebtn tg" onclick="shareChooserGo(\'telegram\')">✈️ Telegram</button>'
+    + '<button class="btn secondary" onclick="shareChooserGo(\'facebook\')">📘 Facebook</button>'
+    + '<button class="btn secondary" onclick="shareChooserGo(\'x\')">𝕏 X</button>'
+    + '<button class="btn secondary" onclick="shareChooserGo(\'instagram\')">📸 Instagram</button>'
+    + '<button class="btn secondary" onclick="shareChooserGo(\'copy\')">📋 ' + L('Link Copy', 'Copy Link') + '</button>';
+  const m = document.getElementById('shareModal');
+  if (m) m.classList.add('show');
+}
 async function shareNative(){
   if(!needRefCode()) return;
   recordEvent('share_referral');
-  const text = shareTextCurrent() + '\n\n👉 ' + shareBotLink();
-  // Device share sheet: card image + text + bot link (Instagram/Facebook/saare apps)
-  try{
-    const blob = await shareCardBlob();
-    if (blob){
-      const file = new File([blob], 'play-mint-' + (state.refCode || 'card') + '.png', {type: 'image/png'});
-      if (navigator.canShare && navigator.canShare({files: [file]})){
-        shareTextAdvance();
-        await navigator.share({title: 'Play Mint', text, files: [file]});
-        return;
-      }
-    }
-  }catch(e){ if (e && e.name === 'AbortError') return; }
+  const text = shareTextCurrent();
+  const url = shareBotLink();
+  // Pehle sirf text+url native sheet (card file Telegram WebView mein fail
+  // hota hai aur pehle silent copy ho jata tha). Browser mein sheet khulegi.
   if (navigator.share){
-    shareTextAdvance();
-    try{ await navigator.share({title: 'Play Mint', text}); return; }
-    catch(e){ if (e && e.name === 'AbortError') return; }
+    try{
+      await navigator.share({title: 'Play Mint', text, url});
+      shareTextAdvance();
+      return;
+    }catch(e){ if (e && e.name === 'AbortError') return; }
   }
-  copyText(text);
+  // Sheet nahi khuli (Telegram Mini App aksar) — chup-chaap copy nahi,
+  // app chooser dikhao taaki user khud app chune.
   shareTextAdvance();
-  toast('📋 ' + L('Share text + link copy ho gaya', 'Share text + link copied'));
+  openShareChooser(text, url);
 }
 function shareProfileCard(){ shareNative(); }
 
@@ -8370,7 +8425,7 @@ const I18N = [
 ["✅ App pehle se install hai","✅ App is already installed"],
 ["Install cancel ho gaya — baad mein phir try karo","Install cancelled — try again later"],
 ["📲 Neeche diye steps se install karo","📲 Follow the steps below to install"],
-["Share App","Share App"],["More Share","More Share"],["📤 More Share","📤 More Share"],["🟢 WhatsApp","🟢 WhatsApp"],
+["Share App","Share App"],["More Share","More Share"],["📤 More Share","📤 More Share"],["Apna app chuno — link wahi bhejega:","Choose your app — the link will be sent there:"],["🟢 WhatsApp","🟢 WhatsApp"],
 ["Doston ko Play Mint bhejo","Send Play Mint to friends"],
 ["Clear Cache","Clear Cache"],
 ["Saved settings reset karo","Reset saved settings"],
