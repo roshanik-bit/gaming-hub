@@ -8160,7 +8160,7 @@ setTimeout(()=>{ renderShop(); loadShop(true); updateSpinBtn(); }, 150);
 let rtInFlight = false, rtQueued = false, rtFails = 0, rtTimer = null, rtLast = 0, rtDay = claimDayKey();
 function openAdmin(){
   try { if (initData) sessionStorage.setItem('gh_initdata', initData); } catch(e) {}
-  location.href = 'admin.html';
+  location.href = 'admin.html?v=20261209c';
 }
 function applyProfile(r){
   state.balance=r.wallet.available_balance; state.earned=r.wallet.total_earned;

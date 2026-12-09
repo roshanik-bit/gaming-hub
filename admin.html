@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- admin v20261209-customize-top -->
 <title>Gold Cash — Admin Panel</title><meta name="theme-color" content="#06110c"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Gold Cash owner admin panel">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
@@ -497,6 +498,12 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
 
  <section id="view-games" class="view"><h1>🔗 <span data-i="linksCats">Links / Categories</span></h1>
   <p class="muted" data-i="linksCatsSub">Category chuno, link add karo — app mein usi category ki jagah par button dikhega. Yahan jo change karoge, app mein live badal jayega.</p>
+
+  <div class="card" id="customizeLinksCard" style="border:2px solid var(--gold)"><h3 data-i="allCatLinks">Saare category links — Customize / Edit / Delete</h3>
+   <div class="chiprow" id="linkCatFilter"></div>
+   <div id="liveLinks"><p class="muted">…</p></div>
+   <button class="btn sm secondary" onclick="loadLiveLinks()" data-i="refresh">↻ Refresh</button>
+  </div>
   <div class="card" id="linkFormCard"><h3 id="linkFormTitle" data-i="addDownloadTitle">Link add karo → Download button banao</h3>
    <p class="muted small" data-i="customizeHint">Neeche har link par ✏️ Customize / Edit, Band/Chalu aur 🗑️ Delete button hai — naam, logo, link, button text, category sab badal sakte ho. Naya link sabse upar aayega — ⬆️ Upar / ⬇️ Niche se order adjust karo.</p>
    <div class="row">
@@ -552,11 +559,6 @@ html[data-theme="dark"] th{background:linear-gradient(180deg,rgba(16,217,138,.16
    <div id="pendingBox"></div>
   </div>
 
-  <div class="card"><h3 data-i="allCatLinks">Saare category links — Customize / Edit / Delete</h3>
-   <div class="chiprow" id="linkCatFilter"></div>
-   <div id="liveLinks"><p class="muted">…</p></div>
-   <button class="btn sm secondary" onclick="loadLiveLinks()" data-i="refresh">↻ Refresh</button>
-  </div>
  </section>
 
  <section id="view-promo" class="view"><h1>🎟️ <span data-i="promoCodes">Promo Codes</span></h1>
