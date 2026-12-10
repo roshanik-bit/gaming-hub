@@ -2807,9 +2807,9 @@ html[data-theme="dark"] .namecustom input{background:#08170f!important;color:#f4
 html[data-theme="dark"] .morebox{background:#0e2419;color:#f4fbf7;border-color:rgba(16,217,138,.55);box-shadow:0 0 14px rgba(16,217,138,.18)}
 html[data-theme="dark"] .morebox>summary{color:#a7f3d0}
 .blogrow{width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
-/* ===== Naam bagal pencil icon (owner 2026-12-10) =====
-   Naam ke bagal chota gol pencil — touch karte hi naam change
-   wala box (modal) khulta hai, Save wahi purana backend. */
+/* ===== Naam bagal pencil icon — sirf Profile/Profile Settings (owner 2026-12-10) =====
+   Home header par pencil nahi; Profile naam ke bagal chota gol pencil,
+   touch karte hi naam change wala box khulta hai, Save wahi backend. */
 .namepencil{flex:none;width:27px;height:27px;padding:0;border-radius:50%;
  display:inline-grid;place-items:center;font-size:13px;line-height:1;cursor:pointer;
  background:#eef9f0;border:1.5px solid #16a34a;color:#14532d;
@@ -3180,7 +3180,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
 <header class="top">
  <div class="toprow">
   <span id="avatar" onclick="show('profilesettings')" role="button" aria-label="Profile Settings" style="cursor:pointer"></span>
-  <div class="grow"><div class="topwelcome" id="appWelcome" data-no-i18n>Welcome to <span class="gc-word"><span class="gc-gold">Mayur</span> <span class="gc-cash">Cash</span></span></div><div class="namerow"><b id="tgName" data-no-i18n>Guest Player</b><button type="button" class="namepencil" onclick="openNameEdit()" aria-label="Naam change karo" title="Naam change karo" data-no-i18n>✏️</button><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
+  <div class="grow"><div class="topwelcome" id="appWelcome" data-no-i18n>Welcome to <span class="gc-word"><span class="gc-gold">Mayur</span> <span class="gc-cash">Cash</span></span></div><div class="namerow"><b id="tgName" data-no-i18n>Guest Player</b><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
   <div class="topactions">
    <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" title="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
    <button class="iconbtn gearbtn" id="headerSettingsBtn" type="button" aria-label="App Settings" title="Settings" onclick="openAppSettings()">⚙️</button>
