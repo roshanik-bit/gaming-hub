@@ -2453,6 +2453,32 @@ body[data-main="1"] .topstrip .setbtn,body[data-main="1"] .topstrip .spacer{disp
  #view-diamond.active,#view-exchange.active,#view-uc.active,#view-mining.active{
   grid-template-columns:minmax(0,860px)}
 }
+/* ===== Desktop seedhi line (photo 2026-12-10): cards idhar-udhar band =====
+   2-column grid mein alag height ke card ke neeche khali jagah banti thi
+   aur order idhar-udhar lagta tha. Ab PC par har page ek seedhi line:
+   card upar se neeche DOM order mein, beech mein koi khali jagah nahi.
+   Sirf >=1024px — mobile/APK bilkul same. */
+@media(min-width:1024px){
+ .top{width:min(900px,100%);margin-inline:auto}
+ .setstrip{margin-right:max(0px,calc((100% - 900px)/2))}
+ .setstrip:has(.navarrows:not(.nav-hidden)){width:min(900px,100%);margin-inline:auto}
+ .view.active{display:flex;flex-direction:column;gap:16px;
+  width:min(900px,100%);margin:0 auto;align-items:stretch}
+ .view.active>*{margin-top:0;width:100%;min-width:0;box-sizing:border-box}
+ .view.active>*:empty{display:none}
+ /* Badi list bhi ek seedhi line — game/task card side-by-side nahi */
+ #taskList,#ffTaskList,#gamesList,#adminGamesGrid,#adminGameTilesHome,
+ #adminGameTilesGames,.hometiles,.homeaurgrid,.battletasklist,.bloggrid{
+  display:flex;flex-direction:column;gap:12px}
+ #taskList>*,#ffTaskList>*,#gamesList>*,#adminGamesGrid>*,
+ #adminGameTilesHome>*,#adminGameTilesGames>*,.hometiles>*,
+ .homeaurgrid>*,.battletasklist>*,.bloggrid>*{
+  margin-top:0;width:100%;box-sizing:border-box}
+ /* Choti barabar tile (achievement/shop) row mein hi theek hain,
+    bas height barabar rakho taaki neeche khali jagah na bane */
+ .achgrid,.shopgrid{align-items:stretch}
+ .achgrid>*,.shopgrid>*{height:100%;box-sizing:border-box}
+}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
