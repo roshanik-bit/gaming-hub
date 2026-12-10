@@ -1482,6 +1482,15 @@ html[data-theme="light"] .joinmodal{background:rgba(6,17,12,.45)}
 .joinbox .jcodes{display:block;margin-top:4px;background:none;border:0;width:100%;color:var(--muted);font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px}
 .joinbox .jclose{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:6px;line-height:1}
 .joinbox .btn.jhighlight{animation:joinPulse 1s ease-in-out 3;box-shadow:0 0 0 3px #10d98a}
+/* Welcome/Bonus popup (owner: popup bhi ana chahiye) — poster ke saath,
+   roz sirf ek baar, spam nahi. */
+.welcomebox{padding:0;overflow:hidden;width:min(380px,100%)}
+.welcomebox .wposter{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.welcomebox .wbody{padding:14px 18px 16px}
+.welcomebox .wbody h3{margin:0 0 4px}
+.welcomebox .jclose{z-index:2;background:rgba(0,0,0,.45);color:#fff;border-radius:50%;width:32px;height:32px}
+.wbonus{display:grid;gap:6px;margin:10px 0 12px;text-align:left}
+.wbonus div{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:8px 11px;font-size:13px;font-weight:700}
 @keyframes joinPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 /* More Share chooser: Telegram WebView mein native sheet na khule to app options */
 .sharechooser{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -3423,6 +3432,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
  </div>
 </div>
 <div class="joinmodal" id="joinModal" role="dialog" aria-modal="true" aria-label="Channel join" onclick="if(event.target===this)dismissJoinPopup()"><div class="joinbox" id="joinBox"></div></div>
+<div class="joinmodal" id="welcomeModal" role="dialog" aria-modal="true" aria-label="Welcome Bonus" onclick="if(event.target===this)dismissWelcomePopup()"><div class="joinbox welcomebox" id="welcomeBox"></div></div>
 <div class="dlmodal" style="z-index:95" id="shareModal" role="dialog" aria-modal="true" aria-label="More Share" onclick="if(event.target===this)closeShareChooser()">
  <div class="dlbox">
   <h3>📤 More Share</h3>
@@ -6370,7 +6380,60 @@ function codesJoinedKnown(){
 function joinPopupDismissed(){
   try{ return sessionStorage.getItem('gh_join_popup_dismissed') === '1'; }catch(e){ return false; }
 }
+// ===== Welcome/Bonus popup: poster ke saath, roz ek baar hi =====
+let _welcomeShown = false;
+function welcomePopupDate(){
+  const d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+}
+function welcomePopupDue(){
+  if (_welcomeShown) return false;
+  try{ return localStorage.getItem('gh_welcome_popup_date') !== welcomePopupDate(); }
+  catch(e){ return true; }
+}
+function maybeShowWelcomePopup(){
+  if (DEMO || !isAuthed() || !welcomePopupDue()) return false;
+  const tour = document.getElementById('tourModal');
+  if (tour && tour.classList.contains('open')) return false;
+  const gate = document.getElementById('authGate');
+  if (gate && gate.classList.contains('show')) return false;
+  const join = document.getElementById('joinModal');
+  if (join && join.classList.contains('show')) return false;
+  _welcomeShown = true;
+  renderWelcomePopup();
+  const m = document.getElementById('welcomeModal');
+  if (m) m.classList.add('show');
+  return true;
+}
+function renderWelcomePopup(){
+  const box = document.getElementById('welcomeBox');
+  if (!box) return;
+  const w = (state.growth && state.growth.welcome) || {channel_join_fc:50, codes_channel_fc:30};
+  const poster = (new Date().getDate() % 2)
+    ? 'poster-free-bonus.jpg?v=20261210poster2'
+    : 'poster-300-coins.jpg?v=20261210poster2';
+  box.innerHTML =
+    '<button class="jclose" aria-label="Band karo" onclick="dismissWelcomePopup()">✕</button>'
+    + '<img class="wposter" src="' + poster + '" alt="" data-no-i18n>'
+    + '<div class="wbody"><h3>🦚 ' + L('Welcome Bonus','Welcome Bonus') + '</h3>'
+    + '<p class="jsub">' + L('Aaj ke bonus ready hain — tasks karo, Mayur Coin kamao','Today\'s bonuses are ready — do tasks, earn Mayur Coins') + '</p>'
+    + '<div class="wbonus">'
+    + '<div>📣 ' + L('Channel join + verify','Channel join + verify') + ' <span data-no-i18n>+' + w.channel_join_fc + ' Mayur Coin</span></div>'
+    + '<div>🎟️ ' + L('Free Codes channel','Free Codes channel') + ' <span data-no-i18n>+' + w.codes_channel_fc + ' Mayur Coin</span> • ' + L('har ghante promo code','hourly promo code') + '</div>'
+    + '<div>🎁 ' + L('Mystery Chest 110–200 Mayur Coin • App first login +300','Mystery Chest 110–200 Mayur Coins • App first login +300') + '</div>'
+    + '</div>'
+    + '<button class="btn" onclick="dismissWelcomePopup();show(\'tasks\')">🎮 ' + L('Tasks Shuru Karo','Start Tasks') + '</button>'
+    + '<button class="btn secondary" onclick="dismissWelcomePopup();openVideoGuide()">▶️ ' + L('Video Guide Dekho','Watch Video Guide') + '</button>'
+    + '</div>';
+}
+function dismissWelcomePopup(){
+  const m = document.getElementById('welcomeModal');
+  if (m) m.classList.remove('show');
+  try{ localStorage.setItem('gh_welcome_popup_date', welcomePopupDate()); }catch(e){}
+  setTimeout(()=>maybeShowJoinPopup(), 350);
+}
 function maybeShowJoinPopup(){
+  if (maybeShowWelcomePopup()) return; // welcome/bonus popup pehle, phir join
   if (DEMO || !isAuthed() || state.channelJoined) return;
   if (!state.growth || !state.growth.channel || state.growth.channel.joined) return;
   if (_joinPopupShown || joinPopupDismissed()) return;
@@ -10234,7 +10297,7 @@ function renderTour(){
 function tourNav(d){ tourStep=Math.max(0,Math.min(TOUR_STEPS.length-1,tourStep+d)); renderTour(); }
 async function finishTour(){
   const m=document.getElementById('tourModal'); if(m) m.classList.remove('open');
-  setTimeout(()=>maybeShowJoinPopup(), 350);
+  setTimeout(()=>maybeShowJoinPopup(), 350); // welcome popup phir join popup
   try{ localStorage.setItem('gh_tour_done','1'); }catch(e){}
   if(!DEMO){ try{ await api('/api/tour/complete',{method:'POST',body:'{}'}); }catch(e){} }
 }
