@@ -2321,6 +2321,52 @@ body[data-main="1"] .topstrip .setbtn,body[data-main="1"] .topstrip .spacer{disp
 .getpill small,.twget small{display:inline;font-size:10px;font-weight:600;letter-spacing:0}
 .getpill .gc-coin,.twget .gc-coin{margin-right:0;flex:none}
 @media(max-width:380px){#tgName{max-width:30vw}.top .walletbtn{padding:6px 9px;font-size:13px}}
+
+/* ===== Desktop proper fix (photo 2026-12-10): sidebar overlap + stretched =====
+   Wajah: baad wali mobile .wrap padding (6px/10px) ne desktop ka
+   padding-left:272px hata diya tha, isliye hero/game rows ka left hissa
+   fixed sidebar ke neeche chhup raha tha aur khali stretched lag raha tha.
+   Ye layer sirf >=1024px hai — mobile/APK bilkul same. */
+@media(min-width:1024px){
+ body{font-size:14.5px}
+ .sidebar{width:238px;z-index:30}
+ .bottomnav{display:none!important}
+ /* Content sidebar ke baad, bachi jagah ke beech mein, max 1120px */
+ .wrap{width:min(1120px,calc(100% - 238px));max-width:1120px;
+   margin-left:calc(238px + max(0px,(100% - 1358px)/2));margin-right:0;
+   padding:22px 28px 48px}
+ .top{padding:12px 16px}
+ #tgName{max-width:420px;font-size:16px}
+ h2{font-size:20px}
+ .card{padding:14px}
+ /* Home: 2 column pakka (1440 par 3 nahi), bade hisse poori chaudi */
+ #view-home.active{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ #view-home>.hero,#view-home>.hometileswrap,#view-home>.homeaurhead,
+ #view-home>.homeaurgrid,#view-home>#customBanner,#view-home>#announcementBanner,
+ #view-home>#pollHome,#view-home>#homeBottomInfo{grid-column:1/-1}
+ /* Hero desktop size: logo/naam saaf, milestone + share beech mein capped */
+ .herotop{gap:14px;padding:16px 20px 14px}
+ .herologo{width:72px;height:72px;border-radius:16px}
+ #heroTitle{font-size:22px}
+ .hero h1{font-size:15px}
+ .herosub{font-size:13px}
+ .heroorange{padding:16px 20px}
+ .hero .refmilestrip{max-width:760px;margin:0 auto}
+ .hero .tms .tmsreward{font-size:12px;padding:4px 10px}
+ .hero .tms .tmslabel{font-size:11.5px}
+ .herosharehead{max-width:640px;margin:14px auto 0}
+ .roundshare{max-width:640px;margin:10px auto 0;justify-content:center}
+ .roundshare .wapill{flex:0 1 300px;justify-content:center}
+ /* Game rows: 2 column, logo/naam/Get teeno dikhein, khali stretch nahi */
+ .hometiles,.homeaurgrid{grid-template-columns:1fr 1fr;gap:12px}
+ #adminGameTilesHome{grid-template-columns:1fr 1fr;gap:12px}
+ .hometiles .sqtile,#adminGamesGrid .sqtile,.homeaurgrid .gamecard{
+   grid-template-columns:56px minmax(0,1fr) 86px;padding:10px 12px}
+ .hometiles .sqart,#adminGamesGrid .sqart,.homeaurgrid .gamecard .thumb{width:56px;height:56px}
+ .hometiles .sqname{font-size:15px}
+ .toast{left:calc(50% + 119px);bottom:30px}
+ .activitypop{left:262px;bottom:26px}
+}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
