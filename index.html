@@ -2556,6 +2556,160 @@ img,svg,video{max-width:100%}
 @media(min-width:1024px){
  #view-tasks.active{width:min(900px,100%);margin:0 auto;gap:16px}
 }
+
+/* ===== Dark mode professional final (photo bina analysis, 2026-12-10) =====
+   Asal dikkat: photo layers ne body bright green + safed card dono theme
+   mein force kar diye the — dark toggle Home/Games/Tasks par lagta hi nahi
+   tha, baaki page par dark card bright green par chipke lagte the.
+   Ab dark = gehra green-charcoal, dark card, halka text, border par halki
+   light glow, background mein halke star animation. Light mode bilkul
+   same (saare rule sirf dark-scoped). Safed par safed kahin nahi:
+   Google button + share card jaan-bujh kar safed hain, unka text gehra hai. */
+html[data-theme="dark"]{--bg:#06110c;--bg2:#0a1d14;--card:#12291e;--card2:#183628;--surface:#0e2419;--surface2:#1a3829;--input-bg:#08170f;--text:#f4fbf7;--muted:#b7d3c4;color-scheme:dark}
+html[data-theme="dark"] body{background:radial-gradient(900px 480px at 50% -10%,#0d3d2a 0,transparent 58%),linear-gradient(180deg,#0a1d14,#06110c 60%)!important;color:#f4fbf7}
+/* Halke star background: do dot layer, dheere twinkle + halki drift */
+html[data-theme="dark"] body::before{content:"";position:fixed;inset:-40px;z-index:0;pointer-events:none;
+ background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.85) 50%,transparent 51%),
+  radial-gradient(1px 1px at 28% 62%,rgba(167,243,208,.8) 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 44% 30%,rgba(255,255,255,.7) 50%,transparent 51%),
+  radial-gradient(1px 1px at 58% 78%,rgba(253,230,138,.75) 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 71% 14%,rgba(255,255,255,.8) 50%,transparent 51%),
+  radial-gradient(1px 1px at 84% 48%,rgba(167,243,208,.7) 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 93% 82%,rgba(255,255,255,.65) 50%,transparent 51%),
+  radial-gradient(1px 1px at 6% 88%,rgba(253,230,138,.7) 50%,transparent 51%),
+  radial-gradient(1px 1px at 36% 92%,rgba(255,255,255,.6) 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 66% 56%,rgba(255,255,255,.55) 50%,transparent 51%);
+ background-size:340px 340px,280px 280px,420px 420px,300px 300px,380px 380px,260px 260px,440px 440px,320px 320px,360px 360px,400px 400px;
+ opacity:.5;animation:mayurStars 7s ease-in-out infinite alternate}
+@keyframes mayurStars{from{opacity:.32;transform:translateY(0)}to{opacity:.58;transform:translateY(-14px)}}
+html[data-theme="dark"] .wrap{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){html[data-theme="dark"] body::before{animation:none}}
+html[data-theme="dark"] body.noanim::before{animation:none}
+/* Sab page ke card: dark + border light glow */
+html[data-theme="dark"] .card,html[data-theme="dark"] #view-home .card,
+html[data-theme="dark"] #view-games .card,html[data-theme="dark"] #view-tasks .card,
+html[data-theme="dark"] #view-profilesettings .card,html[data-theme="dark"] .hero,
+html[data-theme="dark"] .walletstrip,html[data-theme="dark"] .homebottominfo,
+html[data-theme="dark"] .sqtile,html[data-theme="dark"] #adminGamesGrid .sqtile,
+html[data-theme="dark"] .gamecard,html[data-theme="dark"] .homeaurgrid .gamecard,
+html[data-theme="dark"] .taskwallrow,html[data-theme="dark"] .photolist .taskwallrow,
+html[data-theme="dark"] .moregame,html[data-theme="dark"] .blogcard,
+html[data-theme="dark"] .joinbox,html[data-theme="dark"] .dlbox,
+html[data-theme="dark"] .tourbox,html[data-theme="dark"] .authcard{
+ background:linear-gradient(180deg,#183628,#12291e)!important;color:#f4fbf7!important;
+ border:1.5px solid rgba(16,217,138,.42)!important;
+ box-shadow:0 6px 20px rgba(0,0,0,.45),0 0 14px rgba(16,217,138,.16),inset 0 1px 0 rgba(255,255,255,.09),inset 0 0 0 1px rgba(245,197,66,.10)!important}
+html[data-theme="dark"] .card.claimed-card,html[data-theme="dark"] #view-tasks .card.claimed-card{
+ background:linear-gradient(180deg,#142e21,#0e2419)!important;border-color:rgba(16,217,138,.22)!important;
+ box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)!important;color:#cfe8da!important}
+html[data-theme="dark"] .hero{border-color:rgba(245,197,66,.55)!important;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 18px rgba(245,197,66,.16),inset 0 1px 0 rgba(255,255,255,.09)!important}
+/* Card ke andar gehra text kahin na bache */
+html[data-theme="dark"] .card .muted,html[data-theme="dark"] .hero .muted,
+html[data-theme="dark"] .hero .heronote,html[data-theme="dark"] .herosub,
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] #view-profilesettings .card .muted,
+html[data-theme="dark"] .sqsub,html[data-theme="dark"] .twtasks,
+html[data-theme="dark"] #gamesList .task .small,html[data-theme="dark"] .husub,
+html[data-theme="dark"] .hmlabel,html[data-theme="dark"] .hmvalue .xpsub{color:#b7d3c4!important}
+html[data-theme="dark"] .sqname,html[data-theme="dark"] .twname,
+html[data-theme="dark"] #gamesList .task b,html[data-theme="dark"] #heroTitle,
+html[data-theme="dark"] .hmvalue,html[data-theme="dark"] .hutitle,
+html[data-theme="dark"] #view-profilesettings .card h3,
+html[data-theme="dark"] #psName,html[data-theme="dark"] .authcard h1{color:#f4fbf7!important}
+html[data-theme="dark"] .hero .gc-gold,html[data-theme="dark"] .authcard .gc-gold{color:#ffffff!important}
+html[data-theme="dark"] .hero .gc-cash,html[data-theme="dark"] .authcard .gc-cash{color:#10d98a!important}
+html[data-theme="dark"] h2,html[data-theme="dark"] h3{color:#f4fbf7}
+html[data-theme="dark"] #view-home>p,html[data-theme="dark"] #view-games>p,
+html[data-theme="dark"] #view-tasks>p,html[data-theme="dark"] .view>p.muted{color:#b7d3c4}
+/* Hero ke andar ke chhote box */
+html[data-theme="dark"] .hero .heroupd,html[data-theme="dark"] .homebottominfo .heroupd,
+html[data-theme="dark"] .hero .herometa .hm,html[data-theme="dark"] .homebottominfo .herometa .hm{
+ background:#0e2419!important;border:1px solid rgba(16,217,138,.35)!important;color:#f4fbf7!important;box-shadow:0 0 10px rgba(16,217,138,.10)}
+html[data-theme="dark"] .hero .heroupd .huicon,html[data-theme="dark"] .homebottominfo .heroupd .huicon,
+html[data-theme="dark"] .hero .heroupd .hulevel,html[data-theme="dark"] .homebottominfo .heroupd .hulevel{
+ background:#1a3829!important;border-color:rgba(16,217,138,.4)!important;color:#a7f3d0!important}
+html[data-theme="dark"] .hero .progress,html[data-theme="dark"] .homebottominfo .progress{background:#24513c!important}
+html[data-theme="dark"] .hudots i{background:#2a5a44!important}
+html[data-theme="dark"] .hudots i.on{background:#f5c542!important}
+html[data-theme="dark"] .herowatch{background:#0e2419;border-color:rgba(16,217,138,.5);color:#a7f3d0;box-shadow:0 0 12px rgba(16,217,138,.18)}
+html[data-theme="dark"] .heroshareRow .btn.secondary{background:#2a2408!important;color:#fde68a!important;border:1px solid rgba(245,197,66,.45)}
+html[data-theme="dark"] .roundshare .circle.more{background:#1a3829;color:#f4fbf7;border:1px solid rgba(16,217,138,.4)}
+/* Input / secondary button / chip sab dark */
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea,
+html[data-theme="dark"] #view-home .card input,html[data-theme="dark"] #view-tasks .card input,
+html[data-theme="dark"] #view-profilesettings input,html[data-theme="dark"] #gameSearch{
+ background:#08170f!important;color:#f4fbf7!important;border:1.5px solid rgba(16,217,138,.38)!important}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8fb8a2!important;opacity:1}
+html[data-theme="dark"] .btn.secondary,html[data-theme="dark"] #view-home .btn.secondary,
+html[data-theme="dark"] #view-tasks .btn.secondary{
+ background:#1a3829!important;color:#d9f2e4!important;border:1px solid rgba(16,217,138,.4)!important;box-shadow:0 0 10px rgba(16,217,138,.10)}
+html[data-theme="dark"] .btn.claimed{background:#142e21!important;color:#8fb8a2!important}
+html[data-theme="dark"] .task .ic,html[data-theme="dark"] #view-tasks .task .ic,
+html[data-theme="dark"] .tier,html[data-theme="dark"] .lbmedal,html[data-theme="dark"] .ludoplayer,
+html[data-theme="dark"] .exchip,html[data-theme="dark"] .fchip,html[data-theme="dark"] .framecell,
+html[data-theme="dark"] .notifrow .nic,html[data-theme="dark"] .srcrow .sic2,
+html[data-theme="dark"] .setrow .sic,html[data-theme="dark"] .pschip,
+html[data-theme="dark"] .streak div,html[data-theme="dark"] .exbox,html[data-theme="dark"] .linkcode,
+html[data-theme="dark"] .seg,html[data-theme="dark"] .authtabs,html[data-theme="dark"] .pollopt,
+html[data-theme="dark"] .shopitem,html[data-theme="dark"] .ach{
+ background:#1a3829!important;color:#f4fbf7!important;border-color:rgba(16,217,138,.32)!important}
+html[data-theme="dark"] .exchip.active{background:linear-gradient(90deg,#92400e,#fbbf24)!important;color:#2a1503!important}
+html[data-theme="dark"] #view-tasks .reward{background:#2a2408;border-color:rgba(245,197,66,.5);color:#ffd54d}
+html[data-theme="dark"] .badge{background:#0d3324;color:#a7f3d0}
+html[data-theme="dark"] .badge.grey{background:#1a3829;color:#b7d3c4}
+html[data-theme="dark"] .authotpbtn,html[data-theme="dark"] .authchannel button{
+ background:#0e2419;border-color:rgba(16,217,138,.45);color:#a7f3d0}
+html[data-theme="dark"] #googleLoginNote{background:#2a2408;border-color:rgba(245,197,66,.5);color:#fde68a}
+/* Header / nav / sidebar dark glow */
+html[data-theme="dark"] .top{color:#f4fbf7}
+html[data-theme="dark"] #tgName{color:#f4fbf7}
+html[data-theme="dark"] .top .iconbtn{background:rgba(16,217,138,.12)!important;border:1px solid rgba(16,217,138,.4)!important;color:#f4fbf7;box-shadow:0 0 10px rgba(16,217,138,.14)}
+html[data-theme="dark"] .top .walletbtn{background:#0e2419!important;border:1px solid rgba(245,197,66,.5)!important;color:#ffd54d!important;box-shadow:0 0 12px rgba(245,197,66,.16)}
+html[data-theme="dark"] .setstrip,html[data-theme="dark"] .topstrip{
+ background:rgba(14,36,25,.92)!important;border:1px solid rgba(16,217,138,.35)!important;color:#f4fbf7;box-shadow:0 0 12px rgba(16,217,138,.12)}
+html[data-theme="dark"] .setstrip .langcorner,html[data-theme="dark"] .setstrip .themecorner,
+html[data-theme="dark"] .langcorner,html[data-theme="dark"] .themecorner{background:#0e2419!important;border-color:rgba(16,217,138,.35)}
+html[data-theme="dark"] .langcorner button,html[data-theme="dark"] .themecorner button{color:#b7d3c4}
+html[data-theme="dark"] .bottomnav{
+ background:rgba(8,23,15,.96)!important;border:1px solid rgba(16,217,138,.42)!important;
+ box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 16px rgba(16,217,138,.18)!important}
+html[data-theme="dark"] .bottomnav button{color:#8fb8a2}
+html[data-theme="dark"] .bottomnav button.active{background:rgba(16,217,138,.18)!important;color:#a7f3d0!important;box-shadow:inset 0 0 0 1px rgba(16,217,138,.45),0 0 12px rgba(16,217,138,.22)}
+html[data-theme="dark"] .sidebar{background:linear-gradient(180deg,#12291e,#0a1d14)!important;color:#f4fbf7!important;border-right:1px solid rgba(16,217,138,.35);box-shadow:8px 0 30px rgba(0,0,0,.45),0 0 16px rgba(16,217,138,.10)}
+html[data-theme="dark"] .sidebar button{color:#b7d3c4}
+html[data-theme="dark"] .sidebar button:hover{background:#1a3829;color:#f4fbf7}
+html[data-theme="dark"] .sidebar button.active{background:linear-gradient(90deg,#047857,#0aa66e);color:#ffffff;box-shadow:0 0 14px rgba(16,217,138,.3)}
+html[data-theme="dark"] .sidedivider{background:rgba(16,217,138,.25)}
+html[data-theme="dark"] .sidefoot{background:rgba(16,217,138,.08);color:#b7d3c4}
+html[data-theme="dark"] .topbar,html[data-theme="dark"] .top{background:transparent}
+@media(min-width:1024px){html[data-theme="dark"] .top{background:rgba(8,23,15,.94)!important;border:1px solid rgba(16,217,138,.32);box-shadow:0 8px 24px rgba(0,0,0,.4),0 0 14px rgba(16,217,138,.12)}}
+/* Profile settings / account rows */
+html[data-theme="dark"] #view-profilesettings .acctrow,html[data-theme="dark"] #view-profilesettings .tx,
+html[data-theme="dark"] #view-profilesettings .trustrow{color:#f4fbf7;border-bottom-color:rgba(16,217,138,.2)}
+html[data-theme="dark"] #view-profilesettings .acctrow b{color:#a7f3d0}
+html[data-theme="dark"] .setrow,html[data-theme="dark"] .trustrow,html[data-theme="dark"] .tx,
+html[data-theme="dark"] .lbrow,html[data-theme="dark"] .diateaser{border-bottom-color:rgba(16,217,138,.18)}
+html[data-theme="dark"] .faq details{border-bottom-color:rgba(16,217,138,.2)}
+/* Level Privilege / referral strip light cream band */
+html[data-theme="dark"] .lptop{background:linear-gradient(180deg,#2a2408,#1d1a06);color:#fde68a;border:1px solid rgba(245,197,66,.4)}
+html[data-theme="dark"] .lpbox,html[data-theme="dark"] .lptable{background:#0e2419!important;color:#f4fbf7!important;border-color:rgba(16,217,138,.32)}
+html[data-theme="dark"] .lptable th{background:#1a3829;color:#a7f3d0}
+html[data-theme="dark"] .lprow .lpcount{background:#1a3829;color:#f4fbf7}
+html[data-theme="dark"] .refmilestrip{background:linear-gradient(135deg,#2a2408,#1d1a06);border:1px solid rgba(245,197,66,.4);box-shadow:0 0 14px rgba(245,197,66,.12)}
+html[data-theme="dark"] .hero .refmilestrip{background:transparent;border:0;box-shadow:none}
+html[data-theme="dark"] .tms .tmslabel{color:#d9f2e4}
+html[data-theme="dark"] .hero .tms .tmslabel{color:#ffffff}
+/* Banner / toast / overlay */
+html[data-theme="dark"] .notifbanner,html[data-theme="dark"] .annbanner,
+html[data-theme="dark"] .maintbanner,html[data-theme="dark"] .demo{
+ background:linear-gradient(90deg,#2a2408,#1d1a06)!important;color:#fde68a!important;border:1px solid rgba(245,197,66,.45)}
+html[data-theme="dark"] .toast,html[data-theme="dark"] .activitypop{
+ background:#1a3829!important;color:#f4fbf7!important;border:1px solid rgba(16,217,138,.45);box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 14px rgba(16,217,138,.18)}
+html[data-theme="dark"] .lockoverlay,html[data-theme="dark"] .tasklock{background:rgba(3,10,7,.66);color:#f4fbf7}
+html[data-theme="dark"] .skel{background:linear-gradient(100deg,#1a3829 40%,#24513c 50%,#1a3829 60%);background-size:200% 100%}
+html[data-theme="dark"] ::selection{background:#10d98a;color:#04120c}
+html[data-theme="dark"] .switch{background:#1a3829;border:1px solid rgba(16,217,138,.35)}
+html[data-theme="dark"] .switch.on{background:linear-gradient(90deg,#047857,#10d98a)}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
