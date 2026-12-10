@@ -3080,6 +3080,17 @@ html[data-theme="dark"] .view>h2,html[data-theme="dark"] .view>h3{color:#ffffff!
 body.noanim .getpill,body.noanim .twget,body.noanim .homeaurgrid .gamecard::after{animation:none}
 @media(prefers-reduced-motion:reduce){
  .getpill,.photolist .twget,.twget,.homeaurgrid .gamecard::after{animation:none}}
+
+/* ===== Game icon red border (owner 2026-12-10) =====
+   Sabhi game ke icon par laal border — Home, Games, Tasks, Aur Games,
+   detail page, aur admin se naya game add ho to us par bhi apne aap
+   (naya game bhi .sqart/.admingameart class se banta hai). */
+.sqtile .sqart,.hometiles .sqart,#adminGamesGrid .sqart,.admingameart,
+.taskwallrow .twlogo,.lgdetailhead .twlogo,
+.gamecard .thumb,.moregame .thumb,#gamesList .task .ic{
+ border:2px solid #ff2d1f!important;
+ box-shadow:0 0 0 1px rgba(255,45,31,.45),0 0 10px rgba(255,45,31,.55),
+  inset 0 1px 0 rgba(255,255,255,.35)!important}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
