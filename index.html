@@ -3410,6 +3410,13 @@ html[data-theme="dark"] .smitem{border-bottom-color:rgba(234,255,242,.14)}
 .smitem:active{transform:scale(.99)}
 body.noanim .sidemenu .smpanel,body.noanim .sidemenu .smback{transition:none}
 @media(prefers-reduced-motion:reduce){.sidemenu .smpanel,.sidemenu .smback{transition:none}}
+
+/* ===== Games menu hata: sab Home main menu me ek jagah (owner 2026-12-11) ===== */
+.bottomnav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#view-home #gameSearch{width:100%;margin-top:10px;background:#e6f4e0;color:#0b3d24;border:1.5px solid #2f9e6e;border-radius:13px}
+html[data-theme="dark"] #view-home #gameSearch{background:#0a2a1c;color:#eafff2;border-color:rgba(110,255,190,.45)}
+#view-home .homegamechips{margin-top:8px}
+#view-home #gamesList{margin-top:2px}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -3527,27 +3534,10 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="row between hometileshead"><h2>🎮 Games</h2><span class="glowbadge" data-no-i18n>🔥 LIVE</span></div>
   <div class="hometiles">
   <div id="adminGameTilesHome"></div>
-  <div class="card sqtile">
-   <button class="sqart ff" onclick="show('freefire')" aria-label="Free Fire"><span class="statuschip" data-no-i18n>LIVE</span><span class="fflogo lg" data-no-i18n role="img" aria-label="Free Fire logo"><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#ff3d00" d="M13.5 1.2c.7 4.8-5.2 6.7-5.2 11.4 0 2.6 2 4.7 4.5 4.7s4.5-2.1 4.5-4.7c0-1.5-.6-2.8-1.5-4 2.9 1.7 4.7 4.6 4.7 8 0 5-3.8 8.7-8.5 8.7S3.5 21.6 3.5 16.6C3.5 9.8 10.8 7 13.5 1.2Z"/><path fill="#ffb020" d="M12 25.2c-2.6 0-4.7-2-4.7-4.6 0-3.2 3.4-4.7 4.7-8.2 1.3 3.5 4.7 5 4.7 8.2 0 2.6-2.1 4.6-4.7 4.6Z"/><path fill="#fff3c4" d="M12 23.4c-1.3 0-2.3-1-2.3-2.3 0-1.6 1.6-2.4 2.3-4.2.7 1.8 2.3 2.6 2.3 4.2 0 1.3-1 2.3-2.3 2.3Z"/></svg><span class="fftext">FREE <em>FIRE</em></span></span></button>
-   <div class="sqname">Free Fire</div><div class="sqsub"><span id="homeFfTasksLine" data-no-i18n>Tasks:0/4</span><b id="homeUidStatus" hidden>set nahi hai</b></div>
-   <div class="sqbtns"><button class="getpill" id="homeFfGetPill" data-no-i18n onclick="show('freefire')"><small>Get</small><span class="gc-coin" aria-hidden="true"></span>170</button><a class="kholo ffkholo" href="https://play.google.com/store/apps/details?id=com.dts.freefiremax" target="_blank" rel="noopener" onclick="return openGameDirect(event,'freefire')">🎮 Kholo</a></div>
   </div>
-  <div class="card sqtile">
-   <button class="sqart pubgart" onclick="show('pubg')" aria-label="PUBG Mobile"><span class="statuschip" data-no-i18n>LIVE</span><span class="gamelogo" data-no-i18n role="img" aria-label="PUBG Mobile logo"><span class="gicon">🪖</span><span class="gtext">PUBG <em>MOBILE</em></span></span></button>
-   <div class="sqname">PUBG Mobile</div><div class="sqsub"><span id="homePubgTasksLine" data-no-i18n>Tasks:0/3</span><b id="homePubgUidStatus" hidden>set nahi hai</b></div>
-   <div class="sqbtns"><button class="getpill" id="homePubgGetPill" data-no-i18n onclick="show('pubg')"><small>Get</small><span class="gc-coin" aria-hidden="true"></span>120</button><a class="kholo pubgkholo" href="https://play.google.com/store/apps/details?id=com.tencent.ig" target="_blank" rel="noopener" onclick="return openGameDirect(event,'pubg')">🎮 Kholo</a></div>
-  </div>
-  <div class="card sqtile">
-   <button class="sqart bgmiart" onclick="show('bgmi')" aria-label="BGMI"><span class="statuschip" data-no-i18n>LIVE</span><span class="gamelogo" data-no-i18n role="img" aria-label="BGMI logo"><span class="gicon">🏆</span><span class="gtext">BG<em>MI</em></span><span class="gsub">BATTLEGROUNDS</span></span></button>
-   <div class="sqname">BGMI</div><div class="sqsub"><span id="homeBgmiTasksLine" data-no-i18n>Tasks:0/3</span><b id="homeBgmiUidStatus" hidden>set nahi hai</b></div>
-   <div class="sqbtns"><button class="getpill" id="homeBgmiGetPill" data-no-i18n onclick="show('bgmi')"><small>Get</small><span class="gc-coin" aria-hidden="true"></span>120</button><a class="kholo bgmikholo" href="https://in-url.globh.com/url/noD8edmL5CsKnD" target="_blank" rel="noopener" onclick="return openGameDirect(event,'bgmi')">🎮 Kholo</a></div>
-  </div>
-  <div class="card sqtile" id="homeFallbackTile">
-   <button class="sqart snakeart" onclick="show('snake')" aria-label="Snake"><span class="statuschip" data-no-i18n>LIVE</span><span class="snakeemoji" data-no-i18n aria-hidden="true">🐍</span></button>
-   <div class="sqname">Snake</div><div class="sqsub" data-no-i18n>Tasks:0/1</div>
-   <div class="sqbtns"><button class="getpill" data-no-i18n onclick="show('snake')"><small>Get</small><span class="gc-coin" aria-hidden="true"></span>150</button><button class="kholo" onclick="show('moregames')">🎮 Aur Games</button></div>
-  </div>
-  </div>
+  <input id="gameSearch" type="search" placeholder="Game dhundho…" aria-label="Game dhundho" oninput="setGameQuery(this.value)">
+  <div class="chiprow homegamechips"><button class="fchip active" id="favAllChip" onclick="setFavOnly(false)">Saare Games</button><button class="fchip" id="favOnlyChip" onclick="setFavOnly(true)">⭐ Favorites</button></div>
+  <div id="gamesList"></div>
  </div>
  <button class="walletstrip dollarstrip" id="homeDollarStrip" onclick="show('exchange')" aria-label="Dollar Exchange">
   <span class="wsicon" aria-hidden="true" style="font-size:24px">💵</span>
@@ -3571,14 +3561,6 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
  <div class="annbanner" id="announcementBanner" style="display:none" role="status"><span class="annicon">📣</span><span class="grow"><b>Announcement</b><span class="anntext" id="announcementText" data-no-i18n></span></span></div>
 
  <div id="pollHome"></div>
- <h2 class="homeaurhead">Aur Games</h2><p class="muted homeaursub">Apna game chuno</p>
- <div class="grid2 homeaurgrid">
-  <button class="card gamecard" onclick="show('teenpatti')"><div class="thumb tp">🃏<span class="statuschip free" data-no-i18n>FREE</span></div><b>Teen Patti</b><div class="muted small">Free practice only</div></button>
-  <button class="card gamecard" onclick="show('yono')"><div class="thumb yono">🎲<span class="statuschip soon" data-no-i18n>SOON</span></div><b>Yono Game</b><div class="muted small">Game details</div></button>
-  <button class="card gamecard" onclick="openCoinCatch()"><div class="thumb coinart">🪙<span class="statuschip free" data-no-i18n>LIVE</span></div><b>Coin Catch</b><div class="muted small">Coins pakdo, score banao</div></button>
- </div>
-
-
  <div class="card mystery" id="leaderboardCard">
   <div class="row between"><h3 style="margin:0">🏆 Top Players</h3><span class="glowbadge">LEADERBOARD</span></div>
   <div class="lbtabs" role="tablist" aria-label="Leaderboard period">
@@ -3951,18 +3933,10 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <p class="muted small" style="margin:0">6 aane par goti bahar aayegi. Dusre ki goti par pahunche to woh kat kar ghar jayegi (⭐ safe jagah par nahi kategi). 6, goti kaatne ya goti ghar pahunchne par ek aur turn milega. Chaaron gotiyan sabse pehle ghar pahunchane wala jeetega.</p></div>
 </section>
 
-<!-- GAMES -->
-<section id="view-games" class="view"><h2>🎮 All Games</h2>
- <input id="gameSearch" type="search" placeholder="Game dhundho…" aria-label="Game dhundho" oninput="setGameQuery(this.value)" style="margin-top:8px">
- <div class="chiprow"><button class="fchip active" id="favAllChip" onclick="setFavOnly(false)">Saare Games</button><button class="fchip" id="favOnlyChip" onclick="setFavOnly(true)">⭐ Favorites</button></div>
- <div class="row between admingameshead" id="adminGamesHead" style="display:none"><h2>🆕 Naye Games</h2><span class="glowbadge" data-no-i18n>🔥 LIVE</span></div>
- <div class="hometiles" id="adminGamesGrid" style="display:none"><div id="adminGameTilesGames"></div></div>
- <div id="gamesList"></div></section>
-
 <!-- MORE GAMES (mystery / coming soon; naye games MORE_GAMES array se aate hain) -->
 <section id="view-moregames" class="view"><h2>🎮 More Games</h2><p class="muted">🐍 Snake aur 🪙 Coin Catch live hain — khelo aur score banao. Baaki games ke naam abhi mystery hain ❓</p>
  <div class="grid4" id="moreGamesList"></div>
- <button class="btn secondary" style="margin-top:10px" onclick="show('games')">‹ Wapas</button></section>
+ <button class="btn secondary" style="margin-top:10px" onclick="show('home')">‹ Wapas</button></section>
 
 <!-- SNAKE (More Games live game) -->
 <section id="view-snake" class="view">
@@ -4075,7 +4049,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="setrow"><span class="sic">✨</span><div class="grow"><b>Animations</b><div class="muted small">App ke animation effects</div></div>
    <button class="switch on" id="prefAnim" role="switch" aria-checked="true" aria-label="Animations" onclick="togglePref('anim')"></button></div>
   <div class="setrow"><span class="sic">🏠</span><div class="grow"><b>Default Tab</b><div class="muted small">App khulte hi kaun sa page dikhe</div></div>
-   <div class="seg"><button data-deftab-btn="home" onclick="setDefaultTab('home')">Home</button><button data-deftab-btn="games" onclick="setDefaultTab('games')">Games</button><button data-deftab-btn="tasks" onclick="setDefaultTab('tasks')">Tasks</button></div></div>
+   <div class="seg"><button data-deftab-btn="home" onclick="setDefaultTab('home')">Home</button><button data-deftab-btn="tasks" onclick="setDefaultTab('tasks')">Tasks</button></div></div>
  </div>
  <div class="card"><h3>🛠️ More</h3>
   <div class="setrow" onclick="show('blog')"><span class="sic">📰</span><div class="grow"><b>Blog</b><div class="muted small">Updates aur guides padho</div></div><span>›</span></div>
@@ -4215,7 +4189,6 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
 <aside class="sidebar" aria-label="Mayur Cash">
  <div class="sidebrand"><img class="sidelogoimg" src="mayur-cash-logo.png" alt="" data-no-i18n><span id="sideBrandName" data-no-i18n><span class="gc-word"><span class="gc-gold">Mayur</span> <span class="gc-cash">Cash</span></span></span></div>
  <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span>Home</button>
- <button data-nav="games" onclick="show('games')"><span>🎮</span>Games</button>
  <button data-nav="tasks" onclick="show('tasks')"><span>✅</span>Tasks</button>
  <button data-nav="wallet" onclick="show('wallet')"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span>Wallet</button>
  <button data-nav="referral" onclick="show('referral')"><span>👥</span>Refer</button>
@@ -4226,7 +4199,6 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
 </aside>
 <nav class="bottomnav" aria-label="Mayur Cash">
  <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span><em>Home</em></button>
- <button data-nav="games" onclick="show('games')"><span>🎮</span><em>Games</em></button>
  <button data-nav="tasks" onclick="show('tasks')"><span>✅</span><em>Tasks</em></button>
  <button data-nav="wallet" onclick="show('wallet')"><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span><em>Wallet</em></button>
  <button data-nav="referral" onclick="show('referral')"><span>👥</span><em>Refer</em></button>
@@ -4533,7 +4505,7 @@ const FEATURE_ELEMENTS = {
   leaderboard:['leaderboardCard'], 
   download:['downloadCardHome'], dollar:[], // Dollar Exchange hamesha visible (owner rule)
   diamond:['walletDiamondCard','diamondGateCard'],
-  uc:['walletUcCard','ucGateCard'], snake:['homeFallbackTile'] };
+  uc:['walletUcCard','ucGateCard'], snake:[] }; // snake off = gamesList se filter
 function applyFeatureConfig(cfg){
   if (!cfg || typeof cfg !== 'object') return;
   const fIn = (cfg.features && typeof cfg.features==='object') ? cfg.features : {};
@@ -4550,7 +4522,7 @@ function applyFeatureConfig(cfg){
   // Nav + entry buttons (referral; Mining/Blog bottom menu mein nahi,
   // sirf Settings/Home footer entry — feature off ho to woh bhi chhupe)
   document.querySelectorAll('[data-nav="referral"]').forEach(el=>{
-    el.style.display = ''; }); // bottom menu hamesha 6 item
+    el.style.display = ''; }); // bottom menu hamesha 5 item (Games Home me hai)
   document.querySelectorAll('button[onclick="show(\'blog\')"], .setrow[onclick="show(\'blog\')"]')
     .forEach(el=>{ el.style.display = features.blog ? '' : 'none'; });
   document.querySelectorAll('button[onclick="show(\'referral\')"]')
@@ -5818,7 +5790,7 @@ function openPromoChannel(){
 let prefs = { popup:true, vibe:true, miningRemind:true, streakRemind:true, promoRemind:true, sound:true, compact:false, anim:true, defaultTab:'home' };
 try{ const _p = JSON.parse(localStorage.getItem('gh_prefs')||'{}');
   ['popup','vibe','miningRemind','streakRemind','promoRemind','sound','compact','anim'].forEach(k=>{ if(typeof _p[k]==='boolean') prefs[k]=_p[k]; });
-  if(['home','games','tasks'].includes(_p.defaultTab)) prefs.defaultTab=_p.defaultTab; }catch(e){}
+  prefs.defaultTab=_p.defaultTab==='games'?'home':(['home','tasks'].includes(_p.defaultTab)?_p.defaultTab:'home'); }catch(e){}
 function applyPrefs(){ document.body.classList.toggle('compact', !!prefs.compact);
   document.body.classList.toggle('noanim', !prefs.anim); }
 let _audioCtx=null;
@@ -5828,7 +5800,7 @@ function beep(){ if(!prefs.sound) return;
     o.type='sine'; o.frequency.value=880; g.gain.setValueAtTime(.12,_audioCtx.currentTime);
     g.gain.exponentialRampToValueAtTime(.001,_audioCtx.currentTime+.18);
     o.connect(g); g.connect(_audioCtx.destination); o.start(); o.stop(_audioCtx.currentTime+.2); }catch(e){} }
-function setDefaultTab(tab){ prefs.defaultTab=tab; savePrefs(); renderPrefs(); toast('Default tab set ho gaya'); }
+function setDefaultTab(tab){ prefs.defaultTab=tab==='games'?'home':tab; savePrefs(); renderPrefs(); toast('Default tab set ho gaya'); }
 function clearAppCache(){ try{ ['gh_prefs','gh_lang','gh_theme','gh_interface','gh_dp_preset','gh_notif_seen_me','gh_promo_until','gh_fav_games'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
   prefs={popup:true,vibe:true,miningRemind:true,streakRemind:true,promoRemind:true,sound:true,compact:false,anim:true,defaultTab:'home'};
   applyPrefs(); renderPrefs(); toast('🧹 Cache clear ho gaya — settings reset'); }
@@ -6352,8 +6324,8 @@ setTimeout(()=>{ try{ applyPrefs(); if(prefs.defaultTab && prefs.defaultTab!=='h
 let navStack=['home'], navIdx=0, navFromHistory=false, navBrowserOk=true;
 function navLangEn(){ try{ return localStorage.getItem('gh_lang')==='en'; }catch(e){ return false; } }
 // Main tabs par arrow bilkul nahi; sirf andar wale sub/detail page par.
-const NAV_MAIN_VIEWS=new Set(['home','games','tasks','referral','profile','wallet']);
-const NAV_PARENT_VIEWS={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',settings:'profile',profilesettings:'profile',help:'profile',privacy:'profile',notifications:'home',blog:'home',blogpost:'blog',mining:'home'};
+const NAV_MAIN_VIEWS=new Set(['home','tasks','referral','profile','wallet']);
+const NAV_PARENT_VIEWS={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'home',pubg:'home',bgmi:'home',teenpatti:'home',yono:'home',ludo:'home',moregames:'home',snake:'home',settings:'profile',profilesettings:'profile',help:'profile',privacy:'profile',notifications:'home',blog:'home',blogpost:'blog',mining:'home'};
 function navCurrentView(){ return navStack[navIdx]||'home'; }
 function navInsideView(){ return !NAV_MAIN_VIEWS.has(navCurrentView()); }
 function updateNavArrows(){
@@ -6420,6 +6392,7 @@ try{
   });
 }catch(e){ navBrowserOk=false; }
 function show(name){
+  if(name==='games') name='home'; // Games menu hata, sab Home par hai
   const _vf = { blog:'blog', blogpost:'blog', referral:'referral', ludo:'ludo',
     snake:'snake', diamond:'diamond', uc:'uc', mining:'mining' }[name];
   if (_vf && typeof featureOn==='function' && !featureOn(_vf) && name!=='home'){
@@ -6432,7 +6405,7 @@ function show(name){
   if (!navFromHistory) navRecord(name); else updateNavArrows();
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   view.classList.add('active');
-  const NAVMAP={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'games',pubg:'games',bgmi:'games',teenpatti:'games',yono:'games',ludo:'games',moregames:'games',snake:'games',settings:'profile',profilesettings:'profile',help:'profile',privacy:'profile',blog:'home',blogpost:'home',mining:'home'};
+  const NAVMAP={diamond:'wallet',uc:'wallet',exchange:'wallet',freefire:'home',pubg:'home',bgmi:'home',teenpatti:'home',yono:'home',ludo:'home',moregames:'home',snake:'home',settings:'profile',profilesettings:'profile',help:'profile',privacy:'profile',blog:'home',blogpost:'home',mining:'home'};
   const navName=NAVMAP[name]||name;
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===navName));
   window.scrollTo(0,0);
@@ -6446,7 +6419,7 @@ function show(name){
   if (name==='pubg' || name==='bgmi'){ renderBattleTasks(name); loadBattleTasks(name); }
   if (name==='settings') renderPrefs();
   if (name==='profilesettings') renderProfileSettings();
-  if (name==='games') renderGames();
+  if (name==='home') renderGames();
   if (name==='profile'){ syncNameInputs(); renderAchievements(); }
   if (name==='referral'){ syncNameInputs(); renderRefLink(); renderRefTiers(); renderLevelPrivilege(); renderShareCard(); }
   if (name==='mining'){ renderMining(); loadMining(); }
@@ -7126,7 +7099,7 @@ const TASKS = [
  {slug:'daily_quiz',icon:'❓',name:'Daily Quiz',desc:'Aaj ka quiz sahi jawab do',reward:40,action:"show('tasks');loadQuiz()",btn:'Start'},
  {slug:'game_activity',icon:'🎮',name:'Verified Game Activity',desc:'Verified activity complete karo',reward:40,action:"toast('Ye task backend verification se complete hoga')",btn:'Start'},
  {slug:'referral',icon:'👥',name:'Referral Completed',desc:'Dost qualifying task kare',reward:50,action:"show('referral')",btn:'Invite'},
- {slug:'visit_games',icon:'🎮',name:'Games Dekho',desc:'Aaj Games tab kholo',reward:20,action:"actionTask('visit_games',()=>show('games'),this)",btn:'Karo'},
+ {slug:'visit_games',icon:'🎮',name:'Games Dekho',desc:'Aaj Home par games dekho',reward:20,action:"actionTask('visit_games',()=>show('home'),this)",btn:'Karo'},
  {slug:'open_ludo',icon:'🎲',name:'Ludo Kholo',desc:'Aaj Ludo game kholo',reward:20,action:"actionTask('open_ludo',()=>show('ludo'),this)",btn:'Karo'},
  {slug:'join_codes_channel',icon:'🎟️',name:'Free Mayur Coin Codes Join Karo',desc:'Codes channel join karke verify karo',reward:30,action:"codesChannelTask()",btn:'Verify'},
  {slug:'share_referral',icon:'👥',name:'Dost ko Refer Karo',desc:'Link share karo, dost join kare tab +30 Mayur Coin claim hoga',reward:30,action:"shareReferralTask(this)",btn:'Share'},
@@ -7614,16 +7587,8 @@ function renderAdminGameTiles(links){
       if(so) return so;
       return (Number(b.id)||0)-(Number(a.id)||0);
     });
-  [['adminGameTilesHome','home'],['adminGameTilesGames','games']].forEach(([id,variant])=>{
-    const box=document.getElementById(id); if(!box) return;
-    box.innerHTML=''; games.forEach(l=>box.appendChild(makeAdminGameTile(l, variant)));
-  });
-  const head=document.getElementById('adminGamesHead');
-  const grid=document.getElementById('adminGamesGrid');
-  if(head) head.style.display=games.length?'':'none';
-  if(grid) grid.style.display=games.length?'':'none';
-  const fallback=document.getElementById('homeFallbackTile');
-  if(fallback) fallback.style.display=games.length?'none':'';
+  const box=document.getElementById('adminGameTilesHome');
+  if(box){ box.innerHTML=''; games.forEach(l=>box.appendChild(makeAdminGameTile(l,'home'))); }
 }
 // Cache se turant render: app khulte hi admin game tile top slot mein dikhe,
 // network polling ka intezaar na karna pade. Fresh data aate hi update ho jata hai.
@@ -8071,17 +8036,7 @@ function setFavOnly(on){
   if(b) b.classList.toggle('active', favOnly);
   renderGames();
 }
-function updateHomeGameTaskLines(){
-  const claimedN=a=>Array.isArray(a)?a.filter(t=>t&&t.claimed).length:0;
-  const set=(id,txt)=>{ const el=document.getElementById(id); if(el) el.textContent=txt; };
-  const setPill=(id,game)=>{ const el=document.getElementById(id);
-    if(el) el.innerHTML=getPillHtml(gameTotalReward(game)); };
-  const ff=state.ffTasks; set('homeFfTasksLine','Tasks:'+claimedN(ff)+'/'+((ff&&ff.length)||4));
-  setPill('homeFfGetPill','freefire');
-  ['pubg','bgmi'].forEach(g=>{ const a=state.battleTasks&&state.battleTasks[g];
-    set(g==='pubg'?'homePubgTasksLine':'homeBgmiTasksLine','Tasks:'+claimedN(a)+'/'+((a&&a.length)||3));
-    setPill(g==='pubg'?'homePubgGetPill':'homeBgmiGetPill',g); });
-}
+function updateHomeGameTaskLines(){ /* Games Home me ek list hai; task line renderGames khud banata hai */ }
 function renderGames(){ try{ updateHomeGameTaskLines(); }catch(e){}
   const box = document.getElementById('gamesList'); if(!box) return;
   const dl = state.downloads || {};
@@ -10352,11 +10307,11 @@ function startRealtime(){
   window.addEventListener('online', ()=>refreshLive(true));
 }
 if (!DEMO) startRealtime();
-// Deep link: ?view=tasks|wallet|games|referral|profile|home (PWA
+// Deep link: ?view=tasks|wallet|referral|profile|home (games=home) (PWA
 // shortcuts + share links). Sirf main views, baaki ignore.
 try{ const _v=new URLSearchParams(location.search).get('view');
   if(_v && ['home','games','tasks','wallet','referral','profile'].includes(_v)
-     && typeof show==='function') show(_v); }catch(e){}
+     && typeof show==='function') show(_v==='games'?'home':_v); }catch(e){}
 
 // ===== MEDIUM+LOW: Tour / Events / Season / Squad / Poll / Gift / VIP / Snake =====
 state.ml = null; state.vip = state.vip || null;
