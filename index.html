@@ -2836,6 +2836,67 @@ html[data-theme="dark"] .nameeditbox input::placeholder{color:#8fb8a2!important}
 html[data-theme="dark"] #view-profile .trustcard{background:#0e2419;color:#f4fbf7;border-color:rgba(16,217,138,.55);box-shadow:0 0 14px rgba(16,217,138,.18),inset 0 0 0 1px rgba(245,197,66,.14)}
 html[data-theme="dark"] #view-profile .trustcard .muted{color:#a9c8b6}
 html[data-theme="dark"] #view-profile .trustrow{border-bottom-color:rgba(16,217,138,.18)}
+
+/* ===== Safed-par-safed final fix: sab popup/modal/card (photo 2026-12-10) =====
+   Wajah: body ka safed text (green background ke liye) modal ke safed
+   card par inherit ho raha tha — "Customize your name" dikh hi nahi raha
+   tha. Ab har modal/popup/card ka apna pakka rang, light aur dark dono. */
+html[data-theme="light"] .dlbox,html[data-theme="light"] .joinbox,
+html[data-theme="light"] .tourbox,html[data-theme="light"] .authcard{
+ background:linear-gradient(180deg,#ffffff,#f4fbf5)!important;color:#17251b!important;
+ border:1.5px solid #9fd3ab!important}
+html[data-theme="light"] .dlbox h2,html[data-theme="light"] .dlbox h3,
+html[data-theme="light"] .joinbox h2,html[data-theme="light"] .joinbox h3,
+html[data-theme="light"] .tourbox h2,html[data-theme="light"] .tourbox h3,
+html[data-theme="light"] .authcard h1,html[data-theme="light"] .authcard h2,
+html[data-theme="light"] .authcard h3{color:#14532d!important}
+html[data-theme="light"] .dlbox .muted,html[data-theme="light"] .joinbox .muted,
+html[data-theme="light"] .joinbox .jsub,html[data-theme="light"] .tourbox .muted,
+html[data-theme="light"] .authcard .muted{color:#5b6b60!important}
+html[data-theme="light"] .dlbox input,html[data-theme="light"] .joinbox input,
+html[data-theme="light"] .tourbox input,html[data-theme="light"] .authcard input,
+html[data-theme="light"] .dlbox select,html[data-theme="light"] .dlbox textarea{
+ background:#ffffff!important;color:#17251b!important;border:1.5px solid #9fd3ab!important}
+html[data-theme="light"] .dlbox input::placeholder,html[data-theme="light"] .authcard input::placeholder{color:#7a8a7e!important;opacity:1}
+html[data-theme="light"] .dlbox .btn.secondary,html[data-theme="light"] .joinbox .btn.secondary,
+html[data-theme="light"] .tourbox .btn.secondary{background:#eef9f0!important;color:#14532d!important;border:1.5px solid #b7dfc0!important}
+html[data-theme="light"] .joinbox .jcodes,html[data-theme="light"] .joinbox .jclose{color:#466354!important}
+html[data-theme="light"] .welcomebox .jclose{background:rgba(0,0,0,.45);color:#fff!important}
+html[data-theme="light"] .wbonus div{background:#eef9f0!important;border-color:#b7dfc0!important;color:#17251b!important}
+html[data-theme="light"] .dlstep{border-top-color:#dcefe0!important;color:#17251b}
+html[data-theme="light"] .lgstep{background:#eef9f0!important;border-color:#b7dfc0!important;color:#17251b!important}
+html[data-theme="light"] .gamealtlink{color:#466354!important}
+html[data-theme="light"] .card{color:#17251b}
+html[data-theme="light"] .card h2,html[data-theme="light"] .card h3{color:#14532d}
+html[data-theme="light"] .card .muted{color:#5b6b60}
+html[data-theme="light"] select,html[data-theme="light"] textarea{background:#ffffff;color:#17251b;border:1.5px solid #9fd3ab}
+html[data-theme="dark"] .dlbox,html[data-theme="dark"] .joinbox,
+html[data-theme="dark"] .tourbox,html[data-theme="dark"] .authcard{
+ background:linear-gradient(180deg,#183628,#12291e)!important;color:#f4fbf7!important;
+ border:1.5px solid rgba(16,217,138,.5)!important;
+ box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 16px rgba(16,217,138,.2),inset 0 0 0 1px rgba(245,197,66,.12)!important}
+html[data-theme="dark"] .dlbox h2,html[data-theme="dark"] .dlbox h3,
+html[data-theme="dark"] .joinbox h2,html[data-theme="dark"] .joinbox h3,
+html[data-theme="dark"] .tourbox h2,html[data-theme="dark"] .tourbox h3,
+html[data-theme="dark"] .authcard h1,html[data-theme="dark"] .authcard h2,
+html[data-theme="dark"] .authcard h3{color:#f4fbf7!important}
+html[data-theme="dark"] .dlbox .muted,html[data-theme="dark"] .joinbox .muted,
+html[data-theme="dark"] .joinbox .jsub,html[data-theme="dark"] .tourbox .muted,
+html[data-theme="dark"] .authcard .muted{color:#b7d3c4!important}
+html[data-theme="dark"] .dlbox input,html[data-theme="dark"] .joinbox input,
+html[data-theme="dark"] .tourbox input,html[data-theme="dark"] .authcard input,
+html[data-theme="dark"] .dlbox select,html[data-theme="dark"] .dlbox textarea{
+ background:#08170f!important;color:#f4fbf7!important;border:1.5px solid rgba(16,217,138,.45)!important}
+html[data-theme="dark"] .dlbox input::placeholder,html[data-theme="dark"] .authcard input::placeholder{color:#8fb8a2!important;opacity:1}
+html[data-theme="dark"] .dlbox .btn.secondary,html[data-theme="dark"] .joinbox .btn.secondary,
+html[data-theme="dark"] .tourbox .btn.secondary{background:#1a3829!important;color:#d9f2e4!important;border:1px solid rgba(16,217,138,.45)!important}
+html[data-theme="dark"] .joinbox .jcodes,html[data-theme="dark"] .joinbox .jclose{color:#b7d3c4!important}
+html[data-theme="dark"] .welcomebox .jclose{background:rgba(0,0,0,.45);color:#fff!important}
+html[data-theme="dark"] .wbonus div{background:#0e2419!important;border-color:rgba(16,217,138,.35)!important;color:#f4fbf7!important}
+html[data-theme="dark"] .dlstep{border-top-color:rgba(16,217,138,.2)!important;color:#f4fbf7}
+html[data-theme="dark"] .lgstep{background:#0e2419!important;border-color:rgba(16,217,138,.35)!important;color:#f4fbf7!important}
+html[data-theme="dark"] .gamealtlink{color:#b7d3c4!important}
+html[data-theme="dark"] .card h2,html[data-theme="dark"] .card h3{color:#f4fbf7}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
