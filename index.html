@@ -3417,6 +3417,15 @@ body.noanim .sidemenu .smpanel,body.noanim .sidemenu .smback{transition:none}
 html[data-theme="dark"] #view-home #gameSearch{background:#0a2a1c;color:#eafff2;border-color:rgba(110,255,190,.45)}
 #view-home .homegamechips{margin-top:8px}
 #view-home #gamesList{margin-top:2px}
+
+/* ===== More Benefits khula + Tasks purple seedha (owner photo 2026-12-11) =====
+   More Benefits ke andar wala hide nahi rahega (open). Tasks ke tedhe
+   icon/reward seedhe, sab task purple wale (Verified) jaisi purple-pink
+   style me; claimed wala halka grey hi rahega taaki jeet saaf dikhe. */
+#taskList>*:nth-child(n),#linkGameTasks>*:nth-child(n){--tc1:#8b5cf6;--tc2:#ec4899}
+#view-tasks .card.task .ic,#taskList>*:nth-child(n) .card.task .ic,
+#linkGameTasks>*:nth-child(n) .card.task .ic{transform:none}
+#view-tasks .card.task .reward{transform:none}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -3978,7 +3987,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="refstats"><div class="refstat"><b id="refInvited">0</b><span>Invited</span></div><div class="refstat"><b id="refSuccess">0</b><span>Successful</span></div></div>
  </div>
  <div class="card" id="refApplyCard"></div>
- <details class="morebox"><summary>🎁 Aur Fayde</summary><div class="moreinner">
+ <details class="morebox" id="referMoreBenefits" open><summary>🎁 Aur Fayde</summary><div class="moreinner">
  <div id="growthRefer"></div>
  <div class="card lppriv" id="levelPrivilege"></div>
  <div id="shareStudio"></div>
