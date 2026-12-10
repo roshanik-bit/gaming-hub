@@ -1,11 +1,11 @@
 // Mayur Cash service worker — app shell cache (mobile + desktop PWA)
-const CACHE = 'mayur-cash-v19';
+const CACHE = 'mayur-cash-v20';
 const SHELL = [
   './',
   './index.html',
   './coin-catch.html',
   './manifest.webmanifest',
-  './GamingHub-Install.html',
+  './MayurCash-Install.html',
   './icon-192.png',
   './mayur-cash-logo.png',
   './share-banner-mayurcash.png',
