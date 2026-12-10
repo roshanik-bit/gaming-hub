@@ -3045,6 +3045,16 @@ html[data-theme="dark"] .card{box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 10px rgb
 html[data-theme="light"] .card{box-shadow:0 6px 18px rgba(6,95,70,.10),0 2px 6px rgba(6,95,70,.06),
  inset 0 1px 0 #ffffff,inset 0 0 0 1px rgba(245,197,66,.12)!important}
 #profileHead{background:none!important;box-shadow:none!important;border:0!important}
+
+/* ===== Wallet kam likha + naam light me dikhe (2026-12-10) ===== */
+/* Light aurora halka hai, card ke bahar wala safed text nahi dikhta tha */
+html[data-theme="light"] .view>h2,html[data-theme="light"] .view>h3,
+html[data-theme="light"] #profileName,html[data-theme="light"] #psName,
+html[data-theme="light"] #profileHead,html[data-theme="light"] .nameeditrow{color:#14532d!important}
+html[data-theme="light"] #profileHead .muted,html[data-theme="light"] .view>p.muted{color:#41604c!important}
+html[data-theme="dark"] #profileName,html[data-theme="dark"] .view>h2{color:#f2fff7!important}
+/* Shop item ki lambi line 2 line me band */
+.shopitem .sdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -3427,10 +3437,9 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
 </section>
 
 <!-- WALLET -->
-<section id="view-wallet" class="view"><h2><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span>Wallet</h2><p class="muted">Coins non-cash promotional points hain — cash/deposit/withdrawal nahi.</p>
+<section id="view-wallet" class="view"><h2><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span>Wallet</h2><p class="muted small" style="margin:-4px 0 10px">Non-cash points</p>
  <div class="card convertcard" id="convertCard">
   <div class="row between"><h3 style="margin:0">🔄 Convert</h3><span class="glowbadge">COMING SOON</span></div>
-  <p class="muted small" style="margin:5px 0 0">Mayur Coin convert options jald aa rahe hain. Rate launch par announce hoga — abhi koi rate pakka nahi hai.</p>
   <div class="convertopts">
    <button class="convertopt" onclick="show('diamond')"><span class="coicon">💎</span><b>Diamond</b><span class="colock" id="convertDiamondLvl">🔒 Level 50</span></button>
    <button class="convertopt" onclick="show('uc')"><span class="coicon">🪖</span><b>UC</b><span class="colock" id="convertUcLvl">🔒 Level 50</span></button>
@@ -3438,7 +3447,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   </div>
   <div class="usdrow" onclick="show('exchange')" role="button" aria-label="USD balance">
    <span class="usdicon">$</span>
-   <span class="grow"><b>USD Balance</b><span class="muted small" style="display:block">Dollar convert — Coming Soon, rate launch par announce hoga</span></span>
+   <span class="grow"><b>USD Balance</b></span>
    <b class="usdbal" data-no-i18n>$0.00</b>
   </div>
  </div>
@@ -3451,7 +3460,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
  <details class="morebox"><summary>🎁 Dost ko Gift</summary><div class="moreinner"><div id="giftBox"></div></div></details>
  <div class="card shopcard" id="shopCard">
   <div class="row between"><h3 style="margin:0">🛒 Mayur Coin Shop</h3><span class="glowbadge">SHOP</span></div>
-  <p class="muted small" style="margin:5px 0 0">Apne Mayur Coin points se khareedo — Power-Ups, Frames, Badges, DP Pack, Name Color, Profile Banner, VIP cosmetics aur Mystery Box. Mayur Coin non-cash points hain, cash kuch nahi milega.</p>
+  <p class="muted small" style="margin:5px 0 0">Mayur Coin se khareedo • Non-cash points</p>
   <div class="shopcats" id="shopCats"></div>
   <div class="muted small" id="shopInventory" style="margin-top:7px"></div>
   <div class="shopgrid" id="shopGrid"><p class="muted small">Shop load ho raha hai…</p></div>
@@ -9469,7 +9478,7 @@ function renderShop(){
       ? L('DEMO preview: asli khareed backend live hone ke baad hogi.','DEMO preview: real purchases need the live backend.')
       : owned.length
         ? '🎒 '+L('Mera Inventory','My Inventory')+': '+owned.map(i=>i.icon+' '+i.name+' ×'+inv[i.id]).join(' • ')
-        : '🎒 '+L('Inventory khaali hai — pehla item khareedo!','Inventory is empty — buy your first item!');
+        : '🎒 '+L('Inventory khaali hai','Inventory is empty');
   }
   grid.innerHTML='';
   items.forEach(it=>{
@@ -9486,7 +9495,7 @@ function renderShop(){
       : owned>0 ? L('Paas hai','Owned')+' ×'+owned : it.price+' Mayur Coin';
     top.append(ic,pill);
     const name=document.createElement('b'); name.textContent=it.name;
-    const desc=document.createElement('div'); desc.className='sdesc'; desc.textContent=it.desc||'';
+    const desc=document.createElement('div'); desc.className='sdesc'; desc.textContent=it.desc||''; desc.title=it.desc||'';
     const row=document.createElement('div'); row.className='srow';
     const price=document.createElement('b'); price.className='coin'; price.innerHTML=COIN_ICON+' '+it.price+' Mayur Coin';
     row.appendChild(price);
@@ -11007,7 +11016,7 @@ const I18N = [
 ["Aaj ke Mayur Coin","Today's Mayur Coin"],
 ["Coins non-cash promotional points hain — cash/deposit/withdrawal nahi. Dost ko app ke andar Mayur Coin gift kar sakte ho.","Coins are non-cash promotional points — no cash/deposit/withdrawal. You can gift Mayur Coin to a friend inside the app."],
 ["🛒 Mayur Coin Shop","🛒 Mayur Coin Shop"],
-["Apne Mayur Coin points se khareedo — Power-Ups, Frames, Badges, DP Pack, Name Color, Profile Banner, VIP cosmetics aur Mystery Box. Mayur Coin non-cash points hain, cash kuch nahi milega.","Buy with your Mayur Coin points — Power-Ups, Frames, Badges, DP Pack, Name Color, Profile Banner, VIP cosmetics and Mystery Box. Mayur Coin are non-cash points; no cash is paid out."],
+["Mayur Coin se khareedo • Non-cash points","Buy with Mayur Coin • Non-cash points"],["Non-cash points","Non-cash points"],
 ["Shop load ho raha hai…","Loading shop…"],
 ["All-Time","All-Time"],
 ["📅 Weekly","📅 Weekly"],
