@@ -2800,6 +2800,28 @@ html[data-theme="dark"] .namecustom input{background:#08170f!important;color:#f4
  #view-tasks .card.task>div:last-child{flex-basis:96px;width:96px;min-width:96px}
  #view-tasks .card.task .btn{font-size:11.5px;padding:7px 4px}
 }
+
+/* ===== Naam bagal pencil icon (owner 2026-12-10) =====
+   Naam ke bagal chota gol pencil — touch karte hi naam change
+   wala box (modal) khulta hai, Save wahi purana backend. */
+.namepencil{flex:none;width:27px;height:27px;padding:0;border-radius:50%;
+ display:inline-grid;place-items:center;font-size:13px;line-height:1;cursor:pointer;
+ background:#eef9f0;border:1.5px solid #16a34a;color:#14532d;
+ box-shadow:0 0 0 2px rgba(22,163,74,.14),0 2px 8px rgba(0,0,0,.14)}
+.namepencil:active{transform:scale(.92)}
+.namepencil:focus-visible{outline:3px solid #f5c542;outline-offset:2px}
+html[data-theme="dark"] .namepencil{background:#0e2419;border-color:rgba(16,217,138,.65);
+ color:#a7f3d0;box-shadow:0 0 10px rgba(16,217,138,.35),inset 0 0 0 1px rgba(245,197,66,.18)}
+.nameeditrow{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+.nameeditrow h3{margin:0}
+#profileHead .nameeditrow{margin-top:6px}
+.pshead .nameeditrow{margin-top:8px}
+.pshead .nameeditrow #psName{margin-top:0}
+.nameeditbox{text-align:left}
+.nameeditbox input{background:#ffffff!important;color:#17251b!important;border:1.5px solid #9fd3ab!important}
+.nameeditbox input::placeholder{color:#7a8a7e!important;opacity:1}
+html[data-theme="dark"] .nameeditbox input{background:#08170f!important;color:#f4fbf7!important;border-color:rgba(16,217,138,.45)!important}
+html[data-theme="dark"] .nameeditbox input::placeholder{color:#8fb8a2!important}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -2877,7 +2899,7 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
 <header class="top">
  <div class="toprow">
   <span id="avatar" onclick="show('profilesettings')" role="button" aria-label="Profile Settings" style="cursor:pointer"></span>
-  <div class="grow"><div class="topwelcome" id="appWelcome" data-no-i18n>Welcome to <span class="gc-word"><span class="gc-gold">Mayur</span> <span class="gc-cash">Cash</span></span></div><div class="namerow"><b id="tgName" data-no-i18n>Guest Player</b><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
+  <div class="grow"><div class="topwelcome" id="appWelcome" data-no-i18n>Welcome to <span class="gc-word"><span class="gc-gold">Mayur</span> <span class="gc-cash">Cash</span></span></div><div class="namerow"><b id="tgName" data-no-i18n>Guest Player</b><button type="button" class="namepencil" onclick="openNameEdit()" aria-label="Naam change karo" title="Naam change karo" data-no-i18n>✏️</button><span class="lvlbadge" id="headerLevel" data-no-i18n>⭐ LV 1</span></div></div>
   <div class="topactions">
    <div class="bellwrap"><div class="iconbtn" id="bellBtn" role="button" aria-label="Notifications" title="Notifications" onclick="openNotifications()">🔔</div><span class="bellbadge" id="bellBadge" data-no-i18n>0</span></div>
    <button class="iconbtn gearbtn" id="headerSettingsBtn" type="button" aria-label="App Settings" title="Settings" onclick="openAppSettings()">⚙️</button>
@@ -3466,7 +3488,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
 
 <!-- PROFILE -->
 <section id="view-profile" class="view"><h2 class="center">Profile</h2>
- <div id="profileHead"><div class="profilepic" id="profilePic"></div><p class="center muted small" id="frameLabel" style="margin:2px 0 0"></p><h3 class="center" id="profileName">Guest Player</h3>
+ <div id="profileHead"><div class="profilepic" id="profilePic"></div><p class="center muted small" id="frameLabel" style="margin:2px 0 0"></p><div class="nameeditrow"><h3 class="center" id="profileName">Guest Player</h3><button type="button" class="namepencil" onclick="openNameEdit()" aria-label="Naam change karo" title="Naam change karo" data-no-i18n>✏️</button></div>
  <p class="center profiletitle" id="profileTitle" style="display:none;margin:0"></p>
  <p class="center muted small" id="profileMeta">Telegram ID: —</p></div>
  <div class="card namecustom" style="margin-top:10px"><label for="profileNameInput">✏️ Apna naam customize karo</label>
@@ -3578,7 +3600,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
 <!-- PROFILE SETTINGS (alag) -->
 <section id="view-profilesettings" class="view"><h2>👤 Profile Settings</h2>
  <div class="card pshead"><div class="profilepic" id="psPic"></div>
-  <h3 id="psName">Guest Player</h3>
+  <div class="nameeditrow"><h3 id="psName">Guest Player</h3><button type="button" class="namepencil" onclick="openNameEdit()" aria-label="Naam change karo" title="Naam change karo" data-no-i18n>✏️</button></div>
   <div class="pschips"><span class="pschip" id="psLevelChip">⭐ Level 1</span><span class="pschip" id="psFrameLabel"></span></div>
   <p class="muted small" id="psMeta" style="margin-top:8px">Telegram ID: —</p>
   <div class="namecustom" style="text-align:left"><label for="psNameInput">✏️ Apna naam customize karo</label>
@@ -3764,6 +3786,14 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
  <div class="dlbox" id="linkGameDetail"></div>
 </div>
 <div class="tourmodal" id="tourModal" role="dialog" aria-modal="true" aria-label="Welcome tour"><div class="tourbox" id="tourBox"></div></div>
+<div class="dlmodal" style="z-index:97" id="nameEditModal" role="dialog" aria-modal="true" aria-label="Naam change karo" onclick="if(event.target===this)closeNameEdit()">
+ <div class="dlbox nameeditbox">
+  <h3>✏️ Apna naam customize karo</h3>
+  <p class="muted small" style="margin:0 0 4px">Naam har jagah yahi dikhega — leaderboard mein bhi.</p>
+  <div class="psnamebox"><input id="nameEditInput" maxlength="30" onkeydown="if(event.key==='Enter')saveNameFromPencil();if(event.key==='Escape')closeNameEdit()" placeholder="Naya naam likho" aria-label="Apna naam"><button class="btn" id="nameEditBtn" onclick="saveNameFromPencil()">Save</button></div>
+  <button class="btn secondary" style="margin-top:10px" onclick="closeNameEdit()">Band Karo</button>
+ </div>
+</div>
 <div class="activitypop" id="activityPop" aria-live="polite" role="button" aria-label="Band Karo" onclick="dismissActivityPop()"></div>
 
 <script>
@@ -5499,7 +5529,7 @@ function saveUidFromProfile(){
   saveUid();
 }
 function syncNameInputs(){
-  ['psNameInput','refNameInput','profileNameInput'].forEach(id=>{
+  ['psNameInput','refNameInput','profileNameInput','nameEditInput'].forEach(id=>{
     const el=document.getElementById(id);
     if(el && document.activeElement!==el) el.value=state.myName||'';
   });
@@ -5509,8 +5539,8 @@ async function saveDisplayName(inputId,btnId){
   if(nameBusy) return;
   const inp=document.getElementById(inputId||'psNameInput');
   const name=(inp?inp.value:'').trim().replace(/\s+/g,' ');
-  if(name.length<2||name.length>30){ toast(L('Naam 2 se 30 akshar ka rakho','Name must be 2 to 30 characters')); return; }
-  if(DEMO){ state.myName=name; render(); renderProfileSettings(); syncNameInputs(); toast('DEMO: Naam preview lag gaya'); return; }
+  if(name.length<2||name.length>30){ toast(L('Naam 2 se 30 akshar ka rakho','Name must be 2 to 30 characters')); return false; }
+  if(DEMO){ state.myName=name; render(); renderProfileSettings(); syncNameInputs(); toast('DEMO: Naam preview lag gaya'); return true; }
   nameBusy=true;
   const btn=document.getElementById(btnId||'psNameBtn');
   if(btn){ btn.disabled=true; btn.textContent='…'; }
@@ -5522,10 +5552,26 @@ async function saveDisplayName(inputId,btnId){
     render(); renderProfileSettings(); syncNameInputs();
     toast('✅ '+L('Naam save ho gaya','Name saved'));
     refreshLive(true);
+    return true;
   }catch(e){
     toast(e.message==='invalid_name' ? L('Ye naam nahi chalega — dusra naam rakho','This name is not allowed — try another')
       : L('Naam save nahi hua — dobara try karo','Name not saved — try again'));
+    return false;
   }finally{ nameBusy=false; if(btn){ btn.disabled=false; btn.textContent='Save'; } }
+}
+function openNameEdit(){
+  const m=document.getElementById('nameEditModal'); if(!m) return;
+  const inp=document.getElementById('nameEditInput');
+  if(inp) inp.value=state.myName||'';
+  m.classList.add('show');
+  setTimeout(()=>{ if(inp){ inp.focus(); inp.select(); } },60);
+}
+function closeNameEdit(){
+  const m=document.getElementById('nameEditModal'); if(m) m.classList.remove('show');
+}
+async function saveNameFromPencil(){
+  const ok=await saveDisplayName('nameEditInput','nameEditBtn');
+  if(ok) closeNameEdit();
 }
 function copyRefCode(){ if(!needRefCode()) return; const v=state.refCode||'';
   copyText(v);
@@ -10932,6 +10978,7 @@ const I18N = [
 ["👤 Profile Settings","👤 Profile Settings"],
 ["Naam har jagah yahi dikhega — leaderboard mein bhi.","This name shows everywhere — including the leaderboard."],
 ["Apna naam likho","Write your name"],
+["Naya naam likho","Write your new name"],
 ["✏️ Apna naam customize karo","✏️ Customize your name"],
 ["Email add karo — website par bhi login hoga.","Add email — login on the website too."],
 ["Telegram link karo — channel verify aur tasks khulenge.","Link Telegram — channel verification and tasks will unlock."],
