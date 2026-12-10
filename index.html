@@ -3091,6 +3091,18 @@ body.noanim .getpill,body.noanim .twget,body.noanim .homeaurgrid .gamecard::afte
  border:2px solid #ff2d1f!important;
  box-shadow:0 0 0 1px rgba(255,45,31,.45),0 0 10px rgba(255,45,31,.55),
   inset 0 1px 0 rgba(255,255,255,.35)!important}
+
+/* ===== Aur/More Games Open button chota (owner 2026-12-10) =====
+   Photo me Open bada tha aur card ke kinare se kata lag raha tha.
+   Ab Get pill se bhi halka chota: 60x32, card ke andar poora. */
+.homeaurgrid .gamecard{grid-template-columns:48px minmax(0,1fr) 60px}
+.homeaurgrid .gamecard::after{width:60px;min-width:60px;max-width:60px;
+ min-height:32px;height:32px;padding:4px 6px;font-size:11.5px;font-weight:700;
+ justify-self:end;align-self:center;box-sizing:border-box}
+@media(max-width:380px){
+ .homeaurgrid .gamecard{grid-template-columns:44px minmax(0,1fr) 56px}
+ .homeaurgrid .gamecard::after{width:56px;min-width:56px;max-width:56px;
+  min-height:30px;height:30px;font-size:11px;padding:3px 5px}}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
