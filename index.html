@@ -3568,6 +3568,42 @@ body.noanim .bottomnav button.active::before{animation:none!important}
  body::before,body::after,.herologo,.authlogo,.authshowlogoimg,.sidelogoimg,
  .bottomnav button.active span,.bottomnav button.active::before{animation:none!important}
  .bottomnav button,.bottomnav button span{transition:none}}
+
+/* ===== Bottom menu size sahi + mayur animation bada saaf (owner 2026-12-11) =====
+   Analysis: menu bubble/label bada tha, pankh pattern halka chota tha.
+   Menu compact (icon 32, label 10, height 48), active halka upar;
+   mayur pankh pattern/fan/logo animation bada aur saaf, dono theme. */
+.bottomnav{width:min(440px,calc(100% - 18px))!important;border-radius:22px!important;
+ padding:6px 6px calc(5px + env(safe-area-inset-bottom))!important}
+.bottomnav button{min-height:48px;padding:4px 1px!important;border-radius:16px!important}
+.bottomnav button span{width:32px;height:32px;font-size:17px;border-radius:11px}
+.bottomnav button .wicon{height:32px}
+.bottomnav button .wicon svg{width:19px;height:19px}
+.bottomnav button em{font-size:10px;margin-top:2px}
+.bottomnav button.active span{transform:translateY(-5px) scale(1.06);
+ animation:mayurNavPopSahi .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes mayurNavPopSahi{0%{transform:translateY(0) scale(.85)}55%{transform:translateY(-9px) scale(1.13)}100%{transform:translateY(-5px) scale(1.06)}}
+.bottomnav button.active:not(.center)::before{top:-25px;width:94px;height:50px;opacity:.98}
+@media(max-width:380px){
+ .bottomnav{width:calc(100% - 12px)!important;padding:5px 4px calc(4px + env(safe-area-inset-bottom))!important}
+ .bottomnav button{min-height:45px}
+ .bottomnav button span{width:29px;height:29px;font-size:15.5px;border-radius:10px}
+ .bottomnav button .wicon{height:29px}
+ .bottomnav button em{font-size:9px}}
+/* Mayur animation bada saaf: pankh-aankh bade, fan bada, logo zyada hilta */
+body::before{background-size:260px 310px,260px 310px,110px 110px,140px 140px,170px 170px;
+ background-position:0 0,130px 155px,0 0,40px 60px,80px 20px;opacity:.23;
+ animation-duration:20s}
+html[data-theme="dark"] body::before{opacity:.33}
+body::after{top:-175px;right:-175px;width:490px;height:490px;opacity:.27;animation-duration:34s}
+html[data-theme="dark"] body::after{opacity:.35}
+.authgate::before{background-size:260px 310px,260px 310px;background-position:0 0,130px 155px;opacity:.23}
+.herologo,.authlogo,.authshowlogoimg,.sidelogoimg{
+ animation:mayurBobBada 2.8s ease-in-out infinite alternate;
+ box-shadow:0 10px 24px rgba(6,95,70,.32),0 0 0 3px rgba(245,197,66,.7),0 0 26px rgba(13,148,136,.5)}
+@keyframes mayurBobBada{from{transform:translateY(0) rotate(-2.4deg) scale(1)}to{transform:translateY(-8px) rotate(2.4deg) scale(1.035)}}
+body.noanim .bottomnav button.active span{animation:none!important}
+@media(prefers-reduced-motion:reduce){.bottomnav button.active span{animation:none!important}}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
