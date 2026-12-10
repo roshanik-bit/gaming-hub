@@ -2743,6 +2743,45 @@ html[data-theme="dark"] .skel{background:linear-gradient(100deg,#1a3829 40%,#245
 html[data-theme="dark"] ::selection{background:#10d98a;color:#04120c}
 html[data-theme="dark"] .switch{background:#1a3829;border:1px solid rgba(16,217,138,.35)}
 html[data-theme="dark"] .switch.on{background:linear-gradient(90deg,#047857,#10d98a)}
+
+/* ===== Refer link/code safed-par-safed fix + naam customize (photo 2026-12-10) =====
+   Wajah: body ka safed text Refer ke safed card par inherit ho raha tha —
+   link text aur code dikh hi nahi rahe the. Ab dono theme mein pakka rang. */
+.namecustom{margin-top:12px;padding:10px;border-radius:14px;text-align:left}
+.namecustom label{display:block;font-size:12.5px;font-weight:800;margin:0 0 7px}
+.namecustom .psnamebox{margin-top:0}
+.namecustom .namehint{margin:6px 0 0;font-size:11px}
+html[data-theme="light"] #view-referral .card,html[data-theme="light"] #view-profile .card{
+ background:linear-gradient(180deg,#ffffff,#f4fbf5)!important;color:#17251b!important;
+ border:1.5px solid #9fd3ab!important}
+html[data-theme="light"] #view-referral .card .muted,html[data-theme="light"] #view-profile .card .muted{color:#5b6b60!important}
+html[data-theme="light"] .refbrand .gc-gold{color:#17251b!important}
+html[data-theme="light"] .refbrand .gc-cash{color:#0a9d58!important}
+html[data-theme="light"] .refbrandsub{color:#5b6b60!important}
+html[data-theme="light"] .reflinkbox{background:#eef9f0!important;border:1.5px solid #9fd3ab!important;color:#14532d!important}
+html[data-theme="light"] .reflinktext{color:#14532d!important}
+html[data-theme="light"] .refcodelabel{color:#5b6b60!important}
+html[data-theme="light"] #refCode{background:#eef9f0!important;color:#14532d!important;border:1.5px dashed #16a34a!important}
+html[data-theme="light"] .refweblink{color:#047857!important}
+html[data-theme="light"] .refstate{color:#5b6b60!important}
+html[data-theme="light"] .namecustom{background:#eef9f0;border:1.5px solid #b7dfc0;color:#14532d}
+html[data-theme="light"] .namecustom label{color:#14532d}
+html[data-theme="light"] .namecustom .namehint{color:#5b6b60}
+html[data-theme="light"] .namecustom input,#view-profile .namecustom input{
+ background:#ffffff!important;color:#17251b!important;border:1.5px solid #9fd3ab!important}
+html[data-theme="light"] .namecustom input::placeholder{color:#7a8a7e!important;opacity:1}
+html[data-theme="dark"] .refbrand .gc-gold{color:#ffffff!important}
+html[data-theme="dark"] .refbrand .gc-cash{color:#10d98a!important}
+html[data-theme="dark"] .refbrandsub{color:#b7d3c4!important}
+html[data-theme="dark"] .reflinkbox{background:#0e2419!important;border:1.5px solid rgba(16,217,138,.45)!important;color:#f4fbf7!important}
+html[data-theme="dark"] .reflinktext{color:#f4fbf7!important}
+html[data-theme="dark"] .refcodelabel{color:#b7d3c4!important}
+html[data-theme="dark"] #refCode{background:#0e2419!important;color:#a7f3d0!important;border:1.5px dashed rgba(16,217,138,.65)!important}
+html[data-theme="dark"] .refweblink{color:#a7f3d0!important}
+html[data-theme="dark"] .namecustom{background:#0e2419;border:1.5px solid rgba(16,217,138,.4);color:#f4fbf7}
+html[data-theme="dark"] .namecustom label{color:#f4fbf7}
+html[data-theme="dark"] .namecustom .namehint{color:#b7d3c4}
+html[data-theme="dark"] .namecustom input{background:#08170f!important;color:#f4fbf7!important;border:1.5px solid rgba(16,217,138,.45)!important}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -3390,6 +3429,9 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <input id="refLink" readonly value="" tabindex="-1" aria-hidden="true" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">
   <div class="refcoderow"><span class="refcodelabel">Code</span><b id="refCode" data-no-i18n>—</b><button class="btn secondary smallbtn" onclick="copyRefCode()">Copy code</button><a href="#" id="refWebLink" class="refweblink" onclick="return copyWebRef(event)">🌐 Browser link</a></div>
   <p class="refstate" id="refLinkState">⏳ Link ban raha hai…</p>
+  <div class="namecustom"><label for="refNameInput">✏️ Apna naam customize karo</label>
+   <div class="psnamebox"><input id="refNameInput" maxlength="30" onkeydown="if(event.key==='Enter')saveDisplayName('refNameInput','refNameBtn')" placeholder="Apna naam likho" aria-label="Apna naam"><button class="btn" id="refNameBtn" onclick="saveDisplayName('refNameInput','refNameBtn')">Save</button></div>
+   <p class="namehint">Naam har jagah yahi dikhega — leaderboard mein bhi.</p></div>
   <div class="sharewithhead">Doston ke saath share karo</div>
   <div class="refactions roundshare"><button class="wapill" type="button" onclick="shareWhatsApp()" aria-label="WhatsApp par share karo"><span class="waicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></span>WhatsApp</button><button class="circle ig" type="button" onclick="shareInstagram()" aria-label="Instagram par share karo" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></button><button class="circle fb" type="button" onclick="shareFacebook()" aria-label="Facebook par share karo" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.7v8h3.4z"/></svg></button><button class="circle tgc" type="button" onclick="shareTelegram()" aria-label="Telegram par share karo" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.3 13.3 2.8 11.9c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3.9z"/></svg></button><button class="circle more" type="button" onclick="shareNative()" aria-label="More Share" title="More Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
   <div id="refMileStrip"></div>
@@ -3409,6 +3451,9 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
  <div id="profileHead"><div class="profilepic" id="profilePic"></div><p class="center muted small" id="frameLabel" style="margin:2px 0 0"></p><h3 class="center" id="profileName">Guest Player</h3>
  <p class="center profiletitle" id="profileTitle" style="display:none;margin:0"></p>
  <p class="center muted small" id="profileMeta">Telegram ID: —</p></div>
+ <div class="card namecustom" style="margin-top:10px"><label for="profileNameInput">✏️ Apna naam customize karo</label>
+  <div class="psnamebox"><input id="profileNameInput" maxlength="30" onkeydown="if(event.key==='Enter')saveDisplayName('profileNameInput','profileNameBtn')" placeholder="Apna naam likho" aria-label="Apna naam"><button class="btn" id="profileNameBtn" onclick="saveDisplayName('profileNameInput','profileNameBtn')">Save</button></div>
+  <p class="namehint">Naam har jagah yahi dikhega — leaderboard mein bhi.</p></div>
  <div class="card"><div class="grid4 center">
   <div><b class="coinBal">0</b><div class="muted small">Coins</div></div>
   <div><b id="pRefs">0</b><div class="muted small">Referrals</div></div>
@@ -3518,7 +3563,8 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <h3 id="psName">Guest Player</h3>
   <div class="pschips"><span class="pschip" id="psLevelChip">⭐ Level 1</span><span class="pschip" id="psFrameLabel"></span></div>
   <p class="muted small" id="psMeta" style="margin-top:8px">Telegram ID: —</p>
-  <div class="psnamebox"><input id="psNameInput" maxlength="30" placeholder="Apna naam likho" aria-label="Apna naam"><button class="btn" id="psNameBtn" onclick="saveDisplayName()">Save</button></div>
+  <div class="namecustom" style="text-align:left"><label for="psNameInput">✏️ Apna naam customize karo</label>
+  <div class="psnamebox"><input id="psNameInput" maxlength="30" onkeydown="if(event.key==='Enter')saveDisplayName('psNameInput','psNameBtn')" placeholder="Apna naam likho" aria-label="Apna naam"><button class="btn" id="psNameBtn" onclick="saveDisplayName()">Save</button></div></div>
   <p class="muted small" style="margin-top:6px">Naam har jagah yahi dikhega — leaderboard mein bhi.</p></div>
  <div class="card" id="accountCard"><h3>🔐 Mera Account</h3>
   <div class="acctrow"><span>✈️ Telegram</span><b id="acctTelegram">—</b></div>
@@ -4301,6 +4347,7 @@ function renderMyAvatar(){
     const el=document.getElementById(id);
     if(el && state.myName) el.textContent = state.myName;
   });
+  try{ syncNameInputs(); }catch(e){}
   const h=document.getElementById('avatar');
   if(h) h.innerHTML = avatarHTML(state.myName, state.photo, state.level, f, 'av-md');
   const pp=document.getElementById('profilePic');
@@ -5310,8 +5357,7 @@ function renderProfileSettings(){
   const rc=document.getElementById('psRefCode'); if(rc) rc.value=state.refCode||'—';
   const ui=document.getElementById('psUidInput');
   if(ui && document.activeElement!==ui) ui.value=state.uid||'';
-  const ni=document.getElementById('psNameInput');
-  if(ni && document.activeElement!==ni) ni.value=state.myName||'';
+  syncNameInputs();
   set('psLevelChip','⭐ Level '+(Number(state.level)||1));
   const flc=document.getElementById('psFrameLabel');
   if(flc) flc.style.display=flc.textContent.trim()?'':'none';
@@ -5434,22 +5480,28 @@ function saveUidFromProfile(){
   const main=document.getElementById('uidInput'); if(main) main.value=v;
   saveUid();
 }
+function syncNameInputs(){
+  ['psNameInput','refNameInput','profileNameInput'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && document.activeElement!==el) el.value=state.myName||'';
+  });
+}
 let nameBusy=false;
-async function saveDisplayName(){
+async function saveDisplayName(inputId,btnId){
   if(nameBusy) return;
-  const inp=document.getElementById('psNameInput');
+  const inp=document.getElementById(inputId||'psNameInput');
   const name=(inp?inp.value:'').trim().replace(/\s+/g,' ');
   if(name.length<2||name.length>30){ toast(L('Naam 2 se 30 akshar ka rakho','Name must be 2 to 30 characters')); return; }
-  if(DEMO){ state.myName=name; renderProfileSettings(); toast('DEMO: Naam preview lag gaya'); return; }
+  if(DEMO){ state.myName=name; render(); renderProfileSettings(); syncNameInputs(); toast('DEMO: Naam preview lag gaya'); return; }
   nameBusy=true;
-  const btn=document.getElementById('psNameBtn');
+  const btn=document.getElementById(btnId||'psNameBtn');
   if(btn){ btn.disabled=true; btn.textContent='…'; }
   try{
     const r=await api('/api/profile/name',{method:'POST',body:JSON.stringify({name})});
     state.myName=r.display_name||name;
     try{ const c=JSON.parse(localStorage.getItem('gh_user_cache')||'{}');
       if(c&&c.name!==undefined){ c.name=state.myName; localStorage.setItem('gh_user_cache',JSON.stringify(c)); } }catch(e){}
-    render(); renderProfileSettings();
+    render(); renderProfileSettings(); syncNameInputs();
     toast('✅ '+L('Naam save ho gaya','Name saved'));
     refreshLive(true);
   }catch(e){
@@ -5777,8 +5829,8 @@ function show(name){
   if (name==='settings') renderPrefs();
   if (name==='profilesettings') renderProfileSettings();
   if (name==='games') renderGames();
-  if (name==='profile') renderAchievements();
-  if (name==='referral'){ renderRefTiers(); renderLevelPrivilege(); renderShareCard(); }
+  if (name==='profile'){ syncNameInputs(); renderAchievements(); }
+  if (name==='referral'){ syncNameInputs(); renderRefLink(); renderRefTiers(); renderLevelPrivilege(); renderShareCard(); }
   if (name==='mining'){ renderMining(); loadMining(); }
   if (name==='wallet'){ renderTxList(); loadShop(); }
   // Visit/open task ka server event: page khulte hi record (din mein ek baar).
@@ -10862,6 +10914,7 @@ const I18N = [
 ["👤 Profile Settings","👤 Profile Settings"],
 ["Naam har jagah yahi dikhega — leaderboard mein bhi.","This name shows everywhere — including the leaderboard."],
 ["Apna naam likho","Write your name"],
+["✏️ Apna naam customize karo","✏️ Customize your name"],
 ["Email add karo — website par bhi login hoga.","Add email — login on the website too."],
 ["Telegram link karo — channel verify aur tasks khulenge.","Link Telegram — channel verification and tasks will unlock."],
 ["Apni photo ya premium logo lagao.","Set your photo or a premium logo."],
