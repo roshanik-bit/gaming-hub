@@ -2782,6 +2782,24 @@ html[data-theme="dark"] .namecustom{background:#0e2419;border:1.5px solid rgba(1
 html[data-theme="dark"] .namecustom label{color:#f4fbf7}
 html[data-theme="dark"] .namecustom .namehint{color:#b7d3c4}
 html[data-theme="dark"] .namecustom input{background:#08170f!important;color:#f4fbf7!important;border:1.5px solid rgba(16,217,138,.45)!important}
+
+/* ===== Tasks claim button kata fix (photo 2026-12-10) =====
+   Wajah: seedhi-line layer ka max-width:46% right column ke hisab se
+   button ko aadha kar raha tha — Start/Invite/Verify kat rahe the,
+   Do it do line mein ja raha tha. Ab right column pakka chauda,
+   button uski poori chaudi, text ek hi line mein. */
+#view-tasks .card.task{align-items:center}
+#view-tasks .card.task>div:last-child{flex:0 0 108px;width:108px;min-width:108px;
+ display:flex;flex-direction:column;align-items:stretch}
+#view-tasks .card.task .reward{text-align:center;white-space:nowrap}
+#view-tasks .card.task .btn{flex:none;width:100%;max-width:none;min-width:0;
+ white-space:nowrap;padding:7px 6px;font-size:12px;line-height:1.15}
+#view-tasks .card.task .btn.lockedbtn{white-space:normal;font-size:10.5px}
+#view-tasks .card.task .badge.grey{display:none}
+@media(max-width:360px){
+ #view-tasks .card.task>div:last-child{flex-basis:96px;width:96px;min-width:96px}
+ #view-tasks .card.task .btn{font-size:11.5px;padding:7px 4px}
+}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
