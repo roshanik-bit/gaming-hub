@@ -2498,6 +2498,27 @@ body[data-main="1"] .topstrip .setbtn,body[data-main="1"] .topstrip .spacer{disp
 .herowatch .hwyt{fill:#ff0000}
 .herowatch .hwplay{fill:#ffffff}
 .herowatch span{font-size:10px;font-weight:700;line-height:1.1;letter-spacing:.2px}
+
+/* ===== Profile Settings professional (photo 2026-12-10) =====
+   Safed card par safed text wala bug: is page ke card hamesha safed,
+   text hamesha gehra — dark/light dono mein padha jayega. */
+#view-profilesettings>h2{color:#fff}
+#view-profilesettings>.muted{color:#cfe8d6}
+#view-profilesettings .card{background:linear-gradient(180deg,#ffffff,#f4fbf5)!important;color:#17251b!important;border:1.5px solid #9fd3ab!important;border-radius:16px;padding:14px}
+#view-profilesettings .card h3{color:#14532d;font-size:14px}
+#view-profilesettings .card .muted{color:#5b6b60!important}
+#view-profilesettings .acctrow{color:#17251b;border-bottom:1px solid #dcefe1;padding:9px 0}
+#view-profilesettings .acctrow b{color:#14532d;word-break:break-all;text-align:right}
+#view-profilesettings input{background:#fff!important;color:#17251b!important;border:1.5px solid #b7dfc0!important}
+#view-profilesettings .tx{color:#17251b;border-bottom:1px solid #dcefe1}
+#view-profilesettings .trustrow{color:#17251b}
+.pshead{text-align:center}
+#psName{font-size:18px;color:#14532d;margin-top:8px}
+.psnamebox{display:flex;gap:8px;margin-top:10px}
+.psnamebox input{flex:1;min-width:0;margin:0}
+.psnamebox .btn{flex:0 0 auto;width:auto;margin:0;padding:8px 16px}
+.pschips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.pschip{font-size:11px;font-weight:600;color:#14532d;background:#eef9f0;border:1px solid #b7dfc0;border-radius:999px;padding:4px 10px}
 .herowatch:active{transform:scale(.96)}
 .herowatch:focus-visible{outline:3px solid #f5c542;outline-offset:2px}
 @media(max-width:380px){.herowatch{min-width:48px;padding:4px 6px 3px}.herowatch svg{width:25px;height:18px}}
@@ -3189,7 +3210,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="tier locked"><div class="tic">💎</div><b>Diamond</b><div class="muted">? mystery</div></div>
  </div><p class="muted small" style="margin:7px 0 0">Upar wale tiers locked hain — level badhao, ek-ek karke khulenge. Har tier ka reward surprise rahega.</p></div>
  <div class="card"><h3>👑 Premium Avatar Frames</h3>
-  <p class="muted small">Level 5 par Frame 1 (Silver), Level 6 par Frame 2 (Gold) — phir har premium frame level se khulta hai. Khula frame tap karke lagao.</p>
+  <p class="muted small">Khula frame tap karke lagao.</p>
   <div class="framegrid" id="frameGrid"></div></div>
  <div class="card">
   <div class="tx"><span>Free Fire UID</span><b id="pUid">—</b></div>
@@ -3271,22 +3292,24 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
  <button class="btn secondary" style="margin-top:10px" onclick="goSettingsBack()">‹ Wapas</button></section>
 
 <!-- PROFILE SETTINGS (alag) -->
-<section id="view-profilesettings" class="view"><h2>👤 Profile Settings</h2><p class="muted">Tumhari profile ki settings — photo, UID, referral aur frame</p>
- <div class="card center"><div class="profilepic" id="psPic"></div>
-  <h3 id="psName" style="margin-top:6px">Guest Player</h3>
-  <p class="muted small" id="psMeta">Telegram ID: —</p>
-  <p class="muted small" id="psFrameLabel"></p></div>
- <div class="card" id="accountCard"><h3>🔐 Mera Account (Telegram + Email)</h3>
+<section id="view-profilesettings" class="view"><h2>👤 Profile Settings</h2>
+ <div class="card pshead"><div class="profilepic" id="psPic"></div>
+  <h3 id="psName">Guest Player</h3>
+  <div class="pschips"><span class="pschip" id="psLevelChip">⭐ Level 1</span><span class="pschip" id="psFrameLabel"></span></div>
+  <p class="muted small" id="psMeta" style="margin-top:8px">Telegram ID: —</p>
+  <div class="psnamebox"><input id="psNameInput" maxlength="30" placeholder="Apna naam likho" aria-label="Apna naam"><button class="btn" id="psNameBtn" onclick="saveDisplayName()">Save</button></div>
+  <p class="muted small" style="margin-top:6px">Naam har jagah yahi dikhega — leaderboard mein bhi.</p></div>
+ <div class="card" id="accountCard"><h3>🔐 Mera Account</h3>
   <div class="acctrow"><span>✈️ Telegram</span><b id="acctTelegram">—</b></div>
   <div class="acctrow"><span>📧 Email</span><b id="acctEmail">—</b></div>
   <div id="acctAddEmail">
-   <p class="muted small">Email + password add karo, phir website par bina Telegram ke bhi login hoga. Agar ye email pehle se website account par hai to usi ka password daalo — dono accounts merge ho jayenge (coins judenge).</p>
+   <p class="muted small">Email add karo — website par bhi login hoga.</p>
    <input id="linkEmailInput" type="email" autocomplete="email" placeholder="you@example.com" style="margin-top:6px">
    <input id="linkEmailPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Password (kam se kam 8 characters)" style="margin-top:8px">
    <button class="btn" style="margin-top:10px" onclick="linkEmail()">📧 Email Link Karo</button>
   </div>
   <div id="acctConnectTelegram" style="display:none">
-   <p class="muted small">Telegram link karne se channel verify khulega aur saare tasks active honge. Code banao, phir bot ko bhejo ya bot kholo — purana Telegram account hai to coins/level jud jayenge.</p>
+   <p class="muted small">Telegram link karo — channel verify aur tasks khulenge.</p>
    <button class="btn tgbtn" style="margin-top:8px" onclick="generateLinkCode()">✈️ Telegram Link Code Banao</button>
    <div id="linkCodeBox" style="display:none">
     <div class="linkcode" id="linkCodeText" data-no-i18n></div>
@@ -3309,7 +3332,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <button class="btn secondary" id="logoutBtn" style="margin-top:14px" onclick="logoutAccount()">🚪 Logout Karo</button>
  </div>
  <div class="card"><h3>📸 Meri DP</h3>
-  <p class="muted small">Apni photo lagao — har jagah tumhari DP level frame ke saath dikhegi. Photo na lagao to Telegram DP dikhegi.</p>
+  <p class="muted small">Apni photo ya premium logo lagao.</p>
   <input type="file" id="dpFile" accept="image/*" style="display:none" onchange="onDpPicked(this)">
   <button class="btn" id="dpUploadBtn" style="margin-top:10px" onclick="document.getElementById('dpFile').click()">📸 Apni DP Lagao</button>
   <h3 style="margin-top:14px">👑 Premium DP Logo</h3>
@@ -3330,7 +3353,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="progress"><i id="psXpBar" style="width:0%"></i></div>
   <div class="tx" style="margin-top:6px"><span>Registration Date</span><b id="psReg">—</b></div></div>
  <div class="card"><h3>🔥 Free Fire UID</h3>
-  <p class="muted small">UID save karne ke baad Free Fire tasks khulte hain. UID yahan se badal bhi sakte ho.</p>
+  <p class="muted small">UID save karo — Free Fire tasks khulenge.</p>
   <input id="psUidInput" inputmode="numeric" placeholder="Free Fire UID daalo (sirf numbers)">
   <button class="btn" style="margin-top:10px" onclick="saveUidFromProfile()">UID Save / Update karo</button></div>
  <div class="card"><h3>👥 Referral Code</h3>
@@ -5066,6 +5089,11 @@ function renderProfileSettings(){
   const rc=document.getElementById('psRefCode'); if(rc) rc.value=state.refCode||'—';
   const ui=document.getElementById('psUidInput');
   if(ui && document.activeElement!==ui) ui.value=state.uid||'';
+  const ni=document.getElementById('psNameInput');
+  if(ni && document.activeElement!==ni) ni.value=state.myName||'';
+  set('psLevelChip','⭐ Level '+(Number(state.level)||1));
+  const flc=document.getElementById('psFrameLabel');
+  if(flc) flc.style.display=flc.textContent.trim()?'':'none';
   try{ renderMyAvatar(); }catch(e){}
   try{ renderAccount(); }catch(e){}
   renderDpCard();
@@ -5184,6 +5212,29 @@ function saveUidFromProfile(){
   const v=document.getElementById('psUidInput').value.trim();
   const main=document.getElementById('uidInput'); if(main) main.value=v;
   saveUid();
+}
+let nameBusy=false;
+async function saveDisplayName(){
+  if(nameBusy) return;
+  const inp=document.getElementById('psNameInput');
+  const name=(inp?inp.value:'').trim().replace(/\s+/g,' ');
+  if(name.length<2||name.length>30){ toast(L('Naam 2 se 30 akshar ka rakho','Name must be 2 to 30 characters')); return; }
+  if(DEMO){ state.myName=name; renderProfileSettings(); toast('DEMO: Naam preview lag gaya'); return; }
+  nameBusy=true;
+  const btn=document.getElementById('psNameBtn');
+  if(btn){ btn.disabled=true; btn.textContent='…'; }
+  try{
+    const r=await api('/api/profile/name',{method:'POST',body:JSON.stringify({name})});
+    state.myName=r.display_name||name;
+    try{ const c=JSON.parse(localStorage.getItem('gh_user_cache')||'{}');
+      if(c&&c.name!==undefined){ c.name=state.myName; localStorage.setItem('gh_user_cache',JSON.stringify(c)); } }catch(e){}
+    render(); renderProfileSettings();
+    toast('✅ '+L('Naam save ho gaya','Name saved'));
+    refreshLive(true);
+  }catch(e){
+    toast(e.message==='invalid_name' ? L('Ye naam nahi chalega — dusra naam rakho','This name is not allowed — try another')
+      : L('Naam save nahi hua — dobara try karo','Name not saved — try again'));
+  }finally{ nameBusy=false; if(btn){ btn.disabled=false; btn.textContent='Save'; } }
 }
 function copyRefCode(){ if(!needRefCode()) return; const v=state.refCode||'';
   copyText(v);
@@ -9158,7 +9209,7 @@ function applyProfile(r){
   if (r.user){
     state.photo = r.user.photo_url || state.photo || '';
     state.hasManualAvatar = !!r.user.has_manual_avatar;
-    const nm=[r.user.first_name,r.user.last_name].filter(Boolean).join(' ') || r.user.username;
+    const nm=r.user.display_name || r.user.custom_name || [r.user.first_name,r.user.last_name].filter(Boolean).join(' ') || r.user.username;
     if (nm) state.myName = nm;
   }
   if (r.selected_frame !== undefined) state.frame = r.selected_frame;
@@ -10467,7 +10518,6 @@ const I18N = [
 ["Account Banao","Create Account"],
 ["Mayur Cash naam hai, lekin Mayur Coins non-cash promotional points hain — asli cash, deposit ya withdrawal nahi hai.","Despite the Mayur Cash name, Mayur Coins are non-cash promotional points — no real cash, deposit or withdrawal."],
 ["🔐 Mera Account (Telegram + Email)","🔐 My Account (Telegram + Email)"],
-["Email + password add karo, phir website par bina Telegram ke bhi login hoga. Agar ye email pehle se website account par hai to usi ka password daalo — dono accounts merge ho jayenge (coins judenge).","Add email + password to login on the website without Telegram too. If this email already has a website account, enter its password — both accounts will merge (coins combine)."],
 ["Password (kam se kam 8 characters)","Password (at least 8 characters)"],
 ["📧 Email Link Karo","📧 Link Email"],
 ["Telegram link karne se channel verify khulega aur saare tasks active honge. Code banao, phir bot ko bhejo ya bot kholo — purana Telegram account hai to coins/level jud jayenge.","Linking Telegram unlocks channel verification and all tasks. Make a code, then send it to the bot or open the bot — if you have an old Telegram account, coins/level will combine."],
@@ -10589,6 +10639,13 @@ const I18N = [
 ["Ludo","Ludo"],
 ["⚙️ App Settings","⚙️ App Settings"],
 ["👤 Profile Settings","👤 Profile Settings"],
+["Naam har jagah yahi dikhega — leaderboard mein bhi.","This name shows everywhere — including the leaderboard."],
+["Apna naam likho","Write your name"],
+["Email add karo — website par bhi login hoga.","Add email — login on the website too."],
+["Telegram link karo — channel verify aur tasks khulenge.","Link Telegram — channel verification and tasks will unlock."],
+["Apni photo ya premium logo lagao.","Set your photo or a premium logo."],
+["UID save karo — Free Fire tasks khulenge.","Save UID — Free Fire tasks will unlock."],
+["Khula frame tap karke lagao.","Tap an unlocked frame to apply it."],
 ["📸 Meri DP","📸 My DP"],
 ["Apni photo lagao — har jagah tumhari DP level frame ke saath dikhegi. Photo na lagao to Telegram DP dikhegi.","Set your own photo — your DP will show everywhere with your level frame. Without it, your Telegram DP shows."],
 ["📸 Apni DP Lagao","📸 Set My DP"],
