@@ -9454,6 +9454,31 @@ const SHOP_CATALOG_DEMO = [
   {id:'vip_aura',icon:'💫',price:3000,max_owned:1,consumable:false,category:'vip',slot:'aura',name:'VIP Gold Aura',desc:'Profile DP ke chaaron or sunehri aura glow — hamesha ke liye.'},
   {id:'mystery_box',icon:'🎁',price:300,max_owned:5,consumable:true,category:'mystery',name:'Mystery Box',desc:'Box kholo, 50–600 Mayur Coin surprise milega. Roz max 5 box. Mayur Coin points hi milte hain, cash nahi.'},
 ];
+// Shop desc chota + dono language mein — server catalog Hindi desc bhejta hai,
+// EN select par wahi Hindi dikh raha tha. Id se short desc lagta hai.
+const SHOP_DESC_SHORT = {
+  extra_spin:['Ek extra spin • Roz max 3','One extra spin • Max 3/day'],
+  streak_freeze:['1 din streak bacha lo','Save your streak for 1 day'],
+  mining_boost:['Mining claim par +100 extra','+100 extra on mining claim'],
+  neon_frame:['Neon DP frame • Hamesha ke liye','Neon DP frame • Forever'],
+  flame_frame:['Flame DP frame • Hamesha ke liye','Flame DP frame • Forever'],
+  galaxy_frame:['Galaxy DP frame • Hamesha ke liye','Galaxy DP frame • Forever'],
+  crown_frame:['Crown DP frame • Hamesha ke liye','Crown DP frame • Forever'],
+  star_badge:['Profile badge • Hamesha ke liye','Profile badge • Forever'],
+  diamond_badge:['Profile badge • Hamesha ke liye','Profile badge • Forever'],
+  legend_badge:['Profile badge • Hamesha ke liye','Profile badge • Forever'],
+  vip_badge:['VIP profile badge • Hamesha ke liye','VIP profile badge • Forever'],
+  dp_all_unlock:['Saare 8 premium DP unlock','Unlock all 8 premium DPs'],
+  name_mint:['Naam mint green rang mein','Mint green name color'],
+  name_gold:['Naam sunehre rang mein','Gold name color'],
+  name_rainbow:['Naam rainbow rang mein','Rainbow name color'],
+  banner_mint:['Mint profile banner','Mint profile banner'],
+  banner_gold:['Gold profile banner','Gold profile banner'],
+  banner_galaxy:['Galaxy profile banner','Galaxy profile banner'],
+  vip_title:['Naam ke neeche VIP title','VIP title under your name'],
+  vip_aura:['DP ke chaaron or gold glow','Gold glow around your DP'],
+  mystery_box:['50–600 Mayur Coin surprise','50–600 Mayur Coin surprise'],
+};
 state.shop = null; state.shopInventory = state.shopInventory || {}; state.badges = [];
 state.cosmetics = state.cosmetics || {}; let shopCat = 'all';
 let shopBusy = false;
@@ -9520,11 +9545,11 @@ function renderShop(){
       : owned>0 ? L('Paas hai','Owned')+' ×'+owned : it.price+' Mayur Coin';
     top.append(ic,pill);
     const name=document.createElement('b'); name.textContent=it.name;
-    const desc=document.createElement('div'); desc.className='sdesc'; desc.textContent=it.desc||''; desc.title=it.desc||'';
+    const desc=document.createElement('div'); desc.className='sdesc';
+    const shortDesc=SHOP_DESC_SHORT[it.id];
+    desc.textContent=shortDesc ? L(shortDesc[0],shortDesc[1]) : (it.desc||'');
     const row=document.createElement('div'); row.className='srow';
-    const price=document.createElement('b'); price.className='coin'; price.innerHTML=COIN_ICON+' '+it.price+' Mayur Coin';
-    row.appendChild(price);
-    const buy=document.createElement('button'); buy.className='btn';
+    const buy=document.createElement('button'); buy.className='btn'; buy.style.flex='1';
     const afford=(Number(state.balance)||0)>=(Number(it.price)||0);
     buy.disabled=shopBusy||maxed||!afford;
     if (!afford && !maxed) buy.classList.add('claimed','lockedbtn');
