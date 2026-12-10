@@ -3604,6 +3604,31 @@ html[data-theme="dark"] body::after{opacity:.35}
 @keyframes mayurBobBada{from{transform:translateY(0) rotate(-2.4deg) scale(1)}to{transform:translateY(-8px) rotate(2.4deg) scale(1.035)}}
 body.noanim .bottomnav button.active span{animation:none!important}
 @media(prefers-reduced-motion:reduce){.bottomnav button.active span{animation:none!important}}
+
+/* ===== 3-ghanta deep analysis fixes (2026-12-11) =====
+   Toast sab modal ke upar, neeche content menu ke peeche na chhupe,
+   modal chhoti screen par scroll, light mein safed chamak kam,
+   tap target kam se kam 40px. */
+.toast{z-index:200!important}
+.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+.joinbox,.tourbox{max-height:88dvh;overflow:auto}
+html[data-theme="light"] .dlbox,html[data-theme="light"] .joinbox,
+html[data-theme="light"] .tourbox,html[data-theme="light"] .authcard,
+html[data-theme="light"] .nameeditbox{
+ background:linear-gradient(180deg,#e6f4e0,#d2ecd8)!important;color:#0b3d24!important}
+html[data-theme="light"] .sidemenu{
+ background:linear-gradient(180deg,#eef3d8,#d8eed6)!important}
+html[data-theme="light"] .lptable,html[data-theme="light"] .lpbox{
+ background:#e9f5e2!important;color:#0b3d24!important}
+html[data-theme="dark"] .lptable,html[data-theme="dark"] .lpbox{
+ background:#14301f!important;color:#eafff2!important}
+.langbtn,.themebtn,.cornerbtn{min-height:40px!important;min-width:40px!important}
+.namepencil{width:40px!important;height:40px!important;min-width:40px!important}
+.backbtn,.nextbtn,.navarrow{min-width:40px!important;min-height:40px!important}
+.btn{min-height:40px}
+.segbtn{min-height:40px!important}
+.switch{min-height:40px!important}
+.jclose,.dlclose,.modalclose{min-width:40px!important;min-height:40px!important}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -3928,7 +3953,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
    <div class="lockoverlay" id="secretOverlay"><div><div class="lock" id="secretLock">🔒</div>
    <b class="small">Aaj ka Secret Task</b>
    <div class="muted small" id="secretText">Telegram channel join karne ke baad khulega</div>
-   <button class="btn smallbtn" id="secretBtn" style="margin-top:6px" onclick="show('tasks')">Pehle Channel Join Karo</button></div></div>
+   <button class="btn smallbtn" id="secretBtn" style="margin-top:6px" onclick="showJoinPopup(true)">Pehle Channel Join Karo</button></div></div>
   </div>
   <div class="card mystery" id="vaultCard">
    <span class="glowbadge">🔐 REWARD VAULT</span>
@@ -4207,7 +4232,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="trustrow" style="cursor:pointer" onclick="show('privacy')"><span class="tic">📄</span><div class="grow"><b>Privacy / Terms</b><div class="muted small">Data aur rules</div></div><span>›</span></div>
   <p class="muted small" style="margin:9px 0 0">⚠️ Sirf upar wale official bot aur channel par bharosa karo — milte-julte naam wala koi dusra bot ya channel nakli ho sakta hai.</p>
   <div class="tx"><span>App</span><b>Mayur Cash</b></div>
-  <div class="tx"><span>Version</span><b data-no-i18n>v1.0</b></div>
+  <div class="tx"><span>Version</span><b data-no-i18n>v1.6</b></div>
   <p class="muted small" style="margin:7px 0 0">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p></div>
 </section>
 
@@ -4458,7 +4483,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <button type="button" class="smitem" onclick="sideMenuGo('privacy')"><span class="smic">📜</span><span class="smlabel">Rules</span><span class="smchev">›</span></button>
   <button type="button" class="smitem" onclick="closeSideMenu();openSupport()"><span class="smic">🎧</span><span class="smlabel">Customer Service</span><span class="smchev">›</span></button>
   <button type="button" class="smitem" onclick="sideMenuGo('profilesettings')"><span class="smic">👤</span><span class="smlabel">Profile Settings</span><span class="smchev">›</span></button>
-  <button type="button" class="smitem" onclick="closeSideMenu();openAppSettings()"><span class="smic">⚙️</span><span class="smlabel">Settings</span><span class="smval" data-no-i18n>v1.0</span><span class="smchev">›</span></button>
+  <button type="button" class="smitem" onclick="closeSideMenu();openAppSettings()"><span class="smic">⚙️</span><span class="smlabel">Settings</span><span class="smval" data-no-i18n>v1.6</span><span class="smchev">›</span></button>
  </div>
 </div>
 <div class="activitypop" id="activityPop" aria-live="polite" role="button" aria-label="Band Karo" onclick="dismissActivityPop()"></div>
@@ -7119,8 +7144,8 @@ function renderMysteryTrail(){
       '🎟️ <b>Surprise hint:</b> a new promo code is posted on the channel every hour — enter it in Tasks to claim Mayur Coin.'),
     L('🎁 <b>Surprise hint:</b> Mystery Chest ke andar 110–200 Mayur Coin tak chhupa hai — kitna, woh khulne par hi pata chalega.',
       '🎁 <b>Surprise hint:</b> the Mystery Chest hides 110–200 Mayur Coin — how much, you will know only when it opens.'),
-    L('⛏️ <b>Surprise hint:</b> Mining timer poora karne par 200–300 Mayur Coin tak milta hai — timer Home par hi hai.',
-      '⛏️ <b>Surprise hint:</b> finishing the Mining timer gives 200–300 Mayur Coin — the timer is right on Home.'),
+    L('⛏️ <b>Surprise hint:</b> Mining timer poora karne par 200–300 Mayur Coin tak milta hai — timer Tasks mein hai.',
+      '⛏️ <b>Surprise hint:</b> finishing the Mining timer gives 200–300 Mayur Coin — the timer is in Tasks.'),
     L('🎁 <b>Surprise hint:</b> streak ke Day 7 par Mystery ? box hai — roz check-in karke wahan tak pahuncho.',
       '🎁 <b>Surprise hint:</b> Day 7 of the streak has a Mystery ? box — check in daily to reach it.')];
   const hint = hints[Math.floor(Date.now()/86400000) % hints.length];
@@ -8237,7 +8262,7 @@ function renderGames(){ try{ updateHomeGameTaskLines(); }catch(e){}
    ['🎲','Yono Game',(dl.yono&&dl.yono.length)?'Download available hai':'Links verification pending','yono','yono'],
    ['🐍','Snake','Khelo, score banao, roz 150 Mayur Coin tak','snake',null,'Khelo'],
    ['🪙','Coin Catch','Coins pakdo, bomb se bacho, score banao','coincatch',null,'Khelo'],
-   ['❓','More Games','Snake + Coin Catch live, 4 mystery games','moregames',null,'Dekho']];
+   ['❓','More Games','Snake + Coin Catch live, 5 mystery games','moregames',null,'Dekho']];
   games = games.filter(g=> (g[3]!=='ludo' || featureOn('ludo'))
     && (g[3]!=='snake' || featureOn('snake')));
   if (favOnly) games = games.filter(g=>favs.includes(g[3]));
@@ -10305,7 +10330,7 @@ const GC_APP_MODE=(()=>{try{const q=new URLSearchParams(location.search).get('ap
 function openAdmin(){
   if(GC_APP_MODE==='public') return;
   try { if (initData) sessionStorage.setItem('gh_initdata', initData); } catch(e) {}
-  location.href = 'admin.html?v=20261209c';
+  location.href = 'admin.html?v=20261211';
 }
 function applyProfile(r){
   state._profileLoaded = true; state._cacheRestored = false;
@@ -10497,7 +10522,7 @@ if (!DEMO) startRealtime();
 // Deep link: ?view=tasks|wallet|referral|profile|home (games=home) (PWA
 // shortcuts + share links). Sirf main views, baaki ignore.
 try{ const _v=new URLSearchParams(location.search).get('view');
-  if(_v && ['home','games','tasks','wallet','referral','profile'].includes(_v)
+  if(_v && ['home','games','tasks','wallet','referral','profile','privacy','help','settings'].includes(_v)
      && typeof show==='function') show(_v==='games'?'home':_v); }catch(e){}
 
 // ===== MEDIUM+LOW: Tour / Events / Season / Squad / Poll / Gift / VIP / Snake =====
@@ -11506,7 +11531,7 @@ function renderSnakeHud(){
   if(sc) sc.textContent=snake.score;
   const st=state.ml && state.ml.snake;
   if(be) be.textContent=Math.max(st?st.best_score||0:0, snake.score);
-  if(td) td.textContent=(st?st.fc_today||0:0)+'/50';
+  if(td) td.textContent=(st?st.fc_today||0:0)+'/150';
 }
 function snakeFood(){
   while(true){
@@ -11601,7 +11626,7 @@ async function endSnake(){
     render(); renderSnakeHud();
     if(status) status.textContent='🎉 '+L('Score','Score')+' '+score+' — +'+r.reward+' Mayur Coin '
       +L('mil gaye! Aaj ke Snake Mayur Coin','earned! Snake Mayur Coin today')+': '
-      +(r.snake?r.snake.fc_today:0)+'/50';
+      +(r.snake?r.snake.fc_today:0)+'/150';
     if(r.reward>0) toast('🐍 +'+r.reward+' Mayur Coin');
     refreshLive(true);
   }catch(e){
@@ -11633,6 +11658,24 @@ document.addEventListener('keydown',e=>{
 // ===== LANGUAGE (Hinglish / English) =====
 // Dictionary keyed by the original Hinglish string: [hinglish, english]
 const I18N = [
+["📲 Android App Download Karo — First Login +300 Mayur Coin 🎁","📲 Download Android App — +300 Mayur Coin on First Login 🎁"],
+["Mayur Coin kamao, level badhega.","Earn Mayur Coins, level up."],
+["Mayur Coin non-cash points hain — paisa ya commission nahi.","Mayur Coins are non-cash points — no money or commission."],
+["🔐 Mera Account","🔐 My Account"],
+["SMS OTP daalo","Enter SMS OTP"],
+["MAYUR-XXXX code daalo","Enter MAYUR-XXXX code"],
+["⏳ Link ban raha hai…","⏳ Creating link…"],
+["Menu kholo","Open menu"],
+["Naam change karo","Change name"],
+["Video Guide dekho","Watch Video Guide"],
+["Apna naam","Your name"],
+["WhatsApp par share karo","Share on WhatsApp"],
+["Instagram par share karo","Share on Instagram"],
+["Facebook par share karo","Share on Facebook"],
+["Telegram par share karo","Share on Telegram"],
+["Chhupa hua bonus task yahan hai…","A hidden bonus task is here…"],
+["Telegram channel join karne ke baad khulega","Unlocks after joining the Telegram channel"],
+["Aaj ka Secret Task","Today's Secret Task"],
 ["📱 Mobile Code se Login","📱 Login with Mobile Code"],
 ["✈️ Telegram se Code Lo","✈️ Get Code from Telegram"],
 ["✅ Login Karo","✅ Login"],
@@ -12591,6 +12634,8 @@ const I18N = [
 ];
 // Pattern translations for strings with numbers: [regex, hinglish, english]
 const I18N_PATTERNS = [
+ [/^🎯 Aaj ([\d,]+) Mayur Coin tak claim karo$/,"🎯 Aaj $1 Mayur Coin tak claim karo","🎯 Claim up to $1 Mayur Coins today"],
+ [/^🎉 Aaj ka ([\d,]+) Mayur Coin target poora ho gaya!$/,"🎉 Aaj ka $1 Mayur Coin target poora ho gaya!","🎉 Today's $1 Mayur Coin target is complete!"],
  [/^🛒 (.+) Mayur Coin Shop mein milega$/,"🛒 $1 Mayur Coin Shop mein milega","🛒 $1 is available in the Mayur Coin Shop"],
  [/^🔒 Ye DP Logo Level (\d+) par ya Mayur Coin Shop DP Pack se unlock hoga$/,"🔒 Ye DP Logo Level $1 par ya Mayur Coin Shop DP Pack se unlock hoga","🔒 This DP Logo unlocks at Level $1 or with the Mayur Coin Shop DP Pack"],
  [/^Har logo apne level par khulta hai — tumhara level (\d+)\. Apni photo abhi bhi laga sakte ho\.$/,"Har logo apne level par khulta hai — tumhara level $1. Apni photo abhi bhi laga sakte ho.","Each logo unlocks at its own level — your level is $1. You can still set your own photo."],
