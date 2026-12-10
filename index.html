@@ -3055,6 +3055,31 @@ html[data-theme="light"] #profileHead .muted,html[data-theme="light"] .view>p.mu
 html[data-theme="dark"] #profileName,html[data-theme="dark"] .view>h2{color:#f2fff7!important}
 /* Shop item ki lambi line 2 line me band */
 .shopitem .sdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ===== Light naam gehra / dark naam white + Get border red-orange chamak (2026-12-10) =====
+   Photo dikkat: light mode me header naam (#tgName) aur Games heading white
+   reh gaye the (purana unconditional #tgName{color:#fff}). Ab light=gehra
+   green, dark=white — header, profile aur card ke bahar wale heading sab. */
+html[data-theme="light"] #tgName,html[data-theme="light"] #profileName,
+html[data-theme="light"] #psName,html[data-theme="light"] .hometileshead h2,
+html[data-theme="light"] .homeaurhead,html[data-theme="light"] .admingameshead h2,
+html[data-theme="light"] .view>h2,html[data-theme="light"] .view>h3{color:#14532d!important}
+html[data-theme="dark"] #tgName,html[data-theme="dark"] #profileName,
+html[data-theme="dark"] #psName,html[data-theme="dark"] .hometileshead h2,
+html[data-theme="dark"] .homeaurhead,html[data-theme="dark"] .admingameshead h2,
+html[data-theme="dark"] .view>h2,html[data-theme="dark"] .view>h3{color:#ffffff!important}
+/* Get pill border ab red-orange lighting chamak (mint ki jagah) */
+.getpill,.photolist .twget,.twget,.homeaurgrid .gamecard::after{
+ border:2px solid #ff7a1a!important;
+ box-shadow:0 0 0 1px rgba(255,90,0,.55),0 0 12px rgba(255,106,0,.75),0 0 24px rgba(255,45,0,.45),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -6px 12px rgba(4,80,50,.28);
+ animation:getPillGlowRedOrange 1.8s ease-in-out infinite alternate}
+@keyframes getPillGlowRedOrange{
+ from{border-color:#ff8c1a;box-shadow:0 0 0 1px rgba(255,140,0,.5),0 0 9px rgba(255,122,26,.6),0 0 18px rgba(255,69,0,.35),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -6px 12px rgba(4,80,50,.28)}
+ to{border-color:#ff3d00;box-shadow:0 0 0 2px rgba(255,61,0,.65),0 0 18px rgba(255,90,0,.95),0 0 32px rgba(255,45,0,.6),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(4,80,50,.22)}}
+.twget.grey{border-color:rgba(209,213,219,.8)!important;box-shadow:none;animation:none}
+body.noanim .getpill,body.noanim .twget,body.noanim .homeaurgrid .gamecard::after{animation:none}
+@media(prefers-reduced-motion:reduce){
+ .getpill,.photolist .twget,.twget,.homeaurgrid .gamecard::after{animation:none}}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
