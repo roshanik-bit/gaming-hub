@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content',_t==='light'?'#fffaf0':'#06110c');var _l=localStorage.getItem('gh_lang')==='en'?'en':'hinglish';document.documentElement.dataset.lang=_l;document.documentElement.lang=_l==='en'?'en':'hi-Latn'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content',_t==='light'?'#fffaf0':'#06110c');var _l=localStorage.getItem('gh_lang')==='en'?'en':'hinglish';document.documentElement.dataset.lang=_l;document.documentElement.lang=_l==='en'?'en':'hi-Latn';if(/MayurCash(Admin)?App/.test(navigator.userAgent)||/[?&]app=(public|admin|android)/.test(location.search))document.documentElement.classList.add('apk')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#06110c;--bg2:#0a1d14;--card:#12291e;--card2:#183628;--purple:#0a9d58;--purple2:#7fb069;--pink:#e3b341;--blue:#38bdf8;--gold:#fbbf24;--text:#f4fbf7;--muted:#b7d3c4;--green:#10d98a;--radius:20px}
@@ -2289,6 +2289,38 @@ html[data-theme="dark"] .authcard{background:#fff;color:#14251a}
 #view-tasks .card .muted.small{font-size:11px;line-height:1.3}
 #dailyMissionsTasks .card{padding:9px 12px}
 #dailyMissionsTasks .gatebar{border:1px solid #cfe6d2}
+
+/* ===== Home upar dikkat fix (photo 2026-12-10): status-bar overlap, khali
+   language bar, milestone kata text, coin mayur chap, Get pill saaf ===== */
+.wrap{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+html.apk .wrap{padding-top:calc(38px + env(safe-area-inset-top,0px))}
+.top{padding:2px 0}
+.toprow{gap:7px;min-width:0}
+#avatar .avwrap{width:40px;height:40px;font-size:15px}
+.top .grow{min-width:0}
+.namerow{flex-wrap:nowrap;min-width:0}
+#tgName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw;font-size:14px}
+.lvlbadge{font-size:10px;padding:2px 7px;white-space:nowrap}
+.topactions{gap:5px}
+.top .iconbtn{width:34px;height:34px;flex:none}
+.top .walletbtn{white-space:nowrap;padding:6px 11px;font-size:14px}
+body[data-main="1"] .topstrip{width:fit-content;margin:7px 0 2px auto;padding:3px;gap:4px;border-radius:999px}
+body[data-main="1"] .topstrip .setbtn,body[data-main="1"] .topstrip .spacer{display:none!important}
+.topstrip .langcorner button{padding:4px 8px;font-size:10.5px}
+.topstrip .themecorner button{padding:4px 7px;font-size:11px}
+.gc-coin::before{content:"🦚";font-size:11px;line-height:1}
+.gc-coin.big{width:30px;height:30px;margin:0}
+.gc-coin.big::before{font-size:18px}
+.hero .refmilestrip,.refmilestrip{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.tmsdots{display:none}
+.tms{min-width:0;overflow:hidden}
+.hero .tms .tmscoins,.tms .tmscoins{font-size:0;line-height:1}
+.hero .tms .tmsreward,.tms .tmsreward{max-width:100%;box-sizing:border-box;font-size:11px;padding:3px 6px;white-space:nowrap}
+.hero .tms .tmslabel,.tms .tmslabel{white-space:nowrap;font-size:10px}
+.getpill,.photolist .twget,.twget{display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;line-height:1}
+.getpill small,.twget small{display:inline;font-size:10px;font-weight:600;letter-spacing:0}
+.getpill .gc-coin,.twget .gc-coin{margin-right:0;flex:none}
+@media(max-width:380px){#tgName{max-width:30vw}.top .walletbtn{padding:6px 9px;font-size:13px}}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -8353,8 +8385,8 @@ function renderRefTiers(){
     const stripHtml='<div class="refmilestrip" role="list" aria-label="Referral milestones">'
       + stripMs.map((m,i)=>{
           const cls=m.claimed?'claimed':m.claimable?'claimable':'locked';
-          const inner='<div class="tmscoins" aria-hidden="true">🪙🪙</div>'
-            +'<span class="tmsreward" data-no-i18n>'+(m.claimed?'✅ ':'')+'+'+Number(m.reward).toLocaleString('en-IN')+' Mayur Coin</span>'
+          const inner='<div class="tmscoins" aria-hidden="true"><span class="gc-coin big"></span></div>'
+            +'<span class="tmsreward" data-no-i18n>'+(m.claimed?'✅ ':'')+'+'+Number(m.reward).toLocaleString('en-IN')+'</span>'
             +'<span class="tmslabel" data-no-i18n>'+Math.min(success,m.n)+'/'+m.n+' '
             +L('Dost', m.n===1?'Friend':'Friends')+'</span>';
           const cell=m.claimable
