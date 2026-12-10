@@ -1443,7 +1443,7 @@ html[data-theme="light"] .refrewardchip{color:#047857;background:#d9f2e4}
 .refstate{margin:9px 0 0;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .refactions{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:7px;margin-top:12px}
 .refactions .btn{padding:10px 6px;font-size:12.5px;white-space:nowrap}
-.refstats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.refstats{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:12px}
 .refstat{background:var(--surface);border:1px solid var(--border-soft,var(--border));border-radius:13px;padding:8px 4px;text-align:center}
 .refstat b{display:block;font-size:17px;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.15}
 .refstat span{color:var(--muted);font-size:10.5px;font-weight:700}
@@ -1531,6 +1531,46 @@ html[data-theme="light"] .joinmodal{background:rgba(6,17,12,.45)}
 .lpnote{padding:9px 12px;font-size:11.5px;color:var(--muted);text-align:center}
 .refapply{display:flex;gap:7px;margin-top:10px}.refapply input{flex:1;min-width:0}
 .refapply .btn{width:auto;flex:none}
+
+
+/* ===== Taurus-style honest summary: wallet + referral ledger + privilege ===== */
+.wsum{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 12px}
+.wsum .wscell{border:1.5px solid;border-radius:14px;padding:9px 4px;text-align:center;min-width:0}
+.wsum .wscell b{display:block;font-size:15px;line-height:1.15;white-space:nowrap}
+.wsum .wscell span{display:block;font-size:10px;font-weight:800;margin-top:2px;opacity:.85}
+.wsum .c1{background:linear-gradient(160deg,#fff7e0,#ffe9b8);border-color:#f59e0b;color:#7c4a03}
+.wsum .c2{background:linear-gradient(160deg,#e0f7ff,#bdeaff);border-color:#0ea5e9;color:#075985}
+.wsum .c3{background:linear-gradient(160deg,#ffe4f1,#ffc7e3);border-color:#ec4899;color:#831843}
+.wsum .c4{background:linear-gradient(160deg,#ede9fe,#d8ccff);border-color:#8b5cf6;color:#4c1d95}
+html[data-theme="dark"] .wsum .c1{background:linear-gradient(160deg,#3a2c07,#2a2005);color:#fcd34d}
+html[data-theme="dark"] .wsum .c2{background:linear-gradient(160deg,#082f3f,#06222e);color:#7dd3fc}
+html[data-theme="dark"] .wsum .c3{background:linear-gradient(160deg,#3d0f27,#2c0a1c);color:#f9a8d4}
+html[data-theme="dark"] .wsum .c4{background:linear-gradient(160deg,#2a1a4d,#1e1238);color:#c4b5fd}
+.ledtot{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.ledtot .lt{border:1.5px solid;border-radius:13px;padding:8px 4px;text-align:center;min-width:0}
+.ledtot .lt b{display:block;font-size:16px;white-space:nowrap}
+.ledtot .lt span{font-size:10px;font-weight:800;opacity:.85}
+.ledtot .t1{background:linear-gradient(160deg,#fff7e0,#ffe9b8);border-color:#f59e0b;color:#7c4a03}
+.ledtot .t2{background:linear-gradient(160deg,#e6ffed,#c2f5d3);border-color:#22c55e;color:#14532d}
+.ledtot .t3{background:linear-gradient(160deg,#ede9fe,#d8ccff);border-color:#8b5cf6;color:#4c1d95}
+html[data-theme="dark"] .ledtot .t1{background:linear-gradient(160deg,#3a2c07,#2a2005);color:#fcd34d}
+html[data-theme="dark"] .ledtot .t2{background:linear-gradient(160deg,#0b3520,#072716);color:#86efac}
+html[data-theme="dark"] .ledtot .t3{background:linear-gradient(160deg,#2a1a4d,#1e1238);color:#c4b5fd}
+.ledbreak{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+.ledbreak span{font-size:10.5px;font-weight:800;border:1px solid var(--border);border-radius:999px;padding:2px 8px;color:var(--text)}
+.refrow .refmeta{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+.refrow .refamt{text-align:right;flex:none}
+.refrow .refamt b{display:block;font-size:12.5px;color:#16a34a;white-space:nowrap}
+html[data-theme="dark"] .refrow .refamt b{color:#4ade80}
+.lpsum{padding:11px 12px 4px;background:linear-gradient(160deg,#fff7e0,#ffedb8);color:#3f2d04}
+.lpsum .lphead{display:flex;align-items:center;gap:8px}
+.lpsum .lphead h3{margin:0;font-size:16px}
+.lpsum .lplvbig{margin-left:auto;background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;
+ font-weight:900;border-radius:999px;padding:3px 11px;font-size:12.5px;white-space:nowrap}
+.lpsum .lpnext{font-size:11.5px;font-weight:700;margin:7px 0 5px}
+.lpsum .gatebar{margin:0 0 8px}
+html[data-theme="dark"] .lpsum{background:linear-gradient(160deg,#3a2c07,#241a04);color:#fde68a}
+@media(max-width:380px){.wsum .wscell b{font-size:13px}.ledtot .lt b{font-size:14px}}
 
 /* ===== Mayur Cash wallet icon (proper SVG, purse emoji nahi) ===== */
 .wicon{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0;vertical-align:-.18em}
@@ -3037,7 +3077,7 @@ html[data-theme="light"] .profilepic .avwrap{
 html[data-theme="dark"] .profilepic .avwrap{
  box-shadow:0 0 0 3px rgba(245,197,66,.5),0 0 20px rgba(16,217,138,.32)}
 /* Earn More stats card ke andar, saaf bada button */
-.profilestats .earnmorebtn{display:block;width:100%;margin:14px 0 0;min-height:46px;
+.profilestats .earnmorebtn{display:block;width:100%;margin:0;min-height:46px;
  font-size:14px;font-weight:800;border-radius:14px}
 /* Beautiful saaf: halki glow, zyada chamak nahi */
 html[data-theme="dark"] .card{box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 10px rgba(16,217,138,.10),
@@ -3766,12 +3806,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
    <b class="usdbal" data-no-i18n>$0.00</b>
   </div>
  </div>
- <div class="grid2">
-  <div class="card stat gold"><div class="muted">Available Balance</div><b><span class="cicon anim" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><g class="cpeacock"><ellipse class="cfeather" cx="12" cy="7.4" rx="1.65" ry="3.1" transform="rotate(-52 12 13.6)"/><ellipse class="cfeather" cx="12" cy="7.4" rx="1.65" ry="3.1" transform="rotate(-26 12 13.6)"/><ellipse class="cfeather" cx="12" cy="7.4" rx="1.65" ry="3.1"/><ellipse class="cfeather" cx="12" cy="7.4" rx="1.65" ry="3.1" transform="rotate(26 12 13.6)"/><ellipse class="cfeather" cx="12" cy="7.4" rx="1.65" ry="3.1" transform="rotate(52 12 13.6)"/><circle class="ceye" cx="7.1" cy="9.7" r=".85"/><circle class="ceye" cx="9.3" cy="7.6" r=".85"/><circle class="ceye" cx="12" cy="6.9" r=".9"/><circle class="ceye" cx="14.7" cy="7.6" r=".85"/><circle class="ceye" cx="16.9" cy="9.7" r=".85"/><path class="cpbody" d="M9.6 16.8c.4-2.5 1.6-4 3.4-4.6.5-1.5 1.4-2.6 2.7-3.2l.7 1.1c-1 .5-1.6 1.3-1.9 2.4 1 .5 1.5 1.4 1.4 2.6-.1 1.6-1.5 2.7-3.2 2.7-1.4 0-2.7-.8-3.1-2Z"/><circle class="cphead" cx="16.4" cy="8.6" r="1.05"/><path class="cpcrest" d="M16.4 7.6V6.2M15.7 7.8l-.8-1.2M17.1 7.8l.8-1.2"/></g><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span> <span class="coinBal">0 Mayur Coin</span></b></div>
-  <div class="card stat"><div class="muted">Total Earned</div><b id="wEarned">0 Mayur Coin</b></div>
-  <div class="card stat"><div class="muted">Total Redeemed</div><b id="wRedeemed">0 Mayur Coin</b></div>
-  <div class="card stat"><div class="muted">Transactions</div><b id="wTxCount">0</b></div>
- </div>
+ <div class="wsum" id="walletSummary"></div>
  <details class="morebox"><summary>🎁 Dost ko Gift</summary><div class="moreinner"><div id="giftBox"></div></div></details>
  <div class="card shopcard" id="shopCard">
   <div class="row between"><h3 style="margin:0">🛒 Mayur Coin Shop</h3><span class="glowbadge">SHOP</span></div>
@@ -3966,8 +4001,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <p class="refstate" id="refLinkState">⏳ Link ban raha hai…</p>
   <div class="sharewithhead">Doston ke saath share karo</div>
   <div class="refactions roundshare"><button class="wapill" type="button" onclick="shareWhatsApp()" aria-label="WhatsApp par share karo"><span class="waicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></span>WhatsApp</button><button class="circle ig" type="button" onclick="shareInstagram()" aria-label="Instagram par share karo" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></button><button class="circle fb" type="button" onclick="shareFacebook()" aria-label="Facebook par share karo" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.7v8h3.4z"/></svg></button><button class="circle tgc" type="button" onclick="shareTelegram()" aria-label="Telegram par share karo" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.3 13.3 2.8 11.9c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3.9z"/></svg></button><button class="circle more" type="button" onclick="shareNative()" aria-label="More Share" title="More Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
-  <div class="refstats"><div class="refstat"><b id="refInvited">0</b><span>Invited</span></div><div class="refstat"><b id="refSuccess">0</b><span>Successful</span></div><div class="refstat"><b id="refEarned">0</b><span>Earned Mayur Coin</span></div></div>
-  <div id="refProgress"></div>
+  <div class="refstats"><div class="refstat"><b id="refInvited">0</b><span>Invited</span></div><div class="refstat"><b id="refSuccess">0</b><span>Successful</span></div></div>
  </div>
  <div class="card" id="refApplyCard"></div>
  <details class="morebox"><summary>🎁 Aur Fayde</summary><div class="moreinner">
@@ -3977,19 +4011,14 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
  </div></details>
  <div class="card refmiles"><div class="row between"><h3 style="margin:0">🎁 Milestones</h3><span class="muted small">1 dost = 100 Mayur Coin</span></div>
   <div id="refTiers"></div></div>
- <div class="card" id="refListCard" style="display:none"><h3>👥 Mere Dost</h3><div id="refList"></div></div></section>
+ <div class="card" id="refListCard"><h3 style="margin:0">🎁 Referral Bonus Details</h3><div id="refLedger"></div><div id="refList"></div></div></section>
 
 <!-- PROFILE -->
 <section id="view-profile" class="view"><h2 class="center">Profile</h2>
  <div id="profileHead"><div class="profilepic" id="profilePic" onclick="openSideMenu()" role="button" aria-label="Menu kholo" title="Menu"></div><p class="center muted small" id="frameLabel" style="margin:2px 0 0"></p><div class="nameeditrow"><h3 class="center" id="profileName">Guest Player</h3><button type="button" class="namepencil" onclick="openNameEdit()" aria-label="Naam change karo" title="Naam change karo" data-no-i18n>✏️</button></div>
  <p class="center profiletitle" id="profileTitle" style="display:none;margin:0"></p>
  <p class="center muted small" id="profileMeta">Telegram ID: —</p></div>
- <div class="card profilestats"><div class="grid4 center">
-  <div><b class="coinBal">0</b><div class="muted small">Coins</div></div>
-  <div><b id="pRefs">0</b><div class="muted small">Referrals</div></div>
-  <div><b id="pRedeem">0</b><div class="muted small">Redeem</div></div>
-  <div><b id="pEarn">0</b><div class="muted small">Earn</div></div></div>
-  <button class="btn earnmorebtn" id="earnMoreBtn" onclick="show('tasks')">Earn More ›</button></div>
+ <div class="card profilestats"><button class="btn earnmorebtn" id="earnMoreBtn" onclick="show('tasks')">Earn More ›</button></div>
  <button class="btn" id="adminPanelBtn" style="display:none;margin-bottom:12px;background:linear-gradient(90deg,#d97706,#fbbf24);color:#1a1205" onclick="openAdmin()">👑 Admin Panel</button>
  <div class="card"><h3>My Level</h3><p class="muted small" id="xpText">Level 1 • 0 Mayur Coin earned • agla level 1,000 Mayur Coin aur kamao</p>
  <div class="progress"><i id="profileXpBar" style="width:0%"></i></div>
@@ -4266,9 +4295,6 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
    <div class="smrow"><span id="smUpNow" data-no-i18n>Lv-1</span><button type="button" class="smrules" onclick="sideMenuGo('privacy')">View rules</button><span id="smUpNext" data-no-i18n>Lv-2</span></div>
   </div>
   <p class="smnote" id="smNote">Mayur Coin non-cash points hain — paisa ya commission nahi.</p>
-  <button type="button" class="smitem" onclick="sideMenuGo('wallet')"><span class="smic">👛</span><span class="smlabel">My Wallet</span><span class="smval" id="smBalance" data-no-i18n>0 Mayur Coin</span><span class="smchev">›</span></button>
-  <button type="button" class="smitem" onclick="sideMenuGo('referral')"><span class="smic">🎁</span><span class="smlabel">Referral Bonus</span><span class="smchev">›</span></button>
-  <button type="button" class="smitem" onclick="openLevelPrivilege()"><span class="smic">⭐</span><span class="smlabel">Level Privilege</span><span class="smchev">›</span></button>
   <button type="button" class="smitem" onclick="closeSideMenu();joinChannel()"><span class="smic">📣</span><span class="smlabel">Official Channel</span><span class="smchev">›</span></button>
   <button type="button" class="smitem" onclick="sideMenuGo('privacy')"><span class="smic">📜</span><span class="smlabel">Rules</span><span class="smchev">›</span></button>
   <button type="button" class="smitem" onclick="closeSideMenu();openSupport()"><span class="smic">🎧</span><span class="smlabel">Customer Service</span><span class="smchev">›</span></button>
@@ -4802,7 +4828,7 @@ state.photo = (tgUser && API_BASE ? API_BASE + '/api/avatar/tg-' + tgUser.id : '
   || (tgUser && tgUser.photo_url) || '';
 state.myName = tgUser ? ([tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || 'Player') : (state.myName || 'Guest Player');
 state.username = (tgUser && tgUser.username) || state.username || '';
-state.frame = null; state.refHistory = []; state.hasManualAvatar = false;
+state.frame = null; state.refHistory = []; state.refLedger = null; state.walletSummary = null; state.hasManualAvatar = false;
 try{ state.frame = localStorage.getItem('gh_frame') || null; }catch(e){}
 function frameDef(id){ return FRAMES.find(f=>f.id===id) || null; }
 function frameUnlocked(id, level){ const f=frameDef(id); if(!f) return false;
@@ -4960,24 +4986,68 @@ async function selectFrame(id){
   toast((def?def.icon+' ':'')+(def?def.name:'Frame')+' lag gaya!');
   if(!DEMO){ try{ await api('/api/profile/frame',{method:'POST',body:JSON.stringify({frame:id})}); }catch(e){} }
 }
+
+function renderWalletSummary(){
+  const box=document.getElementById('walletSummary'); if(!box) return;
+  const sm=state.walletSummary||{};
+  const cell=(cls,val,label)=>'<div class="wscell '+cls+'"><b data-no-i18n>+'+fmtCount(Number(val)||0)+'</b><span>'+label+'</span></div>';
+  box.innerHTML =
+    '<div class="wscell c1"><b data-no-i18n>'+fmtCount(Number(state.balance)||0)+'</b><span>'+L('Balance','Balance')+'</span></div>'
+    + cell('c2',sm.today_earned,L('Aaj kamaya','Earned today'))
+    + cell('c4',sm.pending_reward,L('Pending reward','Pending reward'))
+    + '<div class="wscell c3"><b data-no-i18n>-'+fmtCount(Number(sm.shop_spent)||0)+'</b><span>'+L('Shop kharch','Shop spent')+'</span></div>';
+}
+function renderRefLedger(){
+  const box=document.getElementById('refLedger'); if(!box) return;
+  const g=state.refLedger||{};
+  const tot=(cls,val,label)=>'<div class="lt '+cls+'"><b data-no-i18n>+'+fmtCount(Number(val)||0)+'</b><span>'+label+'</span></div>';
+  const brk=(label,val)=>'<span data-no-i18n>'+label+' +'+fmtCount(Number(val)||0)+'</span>';
+  box.innerHTML='<div class="ledtot">'
+    + tot('t1',g.today,L('Aaj','Today'))
+    + tot('t2',g.week,L('7 din','7 days'))
+    + tot('t3',g.total,L('Kul bonus','Total bonus'))
+    + '</div><div class="ledbreak">'
+    + brk(L('Dost bonus','Friend bonus'),g.base)
+    + brk(L('Level bonus','Level bonus'),g.level_bonus)
+    + brk(L('Milestone','Milestone'),g.milestone)
+    + (Number(g.contest)>0 ? brk(L('Contest','Contest'),g.contest) : '')
+    + '</div><p class="muted small" style="margin:0 0 4px">'
+    + L('Mayur Coin non-cash hai — commission ya paisa nahi.','Mayur Coins are non-cash — no commission or money.')
+    + '</p>';
+}
 function renderRefList(){
+  renderRefLedger();
   const box=document.getElementById('refList'); if(!box) return;
   const hist=state.refHistory||[];
   const card=document.getElementById('refListCard');
-  if(card) card.style.display = hist.length ? '' : 'none';
-  if(!hist.length){ box.innerHTML=''; return; }
+  if(card) card.style.display='';
+  if(!hist.length){
+    box.innerHTML='<p class="muted small" style="margin:6px 0 2px">'
+      +L('Abhi koi dost nahi aaya — link share karo, dost verify kare to bonus yahan dikhega.',
+         'No friends yet — share your link; bonus shows here after a friend verifies.')+'</p>';
+    return;
+  }
   box.innerHTML='';
   hist.slice(0,20).forEach(r=>{
     const row=document.createElement('div'); row.className='refrow';
     row.appendChild(avatarEl(r.first_name||'Player', r.photo_url, r.level, r.frame, 'av-sm'));
     const name=document.createElement('span'); name.className='grow';
-    name.setAttribute('data-no-i18n','');
-    name.textContent=(r.first_name||'Player')+(r.username?' @'+r.username:'');
-    const st=document.createElement('span'); st.className='badge '+(r.status==='rewarded'?'green':'grey');
-    st.textContent = r.status==='rewarded' ? '✅ Reward mila' : '⏳ Pending';
-    row.append(name, st); box.appendChild(row);
+    const nm=document.createElement('span'); nm.setAttribute('data-no-i18n','');
+    nm.textContent=(r.first_name||'Player')+(r.username?' @'+r.username:'');
+    const meta=document.createElement('span'); meta.className='refmeta';
+    const d=String(r.qualified_at||r.created_at||'').slice(0,10);
+    meta.textContent=(r.status==='rewarded'
+      ? '✅ '+L('Qualified','Qualified') : '⏳ '+L('Verify baaki','Verify pending'))
+      + (d ? ' • '+d : '');
+    name.append(nm, meta);
+    const amt=document.createElement('span'); amt.className='refamt';
+    const base=Number(r.reward)||0, lb=Number(r.level_bonus)||0;
+    amt.innerHTML = r.status==='rewarded'
+      ? '<b data-no-i18n>+'+fmtCount(base+lb)+' Mayur Coin</b>'
+        + (lb>0 ? '<span class="refmeta" data-no-i18n>'+fmtCount(base)+' + '+fmtCount(lb)+' '+L('level','level')+'</span>' : '')
+      : '<span class="badge grey">'+L('Pending','Pending')+'</span>';
+    row.append(name, amt); box.appendChild(row);
   });
-  try{ applyI18n(box); }catch(e){}
 }
 
 // Claimed state: backend is source of truth; localStorage same-day fallback
@@ -7003,11 +7073,7 @@ function render(){ try{ renderDpCard(); }catch(e){}
   renderMyAvatar();
   document.querySelectorAll('.coinBal').forEach(e=>{ e.textContent = balanceLoading() ? '… Mayur Coin' : state.balance + ' Mayur Coin'; e.classList.toggle('skel', balanceLoading()); });
   saveUserCache();
-  document.getElementById('wEarned').textContent = state.earned + ' Mayur Coin';
-  document.getElementById('wRedeemed').textContent = state.redeemed + ' Mayur Coin';
-  document.getElementById('wTxCount').textContent = state.tx.length;
-  document.getElementById('pEarn').textContent = state.earned;
-  document.getElementById('pRedeem').textContent = state.redeemed;
+  try{ renderWalletSummary(); }catch(e){}
   document.getElementById('savedUid').textContent = state.uid || 'set nahi hai';
   const _hus=document.getElementById('homeUidStatus');
   if(_hus) _hus.textContent = state.uid ? '✅ ' + state.uid : 'set nahi hai';
@@ -9641,7 +9707,20 @@ function renderLevelPrivilege(){
   const mine=LP_TABLE[Math.min(myLv,7)-1];
   const counts=(priv&&priv.class_counts)||{};
   const unlocked=mine.classes.split('+');
-  box.innerHTML='<div class="lptop">'
+  const lpNext=priv&&priv.next_level?Number(priv.next_level):myLv+1;
+  const lpToNext=priv?Math.max(0,Number(priv.earned_to_next)||0):0;
+  const lpPct=priv&&priv.progress?Math.max(0,Math.min(100,Number(priv.progress.percent)||0)):0;
+  const lpNextPct=priv?Number(priv.next_bonus_pct)||mine.bonus_pct:mine.bonus_pct;
+  const lpNextCls=priv?String(priv.next_classes||mine.classes):mine.classes;
+  box.innerHTML='<div class="lpsum"><div class="lphead"><h3>⭐ Level Privilege</h3>'
+   +'<span class="lplvbig" data-no-i18n>Lv-'+myLv+' • +'+mine.bonus_pct+'%</span></div>'
+   +'<div class="lpnext">'+(lpToNext>0
+      ? L(fmtCount(lpToNext)+' Mayur Coin aur kamao — Lv-'+lpNext+' par +'+lpNextPct+'% bonus, class '+lpNextCls+'.',
+          'Earn '+fmtCount(lpToNext)+' more Mayur Coins — Lv-'+lpNext+' gives +'+lpNextPct+'% bonus, class '+lpNextCls+'.')
+      : L('Agla level paas hai — Lv-'+lpNext+' par +'+lpNextPct+'% bonus, class '+lpNextCls+'.',
+          'Next level is close — Lv-'+lpNext+' gives +'+lpNextPct+'% bonus, class '+lpNextCls+'.'))
+   +'</div><div class="gatebar"><i style="width:'+lpPct+'%"></i></div></div>'
+   +'<div class="lptop">'
    +'<div class="lpbox"><small>Min</small><b data-no-i18n>'+mine.bonus_pct+'%</b><span>'+L('Mayur Bonus','Mayur Bonus')+'</span></div><div class="lpop">×</div>'
    +'<div class="lpbox"><small>'+L('Dost Class','Friend Class')+'</small><b data-no-i18n>'+mine.classes+'</b><span>'+L('Team Class','Team Class')+'</span></div><div class="lpop">=</div>'
    +'<div class="lpbox"><small>Lv-'+myLv+'</small><b class="lpme">🦚</b><span>'+L('Extra Mayur Coin','Extra Mayur Coin')+'</span></div></div>'
@@ -9758,6 +9837,13 @@ function closeSideMenu(){
   m.classList.remove('show'); m.setAttribute('aria-hidden','true');
 }
 function sideMenuGo(view){ closeSideMenu(); show(view); }
+function openReferralLedger(){
+  closeSideMenu(); show('referral');
+  setTimeout(()=>{
+    const box=document.getElementById('refListCard'); if(!box) return;
+    try{ box.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){ box.scrollIntoView(); }
+  },60);
+}
 function openLevelPrivilege(){
   closeSideMenu(); show('referral');
   setTimeout(()=>{
@@ -10212,7 +10298,7 @@ async function refreshLive(force){
   const jobs = [
     api('/api/profile').then(applyProfile),
     api('/api/tasks').then(applyTasks),
-    api('/api/wallet').then(r=>{ state.tx=r.transactions||[]; render(); }),
+    api('/api/wallet').then(r=>{ state.tx=r.transactions||[]; state.walletSummary=r.summary||null; render(); }),
     loadLeaderboard(true),
     loadDownloads(),
     ...(secondary ? [
@@ -10226,6 +10312,7 @@ async function refreshLive(force){
       state.refProgress = r.progress || null;
       state.refRewards = r.rewards || null;
       state.levelPrivilege = r.level_privilege || null;
+      state.refLedger = r.ledger || null;
       state.myReferral = r.my_referral || null;
       renderRefList(); renderLevelPrivilege(); autoApplyPendingRef();
       state.refInvitedCount = r.progress ? r.progress.invited : r.history.length;
@@ -10233,7 +10320,6 @@ async function refreshLive(force){
         : r.history.filter(x=>x.status==='rewarded').length;
       document.getElementById('refInvited').textContent=state.refInvitedCount;
       document.getElementById('refSuccess').textContent=state.refSuccessCount;
-      document.getElementById('pRefs').textContent=state.refInvitedCount;
       renderRefTiers();
     }),
   ];
