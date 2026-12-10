@@ -2367,6 +2367,92 @@ body[data-main="1"] .topstrip .setbtn,body[data-main="1"] .topstrip .spacer{disp
  .toast{left:calc(50% + 119px);bottom:30px}
  .activitypop{left:262px;bottom:26px}
 }
+
+/* ===== PC professional analysis layer (2026-12-10) =====
+   PC par hona chahiye: left sidebar navigation, beech mein capped
+   content, upar sticky header, 2-column cards, padhne wale page
+   ek column. Sirf >=1024px — mobile/APK bilkul same. */
+.sidelogoimg{display:none}
+@media(min-width:1024px){
+ html{scrollbar-gutter:stable}
+ body{font-size:14.5px;line-height:1.5}
+ ::selection{background:#f5c542;color:#17251b}
+ .wrap{padding:20px 24px 56px}
+ /* Sidebar: logo + saaf contrast + active nishan */
+ .sidebar{padding:22px 16px 18px;gap:4px;border-right:1.5px solid #cfe8d6;
+  background:linear-gradient(180deg,#ffffff,#eafff1)!important;color:#17251b;
+  box-shadow:10px 0 34px rgba(4,40,24,.20)}
+ .sidebrand{gap:11px;padding:2px 6px 18px;font-size:20px}
+ .sidelogoimg{display:block;width:44px;height:44px;flex:none;object-fit:cover;
+  border-radius:13px;border:1.5px solid #cfe8d6;box-shadow:0 6px 16px rgba(4,40,24,.18)}
+ .sidebar button{min-height:48px;padding:11px 14px;font-size:15px;font-weight:700;
+  color:#40534a;border-radius:14px;position:relative}
+ .sidebar button:hover{background:#e3f6e9;color:#0a5c38;transform:none}
+ .sidebar button.active{background:linear-gradient(90deg,#0a7a52,#12a150);color:#fff;
+  box-shadow:0 10px 22px rgba(10,122,82,.28)}
+ .sidebar button.active::before{content:"";position:absolute;left:-16px;top:10px;bottom:10px;
+  width:4px;border-radius:0 4px 4px 0;background:#f5c542}
+ .sidebar button:focus-visible,.btn:focus-visible,.iconbtn:focus-visible,
+ input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(245,197,66,.75);outline-offset:2px}
+ .sidedivider{background:#d9ecdf;margin:14px 6px}
+ .sidefoot{margin-top:auto;padding:13px 12px;border:1px solid #d9ecdf;border-radius:14px;
+  background:rgba(255,255,255,.72);color:#5b6b60;font-size:11.5px;line-height:1.55}
+ html[data-theme="dark"] .sidebar{background:linear-gradient(180deg,#ffffff,#eafff1)!important}
+ /* Header sticky card; language/theme chota right pill, khali strip nahi */
+ .top{top:16px;padding:12px 16px;border-radius:18px;border:1.5px solid #cfe8d6;
+  background:rgba(255,255,255,.94);color:#17251b;box-shadow:0 14px 34px rgba(4,40,24,.20)}
+ .top .muted{color:#5b6b60}
+ #avatar .avwrap{width:44px;height:44px}
+ .topactions .iconbtn{width:42px;height:42px}
+ .topactions .walletbtn{min-height:42px;padding:7px 14px;font-size:15px}
+ .setstrip{width:max-content;max-width:100%;margin:12px 0 0 auto;padding:5px 6px;
+  border:1.5px solid #cfe8d6;background:rgba(255,255,255,.94);color:#17251b;
+  box-shadow:0 8px 22px rgba(4,40,24,.14)}
+ .setstrip:has(.navarrows:not(.nav-hidden)){width:100%;margin-left:0}
+ .setstrip .setbtn{color:#40534a;min-height:36px}
+ /* Sab page ek jaisi 2-column lay; badi screen par bhi cramped 3 nahi */
+ .view.active{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+ .view.active>*{margin-top:0;min-width:0}
+ .view.active>h2{font-size:22px;margin:8px 0 0}
+ .card{padding:16px;border-radius:18px;border-width:1.5px}
+ .btn{min-height:44px}
+ input,select,textarea{min-height:44px;font-size:14px}
+ #taskList,#ffTaskList{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ #gamesList,#adminGamesGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ #view-games>.chiprow,#view-games>#adminGamesHead,#view-games>#adminGamesGrid,
+ #view-games>#gamesList,#view-games>#moreGamesList{grid-column:1/-1}
+ #view-tasks>#taskList,#view-tasks>#linkGameTasks,#view-tasks>#dailyMissionsTasks,
+ #view-tasks>#eventsBox,#view-tasks>#seasonBox,#view-tasks>#squadBox{grid-column:1/-1}
+ #view-wallet>#convertCard,#view-wallet>.walletstrip,#view-wallet>.shopcard{grid-column:1/-1}
+ .shopgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ #view-referral>.refhead,#view-referral>.refmiles,#view-referral>#refListCard{grid-column:1/-1}
+ #view-profile>.center,#view-profile>.profilepic{grid-column:1/-1}
+ /* Padhne/setting wale page: ek column, beech mein, stretch nahi */
+ #view-settings.active,#view-profilesettings.active,#view-help.active,
+ #view-privacy.active,#view-blogpost.active,#view-notifications.active,
+ #view-diamond.active,#view-exchange.active,#view-uc.active,#view-mining.active{
+  grid-template-columns:minmax(0,860px);justify-content:center}
+ #view-blog>.chiprow,#view-blog>#blogList{grid-column:1/-1}
+ .bloggrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .dlbox{width:min(560px,100%);border-radius:20px;padding:20px}
+ .toast{left:calc(50% + 119px);bottom:32px}
+ .activitypop{left:262px;bottom:28px}
+}
+@media(min-width:1280px){
+ .wrap{padding:24px 32px 64px}
+ .view.active{gap:20px}
+ .card{padding:18px}
+}
+@media(min-width:1440px){
+ /* Purani 3-column wali lay PC par cards ko tang karti thi — 2 hi rakho */
+ .view.active{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #taskList{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #view-settings.active,#view-profilesettings.active,#view-help.active,
+ #view-privacy.active,#view-blogpost.active,#view-notifications.active,
+ #view-diamond.active,#view-exchange.active,#view-uc.active,#view-mining.active{
+  grid-template-columns:minmax(0,860px)}
+}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -3261,7 +3347,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
 
 
 <aside class="sidebar" aria-label="Mayur Cash">
- <div class="sidebrand"><span id="sideBrandName" data-no-i18n><span class="gc-word"><span class="gc-gold">Mayur</span> <span class="gc-cash">Cash</span></span></span></div>
+ <div class="sidebrand"><img class="sidelogoimg" src="mayur-cash-logo.png" alt="" data-no-i18n><span id="sideBrandName" data-no-i18n><span class="gc-word"><span class="gc-gold">Mayur</span> <span class="gc-cash">Cash</span></span></span></div>
  <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span>Home</button>
  <button data-nav="games" onclick="show('games')"><span>🎮</span>Games</button>
  <button data-nav="tasks" onclick="show('tasks')"><span>✅</span>Tasks</button>
