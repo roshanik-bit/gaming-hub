@@ -2557,6 +2557,39 @@ img,svg,video{max-width:100%}
  #view-tasks.active{width:min(900px,100%);margin:0 auto;gap:16px}
 }
 
+/* ===== Get pill halka chota lighting round (photo 2026-12-10) =====
+   Get 30/120/150/170 sab halke chote: 76px -> 66px, height 38 -> 33px.
+   Border round lighting chamak: mint chamakta kinara + halki gold roshni,
+   dheere pulse. Claimed grey par chamak nahi, wait par amber. */
+.hometiles .sqtile,#adminGamesGrid .sqtile,.homeaurgrid .gamecard{grid-template-columns:48px minmax(0,1fr) 66px}
+.hometiles .sqbtns,#adminGamesGrid .sqbtns,.gameactions{width:66px;align-items:center}
+.getpill,.photolist .twget,.twget,.homeaurgrid .gamecard::after{
+ width:66px;min-width:66px;max-width:66px;min-height:33px;padding:4px 5px;
+ font-size:11.5px;font-weight:700;gap:3px;border-radius:999px;
+ border:1.5px solid rgba(167,243,208,.95)!important;
+ box-shadow:0 0 0 1px rgba(16,217,138,.35),0 0 12px rgba(16,217,138,.55),0 0 22px rgba(245,197,66,.22),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -6px 12px rgba(4,80,50,.28);
+ animation:getPillGlow 2.2s ease-in-out infinite alternate}
+@keyframes getPillGlow{
+ from{box-shadow:0 0 0 1px rgba(16,217,138,.30),0 0 8px rgba(16,217,138,.42),0 0 16px rgba(245,197,66,.16),inset 0 1px 0 rgba(255,255,255,.70),inset 0 -6px 12px rgba(4,80,50,.28)}
+ to{box-shadow:0 0 0 1px rgba(167,243,208,.75),0 0 16px rgba(16,217,138,.78),0 0 28px rgba(245,197,66,.34),inset 0 1px 0 rgba(255,255,255,.90),inset 0 -6px 12px rgba(4,80,50,.22)}}
+.getpill small,.twget small{font-size:9.5px}
+.getpill .gc-coin,.twget .gc-coin{width:16px;height:16px}
+.getpill .gc-coin::before,.twget .gc-coin::before{font-size:10px}
+.hometiles .sqbtns .kholo,.gameactions .kholo{width:66px;font-size:10.5px}
+.twget.grey{border-color:rgba(209,213,219,.8)!important;box-shadow:none;animation:none}
+.twget.wait{border-color:rgba(253,230,138,.95)!important;
+ box-shadow:0 0 0 1px rgba(245,158,11,.35),0 0 12px rgba(245,158,11,.55),inset 0 1px 0 rgba(255,255,255,.7);animation:none}
+body.noanim .getpill,body.noanim .twget,body.noanim .homeaurgrid .gamecard::after{animation:none}
+@media(prefers-reduced-motion:reduce){
+ .getpill,.photolist .twget,.twget,.homeaurgrid .gamecard::after{animation:none}}
+@media(max-width:380px){
+ .hometiles .sqtile,#adminGamesGrid .sqtile,.homeaurgrid .gamecard{grid-template-columns:44px minmax(0,1fr) 62px}
+ .hometiles .sqbtns,#adminGamesGrid .sqbtns,.gameactions{width:62px}
+ .getpill,.photolist .twget,.twget,.homeaurgrid .gamecard::after{
+  width:62px;min-width:62px;max-width:62px;min-height:32px;font-size:11px;padding:4px}
+ .getpill .gc-coin,.twget .gc-coin{width:15px;height:15px}
+ .hometiles .sqbtns .kholo,.gameactions .kholo{width:62px}}
+
 /* ===== Dark mode professional final (photo bina analysis, 2026-12-10) =====
    Asal dikkat: photo layers ne body bright green + safed card dono theme
    mein force kar diye the — dark toggle Home/Games/Tasks par lagta hi nahi
