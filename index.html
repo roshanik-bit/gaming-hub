@@ -28,7 +28,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content',_t==='light'?'#fffaf0':'#06110c');var _l=localStorage.getItem('gh_lang')==='en'?'en':'hinglish';document.documentElement.dataset.lang=_l;document.documentElement.lang=_l==='en'?'en':'hi-Latn';if(/MayurCash(Admin)?App/.test(navigator.userAgent)||/[?&]app=(public|admin|android)/.test(location.search))document.documentElement.classList.add('apk')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>try{var _t=localStorage.getItem('gh_theme')==='light'?'light':'dark';document.documentElement.dataset.theme=_t;document.documentElement.style.colorScheme=_t;var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content',_t==='light'?'#7cc6a2':'#06110c');var _l=localStorage.getItem('gh_lang')==='en'?'en':'hinglish';document.documentElement.dataset.lang=_l;document.documentElement.lang=_l==='en'?'en':'hi-Latn';if(/MayurCash(Admin)?App/.test(navigator.userAgent)||/[?&]app=(public|admin|android)/.test(location.search))document.documentElement.classList.add('apk')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#06110c;--bg2:#0a1d14;--card:#12291e;--card2:#183628;--purple:#0a9d58;--purple2:#7fb069;--pink:#e3b341;--blue:#38bdf8;--gold:#fbbf24;--text:#f4fbf7;--muted:#b7d3c4;--green:#10d98a;--radius:20px}
@@ -3167,6 +3167,54 @@ html[data-theme="dark"] body{
  #view-tasks .card.task>div:last-child{flex-basis:86px;width:86px;min-width:86px}}
 .view>h2{font-size:17px}
 .card{padding:14px}
+
+/* ===== Light bg brightness aur kam — gehra (owner 2026-12-10 raat) =====
+   Photo: All Games light me bg/card near-white, chamak bahut thi.
+   Ab bg gehra mint-teal, card tinted (safed nahi), vars bhi gehre taaki
+   search/chip/input safed na bache. Dark bilkul waisa hi. */
+html[data-theme="light"]{--bg:#7cc6a2;--bg2:#93d3b2;--card:#e0f2df;--card2:#cfead6;
+ --surface:#e6f4e4;--surface2:#d3ecd8;--input-bg:#e9f6e7;--text:#0f2f20;--muted:#335847;
+ --border:rgba(11,107,82,.45);--border-soft:rgba(11,107,82,.28)}
+html[data-theme="light"] body{
+ background:
+  radial-gradient(720px 400px at 8% -6%,rgba(13,148,136,.45),transparent 62%),
+  radial-gradient(660px 360px at 94% 2%,rgba(245,158,11,.30),transparent 60%),
+  radial-gradient(620px 460px at 88% 108%,rgba(124,58,237,.18),transparent 65%),
+  radial-gradient(560px 420px at 4% 104%,rgba(2,132,199,.20),transparent 65%),
+  linear-gradient(180deg,#93d3b2,#7cc6a2 52%,#67b992)!important;
+ background-attachment:fixed;color:#0f2f20}
+html[data-theme="light"] .card,html[data-theme="light"] .taskwallrow,
+html[data-theme="light"] .gamecard,html[data-theme="light"] .blogcard,
+html[data-theme="light"] .walletstrip,html[data-theme="light"] .homebottominfo,
+html[data-theme="light"] .morebox{
+ background:linear-gradient(160deg,#e6f4e0,#d2ecd8 70%,#c6e7d4)!important;
+ border:1.5px solid rgba(11,107,82,.55)!important;color:#0f2f20!important;
+ box-shadow:0 8px 20px rgba(5,70,50,.22),inset 0 1px 0 rgba(255,255,255,.55),
+  inset 0 0 0 1px rgba(245,197,66,.18)!important}
+html[data-theme="light"] .hero{
+ background:linear-gradient(135deg,#eaf4d8,#d8efdc 55%,#f2dfae)!important;
+ border:1.5px solid rgba(217,119,6,.65)!important}
+html[data-theme="light"] .bottomnav{background:rgba(207,236,216,.96)!important;
+ border:1.5px solid rgba(11,107,82,.55)!important}
+html[data-theme="light"] .sidebar{
+ background:linear-gradient(180deg,rgba(222,242,222,.97),rgba(199,231,211,.96))!important}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
+ background:#ecf7e8!important;color:#0f2f20!important;border-color:rgba(11,107,82,.4)!important}
+html[data-theme="light"] .langcorner,html[data-theme="light"] .themecorner,
+html[data-theme="light"] .setstrip .langcorner,html[data-theme="light"] .setstrip .themecorner{
+ background:#dff0dc!important;border-color:rgba(11,107,82,.45)!important}
+html[data-theme="light"] .langcorner button,html[data-theme="light"] .themecorner button{color:#335847}
+html[data-theme="light"] .fchip{background:#d9efdc!important;color:#244737!important;
+ border:1.5px solid rgba(11,107,82,.45)!important}
+html[data-theme="light"] .fchip.active{
+ background:linear-gradient(90deg,#047857,#0a8a5f)!important;color:#ffffff!important;
+ border-color:rgba(4,80,55,.7)!important}
+html[data-theme="light"] .view>h2,html[data-theme="light"] .view>h3,
+html[data-theme="light"] #tgName,html[data-theme="light"] #profileName,
+html[data-theme="light"] #psName{color:#0b3d24!important}
+html[data-theme="light"] .muted{color:#335847!important}
+html[data-theme="light"] .btn.secondary{background:#d9efdc!important;color:#0f2f20!important;
+ border:1.5px solid rgba(11,107,82,.45)!important}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -4363,16 +4411,16 @@ function ifaceDerive(cfg, theme){
   const tplLight = ifaceLuminance(tBg) > 0.55;
   let bg, card;
   if (light === tplLight){ bg=tBg; card=tCard; }
-  else if (light){ bg=ifaceMix(tBg,'#fffaf0',0.9); card=ifaceMix(tCard,'#ffffff',0.93); }
+  else if (light){ bg=ifaceMix(tBg,'#93d3b2',0.9); card=ifaceMix(tCard,'#e0f2df',0.93); }
   else { bg=ifaceMix(tBg,'#06110c',0.88); card=ifaceMix(tCard,'#12291e',0.85); }
   // Card bg se alag dikhe, aur card par text readable ho — zarurat par adjust
   if (ifaceLuminance(card) > 0.55 !== light)
-    card = light ? ifaceMix(card,'#ffffff',0.9) : ifaceMix(card,'#12291e',0.9);
+    card = light ? ifaceMix(card,'#e0f2df',0.9) : ifaceMix(card,'#12291e',0.9);
   // Mayur Cash (logo wali clean mint/white vibe): light = safed/mint, dark =
   // deep green-charcoal + mint accent, dono mein dark/safed text readable.
   const isMint = cfg.template === 'goldcash'; // Mayur Cash gold+green
   if (isMint && !light){ bg = '#06110c'; card = '#12291e'; }
-  if (isMint && light){ bg = '#fffaf0'; card = '#ffffff'; }
+  if (isMint && light){ bg = '#7cc6a2'; card = '#e0f2df'; }
   // Full-theme fields (purane config mein nahi hain to primary/accent/default)
   const btnFrom=ifaceWhiteSafe(ifaceHex(cfg.btn_from,primary));
   const btnTo=ifaceWhiteSafe(ifaceHex(cfg.btn_to,accent));
@@ -4396,16 +4444,16 @@ function ifaceDerive(cfg, theme){
       : `0 6px ${12+Math.round(glow/4)}px #00000055,0 0 ${Math.round(glow/3)}px ${primary}${glowSoft},inset 0 1px 0 #ffffff14`,
     shadowHero: `0 14px ${16+Math.round(glow/2)}px ${primary}${glowA},inset 0 1px 0 #ffffff2e`,
     bg2: isMint && !light ? '#0a1d14'
-      : (light ? ifaceMix(bg,'#ffffff',0.35) : ifaceMix(bg,primary,0.18)),
+      : (light ? ifaceMix(bg,'#93d3b2',0.35) : ifaceMix(bg,primary,0.18)),
     card2: isMint && !light ? '#183628'
       : (light ? ifaceMix(card,primary,0.06) : ifaceMix(card,'#ffffff',0.08)),
     surface: isMint && !light ? '#0e2419'
-      : (light ? '#ffffff' : ifaceMix(card,'#000000',0.18)),
+      : (light ? '#e6f4e4' : ifaceMix(card,'#000000',0.18)),
     surface2: isMint && !light ? '#1a3829'
       : (light ? ifaceMix(card,primary,0.10) : ifaceMix(card,'#ffffff',0.10)),
     inputBg: isMint && !light ? '#08170f'
-      : (light ? '#ffffff' : ifaceMix(bg,'#000000',0.25)),
-    navBg: light ? '#fffffff5' : ifaceMix(bg,'#000000',0.15)+'f5',
+      : (light ? '#e9f6e7' : ifaceMix(bg,'#000000',0.25)),
+    navBg: light ? '#cfe9d6f5' : ifaceMix(bg,'#000000',0.15)+'f5',
     text: light ? '#10231a' : '#f4fbf7',
     muted: light ? '#466354' : '#b7d3c4',
     border: isMint ? (light ? '#e7d9ae' : '#6b5a2a')
@@ -12340,9 +12388,9 @@ function setTheme(theme){
   // purane theme par atke na rahein) — yahi dark/light tootne ki asal wajah thi.
   try{ if (typeof state!=='undefined' && state.interfaceCfg) applyInterfaceConfig(state.interfaceCfg, true); }catch(e){}
   try{ const m=document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', curTheme==='light' ? '#fffaf0' : '#06110c'); }catch(e){}
-  try{ if (inTelegram && tg.setHeaderColor) tg.setHeaderColor(curTheme==='light' ? '#fffaf0' : '#06110c'); }catch(e){}
-  try{ if (inTelegram && tg.setBackgroundColor) tg.setBackgroundColor(curTheme==='light' ? '#fffaf0' : '#06110c'); }catch(e){}
+    if (m) m.setAttribute('content', curTheme==='light' ? '#7cc6a2' : '#06110c'); }catch(e){}
+  try{ if (inTelegram && tg.setHeaderColor) tg.setHeaderColor(curTheme==='light' ? '#7cc6a2' : '#06110c'); }catch(e){}
+  try{ if (inTelegram && tg.setBackgroundColor) tg.setBackgroundColor(curTheme==='light' ? '#7cc6a2' : '#06110c'); }catch(e){}
   try{ updateNavArrows(); }catch(e){}
 }
 setTheme(curTheme);
