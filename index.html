@@ -2522,6 +2522,40 @@ body[data-main="1"] .topstrip .setbtn,body[data-main="1"] .topstrip .spacer{disp
 .herowatch:active{transform:scale(.96)}
 .herowatch:focus-visible{outline:3px solid #f5c542;outline-offset:2px}
 @media(max-width:380px){.herowatch{min-width:48px;padding:4px 6px 3px}.herowatch svg{width:25px;height:18px}}
+
+/* ===== Tasks seedhi line overflow fix (photo 2026-12-10) =====
+   Photo mein Tasks cards left se kat rahe the aur page idhar-udhar
+   ja raha tha: koi chauda element horizontal scroll bana raha tha.
+   Ab page kabhi side nahi jayega, Tasks ek seedhi line mein. */
+html,body{overflow-x:clip;max-width:100%}
+.wrap{width:100%;box-sizing:border-box}
+img,svg,video{max-width:100%}
+#view-tasks.active{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0}
+#view-tasks.active>*{width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin-top:0}
+#view-tasks.active>*:empty{display:none}
+#view-tasks #taskList,#view-tasks #linkGameTasks,#view-tasks #dailyMissionsTasks,
+#view-tasks #growthTasks,#view-tasks #eventsBox,#view-tasks #seasonBox,#view-tasks #squadBox{
+ display:flex;flex-direction:column;gap:10px;width:100%;min-width:0}
+#view-tasks #taskList>*,#view-tasks #linkGameTasks>*,#view-tasks #dailyMissionsTasks>*,
+#view-tasks #growthTasks>*,#view-tasks #eventsBox>*,#view-tasks #seasonBox>*,#view-tasks #squadBox>*{
+ width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin-top:0}
+#view-tasks .grid2{grid-template-columns:minmax(0,1fr)}
+#view-tasks .card{min-width:0;max-width:100%;overflow:hidden}
+#view-tasks .task,#view-tasks .taskwallrow,#view-tasks .missionrow,#view-tasks .row{
+ min-width:0;max-width:100%}
+#view-tasks .task .grow,#view-tasks .taskwallrow .grow,#view-tasks .missionrow .grow,
+#view-tasks .row .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+#view-tasks .task b,#view-tasks .twname,#view-tasks .muted{overflow-wrap:anywhere}
+#view-tasks .task .btn,#view-tasks .missionrow .btn{flex:0 1 auto;max-width:46%;
+ white-space:normal;text-align:center;line-height:1.2}
+#view-tasks .linkrow{min-width:0}
+#view-tasks .linkrow input{flex:1;min-width:0;width:100%}
+#view-tasks .streak{grid-template-columns:repeat(7,minmax(0,1fr))}
+#view-tasks .streak>div{min-width:0;overflow:hidden}
+#view-tasks input{max-width:100%;box-sizing:border-box}
+@media(min-width:1024px){
+ #view-tasks.active{width:min(900px,100%);margin:0 auto;gap:16px}
+}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
