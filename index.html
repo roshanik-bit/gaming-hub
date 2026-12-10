@@ -3025,6 +3025,26 @@ html[data-theme="dark"] ::selection{background:#f5c542;color:#2a1503}
  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#0aa66e,#065f46);
   border-radius:99px;border:2px solid transparent;background-clip:content-box}
 }
+
+/* ===== Design saaf (2026-12-10): oval hata, Earn More card ke andar ===== */
+/* DP wala box poori chaudi tha, us par gold ring oval ban rahi thi — ring sirf gol DP par */
+.profilepic{width:fit-content!important;height:auto!important;margin:6px auto!important;
+ border-radius:50%!important;box-shadow:none!important;background:none!important}
+html[data-theme="light"] .profilepic,html[data-theme="dark"] .profilepic{box-shadow:none!important}
+.profilepic .avwrap{border-radius:50%}
+html[data-theme="light"] .profilepic .avwrap{
+ box-shadow:0 0 0 3px rgba(245,197,66,.55),0 8px 20px rgba(6,95,70,.20)}
+html[data-theme="dark"] .profilepic .avwrap{
+ box-shadow:0 0 0 3px rgba(245,197,66,.5),0 0 20px rgba(16,217,138,.32)}
+/* Earn More stats card ke andar, saaf bada button */
+.profilestats .earnmorebtn{display:block;width:100%;margin:14px 0 0;min-height:46px;
+ font-size:14px;font-weight:800;border-radius:14px}
+/* Beautiful saaf: halki glow, zyada chamak nahi */
+html[data-theme="dark"] .card{box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 10px rgba(16,217,138,.10),
+ inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(245,197,66,.10)!important}
+html[data-theme="light"] .card{box-shadow:0 6px 18px rgba(6,95,70,.10),0 2px 6px rgba(6,95,70,.06),
+ inset 0 1px 0 #ffffff,inset 0 0 0 1px rgba(245,197,66,.12)!important}
+#profileHead{background:none!important;box-shadow:none!important;border:0!important}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -3640,12 +3660,12 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
  <div id="profileHead"><div class="profilepic" id="profilePic"></div><p class="center muted small" id="frameLabel" style="margin:2px 0 0"></p><div class="nameeditrow"><h3 class="center" id="profileName">Guest Player</h3><button type="button" class="namepencil" onclick="openNameEdit()" aria-label="Naam change karo" title="Naam change karo" data-no-i18n>✏️</button></div>
  <p class="center profiletitle" id="profileTitle" style="display:none;margin:0"></p>
  <p class="center muted small" id="profileMeta">Telegram ID: —</p></div>
- <div class="card"><div class="grid4 center">
+ <div class="card profilestats"><div class="grid4 center">
   <div><b class="coinBal">0</b><div class="muted small">Coins</div></div>
   <div><b id="pRefs">0</b><div class="muted small">Referrals</div></div>
   <div><b id="pRedeem">0</b><div class="muted small">Redeem</div></div>
-  <div><b id="pEarn">0</b><div class="muted small">Earn</div></div></div></div>
- <button class="btn earnmorebtn" id="earnMoreBtn" style="margin:0 0 12px;min-height:46px;font-size:14px;border-radius:14px" onclick="show('tasks')">Earn More ›</button>
+  <div><b id="pEarn">0</b><div class="muted small">Earn</div></div></div>
+  <button class="btn earnmorebtn" id="earnMoreBtn" onclick="show('tasks')">Earn More ›</button></div>
  <button class="btn" id="adminPanelBtn" style="display:none;margin-bottom:12px;background:linear-gradient(90deg,#d97706,#fbbf24);color:#1a1205" onclick="openAdmin()">👑 Admin Panel</button>
  <div class="card"><h3>My Level</h3><p class="muted small" id="xpText">Level 1 • 0 Mayur Coin earned • agla level 1,000 Mayur Coin aur kamao</p>
  <div class="progress"><i id="profileXpBar" style="width:0%"></i></div>
