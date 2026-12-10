@@ -692,8 +692,6 @@ a.btn{text-align:center;text-decoration:none;box-sizing:border-box}
 .trustrow .tic{font-size:18px;flex:none}
 .trustrow b{font-size:12.5px}
 .trustrow .handle{color:var(--blue);font-weight:800;word-break:break-all}
-.trustfoot{text-align:center;color:var(--muted);font-size:11px;line-height:1.6;padding:14px 8px 2px}
-.trustfoot .handle{color:var(--blue);font-weight:800}
 
 /* ===== Achievements / missions / filters / FAQ / maintenance ===== */
 .maintbanner{display:none;margin-top:8px;border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.5;background:#451a03;border:1px solid #f59e0b;color:#fde68a}
@@ -2219,7 +2217,6 @@ input,select,textarea{padding:8px 10px;font-size:12.5px}
  #view-home>.homeaursub{margin-top:2px}
  #view-home>.homeaurgrid{margin-top:8px}
  #view-home>#announcementBanner{margin-top:15px}
- #view-home>.trustfoot{margin-top:15px}
  #view-home>#homeBottomInfo{margin-top:15px}
  #pollHome>.card{margin-top:0}
  .hometileshead{margin-top:0;margin-bottom:10px}
@@ -2247,7 +2244,6 @@ input,select,textarea{padding:8px 10px;font-size:12.5px}
 #view-home #dollarBanner .nsub{display:none}
 #view-home .card.mystery .muted.small{display:none}
 #view-home #downloadCardHome .muted.small{display:none}
-#view-home .trustfoot{font-size:10px;line-height:1.5;padding:2px 8px}
 #view-home .contestrow .muted.small{display:block}
 #view-home .progtile .psub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Cards chipke hue na lagein: halka stroke + soft shadow, fresh compact */
@@ -2832,6 +2828,14 @@ html[data-theme="dark"] .namepencil{background:#0e2419;border-color:rgba(16,217,
 .nameeditbox input::placeholder{color:#7a8a7e!important;opacity:1}
 html[data-theme="dark"] .nameeditbox input{background:#08170f!important;color:#f4fbf7!important;border-color:rgba(16,217,138,.45)!important}
 html[data-theme="dark"] .nameeditbox input::placeholder{color:#8fb8a2!important}
+
+/* ===== Profile About (owner 2026-12-10): telegram official info sirf Profile me, Home saaf ===== */
+#view-profile .trustcard{border:1.5px solid rgba(22,163,74,.45);background:rgba(255,255,255,.97);color:#17251b}
+#view-profile .trustcard .muted{color:#5f7265}
+#view-profile .trustrow{min-height:44px}
+html[data-theme="dark"] #view-profile .trustcard{background:#0e2419;color:#f4fbf7;border-color:rgba(16,217,138,.55);box-shadow:0 0 14px rgba(16,217,138,.18),inset 0 0 0 1px rgba(245,197,66,.14)}
+html[data-theme="dark"] #view-profile .trustcard .muted{color:#a9c8b6}
+html[data-theme="dark"] #view-profile .trustrow{border-bottom-color:rgba(16,217,138,.18)}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -3022,7 +3026,6 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="dlwrap" data-cat-links="apps"></div>
  </div>
  <button class="card blogrow" onclick="show('blog')"><span style="font-size:22px">📰</span><span class="grow"><b>Mayur Cash Blog</b></span><span>›</span></button>
- <div class="trustfoot">🛡️ Official Mayur Cash — Telegram Mini App<br><span class="handle" data-no-i18n>@GamingHubOfficialBot</span> • <span class="handle" data-no-i18n>@MayurCash</span><br>Powered by Telegram Bot API</div>
   <div class="card videoguide" id="homeVideoGuide" role="button" tabindex="0" aria-label="Video Guide dekho" onclick="openVideoGuide()" onkeydown="if(event.key==='Enter')openVideoGuide()"><img src="https://i.ytimg.com/vi/OpM5BYO0D7Y/hqdefault.jpg" alt="" loading="lazy" data-no-i18n><span class="grow"><b>▶️ Video Guide — Saare Features</b><div class="muted small">YouTube par poora guide dekho</div></span><span class="vgplay" aria-hidden="true">▶</span></div>
 <div class="card homebottominfo" id="homeBottomInfo">
  <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
@@ -3471,7 +3474,19 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="tx" style="cursor:pointer" onclick="show('profilesettings')"><span>👤 Profile Settings</span><span>›</span></div>
   <div class="tx" style="cursor:pointer" onclick="openVideoGuide()"><span>▶️ Video Guide — Saare Features</span><span>›</span></div>
   <div class="tx" style="cursor:pointer" onclick="show('help')"><span>❓ Help / FAQ</span><span>›</span></div>
-  <div class="tx" style="cursor:pointer" onclick="openSupport()"><span>Support</span><span>›</span></div></div></section>
+  <div class="tx" style="cursor:pointer" onclick="openSupport()"><span>Support</span><span>›</span></div></div>
+ <div class="card trustcard" id="profileAbout"><div class="trusthead"><span class="trustic" aria-hidden="true">🛡️</span><div class="grow"><h3 style="margin:0">ℹ️ About</h3><div class="muted small">Official Mayur Cash — Telegram Mini App</div></div></div>
+  <div class="trustrow" style="cursor:pointer" onclick="openBot()"><span class="tic">🤖</span><div class="grow"><b>Official Bot</b><div class="muted small"><span class="handle" data-no-i18n>@GamingHubOfficialBot</span></div></div><span>›</span></div>
+  <div class="trustrow" style="cursor:pointer" onclick="joinChannel()"><span class="tic">📣</span><div class="grow"><b>Official Channel</b><div class="muted small"><span class="handle" data-no-i18n>@MayurCash</span></div></div><span>›</span></div>
+  <div class="trustrow" style="cursor:pointer" onclick="openPromoChannel()"><span class="tic">🎟️</span><div class="grow"><b>Free Mayur Coin Codes Channel</b><div class="muted small"><span class="handle" data-no-i18n>@FreeFCCodes</span></div></div><span>›</span></div>
+  <div class="trustrow"><span class="tic">✈️</span><div class="grow"><b>Powered by Telegram Bot API</b><div class="muted small">Ye app Telegram ke andar Mini App ke roop mein chalta hai</div></div></div>
+  <div class="trustrow"><span class="tic">🔐</span><div class="grow"><b>Secure Telegram Login</b><div class="muted small">Telegram se login secure hai — hum tumhara Telegram password kabhi nahi maangte</div></div></div>
+  <div class="trustrow" style="cursor:pointer" onclick="show('privacy')"><span class="tic">📄</span><div class="grow"><b>Privacy / Terms</b><div class="muted small">Data aur rules</div></div><span>›</span></div>
+  <p class="muted small" style="margin:9px 0 0">⚠️ Sirf upar wale official bot aur channel par bharosa karo — milte-julte naam wala koi dusra bot ya channel nakli ho sakta hai.</p>
+  <div class="tx"><span>App</span><b>Mayur Cash</b></div>
+  <div class="tx"><span>Version</span><b data-no-i18n>v1.0</b></div>
+  <p class="muted small" style="margin:7px 0 0">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p></div>
+</section>
 
 
 <!-- APP SETTINGS (alag) -->
@@ -3513,15 +3528,6 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="setrow" onclick="openPromoChannel()"><span class="sic">🎟️</span><div class="grow"><b>Free Mayur Coin Codes Channel</b><div class="muted small">Har ghante promo code aur Ludo code</div></div><span>›</span></div>
  </div>
  <div class="card catlinkcard" data-cat-card="social"><h3>🔗 Social / Channel Links</h3><div class="dlwrap" data-cat-links="social"></div></div>
- <div class="card trustcard"><div class="trusthead"><span class="trustic" aria-hidden="true">🛡️</span><div class="grow"><h3 style="margin:0">ℹ️ About / Trust</h3><div class="muted small">Official Mayur Cash — Telegram Mini App</div></div></div>
-  <div class="trustrow" style="cursor:pointer" onclick="openBot()"><span class="tic">🤖</span><div class="grow"><b>Official Bot</b><div class="muted small"><span class="handle" data-no-i18n>@GamingHubOfficialBot</span></div></div><span>›</span></div>
-  <div class="trustrow" style="cursor:pointer" onclick="joinChannel()"><span class="tic">📣</span><div class="grow"><b>Official Channel</b><div class="muted small"><span class="handle" data-no-i18n>@MayurCash</span></div></div><span>›</span></div>
-  <div class="trustrow"><span class="tic">✈️</span><div class="grow"><b>Powered by Telegram Bot API</b><div class="muted small">Ye app Telegram ke andar Mini App ke roop mein chalta hai</div></div></div>
-  <div class="trustrow"><span class="tic">🔐</span><div class="grow"><b>Secure Telegram Login</b><div class="muted small">Telegram se login secure hai — hum tumhara Telegram password kabhi nahi maangte</div></div></div>
-  <p class="muted small" style="margin:9px 0 0">⚠️ Sirf upar wale official bot aur channel par bharosa karo — milte-julte naam wala koi dusra bot ya channel nakli ho sakta hai.</p>
-  <div class="tx"><span>App</span><b>Mayur Cash</b></div>
-  <div class="tx"><span>Version</span><b data-no-i18n>v1.0</b></div>
-  <p class="muted small" style="margin:7px 0 0">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p></div>
  <div class="card dlcard"><h3>📲 Download App</h3>
   <div class="setrow" onclick="installApp()"><span class="sic">📲</span><div class="grow"><b id="installTitle">Mayur Cash App Install Karo</b><div class="muted small" id="installSub">Mobile ya desktop par home screen se seedha kholo</div></div><span>›</span></div>
   <p class="muted small" id="installHint" style="margin:6px 0 0"></p>
@@ -3654,7 +3660,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
  <button data-nav="profile" onclick="show('profile')"><span>👤</span>Profile</button>
  <div class="sidedivider"></div>
  <button onclick="openAppSettings()"><span>⚙️</span>Settings</button>
- <div class="sidefoot">Play games. Earn coins. 🎁<br>🛡️ Official Mayur Cash — Telegram Mini App<br><span data-no-i18n>@GamingHubOfficialBot</span><br>Powered by Telegram Bot API</div>
+ <div class="sidefoot">Play games. Earn coins. 🎁</div>
 </aside>
 <nav class="bottomnav" aria-label="Mayur Cash">
  <button data-nav="home" class="active" onclick="show('home')"><span>🏠</span><em>Home</em></button>
@@ -10940,7 +10946,7 @@ const I18N = [
 ["Channel Support","Channel Support"],
 ["Mayur Cash channel par updates dekho","See updates on the Mayur Cash channel"],
 ["ℹ️ About","ℹ️ About"],
-["ℹ️ About / Trust","ℹ️ About / Trust"],
+["ℹ️ About / Trust","ℹ️ About / Trust"],["Privacy / Terms","Privacy / Terms"],["Data aur rules","Data and rules"],
 ["Official Mayur Cash — Telegram Mini App","Official Mayur Cash — Telegram Mini App"],
 ["Official Bot","Official Bot"],
 ["Official Channel","Official Channel"],
