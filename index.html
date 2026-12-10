@@ -2168,6 +2168,10 @@ h3{font-size:12.5px;margin:0 0 4px}
 
 /* ===== Home bottom info: note+update+streak/level sabse niche, fresh halka compact ===== */
 #view-home>#homeBottomInfo{order:99}
+#view-home>#homeVideoGuide{order:98}
+.videoguide{display:flex;gap:12px;align-items:center;cursor:pointer;text-align:left;width:100%}
+.videoguide img{width:112px;height:63px;object-fit:cover;border-radius:12px;flex:0 0 auto;border:1.5px solid #16a34a}
+.videoguide .vgplay{width:44px;height:44px;border-radius:50%;background:#ff0000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto}
 @media(min-width:1024px){#view-home>#homeBottomInfo{grid-column:1/-1}}
 .homebottominfo{background:#ffffff!important;color:#17251b;padding:9px 10px 10px;border-radius:13px}
 .homebottominfo .heronote{color:#7a8a7e;font-size:10px;font-weight:500;line-height:1.35;margin:0;letter-spacing:.1px}
@@ -2687,7 +2691,8 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="muted small">Updates, guides aur naye games ki khabar</div></div><span style="color:var(--gold);font-weight:900">›</span></div>
  </button>
  <div class="trustfoot">🛡️ Official Mayur Cash — Telegram Mini App<br><span class="handle" data-no-i18n>@GamingHubOfficialBot</span> • <span class="handle" data-no-i18n>@GamingHubOfficialChannel</span><br>Powered by Telegram Bot API</div>
- <div class="card homebottominfo" id="homeBottomInfo">
+  <div class="card videoguide" id="homeVideoGuide" role="button" tabindex="0" aria-label="Video Guide dekho" onclick="openVideoGuide()" onkeydown="if(event.key==='Enter')openVideoGuide()"><img src="https://i.ytimg.com/vi/OpM5BYO0D7Y/hqdefault.jpg" alt="" loading="lazy" data-no-i18n><span class="grow"><b>▶️ Video Guide — Saare Features</b><div class="muted small">YouTube par poora guide dekho</div></span><span class="vgplay" aria-hidden="true">▶</span></div>
+<div class="card homebottominfo" id="homeBottomInfo">
  <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
  <button class="heroupd" id="heroUpdateStrip" onclick="heroUpdateTap()" aria-label="Diamond Redeem update">
   <span class="huicon" id="heroUpdIcon" aria-hidden="true">💎</span>
@@ -3174,6 +3179,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="tx" style="cursor:pointer" onclick="show('wallet')"><span><span class="wicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect class="wcard" x="6" y="2.4" width="12" height="6.2" rx="1.8"/><rect class="wstripe" x="6" y="4.4" width="12" height="1.5"/><rect class="wbody" x="2.8" y="7" width="18.4" height="12.6" rx="3.2"/><path class="wfold" d="M3.6 10.3h16.8" fill="none"/><path class="wpocket" d="M14 11.2h7.2v4.7H14a2.35 2.35 0 0 1 0-4.7Z"/><circle class="wcoin" cx="17.4" cy="13.55" r="1.55"/></svg></span>Wallet</span><span><b class="coinBal">0 Mayur Coin</b> ›</span></div>
   <div class="tx" style="cursor:pointer" onclick="openAppSettings('profile')"><span>⚙️ App Settings</span><span>›</span></div>
   <div class="tx" style="cursor:pointer" onclick="show('profilesettings')"><span>👤 Profile Settings</span><span>›</span></div>
+  <div class="tx" style="cursor:pointer" onclick="openVideoGuide()"><span>▶️ Video Guide — Saare Features</span><span>›</span></div>
   <div class="tx" style="cursor:pointer" onclick="show('help')"><span>❓ Help / FAQ</span><span>›</span></div>
   <div class="tx" style="cursor:pointer" onclick="openSupport()"><span>Support</span><span>›</span></div></div>
  <button class="btn" onclick="show('referral')">👥 Refer &amp; Earn</button>
@@ -3328,6 +3334,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
 
 <!-- HELP / FAQ + SUPPORT -->
 <section id="view-help" class="view"><h2>❓ Help / FAQ</h2><p class="muted">Aam sawaalon ke jawab — phir bhi dikkat ho to support se baat karo</p>
+ <div class="card videoguide" role="button" tabindex="0" aria-label="Video Guide dekho" onclick="openVideoGuide()" onkeydown="if(event.key==='Enter')openVideoGuide()"><img src="https://i.ytimg.com/vi/OpM5BYO0D7Y/hqdefault.jpg" alt="" loading="lazy" data-no-i18n><span class="grow"><b>▶️ Video Guide — Saare Features</b><div class="muted small">YouTube par poora guide dekho</div></span><span class="vgplay" aria-hidden="true">▶</span></div>
  <div class="card faq">
   <details><summary>Mayur Coins kya hain? Cash milega?</summary><p class="muted small">Mayur Coin sirf app ke non-cash promotional points hain. Cash, deposit, betting ya withdrawal nahi hai. 💎 Diamond Redeem Level 50 par, 🪖 UC Exchange (PUBG + BGMI) Level 50 par aur 💵 Dollar Exchange Level 100 par khulega — teeno abhi Coming Soon hain, koi rate ka vaada nahi hai.</p></details>
   <details><summary>Tasks locked kyun dikh rahe hain?</summary><p class="muted small">Pehle Telegram channel join karo, phir Tasks page par Verify Join dabao. Verify hote hi saare tasks active ho jayenge.</p></details>
@@ -3469,6 +3476,8 @@ function openExternal(url, opts){
   if (!w && !opts.keepPage) window.location.href = url;
   return !!w;
 }
+const VIDEO_GUIDE_URL='https://youtu.be/OpM5BYO0D7Y';
+function openVideoGuide(){ haptic('light'); openExternal(VIDEO_GUIDE_URL,{tryBrowser:true}); }
 function haptic(style){
   try{ if (inTelegram && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(style || 'light');
        else if (navigator.vibrate) navigator.vibrate(12); }catch(e){}
@@ -10436,7 +10445,7 @@ const I18N = [
 ["🏅 Achievements","🏅 Achievements"],
 ["Asli milestones poore karo, badge khulega — phir ek baar Mayur Coin claim karo.","Complete real milestones to unlock badges — then claim Mayur Coin once."],
 ["Achievements load ho rahe hain…","Loading achievements…"],
-["❓ Help / FAQ","❓ Help / FAQ"],
+["❓ Help / FAQ","❓ Help / FAQ"],["▶️ Video Guide — Saare Features","▶️ Video Guide — All Features"],["YouTube par poora guide dekho","Watch the full guide on YouTube"],
 ["Aam sawaal aur support","Common questions and support"],
 ["Aam sawaalon ke jawab — phir bhi dikkat ho to support se baat karo","Answers to common questions — still stuck? Talk to support"],
 ["Mayur Coins kya hain? Cash milega?","What are Mayur Coins? Will I get cash?"],
