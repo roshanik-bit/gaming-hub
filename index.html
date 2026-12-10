@@ -2492,11 +2492,11 @@ body[data-main="1"] .topstrip .setbtn,body[data-main="1"] .topstrip .spacer{disp
  .achgrid,.shopgrid{align-items:stretch}
  .achgrid>*,.shopgrid>*{height:100%;box-sizing:border-box}
 }
-/* ===== Hero Watch (photo 2026-12-10): upar right corner eye/play ===== */
+/* ===== Hero Watch (photo 2026-12-10): upar right corner, laal YouTube play logo ===== */
 .herowatch{flex:none;align-self:flex-start;margin-left:auto;border:1.5px solid #16a34a;background:#f0fdf4;color:#14532d;cursor:pointer;font:inherit;border-radius:14px;padding:5px 8px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:52px;min-height:48px;box-shadow:0 4px 12px rgba(22,163,74,.18)}
 .herowatch svg{width:28px;height:20px;display:block}
-.herowatch .hweye{fill:none;stroke:#14532d;stroke-width:2;stroke-linejoin:round}
-.herowatch .hwplay{fill:#ff0000}
+.herowatch .hwyt{fill:#ff0000}
+.herowatch .hwplay{fill:#ffffff}
 .herowatch span{font-size:10px;font-weight:700;line-height:1.1;letter-spacing:.2px}
 .herowatch:active{transform:scale(.96)}
 .herowatch:focus-visible{outline:3px solid #f5c542;outline-offset:2px}
@@ -2650,7 +2650,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <img class="herologo" src="mayur-cash-logo.png" alt="Mayur Cash logo" data-no-i18n>
   <div class="heromain"><div class="small" id="heroTitle" data-no-i18n><span class="gc-word"><span class="gc-gold">Mayur</span> <span class="gc-cash">Cash</span></span></div><h1 id="heroTagline">Play games. Earn coins. 🎁</h1>
   <p class="herosub">Dost bulao, dono ko Mayur Coin pao</p></div>
-  <button class="herowatch" type="button" onclick="openVideoGuide()" aria-label="Watch — YouTube par Video Guide dekho" title="Watch Video Guide"><svg viewBox="0 0 32 22" aria-hidden="true"><path class="hweye" d="M2 11C6 4.5 11 1.8 16 1.8S26 4.5 30 11c-4 6.5-9 9.2-14 9.2S6 17.5 2 11Z"/><path class="hwplay" d="M13.5 6.8v8.4L21 11Z"/></svg><span data-no-i18n>Watch</span></button>
+  <button class="herowatch" type="button" onclick="openVideoGuide()" aria-label="Watch — YouTube par Video Guide dekho" title="Watch Video Guide"><svg viewBox="0 0 32 22" aria-hidden="true"><rect class="hwyt" x="1" y="2" width="30" height="18" rx="5"/><path class="hwplay" d="M13 6.5v9l8-4.5Z"/></svg><span data-no-i18n>Watch</span></button>
  </div>
  <div class="heroorange">
   <div id="homeMileStrip"></div>
@@ -4530,7 +4530,7 @@ async function requestSmsOtp(){ const n=document.getElementById('smsOtpNote');
   getTelegramOtpCode(); }
 function getTelegramOtpCode(){ openExternal('https://t.me/'+BOT_USERNAME,{telegram:true,keepPage:true});
   const n=document.getElementById('smsOtpNote');
-  if(n) n.textContent=L('Bot khul gaya — wahan /login bhejo ya 📱 App Login Code dabao, code yahan daalo.','Bot opened — send /login or tap 📱 App Login Code there, then enter the code here.'); }
+  if(n) n.textContent=L('Bot khul gaya — wahan /login bhejo, code yahan daalo.','Bot opened — send /login there, then enter the code here.'); }
 async function submitOtpBotCode(){
   const inp=document.getElementById('otpBotCode'), err=document.getElementById('otpBotCodeErr');
   const code=(inp&&inp.value||'').trim().toUpperCase(); if(!code) return;
@@ -4639,8 +4639,8 @@ function tgLoginWaitHtml(){
     + '<button type="button" class="tgmini" onclick="tgLoginCopyStart()">📋 '
     + L('Start code copy karo','Copy start code') + '</button></div>'
     + '<div style="margin-top:11px">' + L(
-      'Ya bot mein <b>📱 App Login Code</b> button / <b>/login</b> dabakar code lo aur yahan daalo:',
-      'Or get a code from the bot via <b>📱 App Login Code</b> / <b>/login</b> and enter it here:')
+      'Ya bot mein <b>/login</b> bhejkar code lo aur yahan daalo:',
+      'Or send <b>/login</b> to the bot, get a code and enter it here:')
     + '</div><div class="tgrow"><input id="tgBotCode" class="tgcodein" maxlength="12" '
     + 'placeholder="MAYUR-XXXX" autocomplete="one-time-code" autocapitalize="characters">'
     + '<button type="button" class="tgmini" onclick="submitBotCode()">✅ '
