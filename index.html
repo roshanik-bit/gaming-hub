@@ -3103,6 +3103,70 @@ body.noanim .getpill,body.noanim .twget,body.noanim .homeaurgrid .gamecard::afte
  .homeaurgrid .gamecard{grid-template-columns:44px minmax(0,1fr) 56px}
  .homeaurgrid .gamecard::after{width:56px;min-width:56px;max-width:56px;
   min-height:30px;height:30px;font-size:11px;padding:3px 5px}}
+
+/* ===== Pura analysis final (owner 2026-12-10 raat) =====
+   Note: hidden_files/ANALYSIS-NOTE-2026-12-10-night.md
+   Light brightness kam: gehra mint-teal-peacock background, tinted card
+   (pure safed nahi). Colourful mystery combination: green=action,
+   gold=reward, red-orange=Get/icon, purple=mystery, teal/blue=info. */
+html[data-theme="light"] body{
+ background:
+  radial-gradient(720px 400px at 8% -6%,rgba(13,148,136,.42),transparent 62%),
+  radial-gradient(660px 360px at 94% 2%,rgba(245,158,11,.34),transparent 60%),
+  radial-gradient(620px 460px at 88% 108%,rgba(124,58,237,.20),transparent 65%),
+  radial-gradient(560px 420px at 4% 104%,rgba(2,132,199,.22),transparent 65%),
+  linear-gradient(180deg,#c9ecd9,#b7e3cc 52%,#a8dcbf)!important;
+ background-attachment:fixed;color:#123524}
+html[data-theme="light"] .card,html[data-theme="light"] .taskwallrow,
+html[data-theme="light"] .gamecard,html[data-theme="light"] .blogcard,
+html[data-theme="light"] .walletstrip,html[data-theme="light"] .homebottominfo,
+html[data-theme="light"] .morebox{
+ background:linear-gradient(160deg,#f4fbf2,#e2f4e4 70%,#d9f0e6)!important;
+ border:1.5px solid rgba(13,148,136,.5)!important;color:#123524!important;
+ box-shadow:0 8px 20px rgba(6,80,60,.16),inset 0 1px 0 rgba(255,255,255,.75),
+  inset 0 0 0 1px rgba(245,197,66,.18)!important}
+html[data-theme="light"] .hero{
+ background:linear-gradient(135deg,#eef9e9,#d9f2df 55%,#fdeec9)!important;
+ border:1.5px solid rgba(245,158,11,.7)!important}
+html[data-theme="light"] .bottomnav{background:rgba(232,248,236,.94)!important;
+ border:1.5px solid rgba(13,148,136,.5)!important}
+html[data-theme="light"] .bottomnav button.active{
+ background:linear-gradient(180deg,#fde68a,#a7e8c3)!important;color:#065f46!important}
+html[data-theme="light"] .muted{color:#3d5c4a!important}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{
+ background:#f2faf0!important;color:#123524!important}
+/* Colourful mystery accents — dono theme */
+.view>h2::before,.view .secTitle::before{
+ background:linear-gradient(180deg,#10d98a,#0ea5a4,#7c3aed,#f59e0b)!important;
+ box-shadow:0 0 9px rgba(124,58,237,.45)}
+.reward,.rewardpill{background:linear-gradient(90deg,#fef3c7,#fde68a)!important;
+ color:#92400e!important;border:1.5px solid rgba(245,158,11,.75)!important;
+ box-shadow:0 3px 10px rgba(245,158,11,.35)}
+html[data-theme="dark"] .reward,html[data-theme="dark"] .rewardpill{
+ background:linear-gradient(90deg,rgba(245,197,66,.28),rgba(245,158,11,.2))!important;
+ color:#fde68a!important}
+.mysterycard,.chestcard,.vaultcard,.secretcard{
+ border:1.5px solid rgba(167,139,250,.8)!important;
+ box-shadow:0 0 16px rgba(124,58,237,.35),inset 0 0 0 1px rgba(245,197,66,.25)!important}
+html[data-theme="light"] .mysterycard,html[data-theme="light"] .chestcard,
+html[data-theme="light"] .vaultcard,html[data-theme="light"] .secretcard{
+ background:linear-gradient(150deg,#f3efff,#e6f7ec 65%,#fdf3d7)!important}
+html[data-theme="dark"] body{
+ background:
+  radial-gradient(760px 420px at 8% -8%,rgba(16,217,138,.22),transparent 62%),
+  radial-gradient(680px 380px at 96% 0%,rgba(124,58,237,.20),transparent 60%),
+  radial-gradient(620px 460px at 50% 112%,rgba(2,132,199,.16),transparent 65%),
+  linear-gradient(180deg,#0a2418,#06170f 58%,#04120c)!important;
+ background-attachment:fixed}
+/* Size santulan: Tasks button/column halka chota, card compact */
+#view-tasks .card.task{padding:11px 12px!important}
+#view-tasks .card.task>div:last-child{flex:0 0 94px;width:94px;min-width:94px}
+#view-tasks .card.task .btn{min-height:38px;padding:6px 5px;font-size:12px}
+#view-tasks .card.task .reward{padding:4px 6px;font-size:12px;margin-bottom:6px}
+@media(max-width:380px){
+ #view-tasks .card.task>div:last-child{flex-basis:86px;width:86px;min-width:86px}}
+.view>h2{font-size:17px}
+.card{padding:14px}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -11050,6 +11114,9 @@ document.addEventListener('keydown',e=>{
 // ===== LANGUAGE (Hinglish / English) =====
 // Dictionary keyed by the original Hinglish string: [hinglish, english]
 const I18N = [
+["📱 Mobile Code se Login","📱 Login with Mobile Code"],
+["✈️ Telegram se Code Lo","✈️ Get Code from Telegram"],
+["✅ Login Karo","✅ Login"],
 ["Mayur Cash — Khelo, Tasks Karo, Mayur Coins Kamao","Mayur Cash — Play, Complete Tasks, Earn Mayur Coins"],
 ["Browser ho ya Telegram — ek hi account, ek hi balance, saare games aur rewards dono jagah same.","Browser or Telegram — one account, one balance, all games and rewards the same in both places."],
 ["🎮 Free Fire, PUBG, BGMI, Ludo aur Snake","🎮 Free Fire, PUBG, BGMI, Ludo and Snake"],
