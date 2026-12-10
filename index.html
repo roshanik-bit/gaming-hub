@@ -1639,11 +1639,7 @@ h3{font-size:13.5px;font-weight:750;letter-spacing:-.005em}
 #view-home>.homeaurhead{order:3}
 #view-home>.homeaursub{order:4}
 #view-home>.homeaurgrid{order:5}
-#view-home>#homeProgress{order:6}
 #view-home>#announcementBanner{order:7}
-#view-home>#growthHome{order:8}
-#view-home>#mysteryTrail{order:9}
-#view-home>#miningHome{order:10}
 #view-home>#pollHome{order:11}
 #view-home>#homeDollarStrip{order:12}
 #view-home>#dollarBanner{order:13}
@@ -2210,7 +2206,7 @@ input,select,textarea{padding:8px 10px;font-size:12.5px}
  #view-home>#announcementBanner{margin-top:15px}
  #view-home>.trustfoot{margin-top:15px}
  #view-home>#homeBottomInfo{margin-top:15px}
- #growthHome>.card,#homeProgress>.card,#mysteryTrail>.card,#miningHome>.card,#pollHome>.card{margin-top:0}
+ #pollHome>.card{margin-top:0}
  .hometileshead{margin-top:0;margin-bottom:10px}
 }
 @media(min-width:1024px){#view-home.active{gap:18px}#view-home>*{margin-top:0}}
@@ -2270,6 +2266,13 @@ html[data-theme="dark"] .authcard{background:#fff;color:#14251a}
 .authnote{text-align:center;color:#8aa393;font-size:11px;margin:12px 0 2px}
 .apkemailnote{display:none!important}
 .authshowlogoimg{width:150px;height:150px;object-fit:cover;border-radius:36px;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+/* Tasks fresh: asli tasks upar, compact, kam text */
+#view-tasks>h2{margin:6px 0 10px}
+#view-tasks .card{padding:10px 12px}
+#view-tasks .miningiconwrap{width:54px;height:54px;flex-basis:54px}
+#view-tasks .miningicon{width:46px;height:46px}
+#view-tasks .miningpick{font-size:22px}
+#view-tasks #promoCard .btn{padding:10px 12px}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -2405,8 +2408,6 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
   <span class="wsmain"><b>Dollar Exchange</b><span class="muted small" id="homeDollarSub">USD Balance $0.00 • Coming Soon</span></span>
   <span class="wsconvert" id="homeDollarBadge">🔒 Level 100</span><span class="wschev" aria-hidden="true">›</span>
  </button>
- <div id="growthHome"></div>
- <div id="homeProgress"></div>
  <div class="hero">
  <div class="herotop">
   <img class="herologo" src="mayur-cash-logo.png" alt="Mayur Cash logo" data-no-i18n>
@@ -2420,11 +2421,9 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  </div>
  </div>
 
- <div id="mysteryTrail"></div>
  <div class="annbanner" id="announcementBanner" style="display:none" role="status"><span class="annicon">📣</span><span class="grow"><b>Announcement</b><span class="anntext" id="announcementText" data-no-i18n></span></span></div>
 
  <div id="pollHome"></div>
- <div id="miningHome"></div>
  <h2 class="homeaurhead">Aur Games</h2><p class="muted homeaursub">Apna game chuno</p>
  <div class="grid2 homeaurgrid">
   <button class="card gamecard" onclick="show('teenpatti')"><div class="thumb tp">🃏<span class="statuschip free" data-no-i18n>FREE</span></div><b>Teen Patti</b><div class="muted small">Free practice only</div></button>
@@ -2598,32 +2597,20 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="card"><h3>Redeem History</h3><p class="muted">Abhi koi redeem history nahi hai.</p></div></section>
 
 <!-- TASKS -->
-<section id="view-tasks" class="view"><h2>✅ Tasks to do 👋</h2><p class="muted">Tasks complete karo, Mayur Coins kamao. Reward backend dega, duplicate nahi milega.</p>
- <div id="miningTasks"></div>
+<section id="view-tasks" class="view"><h2>✅ Tasks</h2>
  <div class="card joincard" id="joinCard">
-  <span class="glowbadge">📣 SABSE PEHLE YE KARO</span>
+  <span class="glowbadge">📣 +50 Mayur Coin</span>
   <h3 style="margin-top:5px">Pehle Channel Join Karo <span class="reward">+50 <span class="cicon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="cbody" cx="12" cy="12" r="10"/><circle class="cring" cx="12" cy="12" r="7.6"/><g class="cpeacock"><ellipse class="cfeather" cx="12" cy="7.4" rx="1.65" ry="3.1" transform="rotate(-52 12 13.6)"/><ellipse class="cfeather" cx="12" cy="7.4" rx="1.65" ry="3.1" transform="rotate(-26 12 13.6)"/><ellipse class="cfeather" cx="12" cy="7.4" rx="1.65" ry="3.1"/><ellipse class="cfeather" cx="12" cy="7.4" rx="1.65" ry="3.1" transform="rotate(26 12 13.6)"/><ellipse class="cfeather" cx="12" cy="7.4" rx="1.65" ry="3.1" transform="rotate(52 12 13.6)"/><circle class="ceye" cx="7.1" cy="9.7" r=".85"/><circle class="ceye" cx="9.3" cy="7.6" r=".85"/><circle class="ceye" cx="12" cy="6.9" r=".9"/><circle class="ceye" cx="14.7" cy="7.6" r=".85"/><circle class="ceye" cx="16.9" cy="9.7" r=".85"/><path class="cpbody" d="M9.6 16.8c.4-2.5 1.6-4 3.4-4.6.5-1.5 1.4-2.6 2.7-3.2l.7 1.1c-1 .5-1.6 1.3-1.9 2.4 1 .5 1.5 1.4 1.4 2.6-.1 1.6-1.5 2.7-3.2 2.7-1.4 0-2.7-.8-3.1-2Z"/><circle class="cphead" cx="16.4" cy="8.6" r="1.05"/><path class="cpcrest" d="M16.4 7.6V6.2M15.7 7.8l-.8-1.2M17.1 7.8l.8-1.2"/></g><ellipse class="cshine" cx="8.2" cy="6.4" rx="3.4" ry="1.5" transform="rotate(-32 8.2 6.4)"/><path class="cspark" d="M18.6 2.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span></span></h3>
-  <div class="muted small" id="joinStatus">Channel join + verify karte hi baaki saare tasks active ho jayenge. Bina join kiye tasks locked rahenge 🔒</div>
+  <div class="muted small" id="joinStatus">Join + verify karo, tasks khul jayenge 🔒</div>
   <div class="stepbtns">
    <button class="btn" id="joinBtn" onclick="joinChannel()"><span class="stepnum">1</span>Join Channel</button>
    <button class="btn secondary" id="verifyBtn" onclick="verifyChannel()"><span class="stepnum">2</span>Verify Join</button>
   </div>
-  <div class="muted small" style="margin-top:7px">🤖 Bot ko <b>/start</b> karne par bhi naye tasks aur updates milenge — @GamingHubOfficialBot</div>
   <div class="muted small" id="joinDemoNote" style="display:none;margin-top:4px">👀 DEMO preview: design dekhne ke liye hai — asli channel verification backend live hone ke baad hogi, abhi koi fake verified ya reward nahi milega.</div>
  </div>
- <div class="card mystery" id="promoCard"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE Mayur Coin</span></div>
-  <p class="muted small" style="margin:4px 0 8px">Channel par mile promo code yahan daalo — 50/100/150/200 Mayur Coin tak mil sakta hai. Har ghante channel par naya code post hota hai, jaldi redeem karo!</p>
-  <div id="promoTimer" data-no-i18n style="display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px"></div>
-  <div class="linkrow"><input id="promoCode" placeholder="Promo code daalo (jaise MAYUR-XXXXXX)" style="text-transform:uppercase" autocomplete="off" oninput="validatePromoBtn()"><button class="btn smallbtn claimed lockedbtn" id="promoBtn" onclick="redeemPromo()" disabled aria-disabled="true">Redeem</button></div>
-  <button class="btn" style="width:100%;margin:10px 0 2px;padding:13px 12px;font-size:14px;background:linear-gradient(90deg,var(--btn-from),var(--btn-to));box-shadow:0 10px 24px #0aa66e55" onclick="openPromoChannel()">🎟️ Get Promo Code — Channel se lao</button></div>
- <div id="growthTasks"></div>
- <div id="linkGameTasks"></div>
- <div id="dailyTargetTasks"></div>
- <div id="dailyMissionsTasks"></div>
- <div id="eventsBox"></div>
- <div id="seasonBox"></div>
- <div id="squadBox"></div>
  <div id="taskList"></div>
+ <div id="linkGameTasks"></div>
+ <div id="dailyMissionsTasks"></div>
  <div class="lockedwrap" id="quizWrap"><div class="card" id="quizCard"><h3>❓ Daily Quiz</h3><p id="quizQ" class="muted">Quiz load karne ke liye button dabao.</p><div id="quizOpts"></div>
  <button class="btn secondary" id="quizBtn" onclick="loadQuiz()">Quiz shuru karo (+40 Mayur Coin)</button></div>
  <div class="tasklock" id="quizLock"><div><div class="lock">🔒</div><b class="small">Channel join karne ke baad active hoga</b></div></div></div>
@@ -2662,6 +2649,15 @@ document.getElementById('authGate').classList.add('show');}catch(e){}</script>
  <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Ek segment <b style="color:var(--gold)">? Mystery</b> hai — wahan ruka to surprise! Result backend decide karega.</p>
  <button class="btn" id="spinBtn" onclick="spin()">Spin now</button>
  <div class="muted small" id="spinTokenInfo" style="margin-top:7px"></div></div>
+ <div id="miningTasks"></div>
+ <div class="card mystery" id="promoCard"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE Mayur Coin</span></div>
+  <div id="promoTimer" data-no-i18n style="display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px"></div>
+  <div class="linkrow"><input id="promoCode" placeholder="MAYUR-XXXXXX" style="text-transform:uppercase" autocomplete="off" oninput="validatePromoBtn()"><button class="btn smallbtn claimed lockedbtn" id="promoBtn" onclick="redeemPromo()" disabled aria-disabled="true">Redeem</button></div>
+  <button class="btn" style="width:100%;margin:10px 0 2px;padding:13px 12px;font-size:14px;background:linear-gradient(90deg,var(--btn-from),var(--btn-to));box-shadow:0 10px 24px #0aa66e55" onclick="openPromoChannel()">🎟️ Code Lao</button></div>
+ <div id="growthTasks"></div>
+ <div id="eventsBox"></div>
+ <div id="seasonBox"></div>
+ <div id="squadBox"></div>
  <div class="card catlinkcard" data-cat-card="offers"><h3>🎁 Offers</h3><div class="muted small">Admin ke diye hue khaas offers</div><div class="dlwrap" data-cat-links="offers"></div></div>
  <button class="card mystery" style="width:100%;text-align:left;cursor:pointer;color:var(--text)" onclick="show('referral')">
   <div class="row"><div class="chestbox" style="background:linear-gradient(135deg,#065f46,#0aa66e)">👥</div>
@@ -3397,11 +3393,11 @@ function featureOn(key){
   return !f || f[key] !== false;
 }
 const FEATURE_ELEMENTS = {
-  mining:['miningHome','miningTasks'], spin:['spinCard'], quiz:['quizWrap'],
+  mining:['miningTasks'], spin:['spinCard'], quiz:['quizWrap'],
   chest:['chestCard'], checkin:['checkinCard'], promo:['promoCard'],
   poll:['pollHome'], tournament:['eventsBox'], season_pass:['seasonBox'],
   squad:['squadBox'], shop:['shopCard'], gift:['giftBox'],
-  leaderboard:['leaderboardCard'], mystery_trail:['mysteryTrail'],
+  leaderboard:['leaderboardCard'], 
   download:['downloadCardHome'], dollar:[], // Dollar Exchange hamesha visible (owner rule)
   diamond:['walletDiamondCard','diamondGateCard'],
   uc:['walletUcCard','ucGateCard'], snake:['homeFallbackTile'] };
@@ -3638,7 +3634,6 @@ function applyInterfaceConfig(cfg, force){
   }
   const sec=(cfg.sections&&typeof cfg.sections==='object')?cfg.sections:{};
   const showSec=(id,on)=>{ const el=document.getElementById(id); if(el) el.style.display=on?'':'none'; };
-  showSec('miningHome', sec.mining!==false && (typeof featureOn!=='function'||featureOn('mining')));
   showSec('miningTasks', sec.mining!==false && (typeof featureOn!=='function'||featureOn('mining')));
   showSec('leaderboardCard', sec.leaderboard!==false && (typeof featureOn!=='function'||featureOn('leaderboard')));
   showSec('pollHome', sec.poll!==false && (typeof featureOn!=='function'||featureOn('poll')));
@@ -5061,7 +5056,7 @@ function paintMiningTimes(){
   document.querySelectorAll('[data-mining-bar]').forEach(el=>{ el.style.width = pct + '%'; });
 }
 function renderMining(){
-  [['miningHome',false],['miningTasks',false],['miningPage',true]].forEach(([id,big])=>{
+  [['miningTasks',false],['miningPage',true]].forEach(([id,big])=>{
     const el = document.getElementById(id); if (el) el.innerHTML = miningCardHtml(big); });
   try{ applyI18n(document.getElementById('view-home')); applyI18n(document.getElementById('view-tasks')); applyI18n(document.getElementById('view-mining')); }catch(e){}
   paintMiningTimes();
@@ -6029,7 +6024,7 @@ function updateJoinCard(){
   if (state.channelJoined){
     st.innerHTML='✅ <b>Verified User!</b> Saare tasks active ho gaye hain — ab coins kamao 🎉';
     claimBtn(jb, '✅ Verified User'); claimBtn(vb, '✅ Verified User');
-    const jc=document.getElementById('joinCard'); if(jc) jc.classList.add('claimed-card');
+    const jc=document.getElementById('joinCard'); if(jc){ jc.classList.add('claimed-card'); jc.style.display='none'; }
   }
 }
 function requireChannel(){
@@ -8370,8 +8365,8 @@ function renderGrowth(){
     + L('Aaj ka Share Task','Today\'s Share Task') + '</h3><span class="reward" data-no-i18n>+'+sd.reward_fc+' Mayur Coin</span></div>'
     + '<p class="muted small" style="margin:6px 0 9px">'
     + (sd.claimed_today ? '✅ '+L('Aaj ka share task claim ho gaya. Kal phir share karo!','Today\'s share task claimed. Share again tomorrow!')
-       : L('Apna invite link share karo. Aaj koi dost tumhare link se join kare to +'+sd.reward_fc+' Mayur Coin claim hoga. (Share: '+(sd.shared_today?'✅':'⏳')+' • Aaj join: '+sd.referrals_today+')',
-           'Share your invite link. If a friend joins through it today, claim +'+sd.reward_fc+' Mayur Coin. (Shared: '+(sd.shared_today?'✅':'⏳')+' • Joined today: '+sd.referrals_today+')'))
+       : L('Dost aaj join kare to +'+sd.reward_fc+' Mayur Coin (Share: '+(sd.shared_today?'✅':'⏳')+' • Join: '+sd.referrals_today+')',
+           'Friend joins today: +'+sd.reward_fc+' Mayur Coin (Shared: '+(sd.shared_today?'✅':'⏳')+' • Joined: '+sd.referrals_today+')'))
     + '</p>'
     + (sd.claimed_today ? '<button class="btn claimed" disabled>✅ Claimed</button>'
        : '<button class="btn" onclick="shareReferralTask(this)">📤 '+L('Link Share Karo + Claim','Share Link + Claim')+'</button>')
@@ -8400,8 +8395,6 @@ function renderGrowth(){
         +' onclick="claimContestPrize()">🏆 '+L('Pichhle hafte ka prize claim karo','Claim last week\'s prize')
         +' — Rank #'+ct.my_prize.rank+' • +'+Number(ct.my_prize.prize).toLocaleString('en-IN')+' Mayur Coin</button>' : '')
     + '</div>';
-  const home=document.getElementById('growthHome');
-  if(home) home.innerHTML = ch.joined ? contestHtml : joinHtml;
   const tasks=document.getElementById('growthTasks');
   if(tasks) tasks.innerHTML = shareHtml;
   const refer=document.getElementById('growthRefer');
@@ -10648,7 +10641,7 @@ const I18N = [
 ["✅ Tasks to do 👋","✅ Tasks to do 👋"],
 ["Tasks complete karo, Mayur Coins kamao. Reward backend dega, duplicate nahi milega.","Complete tasks and earn Mayur Coins. The backend gives rewards; duplicates are not paid."],
 ["📣 SABSE PEHLE YE KARO","📣 DO THIS FIRST"],
-["Channel join + verify karte hi baaki saare tasks active ho jayenge. Bina join kiye tasks locked rahenge 🔒","As soon as you join + verify the channel, all other tasks will activate. Without joining, tasks stay locked 🔒"],
+["Join + verify karo, tasks khul jayenge 🔒","As soon as you join + verify the channel, all other tasks will activate. Without joining, tasks stay locked 🔒"],
 ["Join Channel","Join Channel"],
 ["Verify Join","Verify Join"],
 ["🤖 Bot ko","🤖 Send the bot"],
@@ -10855,7 +10848,7 @@ const I18N = [
 ["Channel par mile promo code yahan daalo aur Mayur Coin points pao. Code sirf kuch samay ke liye hota hai, jaldi redeem karo!","Enter the promo code from the channel here and get Mayur Coin points. Codes are valid for a short time, redeem quickly!"],
 ["Promo code daalo (jaise MAYUR-XXXXXX)","Enter promo code (like MAYUR-XXXXXX)"],
 ["📣 Channel par Code Dhundho","📣 Find the Code on the Channel"],
-["🎟️ Get Promo Code — Channel se lao","🎟️ Get Promo Code from Channel"],
+["🎟️ Code Lao","🎟️ Get Promo Code from Channel"],
 ["Channel wala promo code redeem karo","Redeem the channel promo code"],
 ["Har ghante channel par naya code aata hai — code daalo, free Mayur Coin pao ›","A new code drops on the channel every hour — enter it and get free Mayur Coin ›"],
 ["Pehle promo code daalo","Enter a promo code first"],
