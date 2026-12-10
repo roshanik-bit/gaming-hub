@@ -1,5 +1,5 @@
 // Mayur Cash service worker — app shell cache (mobile + desktop PWA)
-const CACHE = 'mayur-cash-v23';
+const CACHE = 'mayur-cash-v24';
 const SHELL = [
   './',
   './index.html',

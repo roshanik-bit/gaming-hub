@@ -2897,6 +2897,134 @@ html[data-theme="dark"] .dlstep{border-top-color:rgba(16,217,138,.2)!important;c
 html[data-theme="dark"] .lgstep{background:#0e2419!important;border-color:rgba(16,217,138,.35)!important;color:#f4fbf7!important}
 html[data-theme="dark"] .gamealtlink{color:#b7d3c4!important}
 html[data-theme="dark"] .card h2,html[data-theme="dark"] .card h3{color:#f4fbf7}
+
+/* ===== Beautiful premium theme polish (owner 2026-12-10) =====
+   Peacock green + gold, sab menu ek jaisa premium feel.
+   Light: fresh aurora + glassy safed card. Dark: gehra aurora,
+   glow border, halke taare (pehle se). Text rang wahi pakke —
+   safed-par-safed wala fix is layer se nahi tootta. */
+:root{--mayur-green:#0aa66e;--mayur-deep:#065f46;--mayur-mint:#10d98a;
+ --mayur-gold:#f5c542;--mayur-orange:#f59e0b;--mayur-ease:cubic-bezier(.22,.9,.3,1)}
+html{scroll-behavior:smooth}
+body{font-variant-numeric:tabular-nums}
+h2,h3{letter-spacing:.2px}
+.card,.hero,.taskwallrow,.gamecard,.morebox,.blogcard,.walletstrip,.homebottominfo{
+ transition:transform .18s var(--mayur-ease),box-shadow .18s var(--mayur-ease),border-color .18s}
+.btn{transition:transform .14s var(--mayur-ease),filter .15s,box-shadow .18s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible,summary:focus-visible{
+ outline:3px solid rgba(245,197,66,.85);outline-offset:2px}
+.progress{overflow:hidden}
+.progress i{background:linear-gradient(90deg,var(--mayur-orange),var(--mayur-gold),#ffe08a);
+ background-size:200% 100%;animation:mayurShine 2.6s linear infinite;
+ box-shadow:0 0 10px rgba(245,197,66,.55)}
+@keyframes mayurShine{from{background-position:0 0}to{background-position:200% 0}}
+.view.active{animation:mayurViewIn .28s var(--mayur-ease)}
+@keyframes mayurViewIn{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(hover:hover){
+ .card:hover,.taskwallrow:hover,.gamecard:hover{transform:translateY(-2px)}
+ .btn:hover{filter:brightness(1.06)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .progress i,.view.active{animation:none}
+ .card,.hero,.taskwallrow,.gamecard,.btn{transition:none}
+}
+body.noanim .progress i,body.noanim .view.active{animation:none}
+body.noanim .card,body.noanim .btn{transition:none}
+
+/* ---- Light: fresh aurora background ---- */
+html[data-theme="light"] body{
+ background:
+  radial-gradient(720px 380px at 12% -6%,rgba(16,217,138,.30),transparent 62%),
+  radial-gradient(640px 340px at 92% 4%,rgba(245,197,66,.26),transparent 60%),
+  radial-gradient(560px 420px at 50% 108%,rgba(10,166,110,.16),transparent 65%),
+  linear-gradient(180deg,#eafaf0,#dff5e6 55%,#d3efdd)!important;
+ background-attachment:fixed}
+html[data-theme="light"] .card,html[data-theme="light"] .taskwallrow,
+html[data-theme="light"] .gamecard,html[data-theme="light"] .blogcard,
+html[data-theme="light"] .walletstrip,html[data-theme="light"] .homebottominfo,
+html[data-theme="light"] .morebox{
+ background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(244,251,245,.94))!important;
+ border:1.5px solid rgba(22,163,74,.38)!important;
+ box-shadow:0 8px 22px rgba(6,95,70,.13),0 2px 6px rgba(6,95,70,.07),
+  inset 0 1px 0 #ffffff,inset 0 0 0 1px rgba(245,197,66,.14)!important;
+ border-radius:18px}
+html[data-theme="light"] .hero{
+ background:linear-gradient(135deg,#ffffff,#eef9f0 60%,#fff7dd)!important;
+ border:1.5px solid rgba(245,197,66,.65)!important;
+ box-shadow:0 12px 30px rgba(6,95,70,.16),0 0 0 1px rgba(16,217,138,.18),
+  inset 0 1px 0 #ffffff!important;border-radius:20px}
+html[data-theme="light"] .btn:not(.secondary):not(.claimed){
+ background:linear-gradient(90deg,#047857,#0aa66e 55%,#16c784)!important;color:#fff!important;
+ box-shadow:0 8px 18px rgba(10,166,110,.34),inset 0 1px 0 rgba(255,255,255,.35)!important;
+ border-radius:14px}
+html[data-theme="light"] .bottomnav{
+ background:rgba(255,255,255,.88)!important;backdrop-filter:blur(16px) saturate(1.4);
+ border:1.5px solid rgba(22,163,74,.35)!important;border-radius:22px;
+ box-shadow:0 14px 34px rgba(6,95,70,.22),inset 0 1px 0 #ffffff!important}
+html[data-theme="light"] .bottomnav button.active{
+ background:linear-gradient(180deg,#d9f6e5,#b9edcf)!important;color:#065f46!important;
+ box-shadow:inset 0 0 0 1.5px rgba(22,163,74,.45),0 4px 12px rgba(10,166,110,.22)}
+html[data-theme="light"] input:focus,html[data-theme="light"] select:focus,
+html[data-theme="light"] textarea:focus{
+ border-color:#0aa66e!important;box-shadow:0 0 0 3px rgba(16,217,138,.22)!important;outline:none}
+html[data-theme="light"] .sidebar{
+ background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(238,249,240,.94))!important;
+ box-shadow:8px 0 30px rgba(6,95,70,.14)}
+html[data-theme="light"] .avatar,html[data-theme="light"] .profilepic{
+ box-shadow:0 0 0 3px rgba(245,197,66,.55),0 8px 20px rgba(6,95,70,.22)}
+
+/* ---- Dark: gehra aurora + glow ---- */
+html[data-theme="dark"] body{
+ background:
+  radial-gradient(760px 420px at 10% -8%,rgba(16,217,138,.20),transparent 62%),
+  radial-gradient(680px 380px at 94% 2%,rgba(245,197,66,.13),transparent 60%),
+  radial-gradient(600px 460px at 50% 110%,rgba(10,166,110,.14),transparent 65%),
+  linear-gradient(180deg,#0a2418,#06170f 58%,#04120c)!important;
+ background-attachment:fixed}
+html[data-theme="dark"] .card,html[data-theme="dark"] .taskwallrow,
+html[data-theme="dark"] .gamecard,html[data-theme="dark"] .blogcard,
+html[data-theme="dark"] .walletstrip,html[data-theme="dark"] .homebottominfo{
+ border-radius:18px;
+ box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 16px rgba(16,217,138,.15),
+  inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(245,197,66,.12)!important}
+html[data-theme="dark"] .hero{border-radius:20px}
+html[data-theme="dark"] .btn:not(.secondary):not(.claimed){
+ background:linear-gradient(90deg,#047857,#0aa66e 55%,#10d98a)!important;color:#ffffff!important;
+ font-weight:900;
+ box-shadow:0 8px 20px rgba(16,217,138,.30),0 0 14px rgba(16,217,138,.22),
+  inset 0 1px 0 rgba(255,255,255,.4)!important;border-radius:14px}
+html[data-theme="dark"] .bottomnav{
+ background:rgba(6,23,15,.88)!important;backdrop-filter:blur(16px) saturate(1.4);
+ border-radius:22px;
+ box-shadow:0 14px 36px rgba(0,0,0,.6),0 0 18px rgba(16,217,138,.20),
+  inset 0 1px 0 rgba(255,255,255,.08)!important}
+html[data-theme="dark"] .bottomnav button.active{
+ background:linear-gradient(180deg,rgba(16,217,138,.30),rgba(16,217,138,.14))!important;
+ color:#a7f3d0!important}
+html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus{
+ border-color:rgba(16,217,138,.8)!important;
+ box-shadow:0 0 0 3px rgba(16,217,138,.20),0 0 14px rgba(16,217,138,.18)!important;outline:none}
+html[data-theme="dark"] .avatar,html[data-theme="dark"] .profilepic{
+ box-shadow:0 0 0 3px rgba(245,197,66,.5),0 0 22px rgba(16,217,138,.35)}
+html[data-theme="dark"] ::selection{background:#f5c542;color:#2a1503}
+
+/* Section heading accent — sab menu me ek jaisa */
+.view>h2,.view .secTitle{position:relative;padding-left:12px}
+.view>h2::before,.view .secTitle::before{content:"";position:absolute;left:0;top:12%;
+ width:4px;height:76%;border-radius:99px;
+ background:linear-gradient(180deg,var(--mayur-mint),var(--mayur-gold));
+ box-shadow:0 0 8px rgba(16,217,138,.5)}
+/* Desktop scrollbar premium */
+@media(min-width:1024px){
+ ::-webkit-scrollbar{width:10px;height:10px}
+ ::-webkit-scrollbar-track{background:transparent}
+ ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#0aa66e,#065f46);
+  border-radius:99px;border:2px solid transparent;background-clip:content-box}
+}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
