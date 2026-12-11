@@ -4237,10 +4237,11 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="trustrow" style="cursor:pointer" onclick="openBot()"><span class="tic">🤖</span><div class="grow"><b>Official Bot</b><div class="muted small"><span class="handle" data-no-i18n>@GamingHubOfficialBot</span></div></div><span>›</span></div>
   <div class="trustrow" style="cursor:pointer" onclick="joinChannel()"><span class="tic">📣</span><div class="grow"><b>Official Channel</b><div class="muted small"><span class="handle" data-no-i18n>@MayurCash</span></div></div><span>›</span></div>
   <div class="trustrow" style="cursor:pointer" onclick="openPromoChannel()"><span class="tic">🎟️</span><div class="grow"><b>Free Mayur Coin Codes Channel</b><div class="muted small"><span class="handle" data-no-i18n>@FreeFCCodes</span></div></div><span>›</span></div>
+  <div class="trustrow" style="cursor:pointer" onclick="openWhatsAppChannel()"><span class="tic">💬</span><div class="grow"><b>WhatsApp Channel</b><div class="muted small"><span class="handle" data-no-i18n>MAYUR CASH</span></div></div><span>›</span></div>
   <div class="trustrow"><span class="tic">✈️</span><div class="grow"><b>Powered by Telegram Bot API</b><div class="muted small">Ye app Telegram ke andar Mini App ke roop mein chalta hai</div></div></div>
   <div class="trustrow"><span class="tic">🔐</span><div class="grow"><b>Secure Telegram Login</b><div class="muted small">Telegram se login secure hai — hum tumhara Telegram password kabhi nahi maangte</div></div></div>
   <div class="trustrow" style="cursor:pointer" onclick="show('privacy')"><span class="tic">📄</span><div class="grow"><b>Privacy / Terms</b><div class="muted small">Data aur rules</div></div><span>›</span></div>
-  <p class="muted small" style="margin:9px 0 0">⚠️ Sirf upar wale official bot aur channel par bharosa karo — milte-julte naam wala koi dusra bot ya channel nakli ho sakta hai.</p>
+  <p class="muted small" style="margin:9px 0 0">⚠️ Sirf upar wale official bot, channel aur WhatsApp par bharosa karo — milte-julte naam wala koi dusra bot ya channel nakli ho sakta hai.</p>
   <div class="tx"><span>App</span><b>Mayur Cash</b></div>
   <div class="tx"><span>Version</span><b data-no-i18n>v1.6</b></div>
   <p class="muted small" style="margin:7px 0 0">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p></div>
@@ -4490,6 +4491,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   </div>
   <p class="smnote" id="smNote">Mayur Coin non-cash points hain — paisa ya commission nahi.</p>
   <button type="button" class="smitem" onclick="closeSideMenu();joinChannel()"><span class="smic">📣</span><span class="smlabel">Official Channel</span><span class="smchev">›</span></button>
+  <button type="button" class="smitem" onclick="closeSideMenu();openWhatsAppChannel()"><span class="smic">💬</span><span class="smlabel">WhatsApp Channel</span><span class="smchev">›</span></button>
   <button type="button" class="smitem" onclick="sideMenuGo('privacy')"><span class="smic">📜</span><span class="smlabel">Rules</span><span class="smchev">›</span></button>
   <button type="button" class="smitem" onclick="closeSideMenu();openSupport()"><span class="smic">🎧</span><span class="smlabel">Customer Service</span><span class="smchev">›</span></button>
   <button type="button" class="smitem" onclick="sideMenuGo('profilesettings')"><span class="smic">👤</span><span class="smlabel">Profile Settings</span><span class="smchev">›</span></button>
@@ -4509,6 +4511,7 @@ try{ const _pr = new URLSearchParams(location.search).get('ref');
   if (_pr) localStorage.setItem('gh_pending_ref', _pr.slice(0,32)); }catch(e){}
 const CHANNEL_LINK = "https://t.me/MayurCash";
 const PROMO_CHANNEL_LINK = "https://t.me/FreeFCCodes";
+const WHATSAPP_CHANNEL_LINK = "https://whatsapp.com/channel/0029VbBv5LR47XeLL2Y0HX0j";
 
 const tg = window.Telegram && window.Telegram.WebApp;
 const initData = tg ? tg.initData : "";
@@ -6144,6 +6147,7 @@ let settingsReturn = 'home';
 function openAppSettings(from){ settingsReturn = from || 'home'; show('settings'); try{ renderInstallRow(); }catch(e){} }
 function goSettingsBack(){ show(settingsReturn || 'home'); }
 function openBot(){ openExternal('https://t.me/'+BOT_USERNAME, {telegram:true}); }
+function openWhatsAppChannel(){ openExternal(WHATSAPP_CHANNEL_LINK); }
 function renderProfileSettings(){
   const set=(id,txt)=>{const e=document.getElementById(id); if(e) e.textContent=txt;};
   const pn=document.getElementById('profileName'), pm=document.getElementById('profileMeta');
@@ -11884,12 +11888,12 @@ const I18N = [
 ["ℹ️ About / Trust","ℹ️ About / Trust"],["Privacy / Terms","Privacy / Terms"],["Data aur rules","Data and rules"],
 ["Official Mayur Cash — Telegram Mini App","Official Mayur Cash — Telegram Mini App"],
 ["Official Bot","Official Bot"],
-["Official Channel","Official Channel"],
+["Official Channel","Official Channel"],["WhatsApp Channel","WhatsApp Channel"],
 ["Powered by Telegram Bot API","Powered by Telegram Bot API"],
 ["Ye app Telegram ke andar Mini App ke roop mein chalta hai","This app runs inside Telegram as a Mini App"],
 ["Secure Telegram Login","Secure Telegram Login"],
 ["Telegram se login secure hai — hum tumhara Telegram password kabhi nahi maangte","Login via Telegram is secure — we never ask for your Telegram password"],
-["⚠️ Sirf upar wale official bot aur channel par bharosa karo — milte-julte naam wala koi dusra bot ya channel nakli ho sakta hai.","⚠️ Trust only the official bot and channel above — any other bot or channel with a similar name may be fake."],
+["⚠️ Sirf upar wale official bot, channel aur WhatsApp par bharosa karo — milte-julte naam wala koi dusra bot ya channel nakli ho sakta hai.","⚠️ Trust only the official bot and channel above — any other bot or channel with a similar name may be fake."],
 ["App","App"],
 ["Version","Version"],
 ["🔥 Free Fire UID","🔥 Free Fire UID"],
