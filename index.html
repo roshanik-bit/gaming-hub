@@ -3692,6 +3692,23 @@ body.apk-login #mobileOtpPanel{display:none!important}
 @media(max-width:380px){.posterslider{max-height:165px}.posterchip{font-size:10px}}
 body.noanim .postertrack{transition:none}
 @media(prefers-reduced-motion:reduce){.postertrack{transition:none}}
+
+/* ===== REAL USER COUNT (asli backend number, fake kabhi nahi) ===== */
+.usercountstrip{display:flex;gap:10px;margin-top:10px}
+.usercountstrip .ucbox{flex:1;text-align:center;border-radius:16px;padding:10px 8px;
+ background:linear-gradient(145deg,rgba(16,185,129,.22),rgba(245,197,66,.16));
+ border:1.5px solid rgba(245,197,66,.75);box-shadow:0 8px 22px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.25)}
+.usercountstrip .ucnum{font-size:24px;font-weight:900;line-height:1.1;color:var(--text)}
+.usercountstrip .uclabel{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
+html[data-theme="light"] .usercountstrip .ucbox{background:linear-gradient(145deg,#d9f2e2,#fdf0c8);border-color:#d9a514}
+html[data-theme="light"] .usercountstrip .ucnum{color:#0b3d24}
+html[data-theme="light"] .usercountstrip .uclabel{color:#3d5c4a}
+.authusercount{margin:2px auto 10px;width:fit-content;max-width:100%;text-align:center;
+ font-size:13px;font-weight:800;border-radius:999px;padding:7px 14px;
+ background:linear-gradient(145deg,rgba(16,185,129,.25),rgba(245,197,66,.2));
+ border:1.5px solid rgba(245,197,66,.8);color:var(--text)}
+html[data-theme="light"] .authusercount{background:linear-gradient(145deg,#d9f2e2,#fdf0c8);color:#0b3d24;border-color:#d9a514}
+@media(max-width:380px){.usercountstrip .ucnum{font-size:21px}.authusercount{font-size:12px}}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -3713,6 +3730,7 @@ body.noanim .postertrack{transition:none}
    <button data-lang-btn="en" onclick="setLang('en')">EN</button></div></div>
   <img class="authlogo" src="mayur-cash-logo.png" alt="Mayur Cash" data-no-i18n>
   <h1 id="authTitle" data-no-i18n><span class="gc-word"><span class="gc-gold">Mayur</span> <span class="gc-cash">Cash</span></span></h1>
+  <div class="authusercount" id="authUserCount" style="display:none"></div>
   <div id="googleLoginBox">
    <div id="googleSignInBtn"></div>
    <div class="muted small center" id="googleLoginNote" style="display:none"></div>
@@ -3824,6 +3842,7 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
  </div>
  </div>
 
+ <div class="usercountstrip" id="memberCount" style="display:none" aria-label="Total users"></div>
  <div class="annbanner" id="announcementBanner" style="display:none" role="status"><span class="annicon">📣</span><span class="grow"><b>Announcement</b><span class="anntext" id="announcementText" data-no-i18n></span></span></div>
 
  <div id="pollHome"></div>
@@ -3835,7 +3854,6 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   </div>
   <div class="muted small" id="lbSub" style="margin:3px 0 4px">Sabse zyada coins kamane wale players</div>
   <div id="lbPrize"></div>
-  <div class="membercount" id="memberCount" style="display:none"></div>
   <div id="lbList" aria-busy="true"><div class="skelrow"><span class="skel circ"></span><span class="skel line"></span><span class="skel num"></span></div><div class="skelrow"><span class="skel circ"></span><span class="skel line"></span><span class="skel num"></span></div><div class="skelrow"><span class="skel circ"></span><span class="skel line"></span><span class="skel num"></span></div><p class="muted small" style="margin:4px 0 0">Leaderboard load ho raha hai…</p></div>
   <div class="lbme" id="lbMe" style="display:none"></div>
  </div>
@@ -5085,6 +5103,42 @@ try{ const cachedIface=localStorage.getItem('gh_interface');
 // template lage — public endpoint sirf interface_config deta hai (rang,
 // title, logo/banner), koi user data nahi. Login ke baad /api/profile
 // wala config isko confirm/refresh kar deta hai, dono ek hi source hai.
+// ===== REAL USER COUNT =====
+// Sirf backend ka asli total_users + Telegram channel ka asli member
+// count. Fake number kabhi nahi — data na aaye to strip chhupi rahegi,
+// purana asli cached count ho to wahi dikhega aur fresh se badal jayega.
+function renderUserCount(totalUsers, channelMembers){
+  const total = Number(totalUsers), chan = Number(channelMembers);
+  if (!Number.isFinite(total) || total <= 0) return;
+  try{ localStorage.setItem('gh_user_count', JSON.stringify({
+    total_users: total,
+    channel_members: Number.isFinite(chan) && chan > 0 ? chan : null })); }catch(e){}
+  const fmt = n => Number(n).toLocaleString('en-IN');
+  const home = document.getElementById('memberCount');
+  if (home){
+    home.innerHTML = '';
+    const mk = (icon, num, label) => {
+      const box = document.createElement('div'); box.className = 'ucbox';
+      const n = document.createElement('div'); n.className = 'ucnum';
+      n.setAttribute('data-no-i18n',''); n.textContent = icon + ' ' + fmt(num);
+      const l = document.createElement('div'); l.className = 'uclabel'; l.textContent = label;
+      box.append(n, l); return box;
+    };
+    home.appendChild(mk('👥', total, L('Total Users jud chuke hain','Total Users joined')));
+    if (Number.isFinite(chan) && chan > 0)
+      home.appendChild(mk('📣', chan, L('Channel Members','Channel Members')));
+    home.style.display = '';
+  }
+  const auth = document.getElementById('authUserCount');
+  if (auth){
+    auth.textContent = '👥 ' + fmt(total) + ' ' + L('users jud chuke hain','users joined')
+      + (Number.isFinite(chan) && chan > 0
+        ? ' • 📣 ' + fmt(chan) + ' ' + L('channel members','channel members') : '');
+    auth.style.display = '';
+  }
+}
+try{ const _uc = JSON.parse(localStorage.getItem('gh_user_count') || 'null');
+  if (_uc) renderUserCount(_uc.total_users, _uc.channel_members); }catch(e){}
 function loadPublicInterface(){
   if (!API_BASE) return;
   fetch(API_BASE + '/api/public/interface', {headers:{'content-type':'application/json'}})
@@ -5092,6 +5146,7 @@ function loadPublicInterface(){
     .then(d => { if (!d) return;
       if (d.interface_config) applyInterfaceConfig(d.interface_config);
       if (d.feature_config) applyFeatureConfig(d.feature_config);
+      if (Number.isFinite(d.total_users)) renderUserCount(d.total_users, d.channel_members);
       if (d.maintenance_mode){ state.settings.maintenance = true; renderMaintenance(); } })
     .catch(()=>{});
 }
@@ -8343,14 +8398,7 @@ async function loadActivity(){
   if (DEMO){ renderNotifications(); return; }
   try{
     const r = await api('/api/activity');
-    const box = document.getElementById('memberCount');
-    if (box && Number.isFinite(r.total_users)){
-      let txt = '👥 ' + fmtCount(r.total_users) + ' players joined';
-      if (Number.isFinite(r.channel_members))
-        txt += ' • 📣 ' + fmtCount(r.channel_members) + ' channel members';
-      if (box.dataset.raw !== txt){ box.dataset.raw = txt; box.textContent = txt; }
-      box.style.display = '';
-    }
+    if (Number.isFinite(r.total_users)) renderUserCount(r.total_users, r.channel_members);
     // Notification list: SIRF apne claims (my_activity), naye pehle.
     // Dusre players ke claims notification mein nahi aate.
     const mine = (r.my_activity||[])
@@ -12927,8 +12975,6 @@ const I18N_PATTERNS = [
  [/^Telegram ID: (.+)$/,"Telegram ID: $1","Telegram ID: $1"],
  [/^Tumhari rank: #(\d+) • (\d+) Mayur Coin$/,"Tumhari rank: #$1 • $2 Mayur Coin","Your rank: #$1 • $2 Mayur Coin"],
  [/^Your rank: #(\d+) • (\d+) Mayur Coin$/,"Tumhari rank: #$1 • $2 Mayur Coin","Your rank: #$1 • $2 Mayur Coin"],
- [/^👥 ([\d,]+) players joined$/,"👥 $1 players joined","👥 $1 players joined"],
- [/^👥 ([\d,]+) players joined • 📣 ([\d,]+) channel members$/,"👥 $1 players joined • 📣 $2 channel members","👥 $1 players joined • 📣 $2 channel members"],
  [/^Level (\d+) • ([\d,]+) Mayur Coin earned • agla level ([\d,]+) Mayur Coin aur kamao$/,"Level $1 • $2 Mayur Coin earned • agla level $3 Mayur Coin aur kamao","Level $1 • $2 Mayur Coin earned • earn $3 more Mayur Coin for next level"],
  [/^Level (\d+)\/(\d+)$/,"Level $1/$2","Level $1/$2"],
  [/^Tumhara level (\d+)\/(\d+) — level badhao, dollar exchange khulega$/,"Tumhara level $1/$2 — level badhao, dollar exchange khulega","Your level $1/$2 — level up to unlock dollar exchange"],
@@ -13050,6 +13096,9 @@ function setLang(lang){
   document.querySelectorAll('[data-lang-btn]').forEach(b=>
     b.classList.toggle('active', b.dataset.langBtn===lang));
   document.documentElement.dataset.lang = lang;
+  try{ const _uc = JSON.parse(localStorage.getItem('gh_user_count') || 'null');
+    if (_uc && typeof renderUserCount === 'function')
+      renderUserCount(_uc.total_users, _uc.channel_members); }catch(e){}
   // Language server par bhi save karo — bot reminders/DM isi language
   // mein aayenge (EN rakha to English, Hinglish rakha to Hinglish).
   try{
