@@ -3638,6 +3638,26 @@ body.auth-open .bottomnav,body.auth-open .sidebar{display:none!important}
 body:has(.authgate.show) .bottomnav,body:has(.authgate.show) .sidebar{display:none!important}
 body.auth-open .wrap{padding-bottom:18px!important}
 #googleLoginNote.show{display:block!important;margin-top:7px;font-size:12px;line-height:1.45}
+
+/* ===== APK login fresh + asaan (2026-12-11) =====
+   APK mein Google (WebView block + setup pending) aur Mobile SMS
+   (setup pending) dead-end the — user atakta tha. APK mein sirf
+   kaam wale raste: Telegram (sabse bada, pehle) + Email neeche.
+   Website par order waisa hi: Google -> Telegram -> Mobile -> Email. */
+body.apk-login #googleLoginBox,body.apk-login #mobileOtpBtn,
+body.apk-login #mobileOtpPanel{display:none!important}
+.authcard .tgbtn{min-height:56px;font-size:16px;border-radius:16px}
+.authcard input{font-size:16px!important;min-height:52px;border-radius:14px}
+.authcard .btn{min-height:52px;border-radius:14px;font-size:15px}
+.authcard{margin-top:2vh}
+@media(max-width:480px){
+ .authgate{padding:12px 10px calc(14px + env(safe-area-inset-bottom))}
+ .authcard{padding:16px 14px;border-radius:22px;margin-top:0}
+ .authlogo img{width:62px;height:62px}
+ .authcard h1{font-size:23px}
+}
+.tgwait .tgmini{min-height:42px}
+#tgLoginBtn:disabled{opacity:.75}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -3686,33 +3706,15 @@ body.auth-open .wrap{padding-bottom:18px!important}
    <div id="otpBotCodeErr" style="color:#e5484d;font-size:12px;margin-top:6px"></div>
   </div>
   <div class="authrefbox" id="authRefBox"></div>
-  <div class="authdivider" id="authDivider">ya email se</div>
-  <div id="authEmailForm">
-  <div class="authtabs" role="tablist">
-   <button id="authTabLogin" class="active" onclick="authTab('login')">Login</button>
-   <button id="authTabRegister" onclick="authTab('register')">Register</button>
-  </div>
-  <form onsubmit="return authSubmit(event)">
-   <div id="authNameRow" style="display:none"><label>Naam</label>
-    <input id="authName" autocomplete="name" maxlength="60" placeholder="Tumhara naam"></div>
-   <label>Email</label>
-   <input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com">
-   <label>Password</label>
-   <div class="passwrap"><input id="authPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Kam se kam 8 characters">
-   <button type="button" class="passeye" id="authPassEye" onclick="toggleAuthPassword()" aria-label="Password dikhao / chhupao">👁️</button></div>
-   <div id="authRefRow" style="display:none"><label>Referral Code (optional)</label>
-    <input id="authRef" maxlength="32" placeholder="Dost ka referral code"></div>
-   <div class="autherr" id="authError" role="alert"></div>
-   <button class="btn" id="authSubmitBtn" type="submit" style="margin-top:15px">Login Karo</button>
-  </form>
-  </div>
  </div>
  </div>
 </div>
 <script>try{var _tg=window.Telegram&&window.Telegram.WebApp;
 if(!(_tg&&_tg.initData)&&!localStorage.getItem('gh_session_token')){
 document.getElementById('authGate').classList.add('show');
-document.body.classList.add('auth-open');}}catch(e){}</script>
+document.body.classList.add('auth-open');}
+var _q=new URLSearchParams(location.search).get('app');
+if(_q==='public'||_q==='admin'||/MayurCash(Admin)?App/.test(navigator.userAgent))document.body.classList.add('apk-login');}catch(e){}</script>
 <header class="top">
  <div class="toprow">
   <span id="avatar" onclick="openSideMenu()" role="button" aria-label="Menu kholo" title="Menu" style="cursor:pointer"></span>
@@ -5359,6 +5361,7 @@ function showAuthGate(){
   const showGate = !DEMO && !initData && !sessionToken;
   gate.classList.toggle('show', showGate);
   try{ document.body.classList.toggle('auth-open', showGate); }catch(e){}
+  try{ document.body.classList.toggle('apk-login', isApkApp()); }catch(e){}
   try{ setupAuthOrder(); }catch(e){}
   if (showGate && tgLoginPending()) tgLoginStartPolling();
   if (showGate) initGoogleLogin();
@@ -5367,7 +5370,7 @@ function showAuthGate(){
     try{
       const ref = new URLSearchParams(location.search).get('ref')
         || localStorage.getItem('gh_pending_ref') || '';
-      if (ref) document.getElementById('authRef').value = ref.slice(0,32);
+      const _ar=document.getElementById('authRef'); if (ref && _ar) _ar.value = ref.slice(0,32);
     }catch(e){}
   }
 }
@@ -5409,6 +5412,7 @@ async function authSubmit(ev){
   const btn = document.getElementById('authSubmitBtn');
   const errBox = document.getElementById('authError');
   errBox.classList.remove('show'); btn.disabled = true;
+  const btnOld = btn.textContent; btn.textContent = L('⏳ Ruko…','⏳ Please wait…');
   try{
     const body = { email, password };
     if (authMode === 'register') {
@@ -5431,7 +5435,8 @@ async function authSubmit(ev){
   }catch(e){
     errBox.textContent = authErrorText(e.message);
     errBox.classList.add('show');
-  }finally{ btn.disabled = false; }
+    try{ errBox.scrollIntoView({behavior:'smooth',block:'center'}); }catch(_e){}
+  }finally{ btn.disabled = false; btn.textContent = btnOld; }
   return false;
 }
 // Telegram login (APK/website): one-time LOGIN code banta hai, bot khulta
@@ -5563,8 +5568,8 @@ async function onGoogleCredential(resp){
     refreshLive(true); scheduleRealtime();
   }catch(e){
     if (note){ note.classList.add('show'); note.textContent = '⚠️ ' + L(
-      'Google login nahi hua — dobara try karo ya email se login karo.',
-      'Google login failed — try again or login with email.'); }
+      'Google login nahi hua — Telegram se login karo.',
+      'Google login failed — login with Telegram.'); }
   }
 }
 async function initGoogleLogin(){
@@ -5586,8 +5591,8 @@ async function initGoogleLogin(){
         + '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>'
         + '<span>' + L('Continue with Google','Continue with Google') + '</span></button>';
       if (note){ note.classList.add('show'); note.textContent = L(
-        'Google login jald aa raha hai — abhi Telegram ya Email se login karo.',
-        'Google login is coming soon — login with Telegram or Email for now.'); }
+        'Google login jald aa raha hai — abhi Telegram se login karo.',
+        'Google login is coming soon — login with Telegram for now.'); }
       return;
     }
     await new Promise((resolve, reject) => {
@@ -5606,7 +5611,7 @@ async function initGoogleLogin(){
   }catch(e){ /* GIS load na ho to email/Telegram login barkarar */ }
 }
 function googleComingSoon(){ const n=document.getElementById('googleLoginNote');
-  if(n){n.classList.add('show');n.textContent=L('Google login jald aa raha hai — abhi Telegram ya Email se login karo.','Google login is coming soon — login with Telegram or Email for now.');}
+  if(n){n.classList.add('show');n.textContent=L('Google login jald aa raha hai — abhi Telegram se login karo.','Google login is coming soon — login with Telegram for now.');}
   toast(L('Google login jald aa raha hai','Google login coming soon')); }
 function toggleMobileOtp(){ const p=document.getElementById('mobileOtpPanel');
   if(p) p.classList.toggle('show');
@@ -5693,12 +5698,19 @@ function tgLoginStop(clearPending){
   if (tgLoginTimer) { clearInterval(tgLoginTimer); tgLoginTimer = null; }
   if (clearPending) { try{ localStorage.removeItem('gh_tg_login_pending'); }catch(e){} }
   const btn = document.getElementById('tgLoginBtn');
-  if (btn) btn.disabled = false;
+  if (btn){ btn.disabled = false;
+    btn.textContent = L('✈️ Telegram se continue karo','✈️ Continue with Telegram'); }
+}
+function tgLoginReset(){
+  tgLoginStop(true); tgLoginWaitShow('');
+  continueWithTelegram();
 }
 async function tgLoginPoll(){
   if (tgLoginBusy || sessionToken || initData) return;
   const p = tgLoginPending();
-  if (!p) { tgLoginStop(false); tgLoginWaitShow(''); return; }
+  if (!p) { const had = !!tgLoginTimer; tgLoginStop(false);
+    if (had) tgLoginWaitShow('⏰ ' + L('Login code expire ho gaya. Telegram wala button phir dabao.','The login code expired. Press the Telegram button again.'));
+    return; }
   tgLoginBusy = true;
   try{
     const r = await fetch(API_BASE + '/api/auth/telegram/status', {
@@ -5717,8 +5729,8 @@ async function tgLoginPoll(){
     }
     if (r.status === 410){
       tgLoginStop(true);
-      tgLoginWaitShow('⏰ ' + L('Login code expire ho gaya. Continue with Telegram dobara dabao, ya upar email se login karo.',
-        'The login code expired. Press Continue with Telegram again, or login with email above.'));
+      tgLoginWaitShow('⏰ ' + L('Login code expire ho gaya. Continue with Telegram dobara dabao.',
+        'The login code expired. Press Continue with Telegram again.'));
     }
   }catch(e){ /* network hichki — agla poll phir try karega */ }
   finally{ tgLoginBusy = false; }
@@ -5731,7 +5743,9 @@ function tgLoginWaitHtml(){
     + '<div class="tgrow"><button type="button" class="tgmini" onclick="tgLoginReopen()">✈️ '
     + L('Telegram phir kholo','Open Telegram again') + '</button>'
     + '<button type="button" class="tgmini" onclick="tgLoginCopyStart()">📋 '
-    + L('Start code copy karo','Copy start code') + '</button></div>'
+    + L('Start code copy karo','Copy start code') + '</button>'
+    + '<button type="button" class="tgmini" onclick="tgLoginReset()">🔄 '
+    + L('Naya code banao','Make a new code') + '</button></div>'
     + '<div style="margin-top:11px">' + L(
       'Ya bot mein <b>/login</b> bhejkar code lo aur yahan daalo:',
       'Or send <b>/login</b> to the bot, get a code and enter it here:')
@@ -5797,13 +5811,14 @@ function tgLoginStartPolling(){
   const p = tgLoginPending();
   if (!p) return;
   const btn = document.getElementById('tgLoginBtn');
-  if (btn) btn.disabled = true;
+  if (btn){ btn.disabled = false;
+    btn.textContent = L('✈️ Telegram phir kholo','✈️ Open Telegram again'); }
   tgLoginWaitShow(tgLoginWaitHtml());
   if (!tgLoginTimer) tgLoginTimer = setInterval(tgLoginPoll, 2500);
   tgLoginPoll();
 }
 async function continueWithTelegram(){
-  if (tgLoginPending()){ tgLoginStartPolling(); return; }
+  if (tgLoginPending()){ tgLoginStartPolling(); tgLoginReopen(); return; }
   const btn = document.getElementById('tgLoginBtn');
   if (btn) btn.disabled = true;
   let ref = '';
@@ -5823,8 +5838,8 @@ async function continueWithTelegram(){
     openTelegramLogin(data.code);
   }catch(e){
     if (btn) btn.disabled = false;
-    tgLoginWaitShow('⚠️ ' + L('Telegram login shuru nahi hua — internet check karo ya email se login karo.',
-      'Telegram login could not start — check your internet or login with email.'));
+    tgLoginWaitShow('⚠️ ' + L('Telegram login shuru nahi hua — internet check karke dobara dabao.',
+      'Telegram login could not start — check your internet and tap again.'));
   }
 }
 document.addEventListener('visibilitychange', () => {
