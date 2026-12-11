@@ -3668,6 +3668,30 @@ body.apk-login #mobileOtpPanel{display:none!important}
 .backuppanel{display:none;margin-top:4px;border:1px dashed #86c79b;border-radius:14px;padding:12px;text-align:left;background:#f0fdf4}
 .backuppanel.show{display:block}
 .backuppanel input{width:100%;box-sizing:border-box}
+
+/* ===== Poster slider: YouTube mute autoplay + feature elan photo (2026-12-11) =====
+   Owner: menu me poster jesa video automatically mute chale, 1-2 photo,
+   5-6 sec me slide, normal size zyada bada nahi.
+   Games ke baad announcement jagah (order 6), height bandhi hui. */
+#view-home>#homeVideoGuide{order:6}
+.posterslider{position:relative;width:100%;box-sizing:border-box;border-radius:18px;overflow:hidden;
+ border:2px solid #f5c542;box-shadow:0 8px 22px rgba(6,95,70,.28);background:#052e1b;
+ aspect-ratio:16/9;max-height:190px}
+.postertrack{display:flex;height:100%;transition:transform .55s ease}
+.posterslide{flex:0 0 100%;position:relative;height:100%;overflow:hidden}
+.posterslide img,.posterslide iframe{width:100%;height:100%;display:block;border:0;object-fit:cover}
+.postertap{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer;padding:0}
+.posterchip{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(3,32,20,.82);color:#fff;
+ font-size:11px;font-weight:800;border-radius:999px;padding:5px 10px;pointer-events:none;
+ border:1px solid rgba(245,197,66,.8)}
+.posterdots{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;gap:6px}
+.posterdots button{width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;background:rgba(255,255,255,.35);
+ padding:0;cursor:pointer}
+.posterdots button.on{background:#f5c542;width:22px;border-radius:999px}
+@media(min-width:1024px){.posterslider{max-height:230px}}
+@media(max-width:380px){.posterslider{max-height:165px}.posterchip{font-size:10px}}
+body.noanim .postertrack{transition:none}
+@media(prefers-reduced-motion:reduce){.postertrack{transition:none}}
 </style></head><body data-view="home" data-main="1">
 <noscript><p style="padding:16px;font-family:sans-serif">Mayur Cash chalane ke liye JavaScript on karo. / Please enable JavaScript to use Mayur Cash.</p></noscript>
 <div class="wrap">
@@ -3824,7 +3848,14 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
   <div class="dlwrap" data-cat-links="apps"></div>
  </div>
  <button class="card blogrow" onclick="show('blog')"><span style="font-size:22px">📰</span><span class="grow"><b>Mayur Cash Blog</b></span><span>›</span></button>
-  <div class="card videoguide" id="homeVideoGuide" role="button" tabindex="0" aria-label="Video Guide dekho" onclick="openVideoGuide()" onkeydown="if(event.key==='Enter')openVideoGuide()"><img src="https://i.ytimg.com/vi/OpM5BYO0D7Y/hqdefault.jpg" alt="" loading="lazy" data-no-i18n><span class="grow"><b>▶️ Video Guide — Saare Features</b><div class="muted small">YouTube par poora guide dekho</div></span><span class="vgplay" aria-hidden="true">▶</span></div>
+  <div class="posterslider" id="homeVideoGuide" aria-label="Mayur Cash poster">
+   <div class="postertrack" id="posterTrack">
+    <div class="posterslide"><img src="https://i.ytimg.com/vi/OpM5BYO0D7Y/hqdefault.jpg" alt="" loading="lazy" data-no-i18n><span id="posterVideoSlot"></span><button class="postertap" type="button" onclick="openVideoGuide()" aria-label="Video Guide dekho"></button><span class="posterchip">🔇 Video Guide — tap karo, sound ke saath dekho</span></div>
+    <div class="posterslide"><img src="feature-whatsapp.jpg" alt="New Feature — WhatsApp Channel" loading="lazy" data-no-i18n><button class="postertap" type="button" onclick="openWhatsAppChannel()" aria-label="WhatsApp Channel join karo"></button><span class="posterchip">📣 Naya Feature — WhatsApp Channel</span></div>
+    <div class="posterslide"><img src="feature-backup-email.jpg" alt="New Update — Backup Email" loading="lazy" data-no-i18n><button class="postertap" type="button" onclick="show('profilesettings')" aria-label="Backup Email lagao"></button><span class="posterchip">📣 Naya Update — Backup Email</span></div>
+   </div>
+   <div class="posterdots" id="posterDots" data-no-i18n><button type="button" class="on" onclick="posterGo(0)" aria-label="Poster 1"></button><button type="button" onclick="posterGo(1)" aria-label="Poster 2"></button><button type="button" onclick="posterGo(2)" aria-label="Poster 3"></button></div>
+  </div>
 <div class="card homebottominfo" id="homeBottomInfo">
  <p class="small heronote">Coins are non-cash promotional points. There is no cash, deposit, betting or withdrawal.</p>
  <button class="heroupd" id="heroUpdateStrip" onclick="heroUpdateTap()" aria-label="Diamond Redeem update">
@@ -4562,6 +4593,62 @@ function openExternal(url, opts){
 }
 const VIDEO_GUIDE_URL='https://youtu.be/OpM5BYO0D7Y';
 function openVideoGuide(){ haptic('light'); openExternal(VIDEO_GUIDE_URL,{tryBrowser:true}); }
+/* ===== Poster slider chalana: 5.5 sec slide, video mute autoplay =====
+   Video sirf tab load/chalta hai jab slider screen par dikhe aur Home
+   khula ho — data/battery bache. Slide hat-te hi video pause, wapas
+   aate hi mute play. Reduced-motion / animation band par auto-slide nahi. */
+let posterIdx=0, posterTimer=null, posterVisible=false, posterFrame=null;
+function posterReduced(){ try{ return document.body.classList.contains('noanim') ||
+  (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; } }
+function posterCmd(fn){ try{ if(posterFrame && posterFrame.contentWindow)
+  posterFrame.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:[]}),'*'); }catch(e){} }
+function posterLoadVideo(){
+  if(posterFrame) return;
+  const slot=document.getElementById('posterVideoSlot'); if(!slot) return;
+  const f=document.createElement('iframe');
+  f.title='Mayur Cash Video Guide';
+  f.allow='autoplay; encrypted-media; picture-in-picture';
+  f.setAttribute('playsinline','');
+  f.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+  f.src='https://www.youtube-nocookie.com/embed/OpM5BYO0D7Y?autoplay=1&mute=1&playsinline=1&controls=0&rel=0&modestbranding=1&loop=1&playlist=OpM5BYO0D7Y&enablejsapi=1';
+  slot.appendChild(f); posterFrame=f;
+}
+function posterBlocked(){ const g=document.getElementById('authGate');
+  return !!(g && g.classList.contains('show')); }
+function posterApply(){
+  const track=document.getElementById('posterTrack'); if(!track) return;
+  track.style.transform='translateX(-'+(posterIdx*100)+'%)';
+  document.querySelectorAll('#posterDots button').forEach((b,i)=>b.classList.toggle('on',i===posterIdx));
+  if(posterIdx===0 && posterVisible && !document.hidden && !posterBlocked()){ posterLoadVideo(); posterCmd('mute'); posterCmd('playVideo'); }
+  else posterCmd('pauseVideo');
+}
+function posterGo(i){ posterIdx=((i%3)+3)%3; posterApply(); posterRestart(); }
+function posterRestart(){
+  if(posterTimer){ clearInterval(posterTimer); posterTimer=null; }
+  if(!posterVisible || document.hidden || posterReduced() || posterBlocked()) return;
+  if(document.body.dataset.view!=='home') return;
+  posterTimer=setInterval(()=>{ posterIdx=(posterIdx+1)%3; posterApply(); },5500);
+}
+function posterInit(){
+  const el=document.getElementById('homeVideoGuide'); if(!el) return;
+  let sx=null;
+  el.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true});
+  el.addEventListener('touchend',e=>{ if(sx===null) return;
+    const dx=e.changedTouches[0].clientX-sx; sx=null;
+    if(Math.abs(dx)>40) posterGo(posterIdx+(dx<0?1:-1)); },{passive:true});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(en=>{ posterVisible=!!(en[0]&&en[0].isIntersecting);
+      posterApply(); posterRestart(); },{threshold:.35}).observe(el);
+  } else { posterVisible=true; posterApply(); posterRestart(); }
+  document.addEventListener('visibilitychange',()=>{ posterApply(); posterRestart(); });
+  const gate=document.getElementById('authGate');
+  if(gate && 'MutationObserver' in window)
+    new MutationObserver(()=>{ posterApply(); posterRestart(); })
+      .observe(gate,{attributes:true,attributeFilter:['class']});
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',posterInit);
+else posterInit();
+
 function haptic(style){
   try{ if (inTelegram && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(style || 'light');
        else if (navigator.vibrate) navigator.vibrate(12); }catch(e){}
@@ -11871,7 +11958,7 @@ const I18N = [
 ["🏅 Achievements","🏅 Achievements"],
 ["Asli milestones poore karo, badge khulega — phir ek baar Mayur Coin claim karo.","Complete real milestones to unlock badges — then claim Mayur Coin once."],
 ["Achievements load ho rahe hain…","Loading achievements…"],
-["❓ Help / FAQ","❓ Help / FAQ"],["▶️ Video Guide — Saare Features","▶️ Video Guide — All Features"],["YouTube par poora guide dekho","Watch the full guide on YouTube"],
+["❓ Help / FAQ","❓ Help / FAQ"],["▶️ Video Guide — Saare Features","▶️ Video Guide — All Features"],["🔇 Video Guide — tap karo, sound ke saath dekho","🔇 Video Guide — tap to watch with sound"],["📣 Naya Feature — WhatsApp Channel","📣 New Feature — WhatsApp Channel"],["📣 Naya Update — Backup Email","📣 New Update — Backup Email"],["YouTube par poora guide dekho","Watch the full guide on YouTube"],
 ["Aam sawaal aur support","Common questions and support"],
 ["Aam sawaalon ke jawab — phir bhi dikkat ho to support se baat karo","Answers to common questions — still stuck? Talk to support"],
 ["Mayur Coins kya hain? Cash milega?","What are Mayur Coins? Will I get cash?"],
