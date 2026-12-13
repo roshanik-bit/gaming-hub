@@ -3341,6 +3341,18 @@ html[data-theme="dark"] #view-tasks #spinCard{
  box-shadow:0 0 16px rgba(236,72,153,.32)!important}
 html[data-theme="light"] #view-tasks #spinCard{
  background:linear-gradient(140deg,#f6d7e8,#e2dcf8 58%,#d3eee2)!important}
+/* 500x Spin: sunehra premium card, 500x segment sabse chamakta */
+#view-tasks #spin500Card{border:1.5px solid rgba(245,158,11,.85)!important;border-radius:20px}
+html[data-theme="dark"] #view-tasks #spin500Card{
+ background:linear-gradient(140deg,rgba(245,158,11,.26),rgba(220,38,38,.18) 55%,rgba(5,150,105,.18))!important;
+ box-shadow:0 0 18px rgba(245,158,11,.36)!important}
+html[data-theme="light"] #view-tasks #spin500Card{
+ background:linear-gradient(140deg,#fde9c8,#f6d7e8 58%,#d3eee2)!important}
+.wheel500{background:conic-gradient(#065f46 0 45deg,#7c2d12 45deg 90deg,#b45309 90deg 135deg,#065f46 135deg 180deg,#7c3aed 180deg 225deg,#0f766e 225deg 270deg,#9a3412 270deg 315deg,#f59e0b 315deg 360deg)!important;border-color:#b45309!important;box-shadow:0 0 34px rgba(245,158,11,.55),0 0 14px rgba(220,38,38,.35)!important}
+.wheel500 span{color:#fff;font-size:14px;text-shadow:0 1px 3px #000}
+.wheel500 span.seg500{color:#451a03!important;font-size:17px!important;text-shadow:0 0 10px #fde68a;animation:mystWiggle 1.7s ease-in-out infinite}
+body.noanim .wheel500 span.seg500{animation:none!important}
+@media (prefers-reduced-motion:reduce){.wheel500 span.seg500{animation:none!important}}
 #view-tasks #promoCard{border:1.5px solid rgba(236,72,153,.7)!important;border-radius:20px}
 html[data-theme="dark"] #view-tasks #promoCard{
  background:linear-gradient(140deg,rgba(236,72,153,.22),rgba(249,115,22,.18) 75%,#06170f)!important}
@@ -4033,6 +4045,10 @@ else{el.textContent='…';el.classList.add('skel')}})()}catch(e){}</script>
  <div class="wheel" id="wheel"></div><p class="muted small">Roz 1 spin. Ek segment <b style="color:var(--gold)">? Mystery</b> hai — wahan ruka to surprise! Result backend decide karega.</p>
  <button class="btn" id="spinBtn" onclick="spin()">Spin now</button>
  <div class="muted small" id="spinTokenInfo" style="margin-top:7px"></div></div>
+ <div class="card wheelwrap" id="spin500Card"><h3>🎰 500x Spin</h3><div class="pointer">▼</div>
+ <div class="wheel wheel500" id="wheel500"></div><p class="muted small">Roz 3 free spin — 2x se 500x tak Mayur Coin! Koi entry fee nahi, haarne par kuch nahi jata. Result server decide karega.</p>
+ <button class="btn" id="spin500Btn" onclick="spin500()">🎰 500x Spin Karo</button>
+ <div class="muted small" id="spin500Left" style="margin-top:7px"></div></div>
  <div id="miningTasks"></div>
  <div class="card mystery" id="promoCard"><div class="row between"><h3 style="margin:0">🎟️ Promo Code</h3><span class="glowbadge">FREE Mayur Coin</span></div>
   <div id="promoTimer" data-no-i18n style="display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13px"></div>
@@ -4831,7 +4847,7 @@ function featureOn(key){
   return !f || f[key] !== false;
 }
 const FEATURE_ELEMENTS = {
-  mining:['miningTasks'], spin:['spinCard'], quiz:['quizWrap'],
+  mining:['miningTasks'], spin:['spinCard','spin500Card'], quiz:['quizWrap'],
   chest:['chestCard'], checkin:['checkinCard'], promo:['promoCard'],
   poll:['pollHome'], tournament:['eventsBox'], season_pass:['seasonBox'],
   squad:['squadBox'], shop:['shopCard'], gift:['giftBox'],
@@ -6804,6 +6820,7 @@ function show(name){
   if (name==='home') renderGames();
   if (name==='profile'){ syncNameInputs(); renderAchievements(); }
   if (name==='referral'){ syncNameInputs(); renderRefLink(); renderRefTiers(); renderLevelPrivilege(); renderShareCard(); }
+  if (name==='tasks') loadSpin500();
   if (name==='mining'){ renderMining(); loadMining(); }
   if (name==='wallet'){ renderTxList(); loadShop(); }
   // Visit/open task ka server event: page khulte hi record (din mein ek baar).
@@ -8148,6 +8165,7 @@ const ACTIVITY_TEXT = {
   channel_join: ['👋', 'channel join karke Verified User bana', 'joined the channel and became a Verified User'],
   daily_quiz: ['❓', 'ne Quiz ka sahi jawab diya', 'answered the Quiz correctly'],
   spin: ['🎡', 'ne Spin mein jeete', 'won in the Spin'],
+  spin500: ['🎰', 'ne 500x Spin mein jeete', 'won in the 500x Spin'],
   mystery_chest: ['🎁', 'ne Mystery Chest khola', 'opened the Mystery Chest'],
   referral: ['👥', 'ko referral bonus mila', 'got a referral bonus'],
   game_activity: ['🎮', 'ne Game Activity complete ki', 'completed a Game Activity'],
@@ -8183,6 +8201,7 @@ const ACTIVITY_TEXT_ME = {
   channel_join: ['Tum channel join karke Verified User bane', 'You joined the channel and became a Verified User'],
   daily_quiz: ['Tumne Quiz ka sahi jawab diya', 'You answered the Quiz correctly'],
   spin: ['Tumne Spin mein jeeta', 'You won in the Spin'],
+  spin500: ['Tumne 500x Spin mein jeeta', 'You won in the 500x Spin'],
   mystery_chest: ['Tumne Mystery Chest khola', 'You opened the Mystery Chest'],
   referral: ['Tumhe referral bonus mila', 'You got a referral bonus'],
   game_activity: ['Tumne Game Activity complete ki', 'You completed a Game Activity'],
@@ -8567,6 +8586,80 @@ async function spin(){
       : e.message==='extra_spin_cap_reached'?'Aaj ke extra spin poore ho gaye (max 3)'
       : 'Spin fail: '+e.message);
     updateSpinBtn(); }
+}
+// ===== 500x Spin: roz 3 free spin, multiplier server decide karega =====
+// Segments wheel par isi order mein hain; 500x sunehra segment (315-360deg).
+const SPIN500_SEGMENTS = [2, 10, 50, 5, 100, 20, 250, 500];
+(function(){ const w=document.getElementById('wheel500'); if(!w) return;
+  SPIN500_SEGMENTS.forEach((n,i)=>{
+    const s=document.createElement('span');
+    s.textContent = n+'x';
+    if(n===500){ s.className='seg500'; s.setAttribute('aria-label','500x segment'); }
+    const theta=i*45+22.5;
+    s.style.transform=`rotate(${theta-90}deg) translate(62px,-8px) rotate(${90-theta}deg)`;
+    w.appendChild(s); }); })();
+let wheel500Deg=0, spinning500=false, spin500Left=null;
+function renderSpin500Left(){
+  const el=document.getElementById('spin500Left'), btn=document.getElementById('spin500Btn');
+  if(!el||!btn) return;
+  if(spin500Left===null){ el.textContent=''; return; }
+  el.textContent = spin500Left>0
+    ? L('🎟️ Aaj ke free spin bache: '+spin500Left+' / 3','🎟️ Free spins left today: '+spin500Left+' / 3')
+    : L('Aaj ke 3 free spin ho gaye — kal phir 500x try karo 🎰','All 3 free spins used today — try 500x again tomorrow 🎰');
+  if(spin500Left<=0 && !spinning500){ btn.disabled=true; btn.classList.add('claimed');
+    btn.textContent=L('✅ Aaj ke spin ho gaye','✅ Spins done for today'); }
+  else if(!spinning500){ btn.disabled=false; btn.classList.remove('claimed');
+    btn.textContent=L('🎰 500x Spin Karo','🎰 Spin for 500x'); }
+}
+async function loadSpin500(){
+  if(DEMO || !isAuthed()) return;
+  try{ const r=await api('/api/spin500'); spin500Left=r.spins_left; renderSpin500Left(); }
+  catch(e){ /* purana backend ho to card phir bhi dikhe, spin par error saaf aayega */ }
+}
+function spin500To(multiplier){
+  let idx = SPIN500_SEGMENTS.indexOf(Number(multiplier));
+  if(idx<0) idx=0;
+  const theta = idx*45+22.5;
+  const targetMod = ((360-theta)%360+360)%360;
+  const currentMod = ((wheel500Deg%360)+360)%360;
+  let delta = targetMod-currentMod; if(delta<0) delta+=360;
+  wheel500Deg += 1800 + delta; // 5 full turns + landing
+  document.getElementById('wheel500').style.transform=`rotate(${wheel500Deg}deg)`;
+}
+async function spin500(){
+  if(spinning500) return;
+  if(spin500Left!==null && spin500Left<=0){ toast(L('Aaj ke 3 free spin ho gaye — kal phir aao 🎰','All 3 free spins used today — come back tomorrow 🎰')); return; }
+  if(!requireChannel()) return;
+  const btn=document.getElementById('spin500Btn');
+  const start = m => { spinning500=true; btn.disabled=true;
+    btn.textContent=L('Ghoom raha hai… 🎰','Spinning… 🎰'); spin500To(m); };
+  const end = (m, prize, wallet, left) => setTimeout(()=>{
+    spinning500=false;
+    if(left!==null && left!==undefined) spin500Left=left;
+    if(wallet){ state.balance=wallet.available_balance; state.earned=wallet.total_earned; }
+    render(); renderSpin500Left();
+    toast(m>=100 ? '🔥 '+m+'x! +'+prize+' Mayur Coin mile!'
+                 : '🎉 '+m+'x — +'+prize+' Mayur Coin mile!');
+    if(!DEMO) refreshLive(true);
+  }, 4200);
+  if(DEMO){
+    const m=SPIN500_SEGMENTS[Math.floor(Math.random()*SPIN500_SEGMENTS.length)];
+    start(m);
+    setTimeout(()=>{ spinning500=false; renderSpin500Left();
+      toast('DEMO 500x spin: '+m+'x par ruka — asli coin backend se milenge'); },4200);
+    return;
+  }
+  try{ const r=await api('/api/spin500',{method:'POST',body:'{}'});
+    start(r.multiplier);
+    end(r.multiplier, r.prize, r.wallet, r.spins_left);
+  }catch(e){
+    if(e.message==='spin500_cap_reached'){ spin500Left=0; renderSpin500Left(); }
+    toast(e.message==='spin500_cap_reached'
+      ? L('Aaj ke 3 free spin ho gaye — kal phir aao 🎰','All 3 free spins used today — come back tomorrow 🎰')
+      : e.message==='feature_disabled' ? L('500x Spin abhi band hai','500x Spin is off right now')
+      : 'Spin fail: '+e.message);
+    if(spin500Left===null || spin500Left>0){ btn.disabled=false; renderSpin500Left(); }
+  }
 }
 let chestOpened = false;
 async function openChest(){
@@ -10521,7 +10614,7 @@ async function useShopItem(itemId){
     loadShop(true);
   }finally{ shopBusy=false; renderShop(); }
 }
-setTimeout(()=>{ renderShop(); loadShop(true); updateSpinBtn(); }, 150);
+setTimeout(()=>{ renderShop(); loadShop(true); updateSpinBtn(); loadSpin500(); }, 150);
 
 // ===== REAL-TIME REFRESH (live mode only) =====
 // Polls profile/wallet, tasks claimed state, leaderboard, downloads and
@@ -12335,6 +12428,9 @@ const I18N = [
 ["Day 7 Claim Karo 🎁 Mystery","Claim Day 7 🎁 Mystery"],
 ["Daily Check-in Claim (+10 Mayur Coin)","Claim Daily Check-in (+10 Mayur Coin)"],
 ["🎡 Spin it to win it","🎡 Spin it to win it"],
+["🎰 500x Spin","🎰 500x Spin"],
+["Roz 3 free spin — 2x se 500x tak Mayur Coin! Koi entry fee nahi, haarne par kuch nahi jata. Result server decide karega.","3 free spins daily — win 2x to 500x Mayur Coin! No entry fee, you lose nothing. The server decides the result."],
+["🎰 500x Spin Karo","🎰 Spin for 500x"],
 ["Roz 1 spin. Ek segment","1 spin daily. One segment is"],
 ["? Mystery","? Mystery"],
 ["hai — wahan ruka to surprise! Result backend decide karega.","— land there for a surprise! The backend decides the result."],
