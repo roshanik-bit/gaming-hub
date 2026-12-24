@@ -6,23 +6,29 @@
 <title>Wafa World</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  body { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
-         background:linear-gradient(160deg,#1a0b2e 0%,#3b1054 55%,#6d1b4e 100%); color:#fff; }
-  .card { max-width:420px; width:100%; text-align:center; }
-  .rose { font-size:64px; line-height:1; }
-  h1 { font-size:40px; font-weight:800; margin:16px 0 8px; }
-  .tag { color:#f3c6dd; font-size:17px; margin-bottom:34px; }
-  .btn { display:block; background:linear-gradient(90deg,#229ed9,#2aabee); color:#fff; text-decoration:none;
-         font-size:19px; font-weight:800; padding:18px 20px; border-radius:17px;
-         box-shadow:0 14px 34px rgba(42,171,238,.45); }
+  body { min-height:100vh; color:#fff; position:relative; overflow:hidden;
+         background:radial-gradient(120% 90% at 50% 0%, #8a245f 0%, #3b1054 48%, #160826 100%); }
+  .rose-bg { position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+             font-size:min(88vw,520px); opacity:.16; pointer-events:none; }
+  .wrap { position:relative; min-height:100vh; display:flex; flex-direction:column;
+          align-items:center; justify-content:space-between; text-align:center;
+          padding:64px 22px 34px; }
+  h1 { font-size:44px; font-weight:800; text-shadow:0 4px 24px rgba(0,0,0,.5); }
+  .tag { color:#ffd9ec; font-size:18px; margin-top:10px; text-shadow:0 2px 14px rgba(0,0,0,.5); }
+  .btn { display:block; width:100%; max-width:420px;
+         background:linear-gradient(90deg,#229ed9,#2aabee); color:#fff; text-decoration:none;
+         font-size:20px; font-weight:800; padding:19px 20px; border-radius:18px;
+         box-shadow:0 16px 38px rgba(42,171,238,.5); }
   .btn:active { transform:scale(.98); }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="rose">🥀</div>
-    <h1>Wafa World</h1>
-    <div class="tag">Dosti ka apna adda 🥰</div>
+  <div class="rose-bg">🥀</div>
+  <div class="wrap">
+    <div>
+      <h1>Wafa World 🥀</h1>
+      <div class="tag">Dosti ka apna adda 🥰</div>
+    </div>
     <a class="btn" href="https://t.me/+C1RL55OneGA0Mjhl">✈️ Telegram Group Join Karo</a>
   </div>
 </body>
